@@ -120,27 +120,100 @@ async function findOverlaps(page, n, pathPts, halfUnits) {
         }
         return true;
       }
+      const quads = [];
       cells.forEach((cell, ci) => {
         if (typeof cell.getBoxQuads !== 'function') return;
-        const quads = cell.getBoxQuads({ box: 'border' });
-        if (!quads || !quads.length) return;
-        const qd = quads[0];
-        const q = [qd.p1, qd.p2, qd.p3, qd.p4].map((p) => [p.x, p.y]);
-        for (const seg of segs) {
-          if (overlapQuadRect(q, seg)) {
+        const qd = cell.getBoxQuads({ box: 'border' })[0];
+        if (!qd) return;
+        quads.push({
+          ci,
+          q: [qd.p1, qd.p2, qd.p3, qd.p4].map((p) => [p.x, p.y]),
+        });
+      });
+      function overlapQuads(a, b) {
+        const axes = [];
+        for (const q of [a, b]) {
+          for (let i = 0; i < 4; i++) {
+            const p1 = q[i];
+            const p2 = q[(i + 1) % 4];
+            axes.push([-(p2[1] - p1[1]), p2[0] - p1[0]]);
+          }
+        }
+        for (const [ax, ay] of axes) {
+          let aMin = Infinity,
+            aMax = -Infinity,
+            bMin = Infinity,
+            bMax = -Infinity;
+          for (const p of a) {
+            const v = p[0] * ax + p[1] * ay;
+            if (v < aMin) aMin = v;
+            if (v > aMax) aMax = v;
+          }
+          for (const p of b) {
+            const v = p[0] * ax + p[1] * ay;
+            if (v < bMin) bMin = v;
+            if (v > bMax) bMax = v;
+          }
+          if (aMax <= bMin + 0.3 || bMax <= aMin + 0.3) return false;
+        }
+        return true;
+      }
+      const cardRect = document.querySelector('.board-card')?.getBoundingClientRect();
+      for (const cell of quads) {
+        if (cardRect) {
+          const outside = cell.q.some(
+            (p) =>
+              p[0] < cardRect.left + 2 ||
+              p[0] > cardRect.right - 2 ||
+              p[1] < cardRect.top + 2 ||
+              p[1] > cardRect.bottom - 2,
+          );
+          if (outside) {
+            const el = cells[cell.ci];
             hits.push({
-              cell: ci,
+              cell: cell.ci,
+              seg: 'card',
+              r: Math.floor(cell.ci / n),
+              c: cell.ci % n,
+              tx: el.style.getPropertyValue('--tx'),
+              ty: el.style.getPropertyValue('--ty'),
+              sc: el.style.getPropertyValue('--cell-scale') || '1',
+            });
+          }
+        }
+        for (const seg of segs) {
+          if (overlapQuadRect(cell.q, seg)) {
+            const el = cells[cell.ci];
+            hits.push({
+              cell: cell.ci,
               seg: seg.idx,
-              r: Math.floor(ci / n),
-              c: ci % n,
-              tx: cell.style.getPropertyValue('--tx'),
-              ty: cell.style.getPropertyValue('--ty'),
-              sc: cell.style.getPropertyValue('--cell-scale') || '1',
+              r: Math.floor(cell.ci / n),
+              c: cell.ci % n,
+              tx: el.style.getPropertyValue('--tx'),
+              ty: el.style.getPropertyValue('--ty'),
+              sc: el.style.getPropertyValue('--cell-scale') || '1',
             });
             break;
           }
         }
-      });
+      }
+      for (let i = 0; i < quads.length; i++) {
+        for (let j = i + 1; j < quads.length; j++) {
+          if (overlapQuads(quads[i].q, quads[j].q)) {
+            const ca = cells[quads[i].ci];
+            hits.push({
+              cell: quads[i].ci,
+              cell2: quads[j].ci,
+              seg: 'cell',
+              r: Math.floor(quads[i].ci / n),
+              c: quads[i].ci % n,
+              tx: ca.style.getPropertyValue('--tx'),
+              ty: ca.style.getPropertyValue('--ty'),
+              sc: ca.style.getPropertyValue('--cell-scale') || '1',
+            });
+          }
+        }
+      }
       return hits;
     },
     { n, pathPts, halfUnits },

@@ -740,10 +740,10 @@ function cutSegmentBoxes(path: Point[]): CutSegmentBox[] {
 }
 
 /**
- * Подбирает сдвиг и масштаб клетки так, чтобы она не пересекала НИ ОДИН участок линии:
- * сначала пробуем отойти от ближайшего участка на полный разлёт, если мешает другой
- * участок (зигзаг/коридор) — уменьшаем сдвиг, а если клетка зажата с двух сторон —
- * слегка уменьшаем её, чтобы линия прошла с зазором.
+ * Подбирает сдвиг клетки без уменьшения размера так, чтобы она не пересекала ни один
+ * участок линии. Сначала пробует отойти от ближайшего участка по нормали; если мешает
+ * другой участок (зигзаг/коридор), ищет ближайшее свободное направление вбок/вдоль
+ * коридора (в пределах ±90° от нормали). Уменьшение — только крайний запасной вариант.
  */
 function placeCell(
   cx: number,
@@ -753,8 +753,8 @@ function placeCell(
   distPct: number,
   rotDeg: number,
   segments: CutSegmentBox[],
-): { frac: number; scale: number } {
-  if (distPct <= 0 || segments.length === 0) return { frac: 1, scale: 1 };
+): { nx: number; ny: number; frac: number; scale: number } {
+  if (distPct <= 0 || segments.length === 0) return { nx, ny, frac: 1, scale: 1 };
   const unit = (cellUnitW + cellUnitH) / 2;
   const maxT = (distPct / 100) * unit;
   const rot = (Math.abs(rotDeg) * Math.PI) / 180;
@@ -763,36 +763,73 @@ function placeCell(
   const motionPad =
     settings.motionStyle === 'float' ? 0.075 : settings.motionStyle === 'spring' ? 0.02 : 0;
   const clearance = (LINE_HALF_WIDTH[settings.lineStyle] ?? 0.15) + 0.014 + motionPad;
-  const steps = Math.max(20, Math.ceil(maxT / 0.012));
+  const steps = Math.max(24, Math.ceil((maxT * 1.3) / 0.012));
   const hw = cellUnitW / 2;
   const hh = cellUnitH / 2;
 
-  for (let s = 0; s <= 24; s++) {
-    const scale = 1 - s * 0.02;
+  const isClear = (x: number, y: number, ex: number, ey: number): boolean => {
+    for (let i = 0; i < segments.length; i++) {
+      const g = segments[i];
+      if (
+        x + ex > g.minX - clearance &&
+        x - ex < g.maxX + clearance &&
+        y + ey > g.minY - clearance &&
+        y - ey < g.maxY + clearance
+      ) {
+        return false;
+      }
+    }
+    return true;
+  };
+
+  const baseAngle = Math.atan2(ny, nx);
+  const dirs: Array<{ dx: number; dy: number; dot: number }> = [{ dx: nx, dy: ny, dot: 1 }];
+  for (let i = 1; i <= 6; i++) {
+    const angle = i * 15 * (Math.PI / 180);
+    const dot = Math.cos(angle);
+    const a1 = baseAngle + angle;
+    const a2 = baseAngle - angle;
+    dirs.push({ dx: Math.cos(a1), dy: Math.sin(a1), dot });
+    dirs.push({ dx: Math.cos(a2), dy: Math.sin(a2), dot });
+  }
+
+  const tryAtScale = (scale: number) => {
     const ex = (hw * cos + hh * sin) * scale;
     const ey = (hw * sin + hh * cos) * scale;
-    for (let k = steps; k >= 0; k--) {
-      const frac = k / steps;
-      const t = maxT * frac;
-      const x = cx + nx * t;
-      const y = cy + ny * t;
-      let ok = true;
-      for (let i = 0; i < segments.length; i++) {
-        const g = segments[i];
-        if (
-          x + ex > g.minX - clearance &&
-          x - ex < g.maxX + clearance &&
-          y + ey > g.minY - clearance &&
-          y - ey < g.maxY + clearance
-        ) {
-          ok = false;
+    let best: { nx: number; ny: number; frac: number; score: number } | null = null;
+    for (let d = 0; d < dirs.length; d++) {
+      const dir = dirs[d];
+      // если по нормали не пускает другой участок линии, вбок можно отойти чуть дальше
+      const reach = maxT * (d === 0 ? 1 : 1.3);
+      for (let k = steps; k >= 1; k--) {
+        const frac = k / steps;
+        const t = reach * frac;
+        if (isClear(cx + dir.dx * t, cy + dir.dy * t, ex, ey)) {
+          const distFactor = Math.min(1, t / maxT);
+          const score = distFactor * (0.55 + 0.45 * dir.dot);
+          if (!best || score > best.score + 0.015) {
+            best = { nx: dir.dx, ny: dir.dy, frac: t / maxT, score };
+          }
           break;
         }
       }
-      if (ok) return { frac, scale };
+      // по нормали свободно на полную величину — это идеальный вариант
+      if (d === 0 && best && best.frac >= 0.999) return best;
     }
+    return best;
+  };
+
+  // 1) Полный размер клетки: ищем лучшее свободное направление
+  const full = tryAtScale(1);
+  if (full) return { nx: full.nx, ny: full.ny, frac: full.frac, scale: 1 };
+
+  // 2) Крайний случай (клетка со всех сторон зажата линией) — аккуратно уменьшаем
+  for (let s = 1; s <= 24; s++) {
+    const scale = 1 - s * 0.02;
+    const found = tryAtScale(scale);
+    if (found) return { nx: found.nx, ny: found.ny, frac: found.frac, scale };
   }
-  return { frac: 0, scale: 0.52 };
+  return { nx, ny, frac: 0, scale: 0.52 };
 }
 
 function setCellSplit(
@@ -881,7 +918,7 @@ function updateLiveSplit(): void {
         cut.side * SPLIT_ROT_DEG * factor,
         segs,
       );
-      setCellSplit(idx, cut.side, factor, delay, cut.x, cut.y, placed.scale, placed.frac);
+      setCellSplit(idx, cut.side, factor, delay, placed.nx, placed.ny, placed.scale, placed.frac);
     }
   }
 }
@@ -1176,7 +1213,16 @@ function onSolved(validation: CutValidation): void {
       sideSign * SPLIT_ROT_DEG,
       segs,
     );
-    setCellSplit(i, sideSign, 1, delay, normal.x, normal.y, placed.scale, placed.frac);
+    setCellSplit(
+      i,
+      sideSign,
+      1,
+      delay,
+      placed.nx,
+      placed.ny,
+      placed.scale,
+      placed.frac,
+    );
     if (isSpring) {
       // пружинистая волна: клетки подпрыгивают по очереди от старта
       triggerCellBounce(cell, distFromStart * 24, false);
