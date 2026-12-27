@@ -343,7 +343,7 @@ let lastCellSide: number[] = [];
 const SPLIT_DIST_PCT = 30;
 const FLOAT_SPREAD_MULT = 1.28;
 const SPLIT_ROT_DEG = 2.4;
-const LIVE_SPLIT_MAX = 0.85;
+const LIVE_SPLIT_MAX = 0.98;
 let statusEl: HTMLElement;
 let timerEl: HTMLElement;
 let level: Level;
@@ -755,7 +755,7 @@ function updateLiveSplit(): void {
   const tip = currentPath[currentPath.length - 1];
   const total = Math.max(0.0001, pathLength(level.solution));
   const progress = Math.max(0, Math.min(1, pathLength(currentPath) / total));
-  const factor = LIVE_SPLIT_MAX * (0.35 + 0.65 * progress);
+  const factor = LIVE_SPLIT_MAX * (0.78 + 0.22 * progress);
 
   for (let r = 0; r < n; r++) {
     for (let c = 0; c < n; c++) {

@@ -589,14 +589,14 @@ function initGeom(style: ExtraLineStyleId, geom: SVGGElement, uid: string): unkn
     }
     case 'glow': {
       geom.innerHTML = `<g class="xln-glow-aura">
-          <polyline class="xln-glow-h1" points="" fill="none" stroke="var(--xln-glw-h1,#ffb12b)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.15"/>
-          <polyline class="xln-glow-h2" points="" fill="none" stroke="var(--xln-glw-h2,#ffc43d)" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" opacity="0.26"/>
+          <polyline class="xln-glow-h1" points="" fill="none" stroke="var(--xln-glw-h1,#ffb12b)" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" opacity="0.16"/>
+          <polyline class="xln-glow-h2" points="" fill="none" stroke="var(--xln-glw-h2,#ffc43d)" stroke-width="0.27" stroke-linecap="round" stroke-linejoin="round" opacity="0.26"/>
         </g>
         <g class="xln-glow-body">
-          <polyline class="xln-glow-rim" points="" fill="none" stroke="var(--xln-glw-rim,#8a4c07)" stroke-width="0.262" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
-          <polyline class="xln-glow-h3" points="" fill="none" stroke="var(--xln-glw-h3,#ffd75a)" stroke-width="0.205" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
-          <polyline class="xln-glow-fill" points="" fill="none" stroke="url(#${uid}-glwBody)" stroke-width="0.148" stroke-linecap="round" stroke-linejoin="round"/>
-          <polyline class="xln-glow-core" points="" fill="none" stroke="var(--xln-glw-core,#fffbe4)" stroke-width="0.078" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline class="xln-glow-rim" points="" fill="none" stroke="var(--xln-glw-rim,#8a4c07)" stroke-width="0.222" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+          <polyline class="xln-glow-h3" points="" fill="none" stroke="var(--xln-glw-h3,#ffd75a)" stroke-width="0.178" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+          <polyline class="xln-glow-fill" points="" fill="none" stroke="url(#${uid}-glwBody)" stroke-width="0.136" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline class="xln-glow-core" points="" fill="none" stroke="var(--xln-glw-core,#fffbe4)" stroke-width="0.072" stroke-linecap="round" stroke-linejoin="round"/>
           <polyline class="xln-glow-hot" points="" fill="none" stroke="var(--xln-glw-hot,#ffffff)" stroke-width="0.032" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
         </g>
         <g class="xln-glow-sparks"></g>`;

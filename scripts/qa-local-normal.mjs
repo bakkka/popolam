@@ -54,10 +54,10 @@ const moved = cells.filter((c) => Math.hypot(c.tx, c.ty) > 0.5).length;
 const near = (a, b) => Math.abs(a - b) < 0.12;
 const failed = [
   ['all 16 cells move', moved === 16],
-  ['left of vertical moves left', near(c0.tx, -15.14) && near(c0.ty, 0)],
-  ['right of vertical moves right', near(c1.tx, 15.14) && near(c1.ty, 0)],
-  ['above horizontal moves up', near(c2.tx, 0) && near(c2.ty, -15.14)],
-  ['corner moves diagonally', near(c3.tx, 10.71) && near(c3.ty, -10.71)],
+  ['left of vertical moves left', near(c0.tx, -25.36) && near(c0.ty, 0)],
+  ['right of vertical moves right', near(c1.tx, 25.36) && near(c1.ty, 0)],
+  ['above horizontal moves up', near(c2.tx, 0) && near(c2.ty, -25.36)],
+  ['corner moves diagonally', near(c3.tx, 17.93) && near(c3.ty, -17.93)],
 ].filter(([, ok]) => !ok);
 console.log('moved cells:', moved, '/', cells.length);
 console.log('local-normal checks:', failed.length ? failed.map(([name]) => name).join('; ') : 'ok');
