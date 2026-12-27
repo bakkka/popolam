@@ -291,9 +291,9 @@ let cellEls: HTMLElement[] = [];
 let lastCellVars: string[] = [];
 let lastCellSide: number[] = [];
 let cutOrientation: 'v' | 'h' = 'v';
-const SPLIT_DIST_PCT = 15;
-const SPLIT_ROT_DEG = 1.6;
-const LIVE_SPLIT_MAX = 0.7;
+const SPLIT_DIST_PCT = 20;
+const SPLIT_ROT_DEG = 2;
+const LIVE_SPLIT_MAX = 0.8;
 let statusEl: HTMLElement;
 let timerEl: HTMLElement;
 let level: Level;
@@ -386,6 +386,19 @@ function panelMarkup(levelData: Level): string {
     const info = colorInfo(ch);
     return { ch, info, half: Math.floor((totals[ch] ?? 0) / 2) };
   });
+
+  if (settings.panelStyle === 'set') {
+    return `<section class="color-panel panel-set" aria-label="Поровну в каждой половине">
+        <div class="set-row">
+          ${items
+            .map(
+              (it) =>
+                `<div class="set-tile c-${it.ch.toLowerCase()}" style="--c:${it.info.hex}"><b>${it.half}</b></div>`,
+            )
+            .join('')}
+        </div>
+      </section>`;
+  }
 
   if (settings.panelStyle === 'dice') {
     return `<section class="color-panel panel-dice" aria-label="Поровну в каждой половине">

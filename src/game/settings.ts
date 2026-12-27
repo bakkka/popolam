@@ -1,5 +1,5 @@
 export type LineStyleId = 'classic' | 'ribbon' | 'thread' | 'dashed';
-export type PanelStyleId = 'halves' | 'dice' | 'strip';
+export type PanelStyleId = 'set' | 'halves' | 'dice' | 'strip';
 export type MotionStyleId = 'soft' | 'spring' | 'snap' | 'wave' | 'float' | 'none';
 
 export interface LineStyleInfo {
@@ -23,6 +23,7 @@ export interface PanelStyleInfo {
 }
 
 export const PANEL_STYLES: PanelStyleInfo[] = [
+  { id: 'set', name: 'Набор', short: 'Набор' },
   { id: 'halves', name: 'Равные половины', short: 'Половины' },
   { id: 'dice', name: 'Фишки', short: 'Фишки' },
   { id: 'strip', name: 'Строка', short: 'Строка' },
@@ -53,7 +54,7 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   lineStyle: 'ribbon',
-  panelStyle: 'halves',
+  panelStyle: 'set',
   motionStyle: 'soft',
   sound: true,
 };

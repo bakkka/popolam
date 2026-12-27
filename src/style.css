@@ -595,22 +595,20 @@ button {
 }
 
 .panel-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   margin-top: 8px;
 }
 
 .panel-row .lab-title {
-  flex: none;
+  display: block;
+  margin-bottom: 5px;
   padding-left: 2px;
+  text-align: left;
 }
 
 .panel-options {
-  flex: 1;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
 }
 
 .panel-opt {
@@ -1126,7 +1124,84 @@ button {
   width: 100%;
 }
 
-/* Вариант 1. «Равные половины» — слева = справа */
+/* Вариант «Набор» — компактные плитки с числом клеток каждой половины */
+.panel-set {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 14px 15px;
+}
+
+.set-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.set-tile {
+  position: relative;
+  overflow: hidden;
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(120% 95% at 26% 12%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(158deg, var(--c-hi) 0%, var(--c) 44%, var(--c-lo) 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    inset 2px 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 -5px 0 rgba(0, 0, 0, 0.11),
+    inset 0 -10px 12px rgba(0, 0, 0, 0.06),
+    0 3px 0 var(--c-deep),
+    0 7px 11px rgba(42, 76, 80, 0.13);
+}
+
+.set-tile::before {
+  content: "";
+  position: absolute;
+  left: 12%;
+  top: 9%;
+  width: 42%;
+  height: 13%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.1));
+  transform: rotate(-11deg);
+}
+
+.set-tile::after {
+  content: "";
+  position: absolute;
+  right: 13%;
+  bottom: 12%;
+  width: 8%;
+  height: 8%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.set-tile b {
+  position: relative;
+  z-index: 1;
+  font-size: 31px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--c-num);
+  letter-spacing: -0.5px;
+  transform: translateY(-1.5px);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.14);
+}
+
+.set-tile.c-y { --c: #f2b94c; --c-lo: #e2a638; --c-hi: #f8ca68; --c-deep: rgba(160, 104, 18, 0.36); --c-num: #5b3b0a; }
+.set-tile.c-r { --c: #ee6b5c; --c-lo: #dd5749; --c-hi: #f58477; --c-deep: rgba(150, 50, 38, 0.36); --c-num: #fffaf2; }
+.set-tile.c-t { --c: #3f98a4; --c-lo: #2f8591; --c-hi: #56adb8; --c-deep: rgba(24, 86, 96, 0.36); --c-num: #fffaf2; }
+.set-tile.c-b { --c: #4f75c4; --c-lo: #3f63b0; --c-hi: #688bd3; --c-deep: rgba(30, 58, 122, 0.36); --c-num: #fffaf2; }
+.set-tile.c-y b { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28); }
+
+/* Вариант «Равные половины» — слева = справа */
 .panel-halves {
   display: flex;
   align-items: center;
@@ -1771,6 +1846,19 @@ button {
 .toast.success { background: rgba(43, 110, 100, 0.95); }
 
 /* ================= COMPACT / SMALL ================= */
+@media (max-height: 860px) {
+  .hero-art { width: min(50vw, 170px); }
+  .home-actions { margin-top: 10px; }
+}
+
+@media (max-height: 820px) {
+  .hero-art { width: min(44vw, 142px); }
+  .home-title { font-size: 34px; }
+  .home-tagline { margin-top: 4px; font-size: 14px; }
+  .home-progress { margin-top: 10px; padding: 10px 14px 11px; }
+  .lab-card { margin-top: 7px; }
+}
+
 @media (max-height: 740px) {
   .hero-art { width: 136px; }
   .home-title { font-size: 28px; }

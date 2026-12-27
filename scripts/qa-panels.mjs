@@ -12,7 +12,7 @@ const browser = await chromium.launch({
   headless: true,
 });
 
-for (const panel of ['halves', 'dice', 'strip']) {
+for (const panel of ['set', 'halves', 'dice', 'strip']) {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
@@ -64,7 +64,14 @@ for (const panel of ['halves', 'dice', 'strip']) {
     const c = cells.find((el) => (el).style.getPropertyValue('--tx')) ?? cells[0];
     return (c).style.getPropertyValue('--tx') + ' / ' + (c).style.getPropertyValue('--rot');
   });
-  console.log(panel, '| shifted cells:', shifts, '| sample:', transformSample, '| errors:', errors.length ? errors : 'none');
+  const panelInfo = await page.evaluate(() => {
+    const panel = document.querySelector('.color-panel');
+    return {
+      tiles: [...document.querySelectorAll('.set-tile b')].map((el) => el.textContent).join(''),
+      hasTimesTwo: panel ? /×2|x2/i.test(panel.textContent ?? '') : false,
+    };
+  });
+  console.log(panel, '| shifted cells:', shifts, '| sample:', transformSample, '| tiles:', panelInfo.tiles || '-', '| x2:', panelInfo.hasTimesTwo, '| errors:', errors.length ? errors : 'none');
 
   // Проверяем «склеивание» после сброса
   await page.mouse.up();
