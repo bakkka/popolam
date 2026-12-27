@@ -6,6 +6,9 @@ import { chromium } from 'playwright-core';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const levels = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data/levels.json'), 'utf8')).levels;
 const lvl = levels[10]; // 6×6
+const completedAll = Object.fromEntries(
+  levels.map((l) => [String(l.id), { timeMs: 1000, hints: 0, stars: 3 }]),
+);
 
 const browser = await chromium.launch({
   executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -27,11 +30,11 @@ for (const style of ['classic', 'ribbon', 'thread', 'dashed', 'bolt', 'chain', '
   });
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.addInitScript(
-    ({ style }) => {
+    ({ style, completedAll }) => {
       localStorage.setItem('popolam.settings.v1', JSON.stringify({ lineStyle: style, sound: true }));
-      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true }));
+      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: completedAll }));
     },
-    { style },
+    { style, completedAll },
   );
   await page.goto('http://localhost:5173/', { waitUntil: 'networkidle' });
   await page.click('#btnLevels');

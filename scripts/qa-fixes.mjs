@@ -124,21 +124,14 @@ async function dragPath(page, pt, points) {
   await page.waitForSelector('#btnPlay');
   check('title resets on home', (await page.title()) === 'Пополам', await page.title());
   check('title was level title in game', docTitleStart.includes('Уровень'), docTitleStart);
-  // F-11: тост не перекрывает ссылку демо-режима
-  await page.click('#btnLevels');
-  await page.waitForSelector('.levels-modal');
-  await page.click('#btnDemoUnlock');
-  await page.waitForTimeout(120);
-  const link = page.locator('#btnDemoUnlock');
-  const lbox = await link.boundingBox();
-  const hit = await page.evaluate(
-    ({ x, y }) => {
-      const el = document.elementFromPoint(x, y);
-      return el ? el.id || el.className || el.tagName : '';
-    },
-    { x: lbox.x + lbox.width / 2, y: lbox.y + lbox.height / 2 },
-  );
-  check('toast does not cover demo link', String(hit).includes('btnDemoUnlock') || String(hit).includes('link-btn'), String(hit));
+  // Коллекция вместо тестовой лаборатории; демо-режим убран из UI
+  await page.click('#btnCollection');
+  await page.waitForSelector('.collection-modal');
+  check('collection modal opens on home', (await page.locator('.collection-modal').count()) === 1);
+  check('no demo unlock button', (await page.locator('#btnDemoUnlock').count()) === 0);
+  check('no ideas button', (await page.locator('#btnIdeas').count()) === 0);
+  await page.click('#btnCollectionClose');
+  await page.waitForSelector('#btnPlay');
   if (errors.length) check('error test console errors', false, errors.join('; '));
   await context.close();
 }
@@ -160,23 +153,14 @@ async function dragPath(page, pt, points) {
     );
   });
   await page.goto('http://localhost:5173/', { waitUntil: 'networkidle' });
-  await page.waitForSelector('.lab-hint');
-  const hint = await page.locator('.lab-hint').innerText();
-  check('lab swipe hint visible', hint.includes('вбок') && (await page.locator('.lab-hint').isVisible()), hint);
-  const ideasHit = await page.evaluate(() => {
-    const el = document.getElementById('btnIdeas');
+  await page.waitForSelector('#btnPlay');
+  check('fixed soft animation is active', (await page.evaluate(() => document.documentElement.dataset.motion)) === 'soft');
+  const soundHit = await page.evaluate(() => {
+    const el = document.getElementById('btnSound');
     const r = el.getBoundingClientRect();
-    const probe = document.elementFromPoint(r.left + r.width / 2, r.bottom + 8);
-    return { hit: probe?.id || probe?.className || probe?.tagName, h: r.height };
+    return { w: Math.round(r.width), h: Math.round(r.height) };
   });
-  check('ideas foot has enlarged hit area', ideasHit.hit === 'btnIdeas', JSON.stringify(ideasHit));
-  const pickHit = await page.evaluate(() => {
-    const el = document.querySelector('.pick-opt');
-    const r = el.getBoundingClientRect();
-    const probe = document.elementFromPoint(r.left + r.width / 2, r.bottom + 5);
-    return probe === el || probe?.closest?.('.pick-opt') === el;
-  });
-  check('chip hit area extends below 30px', pickHit);
+  check('sound button has large touch target', soundHit.w >= 44 && soundHit.h >= 44, JSON.stringify(soundHit));
   // F-10: 1 подсказка и 2 звезды на уровне 1
   await page.click('#btnPlay');
   await page.waitForSelector('#boardWrap');

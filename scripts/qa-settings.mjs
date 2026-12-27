@@ -19,20 +19,44 @@ page.on('console', (m) => {
 page.on('pageerror', (e) => errors.push(String(e)));
 
 await page.goto('http://localhost:5173/', { waitUntil: 'networkidle' });
-await page.click('.pick-opt[data-style="thread"]');
-console.log('active line after click:', await page.locator('.pick-opt[data-style].active').getAttribute('data-style'));
-await page.click('.pick-opt[data-design="sumi"]');
-console.log('active design after click:', await page.locator('.pick-opt[data-design].active').getAttribute('data-design'), '| html:', await page.evaluate(() => document.documentElement.dataset.design));
-console.log('settings after styles:', await page.evaluate(() => localStorage.getItem('popolam.settings.v1')));
+await page.click('#btnCollection');
+await page.waitForSelector('.collection-modal');
+console.log(
+  'styles tab:',
+  JSON.stringify({
+    items: await page.locator('.collect-item').count(),
+    locked: await page.locator('.collect-item.locked').count(),
+    selected: await page.locator('.collect-item.selected').getAttribute('data-id'),
+  }),
+);
+await page.click('.collect-item[data-id="aquarium"]');
+await page.click('.ctab[data-tab="lines"]');
+await page.waitForTimeout(80);
+console.log(
+  'lines tab:',
+  JSON.stringify({
+    items: await page.locator('.collect-item').count(),
+    locked: await page.locator('.collect-item.locked').count(),
+    selected: await page.locator('.collect-item.selected').getAttribute('data-id'),
+  }),
+);
+await page.click('.collect-item[data-id="glow"]');
+console.log(
+  'after select:',
+  JSON.stringify({
+    design: await page.evaluate(() => document.documentElement.dataset.design),
+    saved: await page.evaluate(() => localStorage.getItem('popolam.settings.v1')),
+  }),
+);
+await page.click('#btnCollectionClose');
+await page.waitForSelector('#btnPlay');
 await page.click('#btnSound');
-console.log('sound button:', (await page.locator('#btnSound').innerText()).trim());
+console.log('sound pressed:', await page.locator('#btnSound').getAttribute('aria-pressed'));
 console.log('settings after sound:', await page.evaluate(() => localStorage.getItem('popolam.settings.v1')));
 
 await page.reload({ waitUntil: 'networkidle' });
-console.log('active line after reload:', await page.locator('.pick-opt[data-style].active').getAttribute('data-style'));
-console.log('active design after reload:', await page.locator('.pick-opt[data-design].active').getAttribute('data-design'), '| html:', await page.evaluate(() => document.documentElement.dataset.design));
-console.log('sound label after reload:', (await page.locator('#btnSound').innerText()).trim());
-
+console.log('design after reload:', await page.evaluate(() => document.documentElement.dataset.design));
+console.log('sound pressed after reload:', await page.locator('#btnSound').getAttribute('aria-pressed'));
 await page.click('#btnPlay');
 await page.waitForSelector('#cutLayer');
 console.log('cut layer style:', await page.locator('#cutLayer').getAttribute('data-style'));

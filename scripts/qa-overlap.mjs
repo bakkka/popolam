@@ -6,6 +6,9 @@ import { chromium } from 'playwright-core';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const levels = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data/levels.json'), 'utf8')).levels;
 const QUICK = process.argv.includes('--quick');
+const completedAll = Object.fromEntries(
+  levels.map((l) => [String(l.id), { timeMs: 1000, hints: 0, stars: 3 }]),
+);
 
 const HALF = {
   classic: 0.105,
@@ -44,14 +47,14 @@ async function openCase(design, style, levelIndex) {
     if (m.type() === 'error') errors.push(m.text());
   });
   await page.addInitScript(
-    ({ design, style, levelIndex }) => {
+    ({ design, style, levelIndex, completedAll }) => {
       localStorage.setItem(
         'popolam.settings.v1',
-        JSON.stringify({ designStyle: design, lineStyle: style, panelStyle: 'set', motionStyle: 'soft', sound: false }),
+        JSON.stringify({ designStyle: design, lineStyle: style, panelStyle: 'set', sound: false }),
       );
-      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true }));
+      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: completedAll }));
     },
-    { design, style, levelIndex },
+    { design, style, levelIndex, completedAll },
   );
   await page.goto('http://localhost:5173/', { waitUntil: 'networkidle' });
   await page.click('#btnLevels');

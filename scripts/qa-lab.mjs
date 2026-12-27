@@ -7,6 +7,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const levels = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data/levels.json'), 'utf8')).levels;
 const lvl = levels[0];
 
+const completedAll = Object.fromEntries(
+  levels.map((l) => [String(l.id), { timeMs: 1000, hints: 0, stars: 3 }]),
+);
+
 const designs = [
   'classic',
   'clay',
@@ -41,14 +45,14 @@ for (const design of designs) {
   });
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.addInitScript(
-    ({ design }) => {
+    ({ design, completedAll }) => {
       localStorage.setItem(
         'popolam.settings.v1',
-        JSON.stringify({ designStyle: design, lineStyle: 'ribbon', panelStyle: 'set', motionStyle: 'soft', sound: true }),
+        JSON.stringify({ designStyle: design, lineStyle: 'ribbon', panelStyle: 'set', sound: true }),
       );
-      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true }));
+      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: completedAll }));
     },
-    { design },
+    { design, completedAll },
   );
   await page.goto('http://localhost:5173/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(150);
@@ -60,10 +64,8 @@ for (const design of designs) {
       iw: innerWidth,
       footBottom: foot ? Math.round(foot.bottom) : null,
       ih: innerHeight,
-      designs: document.querySelectorAll('.pick-opt[data-design]').length,
-      lines: document.querySelectorAll('.pick-opt[data-style]').length,
-      panels: document.querySelectorAll('.pick-opt[data-panel]').length,
-      motions: document.querySelectorAll('.pick-opt[data-motion]').length,
+      collectionText: document.querySelector('.collection-card')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      hasLabPickers: Boolean(document.querySelector('.pick-row')),
       heroFill:
         [...document.querySelectorAll('.hero-art rect')]
           .map((r) => r.getAttribute('fill'))
@@ -75,12 +77,13 @@ for (const design of designs) {
     process.exitCode = 1;
   }
   if (design === 'classic') {
-    console.log(
-      'menu options:',
-      JSON.stringify({ designs: homeInfo.designs, lines: homeInfo.lines, panels: homeInfo.panels, motions: homeInfo.motions }),
-    );
-    if (homeInfo.designs !== 11 || homeInfo.lines !== 11 || homeInfo.panels !== 0 || homeInfo.motions !== 3) {
-      console.log('menu option count mismatch!');
+    console.log('collection:', JSON.stringify({ text: homeInfo.collectionText, labPickers: homeInfo.hasLabPickers }));
+    if (
+      !homeInfo.collectionText.includes('11 из 11 стилей') ||
+      !homeInfo.collectionText.includes('11 из 11 линий') ||
+      homeInfo.hasLabPickers
+    ) {
+      console.log('collection state mismatch!');
       process.exitCode = 1;
     }
   }

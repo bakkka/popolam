@@ -9,6 +9,7 @@ import './themes/aquarium.css';
 import './themes/blueprint.css';
 import './themes/toy.css';
 import './themes/graffiti.css';
+import './collection.css';
 import levelsJson from './data/levels.json';
 import type { ColorKey, CutValidation, Level, LevelsFile, Point, Progress } from './game/types';
 import { colorInfo } from './game/colors';
@@ -25,18 +26,26 @@ import { loadProgress, saveProgress } from './game/storage';
 import {
   DESIGN_STYLES,
   LINE_STYLES,
-  MOTION_STYLES,
   SEGMENT_STYLES,
   loadSettings,
   saveSettings,
   type DesignStyleId,
   type LineStyleId,
-  type MotionStyleId,
   type SegmentStyleId,
 } from './game/settings';
 import { sound } from './game/audio';
-import { GAME_IDEAS, KILLER_IDEAS, type IdeaItem } from './game/ideas';
 import { clearExtraLine, isExtraLineStyle, renderExtraLine } from './game/lines-extra';
+import {
+  LINE_UNLOCKS,
+  STYLE_UNLOCKS,
+  describeUnlock,
+  getUnlockStats,
+  isDesignUnlocked,
+  isLineUnlocked,
+  isRuleMet,
+  type UnlockRule,
+  type UnlockStats,
+} from './game/unlocks';
 
 const DATA = levelsJson as unknown as LevelsFile;
 const LEVELS: Level[] = DATA.levels;
@@ -60,6 +69,7 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 let progress: Progress = loadProgress();
 let settings = loadSettings();
 sound.enabled = settings.sound;
+normalizeSettingsToUnlocked();
 let currentLevel: Level | null = null;
 let currentIndex = 0;
 
@@ -87,6 +97,7 @@ const ICON = {
   backspace: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5.5h10a2 2 0 012 2v9a2 2 0 01-2 2H9l-6-6.5L9 5.5z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M11.5 9.5l5 5M16.5 9.5l-5 5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>`,
   soundOn: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L11 6v12l-3.8-3.5H4z" fill="currentColor"/><path d="M14.5 9.2a4 4 0 010 5.6M17 6.8a7.2 7.2 0 010 10.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
   soundOff: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L11 6v12l-3.8-3.5H4z" fill="currentColor"/><path d="M15 9.5l5 5M20 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  palette: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.4 0 2.2-.8 2.2-1.9 0-.5-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 004-4C21 6.5 17 3 12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10" cy="7.5" r="1.3" fill="currentColor"/><circle cx="14.5" cy="7.5" r="1.3" fill="currentColor"/></svg>`,
 };
 
 // ---------- Helpers ----------
@@ -171,11 +182,63 @@ function heroSvg(): string {
 }
 
 function applyMotionStyle(): void {
-  document.documentElement.dataset.motion = settings.motionStyle;
+  // В игре один фиксированный плавный режим анимации.
+  document.documentElement.dataset.motion = 'soft';
 }
 
 function applyDesignStyle(): void {
   document.documentElement.dataset.design = settings.designStyle;
+}
+
+/** Если сохранён заблокированный стиль/линия — откатываем на стартовый доступный. */
+function normalizeSettingsToUnlocked(): void {
+  const stats = getUnlockStats(progress);
+  let changed = false;
+  if (!isDesignUnlocked(settings.designStyle, stats)) {
+    settings.designStyle = 'classic';
+    changed = true;
+  }
+  if (!isLineUnlocked(settings.lineStyle, stats)) {
+    settings.lineStyle = 'ribbon';
+    changed = true;
+  }
+  if (changed) saveSettings(settings);
+}
+
+interface RewardCandidate {
+  kind: 'style' | 'line';
+  id: DesignStyleId | LineStyleId;
+  name: string;
+  rule: UnlockRule;
+}
+
+function rewardWeight(rule: UnlockRule): number {
+  if (rule.type === 'level') return rule.level;
+  if (rule.type === 'noHintLevels') return 100;
+  return 101;
+}
+
+function allRewardCandidates(): RewardCandidate[] {
+  return [
+    ...DESIGN_STYLES.map((d) => ({
+      kind: 'style' as const,
+      id: d.id,
+      name: d.name,
+      rule: STYLE_UNLOCKS[d.id],
+    })),
+    ...LINE_STYLES.map((s) => ({
+      kind: 'line' as const,
+      id: s.id,
+      name: s.name,
+      rule: LINE_UNLOCKS[s.id],
+    })),
+  ];
+}
+
+function nextUnlockData(stats: UnlockStats): RewardCandidate | null {
+  const unmet = allRewardCandidates().filter((c) => !isRuleMet(c.rule, stats));
+  unmet.sort((a, b) => rewardWeight(a.rule) - rewardWeight(b.rule));
+  return unmet[0] ?? null;
 }
 
 function renderHome(): void {
@@ -186,6 +249,13 @@ function renderHome(): void {
   const pct = Math.round((done / LEVELS.length) * 100);
   const nextIdx = nextLevelIndex();
   const nextLevel = LEVELS[nextIdx];
+  const stats = getUnlockStats(progress);
+  const stylesOpen = DESIGN_STYLES.filter((d) => isDesignUnlocked(d.id, stats)).length;
+  const linesOpen = LINE_STYLES.filter((s) => isLineUnlocked(s.id, stats)).length;
+  const nextReward = nextUnlockData(stats);
+  const nextRewardText = nextReward
+    ? `${nextReward.kind === 'style' ? 'Стиль' : 'Линия'} «${nextReward.name}» — ${describeUnlock(nextReward.rule, stats)}`
+    : 'Все стили и линии открыты';
 
   app.innerHTML = `
     <div class="phone home">
@@ -218,95 +288,29 @@ function renderHome(): void {
           <div class="bar"><i style="width:${pct}%"></i></div>
         </div>
 
-        <div class="lab-card">
-          <div class="lab-head">
-            <span class="lab-title">Лаборатория стилей <small>${DESIGN_STYLES.length} дизайнов</small></span>
-            <button class="sound-toggle ${settings.sound ? 'on' : ''}" id="btnSound" aria-pressed="${settings.sound}">
-              ${settings.sound ? ICON.soundOn : ICON.soundOff}<span>${settings.sound ? 'Звук вкл' : 'Звук выкл'}</span>
-            </button>
-          </div>
-          <div class="pick-row">
-            <span class="pick-label">Дизайн</span>
-            <div class="pick-scroll" data-pick="design">
-              ${DESIGN_STYLES.map(
-                (d) =>
-                  `<button class="pick-opt ${settings.designStyle === d.id ? 'active' : ''}" data-design="${d.id}" title="${d.name}"><i class="pick-dot" style="background:${d.sw}"></i>${d.short}</button>`,
-              ).join('')}
-            </div>
-          </div>
-          <div class="pick-row">
-            <span class="pick-label">Линия</span>
-            <div class="pick-scroll" data-pick="line">
-              ${LINE_STYLES.map(
-                (s) =>
-                  `<button class="pick-opt ${settings.lineStyle === s.id ? 'active' : ''}" data-style="${s.id}" title="${s.hint}">${s.short}</button>`,
-              ).join('')}
-            </div>
-          </div>
-          <div class="pick-row">
-            <span class="pick-label">Анимация</span>
-            <div class="pick-scroll" data-pick="motion">
-              ${MOTION_STYLES.map(
-                (m) =>
-                  `<button class="pick-opt ${settings.motionStyle === m.id ? 'active' : ''}" data-motion="${m.id}" title="${m.hint}">${m.short}</button>`,
-              ).join('')}
-            </div>
-          </div>
-          <div class="lab-hint">Ленты листаются вбок — внутри ещё есть варианты →</div>
+        <div class="home-collection-row">
+          <button class="lab-card collection-card" id="btnCollection" aria-label="Стили и линии">
+            <span class="collection-icon" aria-hidden="true">${ICON.palette}</span>
+            <span class="collection-copy">
+              <b>Стили и линии</b>
+              <small>Открыто ${stylesOpen} из ${DESIGN_STYLES.length} стилей · ${linesOpen} из ${LINE_STYLES.length} линий</small>
+              <small class="collection-next">${nextRewardText}</small>
+            </span>
+            <span class="collection-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="sound-toggle collection-sound ${settings.sound ? 'on' : ''}" id="btnSound" aria-pressed="${settings.sound}" aria-label="${settings.sound ? 'Выключить звук' : 'Включить звук'}" title="${settings.sound ? 'Звук включён' : 'Звук выключен'}">
+            ${settings.sound ? ICON.soundOn : ICON.soundOff}
+          </button>
         </div>
       </main>
 
-      <footer class="home-foot"><button class="foot-ideas" id="btnIdeas">Идеи · ${KILLER_IDEAS.length + GAME_IDEAS.length}</button><span>Прототип 0.8 · офлайн</span></footer>
+      <footer class="home-foot"><span>Пополам · офлайн</span></footer>
     </div>`;
 
   $('#btnPlay').onclick = () => startLevel(nextIdx);
   $('#btnLevels').onclick = () => showLevelsModal();
   $('#btnAllLevels').onclick = () => showLevelsModal();
-  $('#btnIdeas').onclick = () => showIdeasModal();
-
-  document.querySelectorAll<HTMLButtonElement>('.pick-opt[data-design]').forEach((btn) => {
-    btn.onclick = () => {
-      const design = btn.dataset.design as DesignStyleId;
-      if (!design || design === settings.designStyle) return;
-      settings.designStyle = design;
-      applyDesignStyle();
-      saveSettings(settings);
-      renderHome();
-    };
-  });
-
-  document.querySelectorAll<HTMLButtonElement>('.pick-opt[data-style]').forEach((btn) => {
-    btn.onclick = () => {
-      const style = btn.dataset.style as LineStyleId;
-      if (!style || style === settings.lineStyle) return;
-      settings.lineStyle = style;
-      saveSettings(settings);
-      renderHome();
-    };
-  });
-
-  document.querySelectorAll<HTMLButtonElement>('.pick-opt[data-motion]').forEach((btn) => {
-    btn.onclick = () => {
-      const motion = btn.dataset.motion as MotionStyleId;
-      if (!motion || motion === settings.motionStyle) return;
-      settings.motionStyle = motion;
-      applyMotionStyle();
-      saveSettings(settings);
-      renderHome();
-    };
-  });
-
-  // активный вариант всегда виден в своей прокручиваемой строке
-  requestAnimationFrame(() => {
-    document.querySelectorAll<HTMLElement>('.pick-scroll').forEach((row) => {
-      const active = row.querySelector<HTMLElement>('.pick-opt.active');
-      if (!active) return;
-      const rowRect = row.getBoundingClientRect();
-      const activeRect = active.getBoundingClientRect();
-      const activeLeft = activeRect.left - rowRect.left + row.scrollLeft;
-      row.scrollLeft = Math.max(0, activeLeft - (row.clientWidth - activeRect.width) / 2);
-    });
-  });
+  $('#btnCollection').onclick = () => showCollectionModal('styles');
 
   const soundBtn = $('#btnSound');
   soundBtn.onclick = () => {
@@ -342,7 +346,6 @@ let renderedEdges: Array<[Point, Point]> = [];
 let tipHandle: SVGGElement;
 let cellEls: HTMLElement[] = [];
 let lastCellVars: string[] = [];
-let lastCellSide: number[] = [];
 let cellUnitW = 1;
 let cellUnitH = 1;
 const SPLIT_DIST_PCT = 30;
@@ -568,7 +571,6 @@ function startLevel(index: number): void {
   }
   boardEl.appendChild(frag);
   lastCellVars = new Array(cellEls.length).fill('');
-  lastCellSide = new Array(cellEls.length).fill(0);
   // реальный размер клетки в единицах сетки (темы меняют отступы/скругления)
   const wr = wrapEl.getBoundingClientRect();
   const cr = cellEls[0]?.getBoundingClientRect();
@@ -665,16 +667,6 @@ function scheduleRenderLine(): void {
 }
 
 // ---------- Живое разъединение клеток ----------
-function triggerCellBounce(cell: HTMLElement, delayMs = 0, forceReflow = true): void {
-  if (settings.motionStyle !== 'spring') return;
-  if (forceReflow) {
-    cell.classList.remove('bounce');
-    void cell.offsetWidth;
-  }
-  cell.style.setProperty('--bounce-delay', `${Math.max(0, Math.round(delayMs))}ms`);
-  cell.classList.add('bounce');
-}
-
 /**
  * Ближайший к клетке участок разреза: единичная нормаль от линии к клетке
  * и сторона (знак) относительно направления линии.
@@ -767,8 +759,7 @@ function placeCell(
   const rot = (Math.abs(rotDeg) * Math.PI) / 180;
   const cos = Math.abs(Math.cos(rot));
   const sin = Math.abs(Math.sin(rot));
-  const motionPad = settings.motionStyle === 'spring' ? 0.02 : 0;
-  const clearance = (LINE_HALF_WIDTH[settings.lineStyle] ?? 0.15) + 0.014 + motionPad;
+  const clearance = (LINE_HALF_WIDTH[settings.lineStyle] ?? 0.15) + 0.014;
   const steps = Math.max(24, Math.ceil((maxT * 1.3) / 0.012));
   const hw = cellUnitW / 2;
   const hh = cellUnitH / 2;
@@ -842,7 +833,7 @@ function setCellSplit(
   index: number,
   side: -1 | 0 | 1,
   factor: number,
-  delayMs = 0,
+  _delayMs = 0,
   nx = 0,
   ny = 0,
   scale = 1,
@@ -855,25 +846,17 @@ function setCellSplit(
   const tx = nx * dist;
   const ty = ny * dist;
   const rot = side * SPLIT_ROT_DEG * factor;
-  const delay = settings.motionStyle === 'wave' ? Math.max(0, Math.round(delayMs)) : 0;
-  const prevSide = lastCellSide[index] ?? 0;
   const cellScale = side === 0 ? 1 : scale;
 
-  const key = `${tx.toFixed(2)}|${ty.toFixed(2)}|${rot.toFixed(2)}|${delay}|${cellScale.toFixed(3)}`;
+  const key = `${tx.toFixed(2)}|${ty.toFixed(2)}|${rot.toFixed(2)}|${cellScale.toFixed(3)}`;
   if (lastCellVars[index] !== key) {
     lastCellVars[index] = key;
     cell.style.setProperty('--tx', `${tx.toFixed(2)}%`);
     cell.style.setProperty('--ty', `${ty.toFixed(2)}%`);
     cell.style.setProperty('--rot', `${rot.toFixed(2)}deg`);
     cell.style.setProperty('--cell-scale', `${cellScale.toFixed(3)}`);
-    cell.style.setProperty('--split-delay', `${delay}ms`);
+    cell.style.setProperty('--split-delay', '0ms');
   }
-
-  // «Пружинка»: клетка подпрыгивает, когда разрез впервые её отделяет
-  if (!solved && settings.motionStyle === 'spring' && side !== 0 && side !== prevSide) {
-    triggerCellBounce(cell, 0, true);
-  }
-  lastCellSide[index] = side;
 }
 
 /**
@@ -893,7 +876,6 @@ function updateLiveSplit(): void {
   }
 
   const n = level.size;
-  const tip = currentPath[currentPath.length - 1];
   const total = Math.max(0.0001, pathLength(level.solution));
   const progress = Math.max(0, Math.min(1, pathLength(currentPath) / total));
   const factor = LIVE_SPLIT_MAX * (0.78 + 0.22 * progress);
@@ -906,8 +888,6 @@ function updateLiveSplit(): void {
       const py = r + 0.5;
       const idx = r * n + c;
       const cut = nearestCut(px, py, currentPath);
-      const delay =
-        settings.motionStyle === 'wave' ? Math.hypot(px - tip[0], py - tip[1]) * 22 : 0;
       const placed = placeCell(
         px,
         py,
@@ -917,7 +897,7 @@ function updateLiveSplit(): void {
         cut.side * SPLIT_ROT_DEG * factor,
         segs,
       );
-      setCellSplit(idx, cut.side, factor, delay, placed.nx, placed.ny, placed.scale, placed.frac);
+      setCellSplit(idx, cut.side, factor, 0, placed.nx, placed.ny, placed.scale, placed.frac);
     }
   }
 }
@@ -1193,23 +1173,14 @@ function onSolved(validation: CutValidation): void {
   sound.success();
   svgEl.classList.remove('invalid');
   svgEl.classList.add('success');
-  const start = level.start;
-  const isWave = settings.motionStyle === 'wave';
-  const isSpring = settings.motionStyle === 'spring';
   const segs = cutSegmentBoxes(currentPath);
   const spread = SPLIT_DIST_PCT;
-  if (isSpring) {
-    for (const cell of cellEls) cell.classList.remove('bounce');
-    void boardEl.offsetWidth;
-  }
   for (let i = 0; i < cellEls.length; i++) {
     const isLeft = validation.side[i] === 0;
     const cell = cellEls[i];
     cell.classList.add(isLeft ? 'side-0' : 'side-1');
     const r = Math.floor(i / level.size);
     const c = i % level.size;
-    const distFromStart = Math.abs(c + 0.5 - start[0]) + Math.abs(r + 0.5 - start[1]);
-    const delay = isWave ? distFromStart * 40 : 0;
     const normal = nearestCut(c + 0.5, r + 0.5, currentPath);
     const sideSign: -1 | 1 = isLeft ? -1 : 1;
     const placed = placeCell(
@@ -1225,16 +1196,12 @@ function onSolved(validation: CutValidation): void {
       i,
       sideSign,
       1,
-      delay,
+      0,
       placed.nx,
       placed.ny,
       placed.scale,
       placed.frac,
     );
-    if (isSpring) {
-      // пружинистая волна: клетки подпрыгивают по очереди от старта
-      triggerCellBounce(cell, distFromStart * 24, false);
-    }
   }
   wrapEl.classList.add('solved');
   setStatus(
@@ -1251,12 +1218,22 @@ function onSolved(validation: CutValidation): void {
   const timeMs = elapsedMs;
   const hints = hintsUsed;
   const stars = starsForResult(hints);
+  const beforeStats = getUnlockStats(progress);
+  const beforeOpen = new Set(
+    allRewardCandidates()
+      .filter((c) => isRuleMet(c.rule, beforeStats))
+      .map((c) => `${c.kind}:${c.id}`),
+  );
   saveResult(level, { timeMs, hints, stars });
+  const afterStats = getUnlockStats(progress);
+  const newRewards = allRewardCandidates()
+    .filter((c) => isRuleMet(c.rule, afterStats) && !beforeOpen.has(`${c.kind}:${c.id}`))
+    .map((c) => ({ kind: c.kind, id: c.id, name: c.name }));
 
   const levelId = level.id;
   resultTimeout = window.setTimeout(() => {
     if (currentLevel && currentLevel.id === levelId && solved) {
-      showResultModal(level, timeMs, hints, stars);
+      showResultModal(level, timeMs, hints, stars, newRewards);
     }
   }, 1300);
 }
@@ -1321,52 +1298,27 @@ function launchCelebration(): void {
   window.setTimeout(() => layer.remove(), 2800);
 }
 
-function ideaCards(items: IdeaItem[]): string {
-  return items
-    .map(
-      (it) => `<article class="idea-card${it.top ? ' top' : ''}">
-        ${it.top ? `<span class="idea-top">ТОП-${it.top}</span>` : ''}
-        <b>${it.title}</b>
-        <p>${it.text}</p>
-      </article>`,
-    )
-    .join('');
-}
-
-function showIdeasModal(): void {
-  showOverlay(`
-    <div class="modal ideas-modal">
-      <div class="modal-head">
-        <div>
-          <h2 class="modal-title left">Банк идей</h2>
-          <div class="modal-sub left">${KILLER_IDEAS.length} киллер-фич · ${GAME_IDEAS.length} идей новых игр</div>
-        </div>
-        <button class="icon-btn" id="btnIdeasClose" aria-label="Закрыть">${ICON.close}</button>
-      </div>
-      <section class="ideas-section">
-        <h3>Киллер-фичи <span>что добавить в «Пополам»</span></h3>
-        <div class="ideas-list">${ideaCards(KILLER_IDEAS)}</div>
-      </section>
-      <section class="ideas-section">
-        <h3>Новые игры <span>на том же каркасе</span></h3>
-        <div class="ideas-list">${ideaCards(GAME_IDEAS)}</div>
-      </section>
-    </div>`);
-  $('#btnIdeasClose').onclick = () => hideOverlay();
-  const ov = overlayRoot.querySelector('.overlay');
-  if (ov) {
-    ov.addEventListener('pointerdown', (ev) => {
-      if (ev.target === ov) hideOverlay();
-    });
-  }
-}
-
 function starsMarkup(stars: number): string {
   return Array.from({ length: 3 }, (_, i) => `<span class="star ${i < stars ? 'on' : ''}">${ICON.star}</span>`).join('');
 }
 
-function showResultModal(levelData: Level, timeMs: number, hints: number, stars: number): void {
+function showResultModal(
+  levelData: Level,
+  timeMs: number,
+  hints: number,
+  stars: number,
+  newRewards: Array<{ kind: 'style' | 'line'; id: string; name: string }> = [],
+): void {
   const isLast = currentIndex >= LEVELS.length - 1;
+  const rewardMarkup = newRewards.length
+    ? `<div class="unlock-reward">
+        <span class="unlock-reward-ico">${ICON.star}</span>
+        <span class="unlock-reward-copy">
+          <small>${newRewards.length > 1 ? 'Новые открытия' : 'Новое открытие'}</small>
+          <b>${newRewards.map((r) => `${r.kind === 'style' ? 'Стиль' : 'Линия'} «${r.name}»`).join(' · ')}</b>
+        </span>
+      </div>`
+    : '';
   showOverlay(`
     <div class="modal result-modal">
       <div class="result-badge">${ICON.check}</div>
@@ -1379,6 +1331,7 @@ function showResultModal(levelData: Level, timeMs: number, hints: number, stars:
         <div class="rstat"><b>${stars}</b><span>${plural(stars, ['звезда', 'звезды', 'звёзд'])}</span></div>
       </div>
       <div class="result-rule">Звёзды: 0 подсказок — 3★ · 1–2 — 2★ · 3 и больше — 1★</div>
+      ${rewardMarkup}
       <button class="btn btn-primary btn-with-ico" id="btnNext">
         ${isLast ? 'К уровням' : 'Следующий уровень'}${ICON.play}
       </button>
@@ -1436,9 +1389,6 @@ function showLevelsModal(): void {
         <button class="icon-btn" id="btnCloseLevels" aria-label="Закрыть">${ICON.close}</button>
       </div>
       <div class="levels-grid">${items}</div>
-      <button class="link-btn demo-link" id="btnDemoUnlock">${
-        progress.demoUnlockAll ? 'Вернуть обычную блокировку' : 'Демо-режим: открыть все уровни'
-      }</button>
     </div>`);
 
   $('#btnCloseLevels').onclick = () => hideOverlay();
@@ -1457,13 +1407,116 @@ function showLevelsModal(): void {
       startLevel(idx);
     };
   });
+}
 
-  $('#btnDemoUnlock').onclick = () => {
-    progress.demoUnlockAll = !progress.demoUnlockAll;
-    saveProgress(progress);
-    showLevelsModal();
-    showToast(progress.demoUnlockAll ? 'Все уровни открыты для теста' : 'Обычная блокировка включена', 'info');
+// ---------- Коллекция стилей и линий ----------
+function collectItemMarkup(
+  kind: 'style' | 'line',
+  id: string,
+  name: string,
+  selected: boolean,
+  stats: UnlockStats,
+  preview: string,
+): string {
+  const rule = kind === 'style' ? STYLE_UNLOCKS[id as DesignStyleId] : LINE_UNLOCKS[id as LineStyleId];
+  const locked = !isRuleMet(rule, stats);
+  const sub = locked ? describeUnlock(rule, stats) : selected ? 'Выбран' : 'Доступен';
+  return `<button type="button" class="collect-item ${locked ? 'locked' : ''} ${selected ? 'selected' : ''}" data-kind="${kind}" data-id="${id}" ${locked ? 'disabled' : ''} aria-label="${name}. ${sub}">
+      <span class="collect-preview">${preview}${locked ? `<span class="collect-lock">${ICON.lock}</span>` : ''}</span>
+      <span class="collect-info"><b>${name}</b><small>${sub}</small></span>
+      <span class="collect-check" aria-hidden="true">${ICON.check}</span>
+    </button>`;
+}
+
+function showCollectionModal(initialTab: 'styles' | 'lines' = 'styles'): void {
+  const stats = getUnlockStats(progress);
+  const stylesOpen = DESIGN_STYLES.filter((d) => isDesignUnlocked(d.id, stats)).length;
+  const linesOpen = LINE_STYLES.filter((s) => isLineUnlocked(s.id, stats)).length;
+  let tab = initialTab;
+
+  const render = (): void => {
+    const grid =
+      tab === 'styles'
+        ? DESIGN_STYLES.map((d) =>
+            collectItemMarkup(
+              'style',
+              d.id,
+              d.name,
+              settings.designStyle === d.id,
+              stats,
+              `<span class="style-swatch" style="background:${d.sw}"></span>`,
+            ),
+          ).join('')
+        : LINE_STYLES.map((s) =>
+            collectItemMarkup(
+              'line',
+              s.id,
+              s.name,
+              settings.lineStyle === s.id,
+              stats,
+              `<span class="line-swatch line-${s.id}"></span>`,
+            ),
+          ).join('');
+
+    showOverlay(`
+      <div class="modal collection-modal">
+        <div class="modal-head">
+          <div>
+            <h2 class="modal-title left">Стили и линии</h2>
+            <div class="modal-sub left">Открыто ${stylesOpen} из ${DESIGN_STYLES.length} стилей · ${linesOpen} из ${LINE_STYLES.length} линий</div>
+          </div>
+          <button class="icon-btn" id="btnCollectionClose" aria-label="Закрыть">${ICON.close}</button>
+        </div>
+        <div class="collection-tabs" role="tablist">
+          <button type="button" class="ctab ${tab === 'styles' ? 'active' : ''}" data-tab="styles" role="tab" aria-selected="${tab === 'styles'}">Стили <span>${stylesOpen}/${DESIGN_STYLES.length}</span></button>
+          <button type="button" class="ctab ${tab === 'lines' ? 'active' : ''}" data-tab="lines" role="tab" aria-selected="${tab === 'lines'}">Линии <span>${linesOpen}/${LINE_STYLES.length}</span></button>
+        </div>
+        <div class="collection-note">Новые стили и линии открываются за пройденные уровни и задания. Закрытые варианты видны сразу.</div>
+        <div class="collect-grid">${grid}</div>
+      </div>`);
+
+    const close = (): void => {
+      hideOverlay();
+      renderHome();
+    };
+    $('#btnCollectionClose').onclick = close;
+    const ov = overlayRoot.querySelector('.overlay');
+    if (ov) {
+      ov.addEventListener('pointerdown', (ev) => {
+        if (ev.target === ov) close();
+      });
+    }
+    overlayRoot.querySelectorAll<HTMLButtonElement>('.ctab').forEach((btn) => {
+      btn.onclick = () => {
+        const next = btn.dataset.tab === 'lines' ? 'lines' : 'styles';
+        if (next === tab) return;
+        tab = next;
+        render();
+      };
+    });
+    overlayRoot.querySelectorAll<HTMLButtonElement>('.collect-item').forEach((btn) => {
+      btn.onclick = () => {
+        if (btn.disabled) return;
+        const kind = btn.dataset.kind as 'style' | 'line';
+        const id = btn.dataset.id ?? '';
+        if (kind === 'style') {
+          settings.designStyle = id as DesignStyleId;
+          applyDesignStyle();
+        } else {
+          settings.lineStyle = id as LineStyleId;
+        }
+        saveSettings(settings);
+        overlayRoot.querySelectorAll<HTMLButtonElement>(`.collect-item[data-kind="${kind}"]`).forEach((el) => {
+          const on = el.dataset.id === id;
+          el.classList.toggle('selected', on);
+          const small = el.querySelector('small');
+          if (small && !el.classList.contains('locked')) small.textContent = on ? 'Выбран' : 'Доступен';
+        });
+      };
+    });
   };
+
+  render();
 }
 
 // ---------- Boot ----------

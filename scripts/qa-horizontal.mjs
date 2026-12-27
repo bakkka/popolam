@@ -34,7 +34,7 @@ for (const v of variants) {
   await page.addInitScript(() => {
     localStorage.setItem(
       'popolam.settings.v1',
-      JSON.stringify({ lineStyle: 'ribbon', panelStyle: 'halves', motionStyle: 'soft', sound: true }),
+      JSON.stringify({ designStyle: 'classic', lineStyle: 'ribbon', panelStyle: 'set', sound: true }),
     );
     localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true }));
   });
