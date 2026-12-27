@@ -79,7 +79,7 @@ for (const design of designs) {
       'menu options:',
       JSON.stringify({ designs: homeInfo.designs, lines: homeInfo.lines, panels: homeInfo.panels, motions: homeInfo.motions }),
     );
-    if (homeInfo.designs !== 11 || homeInfo.lines !== 11 || homeInfo.panels !== 0 || homeInfo.motions !== 4) {
+    if (homeInfo.designs !== 11 || homeInfo.lines !== 11 || homeInfo.panels !== 0 || homeInfo.motions !== 3) {
       console.log('menu option count mismatch!');
       process.exitCode = 1;
     }

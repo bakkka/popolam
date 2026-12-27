@@ -12,7 +12,7 @@ const browser = await chromium.launch({
   headless: true,
 });
 
-for (const motion of ['soft', 'spring', 'wave', 'float']) {
+for (const motion of ['soft', 'spring', 'wave']) {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
@@ -65,7 +65,6 @@ for (const motion of ['soft', 'spring', 'wave', 'float']) {
       cellEase: cs?.transitionTimingFunction,
       delays: [...document.querySelectorAll('.cell')].map((c) => c.style.getPropertyValue('--split-delay')),
       bounce: [...document.querySelectorAll('.cell.bounce')].length,
-      floating: [...document.querySelectorAll('.cell.floating')].length,
       lineDash: (() => {
         const line = document.querySelector('.seg-line.growable');
         return line ? getComputedStyle(line).strokeDashoffset : null;
@@ -77,7 +76,7 @@ for (const motion of ['soft', 'spring', 'wave', 'float']) {
     const m = document.querySelector('.modal');
     return m ? getComputedStyle(m).animationDuration : null;
   });
-  console.log(motion, '| cellDur:', info.cellDur, '| ease:', info.cellEase, '| delays:', [...new Set(info.delays)], '| bounce:', info.bounce, '| floating:', info.floating, '| modalAnim:', modalAnim, '| errors:', errors.length ? errors : 'none');
+  console.log(motion, '| cellDur:', info.cellDur, '| ease:', info.cellEase, '| delays:', [...new Set(info.delays)], '| bounce:', info.bounce, '| modalAnim:', modalAnim, '| errors:', errors.length ? errors : 'none');
   await page.screenshot({ path: `qa/motion-${motion}.png` });
   await context.close();
 }

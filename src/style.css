@@ -79,32 +79,6 @@
   --hero-ease: ease-in-out;
 }
 
-:root[data-motion="float"] {
-  --seg-dur: 0.24s;
-  --seg-ease: cubic-bezier(0.25, 0.8, 0.3, 1);
-  --cell-dur: 0.75s;
-  --cell-ease: cubic-bezier(0.22, 0.8, 0.25, 1);
-  --solve-dur: 1s;
-  --flow-dur: 1.5s;
-  --tip-pulse-dur: 2.4s;
-  --notch-pulse-dur: 3s;
-  --modal-dur: 0.42s;
-  --modal-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --fade-dur: 0.28s;
-  --hero-dur: 6.4s;
-  --hero-ease: ease-in-out;
-}
-
-/* Парение: разрезанные клетки тихонько покачиваются, как в невесомости */
-.cell.floating {
-  animation: cellFloat var(--float-dur, 3.2s) ease-in-out var(--float-delay, 0s) infinite alternate;
-}
-
-@keyframes cellFloat {
-  from { translate: 0 0; }
-  to { translate: var(--float-x, 0px) var(--float-y, -4px); }
-}
-
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
@@ -725,11 +699,6 @@ button {
   touch-action: none;
   -webkit-user-select: none;
   user-select: none;
-}
-
-:root[data-motion="float"] .board-wrap {
-  width: calc(100% - 32px);
-  margin: 16px auto;
 }
 
 .board-wrap.solved {

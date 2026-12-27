@@ -23,7 +23,7 @@ export type LineStyleId =
   | 'water'
   | 'glow';
 export type PanelStyleId = 'set';
-export type MotionStyleId = 'soft' | 'spring' | 'wave' | 'float';
+export type MotionStyleId = 'soft' | 'spring' | 'wave';
 
 export interface DesignStyleInfo {
   id: DesignStyleId;
@@ -88,7 +88,6 @@ export const MOTION_STYLES: MotionStyleInfo[] = [
   { id: 'soft', name: 'Плавно', short: 'Плавно', hint: 'Мягкие спокойные движения' },
   { id: 'spring', name: 'Пружинка', short: 'Пружинка', hint: 'Клетки подпрыгивают и пружинят' },
   { id: 'wave', name: 'Волна', short: 'Волна', hint: 'Клетки расходятся волной друг за другом' },
-  { id: 'float', name: 'Парение', short: 'Парение', hint: 'Разрезанные клетки тихонько парят, как в невесомости' },
 ];
 
 export interface Settings {

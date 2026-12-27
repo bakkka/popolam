@@ -343,7 +343,6 @@ let lastCellSide: number[] = [];
 let cellUnitW = 1;
 let cellUnitH = 1;
 const SPLIT_DIST_PCT = 30;
-const FLOAT_SPREAD_MULT = 1.28;
 const SPLIT_ROT_DEG = 2.4;
 const LIVE_SPLIT_MAX = 0.98;
 /** Приблизительная видимая полуширина штриха линии в клетках — для зазора от кубиков. */
@@ -549,13 +548,6 @@ function startLevel(index: number): void {
       cell.style.setProperty('--c', info.hex);
       cell.dataset.cell = String(r * n + c);
       cell.dataset.color = ch.toLowerCase();
-      // индивидуальные параметры «парения» для режима float
-      const idx = r * n + c;
-      const sign = idx % 2 === 0 ? 1 : -1;
-      cell.style.setProperty('--float-x', `${(sign * (1.0 + ((idx * 5) % 3) * 0.55)).toFixed(2)}px`);
-      cell.style.setProperty('--float-y', `${(-(2.4 + ((idx * 7) % 4) * 0.7)).toFixed(2)}px`);
-      cell.style.setProperty('--float-dur', `${(2.9 + ((idx * 3) % 5) * 0.32).toFixed(2)}s`);
-      cell.style.setProperty('--float-delay', `${(-((idx * 11) % 9) * 0.31).toFixed(2)}s`);
       cellEls.push(cell);
       frag.appendChild(cell);
     }
@@ -760,8 +752,7 @@ function placeCell(
   const rot = (Math.abs(rotDeg) * Math.PI) / 180;
   const cos = Math.abs(Math.cos(rot));
   const sin = Math.abs(Math.sin(rot));
-  const motionPad =
-    settings.motionStyle === 'float' ? 0.075 : settings.motionStyle === 'spring' ? 0.02 : 0;
+  const motionPad = settings.motionStyle === 'spring' ? 0.02 : 0;
   const clearance = (LINE_HALF_WIDTH[settings.lineStyle] ?? 0.15) + 0.014 + motionPad;
   const steps = Math.max(24, Math.ceil((maxT * 1.3) / 0.012));
   const hw = cellUnitW / 2;
@@ -844,7 +835,7 @@ function setCellSplit(
 ): void {
   const cell = cellEls[index];
   if (!cell) return;
-  const spread = SPLIT_DIST_PCT * (settings.motionStyle === 'float' ? FLOAT_SPREAD_MULT : 1);
+  const spread = SPLIT_DIST_PCT;
   const dist = side === 0 ? 0 : spread * factor * moveFrac;
   const tx = nx * dist;
   const ty = ny * dist;
@@ -852,13 +843,6 @@ function setCellSplit(
   const delay = settings.motionStyle === 'wave' ? Math.max(0, Math.round(delayMs)) : 0;
   const prevSide = lastCellSide[index] ?? 0;
   const cellScale = side === 0 ? 1 : scale;
-
-  // «Парение»: разрезанные клетки тихонько покачиваются
-  if (settings.motionStyle === 'float') {
-    cell.classList.toggle('floating', side !== 0);
-  } else if (cell.classList.contains('floating')) {
-    cell.classList.remove('floating');
-  }
 
   const key = `${tx.toFixed(2)}|${ty.toFixed(2)}|${rot.toFixed(2)}|${delay}|${cellScale.toFixed(3)}`;
   if (lastCellVars[index] !== key) {
@@ -898,7 +882,7 @@ function updateLiveSplit(): void {
   const total = Math.max(0.0001, pathLength(level.solution));
   const progress = Math.max(0, Math.min(1, pathLength(currentPath) / total));
   const factor = LIVE_SPLIT_MAX * (0.78 + 0.22 * progress);
-  const spread = SPLIT_DIST_PCT * (settings.motionStyle === 'float' ? FLOAT_SPREAD_MULT : 1);
+  const spread = SPLIT_DIST_PCT;
   const segs = cutSegmentBoxes(currentPath);
 
   for (let r = 0; r < n; r++) {
@@ -1189,7 +1173,7 @@ function onSolved(validation: CutValidation): void {
   const isWave = settings.motionStyle === 'wave';
   const isSpring = settings.motionStyle === 'spring';
   const segs = cutSegmentBoxes(currentPath);
-  const spread = SPLIT_DIST_PCT * (settings.motionStyle === 'float' ? FLOAT_SPREAD_MULT : 1);
+  const spread = SPLIT_DIST_PCT;
   if (isSpring) {
     for (const cell of cellEls) cell.classList.remove('bounce');
     void boardEl.offsetWidth;
