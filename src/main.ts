@@ -9,7 +9,6 @@ import './themes/aquarium.css';
 import './themes/blueprint.css';
 import './themes/toy.css';
 import './themes/graffiti.css';
-import './panels-extra.css';
 import levelsJson from './data/levels.json';
 import type { ColorKey, CutValidation, Level, LevelsFile, Point, Progress } from './game/types';
 import { colorInfo } from './game/colors';
@@ -26,24 +25,35 @@ import {
   DESIGN_STYLES,
   LINE_STYLES,
   MOTION_STYLES,
-  PANEL_STYLES,
   SEGMENT_STYLES,
   loadSettings,
   saveSettings,
   type DesignStyleId,
   type LineStyleId,
   type MotionStyleId,
-  type PanelStyleId,
   type SegmentStyleId,
 } from './game/settings';
 import { sound } from './game/audio';
 import { GAME_IDEAS, KILLER_IDEAS, type IdeaItem } from './game/ideas';
-import { extraPanelMarkup, type ExtraPanelStyleId } from './game/panels-extra';
 import { clearExtraLine, isExtraLineStyle, renderExtraLine } from './game/lines-extra';
 
 const DATA = levelsJson as unknown as LevelsFile;
 const LEVELS: Level[] = DATA.levels;
 const COLOR_ORDER: ColorKey[] = ['R', 'Y', 'T', 'B'];
+/** Палитра кубиков в герое главного экрана под выбранный дизайн. */
+const HERO_PALETTES: Record<DesignStyleId, Record<ColorKey, string>> = {
+  classic: { Y: '#f2b94c', R: '#ee6b5c', T: '#3f98a4', B: '#4f75c4' },
+  clay: { Y: '#f6c552', R: '#ec8a6e', T: '#5fc1b3', B: '#7e97db' },
+  sumi: { Y: '#e2b454', R: '#dc6d55', T: '#72b09c', B: '#6984b3' },
+  herbarium: { Y: '#e9bd58', R: '#d97763', T: '#7fb3a0', B: '#768ebc' },
+  bauhaus: { Y: '#f2b705', R: '#e33a24', T: '#1d8e86', B: '#2b4fbe' },
+  crystals: { Y: '#f4bd41', R: '#e85f76', T: '#34c6a8', B: '#7180f4' },
+  knit: { Y: '#efbf5b', R: '#df8069', T: '#7cb8ae', B: '#879fd1' },
+  aquarium: { Y: '#ffd569', R: '#ff917c', T: '#5fe9d2', B: '#9b8cf8' },
+  blueprint: { Y: '#ffd45c', R: '#ff887a', T: '#6bf2dd', B: '#9ab6ff' },
+  toy: { Y: '#f8cb5e', R: '#f0826a', T: '#72c2b0', B: '#85a8e6' },
+  graffiti: { Y: '#e8f74a', R: '#ff539c', T: '#4be9dc', B: '#a07bff' },
+};
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 let progress: Progress = loadProgress();
@@ -123,6 +133,7 @@ function logoSvg(): string {
 function heroSvg(): string {
   const lvl = LEVELS[0];
   const val = validateCut(lvl, lvl.solution);
+  const palette = HERO_PALETTES[settings.designStyle] ?? HERO_PALETTES.classic;
   const n = lvl.size;
   const cell = 46;
   const gap = 7;
@@ -134,10 +145,11 @@ function heroSvg(): string {
   for (let r = 0; r < n; r++) {
     for (let c = 0; c < n; c++) {
       const info = colorInfo(lvl.rows[r][c]);
+      const fill = palette[lvl.rows[r][c] as ColorKey] ?? info.hex;
       const x = offset + c * pitch;
       const y = offset + r * pitch;
       const rect =
-        `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="12" fill="${info.hex}"/>` +
+        `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="12" fill="${fill}"/>` +
         `<rect x="${x + 5}" y="${y + 5}" width="${cell - 10}" height="14" rx="7" fill="rgba(255,255,255,.24)"/>` +
         `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="12" fill="none" stroke="rgba(40,60,65,.12)" stroke-width="1.5"/>`;
       if (val.side[r * n + c] === 0) left += rect;
@@ -230,15 +242,6 @@ function renderHome(): void {
             </div>
           </div>
           <div class="pick-row">
-            <span class="pick-label">Панель</span>
-            <div class="pick-scroll" data-pick="panel">
-              ${PANEL_STYLES.map(
-                (p) =>
-                  `<button class="pick-opt ${settings.panelStyle === p.id ? 'active' : ''}" data-panel="${p.id}" title="${p.name}">${p.short}</button>`,
-              ).join('')}
-            </div>
-          </div>
-          <div class="pick-row">
             <span class="pick-label">Анимация</span>
             <div class="pick-scroll" data-pick="motion">
               ${MOTION_STYLES.map(
@@ -274,16 +277,6 @@ function renderHome(): void {
       const style = btn.dataset.style as LineStyleId;
       if (!style || style === settings.lineStyle) return;
       settings.lineStyle = style;
-      saveSettings(settings);
-      renderHome();
-    };
-  });
-
-  document.querySelectorAll<HTMLButtonElement>('.pick-opt[data-panel]').forEach((btn) => {
-    btn.onclick = () => {
-      const panel = btn.dataset.panel as PanelStyleId;
-      if (!panel || panel === settings.panelStyle) return;
-      settings.panelStyle = panel;
       saveSettings(settings);
       renderHome();
     };
@@ -347,10 +340,10 @@ let tipHandle: SVGGElement;
 let cellEls: HTMLElement[] = [];
 let lastCellVars: string[] = [];
 let lastCellSide: number[] = [];
-let cutOrientation: 'v' | 'h' = 'v';
-const SPLIT_DIST_PCT = 20;
-const SPLIT_ROT_DEG = 2;
-const LIVE_SPLIT_MAX = 0.8;
+const SPLIT_DIST_PCT = 30;
+const FLOAT_SPREAD_MULT = 1.28;
+const SPLIT_ROT_DEG = 2.4;
+const LIVE_SPLIT_MAX = 0.85;
 let statusEl: HTMLElement;
 let timerEl: HTMLElement;
 let level: Level;
@@ -412,30 +405,6 @@ function colorTotal(levelData: Level): Record<string, number> {
   return totals;
 }
 
-const SPLIT_ICON = `<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="#3f98a4"/><path d="M20 6a14 14 0 010 28z" fill="#ee6b5c"/><path d="M20 4.5v31" stroke="#fff8ea" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="20" r="14" stroke="#2f454a" stroke-width="2.4"/></svg>`;
-
-function miniPips(count: number, color: string): string {
-  return Array.from({ length: count }, () => `<span class="mini-pip" style="--c:${color}"></span>`).join('');
-}
-
-function diePips(count: number, color: string): string {
-  const layouts: Record<number, Array<[number, number]>> = {
-    1: [[2, 2]],
-    2: [[1, 1], [3, 3]],
-    3: [[1, 1], [2, 2], [3, 3]],
-    4: [[1, 1], [1, 3], [3, 1], [3, 3]],
-    5: [[1, 1], [1, 3], [2, 2], [3, 1], [3, 3]],
-    6: [[1, 1], [1, 3], [2, 1], [2, 3], [3, 1], [3, 3]],
-    7: [[1, 1], [1, 3], [2, 1], [2, 2], [2, 3], [3, 1], [3, 3]],
-    8: [[1, 1], [1, 2], [1, 3], [2, 1], [2, 3], [3, 1], [3, 2], [3, 3]],
-    9: [[1, 1], [1, 2], [1, 3], [2, 1], [2, 2], [2, 3], [3, 1], [3, 2], [3, 3]],
-  };
-  const pos = layouts[count] ?? layouts[5];
-  return pos
-    .map(([row, col]) => `<span class="die-pip" style="--c:${color};grid-area:${row}/${col}"></span>`)
-    .join('');
-}
-
 function panelMarkup(levelData: Level): string {
   const totals = colorTotal(levelData);
   const order = COLOR_ORDER.filter((c) => levelData.colors.includes(c));
@@ -444,71 +413,15 @@ function panelMarkup(levelData: Level): string {
     return { ch, info, half: Math.floor((totals[ch] ?? 0) / 2) };
   });
 
-  if (settings.panelStyle === 'pair' || settings.panelStyle === 'scales' || settings.panelStyle === 'glasses' || settings.panelStyle === 'pie' || settings.panelStyle === 'mosaic') {
-    const html = extraPanelMarkup(settings.panelStyle as ExtraPanelStyleId, items);
-    if (html) return html;
-  }
-
-  if (settings.panelStyle === 'set') {
-    return `<section class="color-panel panel-set" aria-label="Поровну в каждой половине">
-        <div class="set-row">
-          ${items
-            .map(
-              (it) =>
-                `<div class="set-tile c-${it.ch.toLowerCase()}" style="--c:${it.info.hex}"><b>${it.half}</b></div>`,
-            )
-            .join('')}
-        </div>
-      </section>`;
-  }
-
-  if (settings.panelStyle === 'dice') {
-    return `<section class="color-panel panel-dice" aria-label="Поровну в каждой половине">
-        <div class="panel-head">
-          <span class="panel-title"><span class="panel-ico">${SPLIT_ICON}</span>Поровну</span>
-          <span class="panel-sub">в каждой половине</span>
-        </div>
-        <div class="dice-row">
-          ${items
-            .map(
-              (it) =>
-                `<div class="die-token" style="--soft:${it.info.soft}"><div class="die-face">${diePips(it.half, it.info.hex)}</div></div>`,
-            )
-            .join('')}
-        </div>
-      </section>`;
-  }
-
-  if (settings.panelStyle === 'strip') {
-    return `<section class="color-panel panel-strip" aria-label="Поровну в каждой половине">
-        <span class="strip-ico">${SPLIT_ICON}</span>
-        <div class="strip-items">
-          ${items
-            .map(
-              (it) =>
-                `<div class="strip-item"><span class="mini-gem" style="--c:${it.info.hex}"></span><span class="mini-pips">${miniPips(it.half, it.info.hex)}</span></div>`,
-            )
-            .join('')}
-        </div>
-      </section>`;
-  }
-
-  const side = (label: string, cls: string): string => `<div class="half-box ${cls}">
-      <div class="half-label">${label}</div>
-      <div class="half-chips">
+  return `<section class="color-panel panel-set" aria-label="Поровну в каждой половине">
+      <div class="set-row">
         ${items
           .map(
             (it) =>
-              `<div class="half-chip" style="--soft:${it.info.soft}"><span class="mini-gem" style="--c:${it.info.hex}"></span><span class="mini-pips">${miniPips(it.half, it.info.hex)}</span></div>`,
+              `<div class="set-tile c-${it.ch.toLowerCase()}" style="--c:${it.info.hex}"><b>${it.half}</b></div>`,
           )
           .join('')}
       </div>
-    </div>`;
-
-  return `<section class="color-panel panel-halves" aria-label="Поровну: слева и справа одинаково">
-      ${side('слева', 'left')}
-      <div class="eq-badge" aria-hidden="true">=</div>
-      ${side('справа', 'right')}
     </section>`;
 }
 
@@ -558,8 +471,6 @@ function startLevel(index: number): void {
   activePointerId = null;
   renderedEdges = [];
 
-  cutOrientation =
-    level.orientation ?? (level.start[0] === 0 || level.end[0] === level.size ? 'h' : 'v');
   const n = level.size;
   document.title = `Пополам · Уровень ${level.id}`;
 
@@ -711,20 +622,19 @@ function syncSegments(style: SegmentStyleId): void {
   }
 }
 
-// ---------- Живое разъединение клеток ----------
-function pointInPolygon(px: number, py: number, poly: Point[]): boolean {
-  let inside = false;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const xi = poly[i][0];
-    const yi = poly[i][1];
-    const xj = poly[j][0];
-    const yj = poly[j][1];
-    const intersects = yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi;
-    if (intersects) inside = !inside;
-  }
-  return inside;
+let renderQueued = false;
+
+/** Отрисовка линии не чаще одного раза за кадр — плавнее и меньше нагрузки. */
+function scheduleRenderLine(): void {
+  if (renderQueued) return;
+  renderQueued = true;
+  requestAnimationFrame(() => {
+    renderQueued = false;
+    if (level && svgEl && svgEl.isConnected) renderLine();
+  });
 }
 
+// ---------- Живое разъединение клеток ----------
 function triggerCellBounce(cell: HTMLElement, delayMs = 0, forceReflow = true): void {
   if (settings.motionStyle !== 'spring') return;
   if (forceReflow) {
@@ -735,11 +645,16 @@ function triggerCellBounce(cell: HTMLElement, delayMs = 0, forceReflow = true): 
   cell.classList.add('bounce');
 }
 
-/** Единичный вектор от ближайшей точки разреза к клетке: клетка отходит перпендикулярно разрезу. */
-function nearestNormal(px: number, py: number, path: Point[]): { x: number; y: number } {
+/**
+ * Ближайший к клетке участок разреза: единичная нормаль от линии к клетке
+ * и сторона (знак) относительно направления линии.
+ */
+function nearestCut(px: number, py: number, path: Point[]): { x: number; y: number; side: -1 | 1 } {
   let bestD2 = Infinity;
   let qx = 0;
   let qy = 0;
+  let svx = 0;
+  let svy = 0;
   for (let i = 0; i + 1 < path.length; i++) {
     const ax = path[i][0];
     const ay = path[i][1];
@@ -759,13 +674,24 @@ function nearestNormal(px: number, py: number, path: Point[]): { x: number; y: n
       bestD2 = d2;
       qx = cx;
       qy = cy;
+      svx = vx;
+      svy = vy;
     }
   }
   const dx = px - qx;
   const dy = py - qy;
   const dist = Math.hypot(dx, dy);
-  if (dist < 1e-6) return { x: 0, y: 0 };
-  return { x: dx / dist, y: dy / dist };
+  const cross = svx * dy - svy * dx;
+  if (dist < 1e-6) return { x: 0, y: 0, side: 1 };
+  return { x: dx / dist, y: dy / dist, side: cross >= 0 ? 1 : -1 };
+}
+
+function pathLength(path: Point[]): number {
+  let len = 0;
+  for (let i = 0; i + 1 < path.length; i++) {
+    len += Math.hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1]);
+  }
+  return len;
 }
 
 function setCellSplit(
@@ -778,7 +704,8 @@ function setCellSplit(
 ): void {
   const cell = cellEls[index];
   if (!cell) return;
-  const dist = side === 0 ? 0 : SPLIT_DIST_PCT * factor;
+  const spread = SPLIT_DIST_PCT * (settings.motionStyle === 'float' ? FLOAT_SPREAD_MULT : 1);
+  const dist = side === 0 ? 0 : spread * factor;
   const tx = nx * dist;
   const ty = ny * dist;
   const rot = side * SPLIT_ROT_DEG * factor;
@@ -809,11 +736,10 @@ function setCellSplit(
 }
 
 /**
- * Пока линия ведётся, уже разрезанные клетки понемногу отходят от линии —
- * каждая в направлении от ближайшего участка разреза (перпендикулярно ему).
- * Поэтому вертикальный участок раздвигает клетки влево-вправо, горизонтальный —
- * вверх-вниз, а поворот раскрывает угол по диагонали. Клетки «впереди» кончика
- * линии остаются на месте.
+ * Пока линия ведётся, ВСЕ клетки отходят от ближайшего участка разреза —
+ * независимо от того, с какой стороны старт и куда сейчас идёт линия.
+ * Вертикальный участок раздвигает клетки влево-вправо, горизонтальный —
+ * вверх-вниз, поворот раскрывает угол по диагонали.
  */
 function updateLiveSplit(): void {
   if (!level || !cellEls.length) return;
@@ -826,33 +752,19 @@ function updateLiveSplit(): void {
 
   const n = level.size;
   const tip = currentPath[currentPath.length - 1];
-  const horizontal = cutOrientation === 'h';
-  const progress = Math.max(0, Math.min(1, horizontal ? tip[0] / n : tip[1] / n));
-  const factor = LIVE_SPLIT_MAX * (0.4 + 0.6 * progress);
-
-  const sideA: Point[] = horizontal
-    ? [...currentPath, [tip[0], 0], [0, 0]]
-    : [...currentPath, [0, tip[1]], [0, 0]];
-  const sideB: Point[] = horizontal
-    ? [...currentPath, [tip[0], n], [0, n]]
-    : [...currentPath, [n, tip[1]], [n, 0]];
+  const total = Math.max(0.0001, pathLength(level.solution));
+  const progress = Math.max(0, Math.min(1, pathLength(currentPath) / total));
+  const factor = LIVE_SPLIT_MAX * (0.35 + 0.65 * progress);
 
   for (let r = 0; r < n; r++) {
     for (let c = 0; c < n; c++) {
       const px = c + 0.5;
       const py = r + 0.5;
-      let side: -1 | 0 | 1 = 0;
-      if (pointInPolygon(px, py, sideA)) side = -1;
-      else if (pointInPolygon(px, py, sideB)) side = 1;
       const idx = r * n + c;
-      if (side === 0) {
-        setCellSplit(idx, 0, factor, 0, 0, 0);
-        continue;
-      }
-      const normal = nearestNormal(px, py, currentPath);
+      const cut = nearestCut(px, py, currentPath);
       const delay =
-        settings.motionStyle === 'wave' ? (Math.abs(px - tip[0]) + Math.abs(py - tip[1])) * 18 : 0;
-      setCellSplit(idx, side, factor, delay, normal.x, normal.y);
+        settings.motionStyle === 'wave' ? Math.hypot(px - tip[0], py - tip[1]) * 22 : 0;
+      setCellSplit(idx, cut.side, factor, delay, cut.x, cut.y);
     }
   }
 }
@@ -864,20 +776,25 @@ function renderLine(): void {
   svgEl.dataset.style = style;
 
   const lineGroup = svgEl.querySelector('.line-group') as SVGGElement | null;
-  if (lineGroup) lineGroup.style.display = isClassic && hasLine ? 'inline' : 'none';
-  segmentsLayer.style.display = isClassic ? 'none' : 'inline';
 
   if (isExtraLineStyle(style)) {
+    if (lineGroup) lineGroup.style.display = 'none';
     segmentsLayer.style.display = 'none';
     tipHandle.style.display = 'none';
     svgEl.classList.toggle('invalid', invalidPath && !solved);
     svgEl.classList.toggle('success', solved);
-    renderExtraLine(svgEl, style, currentPath, { solved, invalid: invalidPath && !solved });
+    renderExtraLine(svgEl, style, currentPath, {
+      solved,
+      invalid: invalidPath && !solved,
+      drawing,
+    });
     updateLiveSplit();
     updateControls();
     return;
   }
   clearExtraLine(svgEl);
+  if (lineGroup) lineGroup.style.display = isClassic && hasLine ? 'inline' : 'none';
+  segmentsLayer.style.display = isClassic ? 'none' : 'inline';
 
   if (isClassic) {
     const pts = currentPath.map((p) => `${p[0]},${p[1]}`).join(' ');
@@ -1016,7 +933,7 @@ function afterPathChanged(): void {
   } else {
     setStatus(DEFAULT_STATUS, '');
   }
-  renderLine();
+  scheduleRenderLine();
 }
 
 function onPointerMove(ev: PointerEvent): void {
@@ -1050,6 +967,7 @@ function onPointerEnd(ev: PointerEvent): void {
   } catch {
     // ignore
   }
+  scheduleRenderLine();
 }
 
 // ---------- Actions ----------
@@ -1128,7 +1046,7 @@ function onSolved(validation: CutValidation): void {
     const c = i % level.size;
     const distFromStart = Math.abs(c + 0.5 - start[0]) + Math.abs(r + 0.5 - start[1]);
     const delay = isWave ? distFromStart * 40 : 0;
-    const normal = nearestNormal(c + 0.5, r + 0.5, currentPath);
+    const normal = nearestCut(c + 0.5, r + 0.5, currentPath);
     setCellSplit(i, isLeft ? -1 : 1, 1, delay, normal.x, normal.y);
     if (isSpring) {
       // пружинистая волна: клетки подпрыгивают по очереди от старта
@@ -1138,6 +1056,7 @@ function onSolved(validation: CutValidation): void {
   wrapEl.classList.add('solved');
   setStatus('Поровну! Отличный разрез', 'success');
   renderLine();
+  launchCelebration();
 
   const timeMs = elapsedMs;
   const hints = hintsUsed;
@@ -1158,7 +1077,58 @@ function hideOverlay(): void {
 }
 
 function showOverlay(html: string): void {
+  const fx = overlayRoot.querySelector('.fx-layer');
   overlayRoot.innerHTML = `<div class="overlay">${html}</div>`;
+  const ov = overlayRoot.querySelector('.overlay');
+  if (ov && fx) {
+    ov.classList.add('with-fx');
+    ov.prepend(fx);
+  }
+}
+
+/** Небольшой праздничный фейерверк после верного разреза. */
+function launchCelebration(): void {
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  const pal = HERO_PALETTES[settings.designStyle] ?? HERO_PALETTES.classic;
+  const colors = [...Object.values(pal), '#fff6d6', '#ffd45c'];
+  const bursts = [
+    { x: 17, y: 24, n: 15, base: 58, spread: 78, delay: 0 },
+    { x: 83, y: 20, n: 15, base: 54, spread: 74, delay: 110 },
+    { x: 50, y: 14, n: 19, base: 54, spread: 78, delay: 220 },
+  ];
+  const layer = document.createElement('div');
+  layer.className = 'fx-layer';
+  layer.setAttribute('aria-hidden', 'true');
+  let html = '';
+  bursts.forEach((b, bi) => {
+    html += `<span class="fw-glow" style="--x:${b.x}%;--y:${b.y}%;--clr:${colors[(bi * 2) % colors.length]};--delay:${b.delay}ms"></span>`;
+    html += `<span class="fw-ring" style="--x:${b.x}%;--y:${b.y}%;--clr:${colors[(bi * 2 + 1) % colors.length]};--delay:${b.delay + 30}ms"></span>`;
+    for (let i = 0; i < b.n; i++) {
+      const ang = (i / b.n) * Math.PI * 2 + bi * 0.37 + ((i * 17) % 7) * 0.035;
+      const dist = b.base + ((i * 29 + bi * 13) % b.spread);
+      const dx = Math.cos(ang) * dist;
+      const dy = Math.sin(ang) * dist * 0.88 - 12;
+      const dx1 = dx * 0.25;
+      const dy1 = dy * 0.25;
+      const size = 4 + ((i * 5 + bi) % 5);
+      const dur = 820 + ((i * 7 + bi) % 6) * 85;
+      const delay = b.delay + (i % 4) * 16;
+      const clr = colors[(i + bi * 2) % colors.length];
+      html += `<span class="fw-particle" style="--x:${b.x}%;--y:${b.y}%;--dx:${dx.toFixed(0)}px;--dy:${dy.toFixed(0)}px;--dx1:${dx1.toFixed(0)}px;--dy1:${dy1.toFixed(0)}px;--sz:${size}px;--clr:${clr};--delay:${delay}ms;--dur:${dur}ms"></span>`;
+    }
+  });
+  layer.innerHTML = html;
+  const old = overlayRoot.querySelector('.fx-layer');
+  if (old) old.remove();
+  let ov = overlayRoot.querySelector('.overlay');
+  if (!ov) {
+    overlayRoot.innerHTML = '<div class="overlay celebrate-stage"></div>';
+    ov = overlayRoot.querySelector('.overlay');
+  }
+  if (!ov) return;
+  ov.classList.add('celebrate-stage');
+  ov.prepend(layer);
+  window.setTimeout(() => layer.remove(), 2600);
 }
 
 function ideaCards(items: IdeaItem[]): string {

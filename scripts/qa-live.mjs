@@ -41,7 +41,9 @@ async function state(label) {
   const left = vals.filter((v) => v.tx < -0.01).length;
   const right = vals.filter((v) => v.tx > 0.01).length;
   const zero = vals.filter((v) => Math.abs(v.tx) < 0.01).length;
-  console.log(label, { left, right, zero, sample: vals[0] });
+  const moved = vals.filter((v) => Math.hypot(v.tx, v.ty) > 0.01).length;
+  console.log(label, { left, right, zeroX: zero, moved, total: vals.length, sample: vals[0] });
+  if (label === 'at 5 edges' && moved !== vals.length) process.exitCode = 1;
 }
 
 const sol = lvl.solution;

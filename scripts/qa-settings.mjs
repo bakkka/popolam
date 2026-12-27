@@ -23,8 +23,6 @@ await page.click('.pick-opt[data-style="thread"]');
 console.log('active line after click:', await page.locator('.pick-opt[data-style].active').getAttribute('data-style'));
 await page.click('.pick-opt[data-design="sumi"]');
 console.log('active design after click:', await page.locator('.pick-opt[data-design].active').getAttribute('data-design'), '| html:', await page.evaluate(() => document.documentElement.dataset.design));
-await page.click('.pick-opt[data-panel="mosaic"]');
-console.log('active panel after click:', await page.locator('.pick-opt[data-panel].active').getAttribute('data-panel'));
 console.log('settings after styles:', await page.evaluate(() => localStorage.getItem('popolam.settings.v1')));
 await page.click('#btnSound');
 console.log('sound button:', (await page.locator('#btnSound').innerText()).trim());
@@ -33,7 +31,6 @@ console.log('settings after sound:', await page.evaluate(() => localStorage.getI
 await page.reload({ waitUntil: 'networkidle' });
 console.log('active line after reload:', await page.locator('.pick-opt[data-style].active').getAttribute('data-style'));
 console.log('active design after reload:', await page.locator('.pick-opt[data-design].active').getAttribute('data-design'), '| html:', await page.evaluate(() => document.documentElement.dataset.design));
-console.log('active panel after reload:', await page.locator('.pick-opt[data-panel].active').getAttribute('data-panel'));
 console.log('sound label after reload:', (await page.locator('#btnSound').innerText()).trim());
 
 await page.click('#btnPlay');

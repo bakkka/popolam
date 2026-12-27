@@ -75,9 +75,11 @@ for (const v of variants) {
   const up = live.filter((c) => c.ty < -0.01).length;
   const down = live.filter((c) => c.ty > 0.01).length;
   const zero = live.filter((c) => Math.abs(c.ty) < 0.01).length;
+  const moved = live.filter((c) => Math.hypot(c.tx, c.ty) > 0.01).length;
   console.log(
-    `${v.label} (level #${lvl.id}, ${n}×${n}, start ${JSON.stringify(lvl.start)}, end ${JSON.stringify(lvl.end)}) live: up=${up} down=${down} zero=${zero} sample=${JSON.stringify(live.find((c) => Math.abs(c.ty) > 0.01) || live[0])}`,
+    `${v.label} (level #${lvl.id}, ${n}×${n}, start ${JSON.stringify(lvl.start)}, end ${JSON.stringify(lvl.end)}) live: moved=${moved}/${live.length} up=${up} down=${down} zeroY=${zero} sample=${JSON.stringify(live.find((c) => Math.abs(c.ty) > 0.01) || live[0])}`,
   );
+  if (moved !== live.length) process.exitCode = 1;
   await page.screenshot({ path: `qa/horizontal-${v.label}-progress.png` });
 
   for (let i = mid; i < sol.length; i++) {

@@ -1,6 +1,6 @@
 ﻿import { chromium } from 'playwright-core';
 const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
-for (const panel of ['set','halves','dice','strip','pair','scales','glasses','pie','mosaic']) {
+for (const panel of ['set']) {
   const ctx = await browser.newContext({ viewport: { width: 360, height: 800 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'ru-RU' });
   const page = await ctx.newPage();
   await page.addInitScript(({panel}) => {

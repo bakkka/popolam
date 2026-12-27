@@ -64,14 +64,22 @@ for (const design of designs) {
       lines: document.querySelectorAll('.pick-opt[data-style]').length,
       panels: document.querySelectorAll('.pick-opt[data-panel]').length,
       motions: document.querySelectorAll('.pick-opt[data-motion]').length,
+      heroFill:
+        [...document.querySelectorAll('.hero-art rect')]
+          .map((r) => r.getAttribute('fill'))
+          .find((f) => f && f !== 'rgba(255,255,255,.24)' && f !== 'none') ?? '',
     };
   });
+  if (design !== 'classic' && homeInfo.heroFill === '#3f98a4') {
+    console.log('hero palette did not change for', design);
+    process.exitCode = 1;
+  }
   if (design === 'classic') {
     console.log(
       'menu options:',
       JSON.stringify({ designs: homeInfo.designs, lines: homeInfo.lines, panels: homeInfo.panels, motions: homeInfo.motions }),
     );
-    if (homeInfo.designs !== 11 || homeInfo.lines !== 10 || homeInfo.panels !== 9 || homeInfo.motions !== 6) {
+    if (homeInfo.designs !== 11 || homeInfo.lines !== 11 || homeInfo.panels !== 0 || homeInfo.motions !== 4) {
       console.log('menu option count mismatch!');
       process.exitCode = 1;
     }

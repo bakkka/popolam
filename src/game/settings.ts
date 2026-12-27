@@ -20,18 +20,10 @@ export type LineStyleId =
   | 'chalk'
   | 'snake'
   | 'train'
-  | 'water';
-export type PanelStyleId =
-  | 'set'
-  | 'halves'
-  | 'dice'
-  | 'strip'
-  | 'pair'
-  | 'scales'
-  | 'glasses'
-  | 'pie'
-  | 'mosaic';
-export type MotionStyleId = 'soft' | 'spring' | 'snap' | 'wave' | 'float' | 'none';
+  | 'water'
+  | 'glow';
+export type PanelStyleId = 'set';
+export type MotionStyleId = 'soft' | 'spring' | 'wave' | 'float';
 
 export interface DesignStyleInfo {
   id: DesignStyleId;
@@ -72,6 +64,7 @@ export const LINE_STYLES: LineStyleInfo[] = [
   { id: 'snake', name: 'Змейка', short: 'Змейка', hint: 'Добрая зелёная змейка: тело в ромбиках и голова-ручка с язычком' },
   { id: 'train', name: 'Паровозик', short: 'Паровозик', hint: 'Игрушечная железная дорога: шпалы, рельсы и паровозик впереди' },
   { id: 'water', name: 'Ручей', short: 'Ручей', hint: 'Струя воды с бликами, пузырьками и каплей-ручкой' },
+  { id: 'glow', name: 'Свет', short: 'Свет', hint: 'Тёплое свечение, как внутри плитки: золотая нить, искры и мягкий ореол' },
 ];
 
 export interface PanelStyleInfo {
@@ -82,14 +75,6 @@ export interface PanelStyleInfo {
 
 export const PANEL_STYLES: PanelStyleInfo[] = [
   { id: 'set', name: 'Набор', short: 'Набор' },
-  { id: 'halves', name: 'Равные половины', short: 'Половины' },
-  { id: 'dice', name: 'Фишки', short: 'Фишки' },
-  { id: 'strip', name: 'Строка', short: 'Строка' },
-  { id: 'pair', name: 'Две плитки', short: 'Плитки' },
-  { id: 'scales', name: 'Весы', short: 'Весы' },
-  { id: 'glasses', name: 'Два стаканчика', short: 'Стаканы' },
-  { id: 'pie', name: 'Пирог пополам', short: 'Пирог' },
-  { id: 'mosaic', name: 'Мозаика 2×2', short: 'Мозаика' },
 ];
 
 export interface MotionStyleInfo {
@@ -101,11 +86,9 @@ export interface MotionStyleInfo {
 
 export const MOTION_STYLES: MotionStyleInfo[] = [
   { id: 'soft', name: 'Плавно', short: 'Плавно', hint: 'Мягкие спокойные движения' },
-  { id: 'spring', name: 'Пружинка', short: 'Пружина', hint: 'Клетки подпрыгивают и пружинят' },
-  { id: 'snap', name: 'Щелчок', short: 'Щелчок', hint: 'Рывками, как щелчок механизма' },
+  { id: 'spring', name: 'Пружинка', short: 'Пружинка', hint: 'Клетки подпрыгивают и пружинят' },
   { id: 'wave', name: 'Волна', short: 'Волна', hint: 'Клетки расходятся волной друг за другом' },
   { id: 'float', name: 'Парение', short: 'Парение', hint: 'Разрезанные клетки тихонько парят, как в невесомости' },
-  { id: 'none', name: 'Без анимации', short: 'Статика', hint: 'Мгновенные переходы' },
 ];
 
 export interface Settings {

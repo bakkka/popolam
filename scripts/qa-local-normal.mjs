@@ -50,13 +50,16 @@ console.log('path prefix:', JSON.stringify(sol.slice(0, 4)));
 console.log('row0 cells (tx,ty):', cells.slice(0, 4).map((c) => `(${c.tx}, ${c.ty})`).join(' '));
 console.log('row1 cells (tx,ty):', cells.slice(4, 8).map((c) => `(${c.tx}, ${c.ty})`).join(' '));
 const [c0, c1, c2, c3] = cells;
+const moved = cells.filter((c) => Math.hypot(c.tx, c.ty) > 0.5).length;
 const near = (a, b) => Math.abs(a - b) < 0.12;
 const failed = [
-  ['left of vertical moves left', near(c0.tx, -8.8) && near(c0.ty, 0)],
-  ['right of vertical moves right', near(c1.tx, 8.8) && near(c1.ty, 0)],
-  ['above horizontal moves up', near(c2.tx, 0) && near(c2.ty, -8.8)],
-  ['corner moves diagonally', near(c3.tx, 6.22) && near(c3.ty, -6.22)],
+  ['all 16 cells move', moved === 16],
+  ['left of vertical moves left', near(c0.tx, -15.14) && near(c0.ty, 0)],
+  ['right of vertical moves right', near(c1.tx, 15.14) && near(c1.ty, 0)],
+  ['above horizontal moves up', near(c2.tx, 0) && near(c2.ty, -15.14)],
+  ['corner moves diagonally', near(c3.tx, 10.71) && near(c3.ty, -10.71)],
 ].filter(([, ok]) => !ok);
+console.log('moved cells:', moved, '/', cells.length);
 console.log('local-normal checks:', failed.length ? failed.map(([name]) => name).join('; ') : 'ok');
 if (failed.length || errors.length) process.exitCode = 1;
 console.log('errors:', errors.length ? errors : 'none');

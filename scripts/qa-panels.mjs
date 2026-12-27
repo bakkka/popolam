@@ -12,7 +12,7 @@ const browser = await chromium.launch({
   headless: true,
 });
 
-for (const panel of ['set', 'halves', 'dice', 'strip', 'pair', 'scales', 'glasses', 'pie', 'mosaic']) {
+for (const panel of ['set']) {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,

@@ -12,7 +12,7 @@ const browser = await chromium.launch({
   headless: true,
 });
 
-for (const motion of ['soft', 'spring', 'snap', 'wave', 'float', 'none']) {
+for (const motion of ['soft', 'spring', 'wave', 'float']) {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
