@@ -1,6 +1,6 @@
 export type LineStyleId = 'classic' | 'ribbon' | 'thread' | 'dashed';
 export type PanelStyleId = 'halves' | 'dice' | 'strip';
-export type MotionStyleId = 'soft' | 'spring' | 'snap' | 'wave' | 'none';
+export type MotionStyleId = 'soft' | 'spring' | 'snap' | 'wave' | 'float' | 'none';
 
 export interface LineStyleInfo {
   id: LineStyleId;
@@ -37,10 +37,11 @@ export interface MotionStyleInfo {
 
 export const MOTION_STYLES: MotionStyleInfo[] = [
   { id: 'soft', name: 'Плавно', short: 'Плавно', hint: 'Мягкие спокойные движения' },
-  { id: 'spring', name: 'Пружинка', short: 'Пружинка', hint: 'Клетки пружинят и подпрыгивают' },
-  { id: 'snap', name: 'Щелчок', short: 'Щелчок', hint: 'Быстро и чётко, без плавных пауз' },
-  { id: 'wave', name: 'Волна', short: 'Волна', hint: 'Клетки расходятся волной от разреза' },
-  { id: 'none', name: 'Без анимации', short: 'Без аним.', hint: 'Мгновенные переходы' },
+  { id: 'spring', name: 'Пружинка', short: 'Пружина', hint: 'Клетки подпрыгивают и пружинят' },
+  { id: 'snap', name: 'Щелчок', short: 'Щелчок', hint: 'Рывками, как щелчок механизма' },
+  { id: 'wave', name: 'Волна', short: 'Волна', hint: 'Клетки расходятся волной друг за другом' },
+  { id: 'float', name: 'Парение', short: 'Парение', hint: 'Разрезанные клетки тихонько парят, как в невесомости' },
+  { id: 'none', name: 'Без анимации', short: 'Статика', hint: 'Мгновенные переходы' },
 ];
 
 export interface Settings {

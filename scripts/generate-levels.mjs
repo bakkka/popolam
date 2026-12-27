@@ -323,17 +323,29 @@ function generateLevel(board, rng, spec, maxAttempts = 3000) {
     for (let r = 0; r < N; r++) rows.push(grid.slice(r * N, (r + 1) * N).join(''));
     const solution = sols[0].map((v) => [vx(v), vy(v)]);
     const colorsUsed = Array.from(new Set(grid));
+    const orientation = spec.orientation === 'h' ? 'h' : 'v';
+
+    // Горизонтальный разрез получаем транспонированием вертикального:
+    // единственность решения при этом сохраняется.
+    let outRows = rows;
+    let outSolution = solution;
+    if (orientation === 'h') {
+      outRows = Array.from({ length: N }, (_, r) => rows.map((row) => row[r]).join(''));
+      outSolution = solution.map(([x, y]) => [y, x]);
+    }
+
     return {
       size: N,
+      orientation,
       colors: colorsUsed,
-      rows,
-      start: [solution[0][0], solution[0][1]],
-      end: [solution[solution.length - 1][0], solution[solution.length - 1][1]],
-      solution,
+      rows: outRows,
+      start: [outSolution[0][0], outSolution[0][1]],
+      end: [outSolution[outSolution.length - 1][0], outSolution[outSolution.length - 1][1]],
+      solution: outSolution,
       meta: {
         attempts,
-        steps: solution.length - 1,
-        turns: pathTurns(solution),
+        steps: outSolution.length - 1,
+        turns: pathTurns(outSolution),
         counts: Object.fromEntries(counts.map((n, i) => [LETTERS[i], n])),
       },
     };
@@ -346,14 +358,25 @@ const SEED = Number(process.argv[2] || 20261227);
 const rng = mulberry32(SEED);
 const configs = [
   // первые 5 — 4×4, 3 цвета
-  ...Array.from({ length: 5 }, () => ({ N: 4, colors: 3, counts: [3, 3, 2] })),
+  ...Array.from({ length: 5 }, (_, i) => ({
+    N: 4,
+    colors: 3,
+    counts: [3, 3, 2],
+    orientation: i % 2 === 0 ? 'v' : 'h',
+  })),
   // 5–10 — 4×4, 4 цвета
-  ...Array.from({ length: 5 }, () => ({ N: 4, colors: 4, counts: [2, 2, 2, 2] })),
+  ...Array.from({ length: 5 }, (_, i) => ({
+    N: 4,
+    colors: 4,
+    counts: [2, 2, 2, 2],
+    orientation: i % 2 === 0 ? 'v' : 'h',
+  })),
   // 11–40 — 6×6, 4 цвета
   ...Array.from({ length: 30 }, (_, i) => ({
     N: 6,
     colors: 4,
     counts: [[5, 5, 4, 4], [6, 4, 4, 4], [6, 5, 4, 3]][i % 3],
+    orientation: i % 2 === 0 ? 'v' : 'h',
   })),
 ];
 

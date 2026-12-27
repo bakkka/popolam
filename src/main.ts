@@ -289,15 +289,17 @@ let renderedEdges: Array<[Point, Point]> = [];
 let tipHandle: SVGGElement;
 let cellEls: HTMLElement[] = [];
 let lastCellVars: string[] = [];
-const SPLIT_FINAL_TX = 15;
-const SPLIT_FINAL_TY = 1.4;
-const SPLIT_FINAL_ROT = 1.6;
+let lastCellSide: number[] = [];
+let cutOrientation: 'v' | 'h' = 'v';
+const SPLIT_MAIN_PCT = 15;
+const SPLIT_CROSS_PCT = 1.3;
+const SPLIT_ROT_DEG = 1.6;
 const LIVE_SPLIT_MAX = 0.7;
 let statusEl: HTMLElement;
 let timerEl: HTMLElement;
 let level: Level;
 
-const DEFAULT_STATUS = 'Веди линию от верхней засечки к нижней';
+const DEFAULT_STATUS = 'Веди линию от стартовой засечки к финишной';
 
 function updateTimerText(): void {
   if (timerEl) timerEl.textContent = formatTime(elapsedMs);
@@ -482,6 +484,8 @@ function startLevel(index: number): void {
   activePointerId = null;
   renderedEdges = [];
 
+  cutOrientation =
+    level.orientation ?? (level.start[0] === 0 || level.end[0] === level.size ? 'h' : 'v');
   const n = level.size;
   document.title = `Пополам · Уровень ${level.id}`;
 
@@ -542,12 +546,20 @@ function startLevel(index: number): void {
       cell.className = 'cell';
       cell.style.setProperty('--c', info.hex);
       cell.dataset.cell = String(r * n + c);
+      // индивидуальные параметры «парения» для режима float
+      const idx = r * n + c;
+      const sign = idx % 2 === 0 ? 1 : -1;
+      cell.style.setProperty('--float-x', `${(sign * (1.0 + ((idx * 5) % 3) * 0.55)).toFixed(2)}px`);
+      cell.style.setProperty('--float-y', `${(-(2.4 + ((idx * 7) % 4) * 0.7)).toFixed(2)}px`);
+      cell.style.setProperty('--float-dur', `${(2.9 + ((idx * 3) % 5) * 0.32).toFixed(2)}s`);
+      cell.style.setProperty('--float-delay', `${(-((idx * 11) % 9) * 0.31).toFixed(2)}s`);
       cellEls.push(cell);
       frag.appendChild(cell);
     }
   }
   boardEl.appendChild(frag);
   lastCellVars = new Array(cellEls.length).fill('');
+  lastCellSide = new Array(cellEls.length).fill(0);
 
   wrapEl.addEventListener('pointerdown', onPointerDown);
   wrapEl.addEventListener('pointermove', onPointerMove);
@@ -639,26 +651,56 @@ function pointInPolygon(px: number, py: number, poly: Point[]): boolean {
   return inside;
 }
 
+function triggerCellBounce(cell: HTMLElement, delayMs = 0, forceReflow = true): void {
+  if (settings.motionStyle !== 'spring') return;
+  if (forceReflow) {
+    cell.classList.remove('bounce');
+    void cell.offsetWidth;
+  }
+  cell.style.setProperty('--bounce-delay', `${Math.max(0, Math.round(delayMs))}ms`);
+  cell.classList.add('bounce');
+}
+
 function setCellSplit(index: number, side: -1 | 0 | 1, factor: number, delayMs = 0): void {
   const cell = cellEls[index];
   if (!cell) return;
-  const tx = side * SPLIT_FINAL_TX * factor;
-  const ty = side !== 0 ? SPLIT_FINAL_TY * factor : 0;
-  const rot = side * SPLIT_FINAL_ROT * factor;
+  const horizontal = cutOrientation === 'h';
+  const main = side * SPLIT_MAIN_PCT * factor;
+  const cross = side * SPLIT_CROSS_PCT * factor;
+  const tx = horizontal ? cross : main;
+  const ty = horizontal ? main : cross;
+  const rot = side * SPLIT_ROT_DEG * factor;
   const delay = settings.motionStyle === 'wave' ? Math.max(0, Math.round(delayMs)) : 0;
+  const prevSide = lastCellSide[index] ?? 0;
+
+  // «Парение»: разрезанные клетки тихонько покачиваются
+  if (settings.motionStyle === 'float') {
+    cell.classList.toggle('floating', side !== 0);
+  } else if (cell.classList.contains('floating')) {
+    cell.classList.remove('floating');
+  }
+
   const key = `${tx.toFixed(2)}|${ty.toFixed(2)}|${rot.toFixed(2)}|${delay}`;
-  if (lastCellVars[index] === key) return;
-  lastCellVars[index] = key;
-  cell.style.setProperty('--tx', `${tx.toFixed(2)}%`);
-  cell.style.setProperty('--ty', `${ty.toFixed(2)}%`);
-  cell.style.setProperty('--rot', `${rot.toFixed(2)}deg`);
-  cell.style.setProperty('--split-delay', `${delay}ms`);
+  if (lastCellVars[index] !== key) {
+    lastCellVars[index] = key;
+    cell.style.setProperty('--tx', `${tx.toFixed(2)}%`);
+    cell.style.setProperty('--ty', `${ty.toFixed(2)}%`);
+    cell.style.setProperty('--rot', `${rot.toFixed(2)}deg`);
+    cell.style.setProperty('--split-delay', `${delay}ms`);
+  }
+
+  // «Пружинка»: клетка подпрыгивает, когда разрез впервые её отделяет
+  if (!solved && settings.motionStyle === 'spring' && side !== 0 && side !== prevSide) {
+    triggerCellBounce(cell, 0, true);
+  }
+  lastCellSide[index] = side;
 }
 
 /**
- * Пока линия ведётся, клетки по сторонам от неё понемногу расходятся.
- * Левая и правая области строятся замыканием линии к верхним углам поля:
- * клетки ниже кончика линии остаются на месте, а те, что уже «разрезаны», — отходят.
+ * Пока линия ведётся, уже разрезанные клетки понемногу расходятся.
+ * Для вертикального разреза (сверху вниз) они расходятся влево-вправо,
+ * для горизонтального (слева направо) — вверх-вниз.
+ * Клетки «впереди» кончика линии остаются на месте.
  */
 function updateLiveSplit(): void {
   if (!level || !cellEls.length) return;
@@ -671,20 +713,26 @@ function updateLiveSplit(): void {
 
   const n = level.size;
   const tip = currentPath[currentPath.length - 1];
-  const progress = Math.max(0, Math.min(1, tip[1] / n));
+  const horizontal = cutOrientation === 'h';
+  const progress = Math.max(0, Math.min(1, horizontal ? tip[0] / n : tip[1] / n));
   const factor = LIVE_SPLIT_MAX * (0.4 + 0.6 * progress);
 
-  const leftPoly: Point[] = [...currentPath, [0, tip[1]], [0, 0]];
-  const rightPoly: Point[] = [...currentPath, [n, tip[1]], [n, 0]];
+  const sideA: Point[] = horizontal
+    ? [...currentPath, [tip[0], 0], [0, 0]]
+    : [...currentPath, [0, tip[1]], [0, 0]];
+  const sideB: Point[] = horizontal
+    ? [...currentPath, [tip[0], n], [0, n]]
+    : [...currentPath, [n, tip[1]], [n, 0]];
 
   for (let r = 0; r < n; r++) {
     for (let c = 0; c < n; c++) {
       const px = c + 0.5;
       const py = r + 0.5;
       let side: -1 | 0 | 1 = 0;
-      if (pointInPolygon(px, py, leftPoly)) side = -1;
-      else if (pointInPolygon(px, py, rightPoly)) side = 1;
-      const delay = settings.motionStyle === 'wave' ? (Math.abs(px - tip[0]) + Math.abs(py - tip[1])) * 14 : 0;
+      if (pointInPolygon(px, py, sideA)) side = -1;
+      else if (pointInPolygon(px, py, sideB)) side = 1;
+      const delay =
+        settings.motionStyle === 'wave' ? (Math.abs(px - tip[0]) + Math.abs(py - tip[1])) * 18 : 0;
       setCellSplit(r * n + c, side, factor, delay);
     }
   }
@@ -935,16 +983,25 @@ function onSolved(validation: CutValidation): void {
   svgEl.classList.remove('invalid');
   svgEl.classList.add('success');
   const start = level.start;
+  const isWave = settings.motionStyle === 'wave';
+  const isSpring = settings.motionStyle === 'spring';
+  if (isSpring) {
+    for (const cell of cellEls) cell.classList.remove('bounce');
+    void boardEl.offsetWidth;
+  }
   for (let i = 0; i < cellEls.length; i++) {
     const isLeft = validation.side[i] === 0;
-    cellEls[i].classList.add(isLeft ? 'side-0' : 'side-1');
+    const cell = cellEls[i];
+    cell.classList.add(isLeft ? 'side-0' : 'side-1');
     const r = Math.floor(i / level.size);
     const c = i % level.size;
-    const delay =
-      settings.motionStyle === 'wave'
-        ? (Math.abs(c + 0.5 - start[0]) + Math.abs(r + 0.5 - start[1])) * 34
-        : 0;
+    const distFromStart = Math.abs(c + 0.5 - start[0]) + Math.abs(r + 0.5 - start[1]);
+    const delay = isWave ? distFromStart * 40 : 0;
     setCellSplit(i, isLeft ? -1 : 1, 1, delay);
+    if (isSpring) {
+      // пружинистая волна: клетки подпрыгивают по очереди от старта
+      triggerCellBounce(cell, distFromStart * 24, false);
+    }
   }
   wrapEl.classList.add('solved');
   setStatus('Поровну! Отличный разрез', 'success');

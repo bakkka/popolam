@@ -12,6 +12,7 @@ export interface LevelMeta {
 export interface Level {
   id: number;
   size: number;
+  orientation?: 'v' | 'h';
   colors: ColorKey[];
   rows: string[];
   start: Point;

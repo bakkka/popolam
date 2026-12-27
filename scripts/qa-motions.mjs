@@ -12,7 +12,7 @@ const browser = await chromium.launch({
   headless: true,
 });
 
-for (const motion of ['soft', 'spring', 'snap', 'wave', 'none']) {
+for (const motion of ['soft', 'spring', 'snap', 'wave', 'float', 'none']) {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
@@ -55,7 +55,7 @@ for (const motion of ['soft', 'spring', 'snap', 'wave', 'none']) {
   }
   await page.mouse.up();
 
-  // сразу после победы смотрим тайминги
+  // сразу после победы смотрим тайминги и классы эффектов
   const info = await page.evaluate(() => {
     const cell = document.querySelector('.cell');
     const cs = cell ? getComputedStyle(cell) : null;
@@ -64,6 +64,8 @@ for (const motion of ['soft', 'spring', 'snap', 'wave', 'none']) {
       cellDelay: cs?.transitionDelay,
       cellEase: cs?.transitionTimingFunction,
       delays: [...document.querySelectorAll('.cell')].map((c) => c.style.getPropertyValue('--split-delay')),
+      bounce: [...document.querySelectorAll('.cell.bounce')].length,
+      floating: [...document.querySelectorAll('.cell.floating')].length,
       lineDash: (() => {
         const line = document.querySelector('.seg-line.growable');
         return line ? getComputedStyle(line).strokeDashoffset : null;
@@ -75,7 +77,7 @@ for (const motion of ['soft', 'spring', 'snap', 'wave', 'none']) {
     const m = document.querySelector('.modal');
     return m ? getComputedStyle(m).animationDuration : null;
   });
-  console.log(motion, '| cellDur:', info.cellDur, '| ease:', info.cellEase, '| delays:', [...new Set(info.delays)], '| modalAnim:', modalAnim, '| errors:', errors.length ? errors : 'none');
+  console.log(motion, '| cellDur:', info.cellDur, '| ease:', info.cellEase, '| delays:', [...new Set(info.delays)], '| bounce:', info.bounce, '| floating:', info.floating, '| modalAnim:', modalAnim, '| errors:', errors.length ? errors : 'none');
   await page.screenshot({ path: `qa/motion-${motion}.png` });
   await context.close();
 }
