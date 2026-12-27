@@ -291,8 +291,7 @@ let cellEls: HTMLElement[] = [];
 let lastCellVars: string[] = [];
 let lastCellSide: number[] = [];
 let cutOrientation: 'v' | 'h' = 'v';
-const SPLIT_MAIN_PCT = 15;
-const SPLIT_CROSS_PCT = 1.3;
+const SPLIT_DIST_PCT = 15;
 const SPLIT_ROT_DEG = 1.6;
 const LIVE_SPLIT_MAX = 0.7;
 let statusEl: HTMLElement;
@@ -661,14 +660,52 @@ function triggerCellBounce(cell: HTMLElement, delayMs = 0, forceReflow = true): 
   cell.classList.add('bounce');
 }
 
-function setCellSplit(index: number, side: -1 | 0 | 1, factor: number, delayMs = 0): void {
+/** Единичный вектор от ближайшей точки разреза к клетке: клетка отходит перпендикулярно разрезу. */
+function nearestNormal(px: number, py: number, path: Point[]): { x: number; y: number } {
+  let bestD2 = Infinity;
+  let qx = 0;
+  let qy = 0;
+  for (let i = 0; i + 1 < path.length; i++) {
+    const ax = path[i][0];
+    const ay = path[i][1];
+    const bx = path[i + 1][0];
+    const by = path[i + 1][1];
+    const vx = bx - ax;
+    const vy = by - ay;
+    const len2 = vx * vx + vy * vy;
+    let t = len2 > 0 ? ((px - ax) * vx + (py - ay) * vy) / len2 : 0;
+    t = Math.max(0, Math.min(1, t));
+    const cx = ax + t * vx;
+    const cy = ay + t * vy;
+    const dx = px - cx;
+    const dy = py - cy;
+    const d2 = dx * dx + dy * dy;
+    if (d2 < bestD2) {
+      bestD2 = d2;
+      qx = cx;
+      qy = cy;
+    }
+  }
+  const dx = px - qx;
+  const dy = py - qy;
+  const dist = Math.hypot(dx, dy);
+  if (dist < 1e-6) return { x: 0, y: 0 };
+  return { x: dx / dist, y: dy / dist };
+}
+
+function setCellSplit(
+  index: number,
+  side: -1 | 0 | 1,
+  factor: number,
+  delayMs = 0,
+  nx = 0,
+  ny = 0,
+): void {
   const cell = cellEls[index];
   if (!cell) return;
-  const horizontal = cutOrientation === 'h';
-  const main = side * SPLIT_MAIN_PCT * factor;
-  const cross = side * SPLIT_CROSS_PCT * factor;
-  const tx = horizontal ? cross : main;
-  const ty = horizontal ? main : cross;
+  const dist = side === 0 ? 0 : SPLIT_DIST_PCT * factor;
+  const tx = nx * dist;
+  const ty = ny * dist;
   const rot = side * SPLIT_ROT_DEG * factor;
   const delay = settings.motionStyle === 'wave' ? Math.max(0, Math.round(delayMs)) : 0;
   const prevSide = lastCellSide[index] ?? 0;
@@ -697,17 +734,18 @@ function setCellSplit(index: number, side: -1 | 0 | 1, factor: number, delayMs =
 }
 
 /**
- * Пока линия ведётся, уже разрезанные клетки понемногу расходятся.
- * Для вертикального разреза (сверху вниз) они расходятся влево-вправо,
- * для горизонтального (слева направо) — вверх-вниз.
- * Клетки «впереди» кончика линии остаются на месте.
+ * Пока линия ведётся, уже разрезанные клетки понемногу отходят от линии —
+ * каждая в направлении от ближайшего участка разреза (перпендикулярно ему).
+ * Поэтому вертикальный участок раздвигает клетки влево-вправо, горизонтальный —
+ * вверх-вниз, а поворот раскрывает угол по диагонали. Клетки «впереди» кончика
+ * линии остаются на месте.
  */
 function updateLiveSplit(): void {
   if (!level || !cellEls.length) return;
   if (solved) return;
 
   if (invalidPath || currentPath.length < 2) {
-    for (let i = 0; i < cellEls.length; i++) setCellSplit(i, 0, 1, 0);
+    for (let i = 0; i < cellEls.length; i++) setCellSplit(i, 0, 1, 0, 0, 0);
     return;
   }
 
@@ -731,9 +769,15 @@ function updateLiveSplit(): void {
       let side: -1 | 0 | 1 = 0;
       if (pointInPolygon(px, py, sideA)) side = -1;
       else if (pointInPolygon(px, py, sideB)) side = 1;
+      const idx = r * n + c;
+      if (side === 0) {
+        setCellSplit(idx, 0, factor, 0, 0, 0);
+        continue;
+      }
+      const normal = nearestNormal(px, py, currentPath);
       const delay =
         settings.motionStyle === 'wave' ? (Math.abs(px - tip[0]) + Math.abs(py - tip[1])) * 18 : 0;
-      setCellSplit(r * n + c, side, factor, delay);
+      setCellSplit(idx, side, factor, delay, normal.x, normal.y);
     }
   }
 }
@@ -997,7 +1041,8 @@ function onSolved(validation: CutValidation): void {
     const c = i % level.size;
     const distFromStart = Math.abs(c + 0.5 - start[0]) + Math.abs(r + 0.5 - start[1]);
     const delay = isWave ? distFromStart * 40 : 0;
-    setCellSplit(i, isLeft ? -1 : 1, 1, delay);
+    const normal = nearestNormal(c + 0.5, r + 0.5, currentPath);
+    setCellSplit(i, isLeft ? -1 : 1, 1, delay, normal.x, normal.y);
     if (isSpring) {
       // пружинистая волна: клетки подпрыгивают по очереди от старта
       triggerCellBounce(cell, distFromStart * 24, false);

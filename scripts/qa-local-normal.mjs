@@ -1,0 +1,54 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright-core';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const lvl = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data/levels.json'), 'utf8')).levels[0];
+const browser = await chromium.launch({
+  executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  headless: true,
+});
+const context = await browser.newContext({
+  viewport: { width: 390, height: 844 },
+  deviceScaleFactor: 2,
+  isMobile: true,
+  hasTouch: true,
+  locale: 'ru-RU',
+});
+const page = await context.newPage();
+const errors = [];
+page.on('console', (m) => {
+  if (m.type() === 'error') errors.push(m.text());
+});
+page.on('pageerror', (e) => errors.push(String(e)));
+await page.goto('http://localhost:5173/', { waitUntil: 'networkidle' });
+await page.click('#btnPlay');
+await page.waitForSelector('#boardWrap');
+const box = await page.locator('#boardWrap').boundingBox();
+const n = lvl.size;
+const pt = ([x, y]) => [box.x + (x / n) * box.width, box.y + (y / n) * box.height];
+const sol = lvl.solution;
+// Ведём до индекса 3: вниз, затем вправо по горизонтали
+const start = pt(sol[0]);
+await page.mouse.move(start[0], start[1]);
+await page.mouse.down();
+for (let i = 1; i <= 3; i++) {
+  const p = pt(sol[i]);
+  await page.mouse.move(p[0], p[1], { steps: 6 });
+  await page.waitForTimeout(45);
+}
+await page.mouse.up();
+await page.waitForTimeout(450);
+const cells = await page.evaluate(() =>
+  [...document.querySelectorAll('.cell')].map((c) => ({
+    tx: parseFloat(c.style.getPropertyValue('--tx') || '0'),
+    ty: parseFloat(c.style.getPropertyValue('--ty') || '0'),
+  })),
+);
+console.log('path prefix:', JSON.stringify(sol.slice(0, 4)));
+console.log('row0 cells (tx,ty):', cells.slice(0, 4).map((c) => `(${c.tx}, ${c.ty})`).join(' '));
+console.log('row1 cells (tx,ty):', cells.slice(4, 8).map((c) => `(${c.tx}, ${c.ty})`).join(' '));
+console.log('errors:', errors.length ? errors : 'none');
+await page.screenshot({ path: 'qa/local-normal-turn.png' });
+await browser.close();
