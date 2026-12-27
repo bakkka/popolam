@@ -1,0 +1,969 @@
+﻿/* ==========================================================================
+   Тема «toy» — Деревянная игрушка (тёплое дерево, кубики, счёты, пол)
+   Все правила скоуплены под :root[data-design="toy"].
+   ========================================================================== */
+
+:root[data-design="toy"] {
+  --serif: "Trebuchet MS", "Segoe UI", sans-serif;
+  --ink: #553521;
+  --ink-2: #7a5030;
+  --toy-brown: #4c2f1c;
+  --toy-brown-2: #8b5c3b;
+  --toy-wood: #d2a56f;
+  --toy-wood-deep: #bb8b56;
+  --toy-wood-dark: #9f6a39;
+  --toy-cream: #fff9ee;
+  --toy-candara: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  --toy-wood-grain: repeating-linear-gradient(93deg, rgba(112, 66, 26, 0.15) 0 2px, transparent 2px 8px, rgba(255, 236, 204, 0.2) 8px 10px, transparent 10px 19px);
+  --toy-wood-fill: linear-gradient(145deg, #eec793 0%, #d8a56c 48%, #c18a52 100%);
+}
+
+:root[data-design="toy"] body {
+  background: #e6d0ac;
+}
+
+/* ---------- Фон: комната с обоями в горошек и деревянным полом ---------- */
+:root[data-design="toy"] .phone {
+  background:
+    radial-gradient(400px 300px at 12% 2%, rgba(255, 252, 242, 0.9), rgba(255, 252, 242, 0) 72%),
+    radial-gradient(380px 300px at 92% 24%, rgba(255, 205, 112, 0.36), rgba(255, 205, 112, 0) 72%),
+    linear-gradient(160deg, #f9edd8 0%, #f4e2c3 52%, #ecd3ac 100%);
+}
+
+:root[data-design="toy"] .phone::before {
+  background:
+    radial-gradient(circle at 3px 3px, rgba(186, 140, 88, 0.26) 0 1.5px, transparent 2px) 0 0 / 26px 26px,
+    radial-gradient(circle at 16px 13px, rgba(126, 176, 166, 0.24) 0 1.5px, transparent 2px) 6px 5px / 26px 26px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 50%, transparent 82%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 50%, transparent 82%);
+}
+
+/* деревянный пол */
+:root[data-design="toy"] .phone::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 74px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgba(112, 70, 30, 0.16) 0 2px, transparent 2px 58px),
+    repeating-linear-gradient(90deg, rgba(255, 245, 224, 0.35) 0 2px, transparent 2px 58px),
+    linear-gradient(180deg, #efd4a5 0%, #e4c18d 58%, #d8ae76 100%);
+  box-shadow: inset 0 4px 0 rgba(255, 247, 228, 0.65), inset 0 8px 14px rgba(140, 95, 50, 0.18), 0 -6px 14px rgba(130, 88, 45, 0.12);
+}
+
+/* ---------- Главный экран ---------- */
+:root[data-design="toy"] .brand-badge {
+  border-radius: 13px;
+  background: linear-gradient(160deg, #fff8eb, #f3dfc2);
+  border: 2.5px solid #d7a970;
+  box-shadow: 0 4px 0 #bd8c56, 0 8px 12px rgba(96, 62, 30, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.8);
+}
+
+:root[data-design="toy"] .brand-name {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 900;
+  color: var(--toy-brown);
+  letter-spacing: 2.4px;
+  text-shadow: 0 1.5px 0 rgba(255, 250, 238, 0.85);
+}
+
+:root[data-design="toy"] .brand-sub {
+  font-family: var(--toy-candara);
+  font-weight: 700;
+  color: var(--toy-brown-2);
+  font-size: 11.5px;
+  letter-spacing: 0.3px;
+}
+
+:root[data-design="toy"] .pill-btn {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 800;
+  color: #5a3822;
+  border-radius: 13px;
+  border: 2px solid var(--toy-wood);
+  background: linear-gradient(180deg, #fff8ec, #f3dfc4);
+  box-shadow: 0 4px 0 var(--toy-wood-deep), 0 8px 12px rgba(96, 62, 30, 0.2), inset 0 2px 0 rgba(255, 255, 255, 0.85);
+  height: 38px;
+  font-size: 13.5px;
+  transform: rotate(-1deg);
+}
+
+:root[data-design="toy"] .pill-btn svg {
+  color: #7a4a2c;
+}
+
+:root[data-design="toy"] .pill-btn:active {
+  transform: rotate(-1deg) translateY(2px);
+  box-shadow: 0 2px 0 var(--toy-wood-deep), 0 4px 7px rgba(96, 62, 30, 0.2), inset 0 2px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* деревянный лоток с героем */
+:root[data-design="toy"] .hero-art {
+  position: relative;
+  padding: 12px;
+  border-radius: 28px;
+  background: var(--toy-wood-grain), var(--toy-wood-fill);
+  box-shadow: 0 6px 0 var(--toy-wood-dark), 0 14px 22px rgba(92, 58, 28, 0.28), inset 0 3px 0 rgba(255, 236, 205, 0.55), inset -4px -5px 0 rgba(112, 64, 26, 0.16);
+}
+
+:root[data-design="toy"] .hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 23px;
+  background:
+    radial-gradient(120% 90% at 18% 10%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(150deg, #fcf5e6 0%, #f6ead4 60%, #eeddc2 100%);
+  box-shadow: inset 0 4px 9px rgba(104, 64, 30, 0.26), inset 0 0 0 2px rgba(255, 252, 244, 0.72);
+  pointer-events: none;
+}
+
+/* деревянные штырьки по углам лотка */
+:root[data-design="toy"] .hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 35% 30%, #fff0d4, #c99562 58%, #916238 100%) 5px 5px / 7px 7px no-repeat,
+    radial-gradient(circle at 35% 30%, #fff0d4, #c99562 58%, #916238 100%) right 5px top 5px / 7px 7px no-repeat,
+    radial-gradient(circle at 35% 30%, #fff0d4, #c99562 58%, #916238 100%) left 5px bottom 5px / 7px 7px no-repeat,
+    radial-gradient(circle at 35% 30%, #fff0d4, #c99562 58%, #916238 100%) right 5px bottom 5px / 7px 7px no-repeat;
+}
+
+:root[data-design="toy"] .hero-art svg {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 2px 1px rgba(92, 58, 28, 0.22));
+}
+
+:root[data-design="toy"] .home-title {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 900;
+  color: var(--toy-brown);
+  letter-spacing: 0.4px;
+  text-shadow: 0 2px 0 rgba(255, 250, 238, 0.88);
+}
+
+:root[data-design="toy"] .home-tagline {
+  font-family: var(--toy-candara);
+  font-weight: 700;
+  font-style: italic;
+  color: #74502f;
+  text-shadow: 0 1px 0 rgba(255, 250, 238, 0.8);
+}
+
+/* жёлтая деревянная кнопка «Играть» */
+:root[data-design="toy"] .btn-play {
+  height: 70px;
+  border-radius: 26px 30px 26px 32px / 28px 26px 32px 28px;
+  color: #4a2b13;
+  border: 2.5px solid #fff0cf;
+  background:
+    radial-gradient(150px 52px at 16% 10%, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, #ffd96a 0%, #f6b745 56%, #ea9f30 100%);
+  box-shadow: 0 6px 0 #b87327, 0 13px 19px rgba(82, 50, 22, 0.3), inset 0 3px 0 rgba(255, 255, 255, 0.5), inset 0 -5px 0 rgba(140, 82, 20, 0.15);
+}
+
+:root[data-design="toy"] .btn-play:active {
+  box-shadow: 0 3px 0 #b87327, 0 6px 10px rgba(82, 50, 22, 0.28), inset 0 3px 0 rgba(255, 255, 255, 0.5);
+}
+
+:root[data-design="toy"] .play-ico {
+  background: radial-gradient(circle at 36% 28%, #fffdf5, #f4e4c9);
+  color: #c7563f;
+  box-shadow: inset 0 2px 4px rgba(120, 72, 30, 0.24), 0 0 0 2px rgba(255, 248, 236, 0.5);
+}
+
+:root[data-design="toy"] .play-copy b {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: 24px;
+  letter-spacing: 0.3px;
+}
+
+:root[data-design="toy"] .play-copy small {
+  font-family: var(--toy-candara);
+  font-weight: 700;
+  font-size: 13px;
+  color: #6b3d14;
+  opacity: 0.95;
+}
+
+:root[data-design="toy"] .btn-soft {
+  height: 46px;
+  border-radius: 16px;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  color: #5a3822;
+  border: 2px solid var(--toy-wood);
+  background: linear-gradient(180deg, #fff9ee, #f0dfc5);
+  box-shadow: 0 4px 0 var(--toy-wood-deep), 0 8px 12px rgba(96, 62, 30, 0.16), inset 0 2px 0 #fff;
+}
+
+:root[data-design="toy"] .btn-soft:active {
+  box-shadow: 0 2px 0 var(--toy-wood-deep), 0 4px 7px rgba(96, 62, 30, 0.16), inset 0 2px 0 #fff;
+}
+
+/* кремлёвские вставки-панели */
+:root[data-design="toy"] .home-progress {
+  position: relative;
+  border-radius: 20px;
+  border: 2px solid #d7b68c;
+  background: linear-gradient(180deg, #fdf7ea 0%, #f6ead5 100%);
+  box-shadow: 0 5px 0 #bd915f, 0 10px 18px rgba(96, 62, 30, 0.16), inset 0 3px 6px rgba(104, 64, 30, 0.14), inset 0 0 0 2px rgba(255, 251, 242, 0.75);
+  padding: 10px 15px 11px;
+}
+
+:root[data-design="toy"] .hp-row {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 800;
+  color: #8b5c3b;
+  font-size: 12.5px;
+}
+
+:root[data-design="toy"] .hp-row b {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 900;
+  color: #c7563f;
+  font-size: 15px;
+}
+
+:root[data-design="toy"] .bar {
+  height: 10px;
+  border-radius: 6px;
+  background: #ecdcc2;
+  box-shadow: inset 0 2px 3px rgba(96, 62, 30, 0.22);
+  border: 1px solid rgba(190, 150, 105, 0.4);
+}
+
+:root[data-design="toy"] .bar > i {
+  border-radius: 5px;
+  background:
+    radial-gradient(circle at 4px 50%, rgba(255, 255, 255, 0.45) 0 1.5px, transparent 2px) 0 0 / 9px 100%,
+    linear-gradient(90deg, #f6b745 0%, #ec8b45 60%, #d8523f 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* лаборатория в деревянной раме со светлой вставкой */
+:root[data-design="toy"] .lab-card {
+  position: relative;
+  isolation: isolate;
+  border-radius: 22px;
+  border: 0;
+  padding: 11px 11px 11px;
+  background: var(--toy-wood-grain), var(--toy-wood-fill);
+  box-shadow: 0 5px 0 var(--toy-wood-dark), 0 12px 20px rgba(92, 58, 28, 0.24), inset 0 2px 0 rgba(255, 236, 205, 0.55), inset -4px -5px 0 rgba(112, 64, 26, 0.14);
+}
+
+:root[data-design="toy"] .lab-card::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 16px;
+  z-index: -1;
+  background: linear-gradient(180deg, #fdf7ea, #f6ead5);
+  box-shadow: inset 0 3px 7px rgba(104, 64, 30, 0.2), inset 0 0 0 1.5px rgba(255, 251, 242, 0.8);
+  pointer-events: none;
+}
+
+:root[data-design="toy"] .lab-title {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 800;
+  font-size: 12.5px;
+  color: #6b4227;
+}
+
+:root[data-design="toy"] .lab-title small {
+  font-family: var(--toy-candara);
+  font-weight: 700;
+  color: #a57c5e;
+}
+
+:root[data-design="toy"] .sound-toggle {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 800;
+  color: #6b4227;
+  border: 1.5px solid var(--toy-wood);
+  border-radius: 11px;
+  background: linear-gradient(180deg, #fff9ee, #f0dfc5);
+  box-shadow: 0 2.5px 0 var(--toy-wood-deep), inset 0 1px 0 #fff;
+}
+
+:root[data-design="toy"] .sound-toggle svg {
+  color: #c7563f;
+}
+
+:root[data-design="toy"] .sound-toggle:not(.on) {
+  color: #a07c5d;
+  background: #ecd9bd;
+  box-shadow: 0 2.5px 0 #cfae86, inset 0 1px 2px rgba(110, 70, 36, 0.14);
+}
+
+:root[data-design="toy"] .sound-toggle:not(.on) svg {
+  color: #a07c5d;
+}
+
+:root[data-design="toy"] .pick-label {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 800;
+  color: #8b5c3b;
+  font-size: 10.5px;
+}
+
+:root[data-design="toy"] .pick-opt {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 800;
+  font-size: 10.5px;
+  color: #6b4227;
+  border-radius: 10px;
+  border: 1.5px solid var(--toy-wood);
+  background: linear-gradient(180deg, #fffaf0, #f1e0c8);
+  box-shadow: 0 2px 0 rgba(150, 110, 70, 0.42), inset 0 1px 0 #fff;
+}
+
+:root[data-design="toy"] .pick-opt.active {
+  color: #4a2b13;
+  border: 1.5px solid #fff0cf;
+  background: linear-gradient(180deg, #ffd96a 0%, #f0a934 100%);
+  box-shadow: 0 2px 0 #b87327, 0 0 0 2px rgba(240, 169, 52, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+:root[data-design="toy"] .pick-dot {
+  box-shadow: 0 0 0 1.5px #fbf2e3, 0 0 0 2.5px rgba(140, 94, 60, 0.4), 0 1px 2px rgba(94, 60, 34, 0.24);
+}
+
+:root[data-design="toy"] .home-foot {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 800;
+  font-size: 9.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #7a5030;
+  text-shadow: 0 1px 0 rgba(255, 250, 238, 0.5);
+}
+
+/* ---------- Игровой экран ---------- */
+:root[data-design="toy"] .icon-btn {
+  border-radius: 50%;
+  border: 2.5px solid var(--toy-wood);
+  background: radial-gradient(circle at 36% 28%, #fff9ee, #f0dcc0 64%, #dfc19b);
+  color: #67402a;
+  box-shadow: 0 4px 0 #a97747, 0 8px 12px rgba(84, 52, 26, 0.22), inset 0 0 0 3px rgba(255, 250, 240, 0.5);
+}
+
+:root[data-design="toy"] .icon-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #a97747, 0 4px 7px rgba(84, 52, 26, 0.22), inset 0 0 0 3px rgba(255, 250, 240, 0.5);
+}
+
+:root[data-design="toy"] .level-name {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 900;
+  color: var(--toy-brown);
+  text-shadow: 0 1.5px 0 rgba(255, 250, 238, 0.85);
+}
+
+:root[data-design="toy"] .level-sub {
+  font-family: var(--toy-candara);
+  font-weight: 700;
+  color: var(--toy-brown-2);
+  font-size: 12px;
+}
+
+:root[data-design="toy"] .timer {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 800;
+  color: #5a3822;
+  border-radius: 13px;
+  border: 2px solid var(--toy-wood);
+  background: linear-gradient(180deg, #fff8ec, #f3dfc4);
+  box-shadow: 0 4px 0 var(--toy-wood-deep), 0 7px 10px rgba(96, 62, 30, 0.18), inset 0 2px 0 rgba(255, 255, 255, 0.85);
+  height: 36px;
+}
+
+/* деревянный лоток вокруг поля */
+:root[data-design="toy"] .board-card {
+  position: relative;
+  isolation: isolate;
+  border-radius: 26px;
+  padding: 25px 18px 18px;
+  border: 0;
+  background:
+    radial-gradient(circle at 35% 30%, #fff0d4, #c99562 58%, #916238 100%) 4px 4px / 8px 8px no-repeat,
+    radial-gradient(circle at 35% 30%, #fff0d4, #c99562 58%, #916238 100%) right 4px top 4px / 8px 8px no-repeat,
+    radial-gradient(circle at 35% 30%, #fff0d4, #c99562 58%, #916238 100%) left 4px bottom 4px / 8px 8px no-repeat,
+    radial-gradient(circle at 35% 30%, #fff0d4, #c99562 58%, #916238 100%) right 4px bottom 4px / 8px 8px no-repeat,
+    var(--toy-wood-grain),
+    var(--toy-wood-fill);
+  box-shadow: 0 8px 0 var(--toy-wood-dark), 0 18px 28px rgba(92, 58, 28, 0.3), inset 0 3px 0 rgba(255, 236, 205, 0.55), inset -6px -7px 0 rgba(112, 64, 26, 0.16);
+}
+
+/* светлая вставка-лоток */
+:root[data-design="toy"] .board-card::before {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  z-index: -1;
+  border-radius: 18px;
+  background:
+    radial-gradient(180px 140px at 18% 10%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(150deg, #fcf5e6 0%, #f6ead4 60%, #eeddc2 100%);
+  box-shadow: inset 0 5px 11px rgba(104, 64, 30, 0.28), inset 0 0 0 2px rgba(255, 252, 244, 0.72);
+  pointer-events: none;
+}
+
+:root[data-design="toy"] .board-card::after {
+  content: "игровое поле · 6 × 6";
+  position: absolute;
+  right: 14px;
+  top: 9px;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 800;
+  font-size: 8px;
+  letter-spacing: 0.9px;
+  color: #7c5027;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 2;
+}
+
+:root[data-design="toy"] .board-wrap {
+  z-index: 1;
+}
+
+/* деревянные кубики с цветной краской */
+:root[data-design="toy"] .cell {
+  border-radius: 24% 22% 25% 21% / 22% 25% 21% 25%;
+  background: var(--c);
+  background:
+    radial-gradient(circle at 27% 19%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0) 46%),
+    radial-gradient(90% 62% at 78% 92%, rgba(50, 24, 6, 0.24), rgba(50, 24, 6, 0) 72%),
+    linear-gradient(148deg, color-mix(in srgb, var(--c), #fff 15%) 0%, color-mix(in srgb, var(--c), #3a1e08 16%) 100%);
+  box-shadow:
+    inset 0 0 0 2.5px #c8915a,
+    inset 0 0 0 3.5px rgba(60, 30, 8, 0.32),
+    inset 0 2px 0 3px rgba(255, 240, 214, 0.5),
+    inset 0 -5px 7px rgba(50, 26, 8, 0.22),
+    0 3px 0 #9b6638,
+    0 6px 7px rgba(93, 58, 28, 0.28);
+}
+
+/* блик на краске */
+:root[data-design="toy"] .cell::before {
+  left: 20%;
+  top: 17%;
+  width: 34%;
+  height: 11%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.08));
+  transform: rotate(-16deg);
+}
+
+/* блик-капелька */
+:root[data-design="toy"] .cell::after {
+  right: 20%;
+  bottom: 18%;
+  width: 9%;
+  height: 9%;
+  background: rgba(255, 255, 255, 0.32);
+}
+
+/* маркеры и линия */
+:root[data-design="toy"] .cut-layer:not([data-style="classic"]) .segments {
+  display: inline;
+}
+
+:root[data-design="toy"] .cut-layer .notch-start {
+  fill: #d5a069;
+  stroke: #fff3e0;
+  stroke-width: 0.07;
+}
+
+:root[data-design="toy"] .cut-layer .notch-start-dot {
+  fill: #fff6e7;
+}
+
+:root[data-design="toy"] .cut-layer .notch-end {
+  fill: rgba(255, 248, 235, 0.92);
+  stroke: #8b5a34;
+  stroke-width: 0.05;
+  stroke-dasharray: 0.07 0.075;
+}
+
+:root[data-design="toy"] .cut-layer .notch-end-dot {
+  fill: #e9745c;
+  stroke: #5a3721;
+  stroke-width: 0.03;
+}
+
+:root[data-design="toy"] .cut-layer .tip-pulse {
+  display: block;
+  fill: rgba(236, 108, 81, 0.32);
+}
+
+:root[data-design="toy"] .cut-layer .tip-body {
+  fill: #ec6c51;
+  stroke: #6d4024;
+  stroke-width: 0.06;
+}
+
+:root[data-design="toy"] .cut-layer .tip-core {
+  display: block;
+  fill: #fff5e4;
+}
+
+:root[data-design="toy"] .cut-layer .tip-grip {
+  display: none;
+}
+
+:root[data-design="toy"] .cut-layer .tip-scissors {
+  display: none;
+}
+
+:root[data-design="toy"] #lineHalo {
+  stroke: rgba(255, 248, 235, 0.96);
+}
+
+:root[data-design="toy"] #lineMain {
+  stroke: #6d4024;
+}
+
+:root[data-design="toy"] .cut-layer.invalid #lineMain {
+  stroke: #c7544a;
+}
+
+:root[data-design="toy"] .cut-layer.success #lineMain {
+  stroke: #2f8a72;
+}
+
+:root[data-design="toy"] .status {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 800;
+  color: #6b4227;
+  font-size: 12px;
+  text-shadow: 0 1px 0 rgba(255, 250, 238, 0.8);
+}
+
+:root[data-design="toy"] .status.error {
+  color: #b8402d;
+}
+
+:root[data-design="toy"] .status.success {
+  color: #28735f;
+}
+
+:root[data-design="toy"] .status.hint {
+  color: #a85f14;
+}
+
+/* панель-счёты */
+:root[data-design="toy"] .panel-set {
+  position: relative;
+  isolation: isolate;
+  border-radius: 22px;
+  border: 0;
+  padding: 13px 14px;
+  background: var(--toy-wood-grain), var(--toy-wood-fill);
+  box-shadow: 0 6px 0 var(--toy-wood-dark), 0 13px 20px rgba(92, 58, 28, 0.26), inset 0 2px 0 rgba(255, 236, 205, 0.55), inset -4px -5px 0 rgba(112, 64, 26, 0.14);
+}
+
+:root[data-design="toy"] .panel-set::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  z-index: -1;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fdf7ea, #f6ead5);
+  box-shadow: inset 0 4px 9px rgba(104, 64, 30, 0.24), inset 0 0 0 2px rgba(255, 251, 242, 0.8);
+  pointer-events: none;
+}
+
+:root[data-design="toy"] .set-row {
+  gap: 10px;
+}
+
+:root[data-design="toy"] .set-tile {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--c);
+  background:
+    radial-gradient(circle at 33% 27%, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0) 38%),
+    repeating-linear-gradient(92deg, rgba(70, 34, 10, 0.12) 0 1.5px, transparent 1.5px 6px),
+    linear-gradient(148deg, color-mix(in srgb, var(--c), #fff 16%) 0%, color-mix(in srgb, var(--c), #3a1e08 18%) 100%);
+  box-shadow:
+    inset 0 -5px 7px rgba(50, 24, 6, 0.3),
+    inset 0 2px 0 rgba(255, 255, 255, 0.42),
+    0 3px 0 rgba(112, 70, 36, 0.45),
+    0 6px 8px rgba(90, 55, 28, 0.24);
+}
+
+:root[data-design="toy"] .set-tile::before {
+  left: 16%;
+  top: 12%;
+  width: 34%;
+  height: 13%;
+  transform: rotate(-18deg);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.08));
+}
+
+:root[data-design="toy"] .set-tile::after {
+  right: 18%;
+  bottom: 16%;
+  width: 8%;
+  height: 8%;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+:root[data-design="toy"] .set-tile b {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: 27px;
+  color: #fffaf2;
+  text-shadow: 0 2px 0 rgba(50, 24, 6, 0.42);
+}
+
+:root[data-design="toy"] .set-tile.c-y b {
+  color: #4a2b13;
+  text-shadow: 0 1px 0 rgba(255, 250, 238, 0.42);
+}
+
+:root[data-design="toy"] .panel-halves .half-box {
+  border-radius: 16px;
+  border: 2px solid #d7b68c;
+  background: linear-gradient(180deg, #fdf7ea, #f6ead5);
+  box-shadow: 0 4px 0 #bd915f, 0 8px 14px rgba(96, 62, 30, 0.16), inset 0 2px 3px rgba(104, 64, 30, 0.1), inset 0 0 0 2px rgba(255, 251, 242, 0.7);
+}
+
+:root[data-design="toy"] .half-label {
+  font-family: var(--toy-candara);
+  font-style: italic;
+  letter-spacing: 1px;
+  color: #a57c5e;
+}
+
+:root[data-design="toy"] .half-chip {
+  border-radius: 9px;
+  background: linear-gradient(180deg, #fffdf8, var(--soft));
+  border: 1px solid #e2cba8;
+  box-shadow: 0 2px 0 rgba(150, 110, 70, 0.22), inset 0 1px 0 #fff;
+}
+
+:root[data-design="toy"] .mini-gem {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 33% 27%, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0) 40%),
+    linear-gradient(148deg, color-mix(in srgb, var(--c), #fff 14%), color-mix(in srgb, var(--c), #3a1e08 16%));
+  box-shadow: inset 0 -2px 3px rgba(50, 24, 6, 0.28), 0 2px 0 rgba(112, 70, 36, 0.34);
+}
+
+:root[data-design="toy"] .mini-pip {
+  background:
+    radial-gradient(circle at 33% 27%, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0) 42%),
+    linear-gradient(148deg, color-mix(in srgb, var(--c), #fff 14%), color-mix(in srgb, var(--c), #3a1e08 16%));
+  box-shadow: inset 0 -1.5px 2px rgba(50, 24, 6, 0.26), 0 1.5px 0 rgba(112, 70, 36, 0.34);
+}
+
+:root[data-design="toy"] .eq-badge {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #c7563f;
+  background: linear-gradient(160deg, #fff4e2, #ecd6b6);
+  border: 2px solid var(--toy-wood);
+  box-shadow: 0 3px 0 #b88958, inset 0 1px 0 #fff;
+}
+
+:root[data-design="toy"] .panel-dice {
+  border-radius: 22px;
+  border: 2px solid #d7b68c;
+  background: linear-gradient(180deg, #fdf7ea, #f6ead5);
+  box-shadow: 0 5px 0 #bd915f, 0 10px 16px rgba(96, 62, 30, 0.16), inset 0 3px 6px rgba(104, 64, 30, 0.12), inset 0 0 0 2px rgba(255, 251, 242, 0.7);
+}
+
+:root[data-design="toy"] .panel-title {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 800;
+  color: #56341f;
+}
+
+:root[data-design="toy"] .panel-sub {
+  font-family: var(--toy-candara);
+  font-weight: 700;
+  color: #9a6c4d;
+}
+
+:root[data-design="toy"] .die-token {
+  background:
+    radial-gradient(circle at 33% 27%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 42%),
+    linear-gradient(180deg, #fffdf8 0%, var(--soft) 100%);
+  border: 3px solid #c99562;
+  box-shadow: inset 0 2px 0 #fff, 0 4px 0 #a97747, 0 8px 11px rgba(84, 52, 26, 0.22);
+}
+
+:root[data-design="toy"] .die-pip {
+  background: radial-gradient(circle at 33% 27%, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 44%), var(--c);
+  box-shadow: inset 0 -1.5px 2px rgba(50, 24, 6, 0.28), 0 2px 0 rgba(112, 70, 36, 0.32);
+}
+
+:root[data-design="toy"] .panel-strip {
+  border-radius: 18px;
+  border: 0;
+  background: var(--toy-wood-grain), linear-gradient(145deg, #edc48e 0%, #d6a269 58%, #c28b52 100%);
+  box-shadow: 0 5px 0 var(--toy-wood-dark), 0 10px 16px rgba(92, 58, 28, 0.22), inset 0 2px 0 rgba(255, 236, 205, 0.55), inset -3px -4px 0 rgba(112, 64, 26, 0.14);
+}
+
+:root[data-design="toy"] .strip-ico {
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 28%, #fffdf5, #f4e4c9);
+  box-shadow: inset 0 1px 3px rgba(120, 72, 30, 0.24), 0 2px 0 rgba(140, 90, 48, 0.4);
+}
+
+:root[data-design="toy"] .panel-strip .strip-items {
+  color: #4c2f1c;
+}
+
+/* нижние кнопки */
+:root[data-design="toy"] .ctrl-btn {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 800;
+  color: #5a3822;
+  border-radius: 16px;
+  border: 2px solid var(--toy-wood);
+  background: linear-gradient(180deg, #fff9ee, #f0dfc5);
+  box-shadow: 0 4px 0 var(--toy-wood-deep), 0 8px 12px rgba(96, 62, 30, 0.16), inset 0 2px 0 #fff;
+}
+
+:root[data-design="toy"] .ctrl-btn svg {
+  color: #8a5430;
+}
+
+:root[data-design="toy"] .ctrl-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--toy-wood-deep), 0 4px 7px rgba(96, 62, 30, 0.16), inset 0 2px 0 #fff;
+}
+
+:root[data-design="toy"] .btn-hint-small {
+  border-radius: 22px;
+  border: 2.5px solid #fff0cf;
+  color: #4a2b13;
+  background:
+    radial-gradient(120px 44px at 16% 10%, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, #ffd96a 0%, #f6b745 56%, #ea9f30 100%);
+  box-shadow: 0 5px 0 #b87327, 0 11px 17px rgba(82, 50, 22, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 -4px 0 rgba(140, 82, 20, 0.15);
+}
+
+:root[data-design="toy"] .btn-hint-small:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #b87327, 0 5px 9px rgba(82, 50, 22, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.5);
+}
+
+:root[data-design="toy"] .hint-ico {
+  background: radial-gradient(circle at 36% 28%, #fffdf5, #f4e4c9);
+  box-shadow: inset 0 2px 4px rgba(120, 72, 30, 0.24), 0 0 0 2px rgba(255, 248, 236, 0.4);
+  width: 38px;
+  height: 38px;
+}
+
+:root[data-design="toy"] .hint-ico svg {
+  width: 24px;
+  height: 24px;
+}
+
+:root[data-design="toy"] .hint-copy b {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: 17.5px;
+}
+
+:root[data-design="toy"] .hint-copy small {
+  font-family: var(--toy-candara);
+  font-weight: 700;
+  font-size: 11px;
+  color: #6b3d14;
+  opacity: 0.95;
+}
+
+/* ---------- Оверлей, модалки, тосты ---------- */
+:root[data-design="toy"] .overlay {
+  background: rgba(74, 45, 22, 0.52);
+}
+
+:root[data-design="toy"] .modal {
+  position: relative;
+  border-radius: 28px;
+  border: 2.5px solid var(--toy-wood);
+  color: #4c2f1c;
+  background:
+    radial-gradient(240px 160px at 16% 6%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, #fff9ee 0%, #f6ead5 100%);
+  box-shadow: 0 8px 0 #b98a58, 0 24px 44px rgba(60, 35, 15, 0.42), inset 0 2px 0 #fff, inset 0 0 0 5px rgba(255, 251, 242, 0.6);
+}
+
+:root[data-design="toy"] .modal::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 21px;
+  border: 1.5px dashed rgba(180, 140, 96, 0.4);
+  pointer-events: none;
+}
+
+:root[data-design="toy"] .modal > * {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-design="toy"] .modal-title {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 900;
+  color: #4c2f1c;
+  text-shadow: 0 1.5px 0 rgba(255, 255, 255, 0.9);
+}
+
+:root[data-design="toy"] .modal-sub {
+  font-family: var(--toy-candara);
+  font-weight: 700;
+  color: #9a6c4d;
+}
+
+:root[data-design="toy"] .result-badge {
+  border-radius: 50%;
+  background:
+    radial-gradient(60% 46% at 30% 22%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #ffd96a 0%, #f0a934 100%);
+  border: 2.5px solid #fff0cf;
+  color: #4a2b13;
+  box-shadow: 0 5px 0 #b87327, 0 11px 16px rgba(82, 50, 22, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.5);
+}
+
+:root[data-design="toy"] .star {
+  color: #e6d3b5;
+}
+
+:root[data-design="toy"] .star.on {
+  color: #f0a237;
+  filter: drop-shadow(0 3px 0 rgba(160, 96, 30, 0.45));
+}
+
+:root[data-design="toy"] .rstat {
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fffaf0, #f1e2c9);
+  border: 1.5px solid #e0c9a8;
+  box-shadow: 0 2.5px 0 rgba(150, 110, 70, 0.24), inset 0 1px 0 #fff;
+}
+
+:root[data-design="toy"] .rstat b {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 900;
+  color: #c7563f;
+}
+
+:root[data-design="toy"] .rstat span {
+  font-family: var(--toy-candara);
+  color: #9a6c4d;
+}
+
+:root[data-design="toy"] .btn-with-ico {
+  border-radius: 22px;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 900;
+  color: #4a2b13;
+  border: 2.5px solid #fff0cf;
+  background:
+    radial-gradient(150px 50px at 16% 10%, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, #ffd96a 0%, #f6b745 56%, #ea9f30 100%);
+  box-shadow: 0 6px 0 #b87327, 0 12px 18px rgba(82, 50, 22, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.5);
+}
+
+:root[data-design="toy"] .link-btn {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 800;
+  color: #b8402d;
+}
+
+:root[data-design="toy"] .dot-sep {
+  color: #c4a67f;
+}
+
+:root[data-design="toy"] .levels-modal .icon-btn {
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff9ee, #f0dfc5);
+  border: 2px solid var(--toy-wood);
+  box-shadow: 0 3px 0 var(--toy-wood-deep), inset 0 2px 0 #fff;
+}
+
+:root[data-design="toy"] .level-btn {
+  border-radius: 13px;
+  border: 2px solid var(--toy-wood);
+  background: linear-gradient(180deg, #fff9ee, #f0dfc5);
+  color: #5a3822;
+  box-shadow: 0 3px 0 var(--toy-wood-deep), inset 0 1px 0 #fff;
+}
+
+:root[data-design="toy"] .lvl-num {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 900;
+}
+
+:root[data-design="toy"] .lvl-sub {
+  font-family: var(--toy-candara);
+  color: #a57c5e;
+}
+
+:root[data-design="toy"] .level-btn.completed {
+  background: linear-gradient(180deg, #e7f4ec, #cfe7d9);
+  border-color: #9cc7b3;
+  color: #2c6c59;
+  box-shadow: 0 3px 0 rgba(96, 146, 124, 0.5), inset 0 1px 0 #fff;
+}
+
+:root[data-design="toy"] .level-btn.completed .lvl-sub {
+  color: #5d927f;
+}
+
+:root[data-design="toy"] .level-btn.current {
+  border: 2px solid #f0a237;
+  background: #fff6e2;
+  box-shadow: 0 0 0 3px rgba(240, 162, 55, 0.3), 0 3px 0 var(--toy-wood-deep);
+}
+
+:root[data-design="toy"] .level-btn.locked {
+  background: rgba(246, 234, 213, 0.6);
+  border: 2px dashed #d9bb92;
+  color: #c0a583;
+  box-shadow: none;
+}
+
+:root[data-design="toy"] .lvl-stars {
+  color: #e39a34;
+}
+
+:root[data-design="toy"] .demo-link {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 800;
+  color: #b06a1c;
+}
+
+:root[data-design="toy"] .toast {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 800;
+  background: rgba(84, 52, 28, 0.97);
+  color: #fff9ee;
+  border: 2px solid var(--toy-wood);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 rgba(60, 36, 16, 0.5), 0 10px 20px rgba(50, 28, 12, 0.3);
+}
+
+:root[data-design="toy"] .toast.success {
+  background: rgba(52, 124, 106, 0.97);
+}
+
+:root[data-design="toy"] .toast.error {
+  background: rgba(172, 70, 52, 0.97);
+}

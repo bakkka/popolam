@@ -1,0 +1,1192 @@
+﻿/* ==========================================================================
+   Тема «blueprint» — Синька: инженерный чертёж (сетка, линейка, допуски)
+   Все правила скоуплены под :root[data-design="blueprint"].
+   ========================================================================== */
+
+:root[data-design="blueprint"] {
+  --serif: Bahnschrift, "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  --ink: #eaf6ff;
+  --ink-2: #a9d7f3;
+  --bp-cyan: #6be7ff;
+  --bp-yellow: #ffd45c;
+  --bp-paper: #eaf6ff;
+  --bp-muted: #9fd3f2;
+  --bp-mono: Consolas, "Courier New", monospace;
+  --bp-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.7 0 0 0 0 0.86 0 0 0 0 1 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+:root[data-design="blueprint"] body {
+  background: #062645;
+}
+
+/* ---------- Фон: миллиметровка, линейка слева, шум кальки, виньетка ---------- */
+:root[data-design="blueprint"] .phone {
+  background:
+    radial-gradient(360px 280px at 16% 4%, rgba(74, 156, 214, 0.36), rgba(74, 156, 214, 0) 70%),
+    radial-gradient(380px 320px at 90% 94%, rgba(2, 20, 44, 0.55), rgba(2, 20, 44, 0) 74%),
+    linear-gradient(160deg, #135180 0%, #0c426f 42%, #093762 72%, #072b50 100%);
+}
+
+:root[data-design="blueprint"] .phone::before {
+  background:
+    linear-gradient(rgba(170, 220, 255, 0.075) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(90deg, rgba(170, 220, 255, 0.075) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(rgba(180, 226, 255, 0.15) 1.5px, transparent 1.5px) 0 0 / 80px 80px,
+    linear-gradient(90deg, rgba(180, 226, 255, 0.15) 1.5px, transparent 1.5px) 0 0 / 80px 80px,
+    repeating-linear-gradient(180deg, rgba(200, 236, 255, 0.42) 0 1px, transparent 1px 16px) 0 0 / 6px 100% no-repeat,
+    repeating-linear-gradient(180deg, rgba(200, 236, 255, 0.72) 0 1.5px, transparent 1.5px 80px) 0 0 / 10px 100% no-repeat,
+    linear-gradient(90deg, transparent 9px, rgba(190, 230, 255, 0.34) 9px 10px, transparent 10px) 0 0 / 100% 100% no-repeat;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+:root[data-design="blueprint"] .phone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--bp-noise) 0 0 / 180px 180px repeat;
+  box-shadow: inset 0 0 70px rgba(1, 16, 38, 0.55);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+}
+
+/* ---------- Главный экран ---------- */
+:root[data-design="blueprint"] .brand-badge {
+  position: relative;
+  border-radius: 0;
+  border: 2px solid var(--bp-paper);
+  background: rgba(7, 44, 78, 0.6);
+  box-shadow: 3px 3px 0 rgba(3, 26, 50, 0.55);
+  color: var(--bp-cyan);
+}
+
+:root[data-design="blueprint"] .brand-badge::before,
+:root[data-design="blueprint"] .brand-badge::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 2px solid var(--bp-cyan);
+  pointer-events: none;
+}
+
+:root[data-design="blueprint"] .brand-badge::before {
+  left: -4px;
+  top: -4px;
+  border-right: none;
+  border-bottom: none;
+}
+
+:root[data-design="blueprint"] .brand-badge::after {
+  right: -4px;
+  bottom: -4px;
+  border-left: none;
+  border-top: none;
+}
+
+:root[data-design="blueprint"] .brand-name {
+  font-family: Bahnschrift, "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  font-weight: 700;
+  color: #f2fbff;
+  letter-spacing: 2.6px;
+  text-shadow: 0 2px 0 rgba(3, 26, 52, 0.55);
+}
+
+:root[data-design="blueprint"] .brand-sub {
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 9.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--bp-muted);
+}
+
+:root[data-design="blueprint"] .pill-btn {
+  position: relative;
+  border-radius: 0;
+  border: 2px solid rgba(234, 246, 255, 0.85);
+  background: rgba(7, 44, 78, 0.6);
+  color: var(--bp-paper);
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 rgba(3, 26, 50, 0.55);
+  padding: 0 12px 0 9px;
+  height: 36px;
+}
+
+:root[data-design="blueprint"] .pill-btn svg {
+  color: var(--bp-cyan);
+  width: 16px;
+  height: 16px;
+}
+
+:root[data-design="blueprint"] .pill-btn::before,
+:root[data-design="blueprint"] .pill-btn::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  pointer-events: none;
+}
+
+:root[data-design="blueprint"] .pill-btn::before {
+  left: -4px;
+  top: -4px;
+  border-left: 2px solid var(--bp-cyan);
+  border-top: 2px solid var(--bp-cyan);
+}
+
+:root[data-design="blueprint"] .pill-btn::after {
+  right: -4px;
+  bottom: -4px;
+  border-right: 2px solid var(--bp-cyan);
+  border-bottom: 2px solid var(--bp-cyan);
+}
+
+:root[data-design="blueprint"] .pill-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 rgba(3, 26, 50, 0.55);
+}
+
+/* герой — чертёжная рамка */
+:root[data-design="blueprint"] .hero-art {
+  position: relative;
+  padding: 9px;
+  border-radius: 0;
+  border: 2px solid rgba(234, 246, 255, 0.82);
+  background:
+    linear-gradient(rgba(170, 220, 255, 0.09) 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(90deg, rgba(170, 220, 255, 0.09) 1px, transparent 1px) 0 0 / 12px 12px,
+    rgba(6, 40, 72, 0.34);
+  box-shadow: 5px 5px 0 rgba(3, 24, 46, 0.45), inset 0 0 0 1px rgba(107, 231, 255, 0.25), inset 0 0 26px rgba(2, 24, 48, 0.3);
+}
+
+:root[data-design="blueprint"] .hero-art::before,
+:root[data-design="blueprint"] .hero-art::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+:root[data-design="blueprint"] .hero-art::before {
+  left: -5px;
+  top: -5px;
+  border-left: 3px solid var(--bp-cyan);
+  border-top: 3px solid var(--bp-cyan);
+}
+
+:root[data-design="blueprint"] .hero-art::after {
+  right: -5px;
+  bottom: -5px;
+  border-right: 3px solid var(--bp-yellow);
+  border-bottom: 3px solid var(--bp-yellow);
+}
+
+:root[data-design="blueprint"] .hero-art svg {
+  filter: saturate(1.18) contrast(1.04) drop-shadow(2px 3px 0 rgba(2, 20, 44, 0.5));
+}
+
+:root[data-design="blueprint"] .home-title {
+  margin-top: 6px;
+  font-family: Bahnschrift, "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  font-weight: 700;
+  color: #f2fbff;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 33px;
+  text-shadow: 3px 3px 0 rgba(3, 26, 52, 0.6);
+  padding-bottom: 5px;
+  border-bottom: 3px solid var(--bp-yellow);
+  line-height: 1.02;
+}
+
+:root[data-design="blueprint"] .home-tagline {
+  margin-top: 7px;
+  max-width: 322px;
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 11.5px;
+  line-height: 1.4;
+  letter-spacing: 0.1px;
+  color: #d4ecfc;
+  background: rgba(7, 42, 76, 0.55);
+  border: 1px dashed rgba(190, 232, 255, 0.45);
+  padding: 5px 10px;
+  border-radius: 0;
+}
+
+/* кнопка «Играть» — чертёжная деталь с косыми срезами */
+:root[data-design="blueprint"] .btn-play,
+:root[data-design="blueprint"] .btn-with-ico {
+  border-radius: 0;
+  border: 0;
+  color: #062b4b;
+  background:
+    linear-gradient(180deg, #9ff4f9 0%, #55deec 52%, #3cc7de 100%);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  box-shadow: none;
+  filter: drop-shadow(5px 5px 0 rgba(2, 22, 44, 0.62));
+}
+
+:root[data-design="blueprint"] .btn-play {
+  height: 68px;
+  padding: 0 20px 0 16px;
+  gap: 13px;
+  position: relative;
+}
+
+:root[data-design="blueprint"] .btn-play::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed rgba(6, 43, 75, 0.42);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  pointer-events: none;
+}
+
+:root[data-design="blueprint"] .btn-play:active {
+  transform: translate(3px, 3px);
+  filter: drop-shadow(2px 2px 0 rgba(2, 22, 44, 0.62));
+  box-shadow: none;
+}
+
+:root[data-design="blueprint"] .btn-with-ico {
+  height: 58px;
+  font-family: Bahnschrift, "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+
+:root[data-design="blueprint"] .btn-with-ico:active {
+  transform: translate(3px, 3px);
+  filter: drop-shadow(2px 2px 0 rgba(2, 22, 44, 0.62));
+  box-shadow: none;
+}
+
+:root[data-design="blueprint"] .play-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 0;
+  background: #09365f;
+  color: var(--bp-cyan);
+  box-shadow: none;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+}
+
+:root[data-design="blueprint"] .play-copy b {
+  font-family: Bahnschrift, "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 25px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+:root[data-design="blueprint"] .play-copy small {
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  opacity: 0.95;
+  color: #083a5c;
+  margin-top: 4px;
+}
+
+:root[data-design="blueprint"] .btn-soft {
+  height: 42px;
+  border-radius: 0;
+  border: 2px solid rgba(234, 246, 255, 0.75);
+  background: rgba(7, 44, 78, 0.5);
+  color: var(--bp-paper);
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 rgba(2, 22, 44, 0.5);
+}
+
+:root[data-design="blueprint"] .btn-soft:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 rgba(2, 22, 44, 0.5);
+}
+
+/* панели-спецификации */
+:root[data-design="blueprint"] .home-progress,
+:root[data-design="blueprint"] .lab-card {
+  position: relative;
+  border-radius: 0;
+  border: 1.5px solid rgba(234, 246, 255, 0.72);
+  background: rgba(6, 40, 72, 0.62);
+  box-shadow: 4px 4px 0 rgba(2, 22, 44, 0.48), inset 0 0 0 3px rgba(7, 46, 82, 0.55), inset 0 0 0 4px rgba(160, 214, 245, 0.2);
+}
+
+:root[data-design="blueprint"] .home-progress::before,
+:root[data-design="blueprint"] .home-progress::after,
+:root[data-design="blueprint"] .lab-card::before,
+:root[data-design="blueprint"] .lab-card::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+}
+
+:root[data-design="blueprint"] .home-progress::before,
+:root[data-design="blueprint"] .lab-card::before {
+  left: -4px;
+  top: -4px;
+  border-left: 2.5px solid var(--bp-cyan);
+  border-top: 2.5px solid var(--bp-cyan);
+}
+
+:root[data-design="blueprint"] .home-progress::after,
+:root[data-design="blueprint"] .lab-card::after {
+  right: -4px;
+  bottom: -4px;
+  border-right: 2.5px solid var(--bp-cyan);
+  border-bottom: 2.5px solid var(--bp-cyan);
+}
+
+:root[data-design="blueprint"] .home-progress {
+  padding: 10px 14px 11px;
+}
+
+:root[data-design="blueprint"] .lab-card {
+  padding: 8px 11px 9px;
+  background: rgba(6, 40, 72, 0.68);
+}
+
+:root[data-design="blueprint"] .hp-row {
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--bp-muted);
+}
+
+:root[data-design="blueprint"] .hp-row b {
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--bp-yellow);
+  letter-spacing: 0.6px;
+}
+
+:root[data-design="blueprint"] .bar {
+  height: 9px;
+  border-radius: 0;
+  background: rgba(3, 26, 50, 0.7);
+  border: 1px solid rgba(190, 230, 255, 0.36);
+  box-shadow: none;
+  margin-top: 7px;
+}
+
+:root[data-design="blueprint"] .bar > i {
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(135deg, rgba(6, 43, 75, 0.32) 0 2.5px, transparent 2.5px 6px),
+    linear-gradient(90deg, #55deec 0%, #9ff4f9 100%);
+  box-shadow: none;
+  border-right: 2px solid var(--bp-yellow);
+}
+
+:root[data-design="blueprint"] .lab-title {
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--bp-paper);
+}
+
+:root[data-design="blueprint"] .lab-title small {
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  color: var(--bp-cyan);
+  font-size: 9px;
+  letter-spacing: 0.4px;
+}
+
+:root[data-design="blueprint"] .sound-toggle {
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 9.5px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--bp-paper);
+  border-radius: 0;
+  border: 1.5px solid rgba(234, 246, 255, 0.7);
+  background: rgba(7, 44, 78, 0.6);
+  box-shadow: 2px 2px 0 rgba(2, 22, 44, 0.55);
+  height: 28px;
+  padding: 0 8px 0 6px;
+}
+
+:root[data-design="blueprint"] .sound-toggle svg {
+  color: var(--bp-yellow);
+}
+
+:root[data-design="blueprint"] .sound-toggle:not(.on) {
+  color: #8fb9d6;
+  background: rgba(7, 44, 78, 0.32);
+  border-style: dashed;
+  box-shadow: none;
+}
+
+:root[data-design="blueprint"] .sound-toggle:not(.on) svg {
+  color: #8fb9d6;
+}
+
+:root[data-design="blueprint"] .pick-label {
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 9.5px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: var(--bp-muted);
+  width: 54px;
+}
+
+:root[data-design="blueprint"] .pick-opt {
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+  color: #d6efff;
+  border-radius: 0;
+  border: 1.5px solid rgba(190, 232, 255, 0.4);
+  background: rgba(7, 44, 78, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(2, 22, 44, 0.3);
+  height: 28px;
+}
+
+:root[data-design="blueprint"] .pick-opt.active {
+  color: #062b4b;
+  border-color: var(--bp-paper);
+  background: linear-gradient(180deg, #9ff4f9 0%, #55deec 55%, #3cc7de 100%);
+  box-shadow: 2px 2px 0 rgba(2, 22, 44, 0.62);
+  font-weight: 700;
+}
+
+:root[data-design="blueprint"] .pick-dot {
+  border-radius: 1px;
+  box-shadow: 0 0 0 1.5px var(--bp-paper), 0 0 0 2.5px rgba(3, 24, 46, 0.6) !important;
+}
+
+:root[data-design="blueprint"] .home-foot {
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(160, 212, 244, 0.78);
+}
+
+/* ---------- Игровой экран ---------- */
+:root[data-design="blueprint"] .game-top {
+  box-shadow: 0 5px 0 -4px rgba(190, 230, 255, 0.45);
+}
+
+:root[data-design="blueprint"] .icon-btn {
+  border-radius: 0;
+  border: 2px solid rgba(234, 246, 255, 0.85);
+  background: rgba(7, 44, 78, 0.6);
+  color: var(--bp-cyan);
+  box-shadow: 3px 3px 0 rgba(3, 26, 50, 0.55);
+}
+
+:root[data-design="blueprint"] .icon-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 rgba(3, 26, 50, 0.55);
+}
+
+:root[data-design="blueprint"] .level-name {
+  font-family: Bahnschrift, "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #f2fbff;
+  text-shadow: 0 2px 0 rgba(3, 26, 52, 0.55);
+}
+
+:root[data-design="blueprint"] .level-sub {
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--bp-muted);
+}
+
+:root[data-design="blueprint"] .timer {
+  position: relative;
+  border-radius: 0;
+  border: 2px solid rgba(234, 246, 255, 0.85);
+  background: rgba(7, 44, 78, 0.6);
+  color: var(--bp-yellow);
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 14.5px;
+  letter-spacing: 0.6px;
+  box-shadow: 3px 3px 0 rgba(3, 26, 50, 0.55);
+  height: 36px;
+}
+
+:root[data-design="blueprint"] .timer::before,
+:root[data-design="blueprint"] .timer::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  pointer-events: none;
+}
+
+:root[data-design="blueprint"] .timer::before {
+  left: -4px;
+  top: -4px;
+  border-left: 2px solid var(--bp-cyan);
+  border-top: 2px solid var(--bp-cyan);
+}
+
+:root[data-design="blueprint"] .timer::after {
+  right: -4px;
+  bottom: -4px;
+  border-right: 2px solid var(--bp-cyan);
+  border-bottom: 2px solid var(--bp-cyan);
+}
+
+/* чертёжная рамка вокруг поля */
+:root[data-design="blueprint"] .board-card {
+  position: relative;
+  border-radius: 0;
+  border: 2px solid rgba(234, 246, 255, 0.82);
+  padding: 24px 13px 18px;
+  background:
+    linear-gradient(var(--bp-cyan), var(--bp-cyan)) left 0 top 0 / 16px 3px no-repeat,
+    linear-gradient(var(--bp-cyan), var(--bp-cyan)) left 0 top 0 / 3px 16px no-repeat,
+    linear-gradient(var(--bp-yellow), var(--bp-yellow)) right 0 bottom 0 / 16px 3px no-repeat,
+    linear-gradient(var(--bp-yellow), var(--bp-yellow)) right 0 bottom 0 / 3px 16px no-repeat,
+    linear-gradient(rgba(170, 220, 255, 0.07) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(90deg, rgba(170, 220, 255, 0.07) 1px, transparent 1px) 0 0 / 16px 16px,
+    rgba(6, 40, 72, 0.36);
+  box-shadow: 6px 6px 0 rgba(3, 24, 46, 0.45), inset 0 0 0 1px rgba(107, 231, 255, 0.25), inset 0 0 36px rgba(2, 24, 48, 0.3);
+}
+
+:root[data-design="blueprint"] .board-card::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(190, 232, 255, 0.3);
+  pointer-events: none;
+}
+
+:root[data-design="blueprint"] .board-card::after {
+  content: "ЧЕРТЁЖ № 11-СБ · РАЗРЕЗ ПОЛЯ";
+  position: absolute;
+  left: 14px;
+  top: 7px;
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 8.5px;
+  letter-spacing: 1.2px;
+  color: var(--bp-muted);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 2;
+}
+
+:root[data-design="blueprint"] .board-wrap {
+  z-index: 1;
+  background: rgba(4, 30, 56, 0.42);
+  box-shadow: inset 0 0 0 1px rgba(160, 214, 245, 0.28);
+}
+
+/* клетки — заштрихованные зоны чертежа */
+:root[data-design="blueprint"] .cell {
+  border-radius: 0;
+  background: var(--c);
+  background:
+    linear-gradient(rgba(234, 246, 255, 0.18), rgba(234, 246, 255, 0.18)) center / 1px 42% no-repeat,
+    linear-gradient(90deg, rgba(234, 246, 255, 0.18), rgba(234, 246, 255, 0.18)) center / 42% 1px no-repeat,
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--c), #fff 12%) 0 1.5px, transparent 1.5px 6px),
+    linear-gradient(155deg, color-mix(in srgb, var(--c), transparent 72%) 0%, rgba(7, 38, 68, 0.35) 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(234, 246, 255, 0.86),
+    0 3px 0 rgba(3, 22, 42, 0.48);
+}
+
+/* угловые засечки */
+:root[data-design="blueprint"] .cell::before {
+  left: 0;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 0;
+  background: none;
+  transform: none;
+  border-left: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.9);
+}
+
+:root[data-design="blueprint"] .cell::after {
+  right: 0;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 0;
+  background: none;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.9);
+}
+
+/* маркеры и линия */
+:root[data-design="blueprint"] .cut-layer:not([data-style="classic"]) .segments {
+  display: inline;
+}
+
+:root[data-design="blueprint"] .cut-layer .notch-start {
+  fill: rgba(7, 44, 78, 0.94);
+  stroke: var(--bp-paper);
+  stroke-width: 0.06;
+  stroke-dasharray: none;
+}
+
+:root[data-design="blueprint"] .cut-layer .notch-start-dot {
+  fill: var(--bp-yellow);
+  stroke: var(--bp-cyan);
+  stroke-width: 0.04;
+}
+
+:root[data-design="blueprint"] .cut-layer .notch-end {
+  fill: rgba(7, 44, 78, 0.88);
+  stroke: var(--bp-paper);
+  stroke-width: 0.045;
+  stroke-dasharray: 0.07 0.075;
+}
+
+:root[data-design="blueprint"] .cut-layer .notch-end-dot {
+  fill: var(--bp-cyan);
+}
+
+:root[data-design="blueprint"] .cut-layer .tip-pulse {
+  display: block;
+  fill: rgba(107, 231, 255, 0.3);
+}
+
+:root[data-design="blueprint"] .cut-layer .tip-body {
+  fill: rgba(7, 44, 78, 0.96);
+  stroke: var(--bp-paper);
+  stroke-width: 0.05;
+}
+
+:root[data-design="blueprint"] .cut-layer .tip-core {
+  display: block;
+  fill: var(--bp-yellow);
+}
+
+:root[data-design="blueprint"] .cut-layer .tip-grip {
+  display: block;
+  stroke: var(--bp-cyan);
+  stroke-width: 0.028;
+}
+
+:root[data-design="blueprint"] .cut-layer .tip-scissors {
+  display: none;
+}
+
+:root[data-design="blueprint"] #lineHalo {
+  stroke: rgba(3, 24, 48, 0.72);
+}
+
+:root[data-design="blueprint"] #lineMain {
+  stroke: var(--bp-yellow);
+}
+
+:root[data-design="blueprint"] .cut-layer.invalid #lineMain {
+  stroke: #ff887a;
+}
+
+:root[data-design="blueprint"] .cut-layer.success #lineMain {
+  stroke: #6bf2dd;
+}
+
+:root[data-design="blueprint"] .status {
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.1px;
+  color: #d4ecfc;
+  text-shadow: 0 1px 2px rgba(1, 16, 38, 0.6);
+}
+
+:root[data-design="blueprint"] .status.error {
+  color: #ffb3a6;
+}
+
+:root[data-design="blueprint"] .status.success {
+  color: #8ff4dd;
+}
+
+:root[data-design="blueprint"] .status.hint {
+  color: var(--bp-yellow);
+}
+
+/* панель-спецификация */
+:root[data-design="blueprint"] .panel-set {
+  position: relative;
+  padding: 11px 14px 12px;
+  border-radius: 0;
+  border: 2px solid rgba(234, 246, 255, 0.78);
+  background: rgba(6, 40, 72, 0.66);
+  box-shadow: 5px 5px 0 rgba(2, 22, 44, 0.48), inset 0 0 0 3px rgba(7, 46, 82, 0.55), inset 0 0 0 4px rgba(160, 214, 245, 0.2);
+}
+
+:root[data-design="blueprint"] .panel-set::before,
+:root[data-design="blueprint"] .panel-set::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+:root[data-design="blueprint"] .panel-set::before {
+  left: -4px;
+  top: -4px;
+  border-left: 2.5px solid var(--bp-cyan);
+  border-top: 2.5px solid var(--bp-cyan);
+}
+
+:root[data-design="blueprint"] .panel-set::after {
+  right: -4px;
+  bottom: -4px;
+  border-right: 2.5px solid var(--bp-cyan);
+  border-bottom: 2.5px solid var(--bp-cyan);
+}
+
+:root[data-design="blueprint"] .set-row {
+  gap: 10px;
+}
+
+:root[data-design="blueprint"] .set-tile {
+  width: 58px;
+  height: 56px;
+  border-radius: 0;
+  background: var(--c);
+  background:
+    linear-gradient(rgba(234, 246, 255, 0.26), rgba(234, 246, 255, 0.26)) center / 1px 46% no-repeat,
+    linear-gradient(90deg, rgba(234, 246, 255, 0.26), rgba(234, 246, 255, 0.26)) center / 46% 1px no-repeat,
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--c), #fff 16%) 0 1.5px, transparent 1.5px 6px),
+    linear-gradient(155deg, color-mix(in srgb, var(--c), transparent 68%) 0%, rgba(7, 38, 68, 0.4) 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(240, 250, 255, 0.92),
+    0 3px 0 rgba(3, 22, 42, 0.48);
+  filter: saturate(1.15) brightness(1.08);
+}
+
+:root[data-design="blueprint"] .set-tile::before {
+  left: 0;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 0;
+  background: none;
+  transform: none;
+  border-left: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.9);
+}
+
+:root[data-design="blueprint"] .set-tile::after {
+  right: 0;
+  bottom: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 0;
+  background: none;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.9);
+}
+
+:root[data-design="blueprint"] .set-tile b {
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 27px;
+  color: #ffffff;
+  letter-spacing: 0;
+  text-shadow: 0 0 4px rgba(2, 20, 44, 0.9), 0 2px 0 rgba(2, 20, 44, 0.75);
+  transform: translateY(-1px);
+}
+
+:root[data-design="blueprint"] .panel-halves .half-box,
+:root[data-design="blueprint"] .panel-dice,
+:root[data-design="blueprint"] .panel-strip {
+  border-radius: 0;
+  border: 1.5px solid rgba(234, 246, 255, 0.72);
+  background: rgba(6, 40, 72, 0.64);
+  box-shadow: 4px 4px 0 rgba(2, 22, 44, 0.46), inset 0 0 0 3px rgba(7, 46, 82, 0.5), inset 0 0 0 4px rgba(160, 214, 245, 0.18);
+}
+
+:root[data-design="blueprint"] .half-label {
+  font-family: var(--bp-mono);
+  letter-spacing: 1.2px;
+  color: var(--bp-muted);
+}
+
+:root[data-design="blueprint"] .half-chip {
+  border-radius: 0;
+  background: rgba(7, 44, 78, 0.55);
+  border: 1px solid rgba(190, 232, 255, 0.3);
+  box-shadow: none;
+}
+
+:root[data-design="blueprint"] .mini-gem {
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0 1px, transparent 1px 4px),
+    var(--c);
+  box-shadow: inset 0 0 0 1.5px rgba(240, 250, 255, 0.9), 0 2px 0 rgba(2, 20, 44, 0.5);
+}
+
+:root[data-design="blueprint"] .mini-pip {
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0 1px, transparent 1px 3px),
+    var(--c);
+  box-shadow: inset 0 0 0 1px rgba(240, 250, 255, 0.85), 0 1.5px 0 rgba(2, 20, 44, 0.5);
+}
+
+:root[data-design="blueprint"] .eq-badge {
+  border-radius: 0;
+  font-family: var(--bp-mono);
+  color: var(--bp-yellow);
+  background: rgba(7, 44, 78, 0.62);
+  border: 1.5px solid rgba(234, 246, 255, 0.8);
+  box-shadow: 3px 3px 0 rgba(2, 22, 44, 0.5);
+  padding-bottom: 0;
+}
+
+:root[data-design="blueprint"] .panel-title {
+  font-family: var(--bp-mono);
+  font-size: 13.5px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #f2fbff;
+}
+
+:root[data-design="blueprint"] .panel-sub {
+  font-family: var(--bp-mono);
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--bp-cyan);
+}
+
+:root[data-design="blueprint"] .die-token {
+  border-radius: 0;
+  background: rgba(7, 44, 78, 0.62);
+  border: 2px solid rgba(234, 246, 255, 0.78);
+  box-shadow: 3px 3px 0 rgba(2, 22, 44, 0.5), inset 0 0 0 2px rgba(160, 214, 245, 0.16);
+}
+
+:root[data-design="blueprint"] .die-pip {
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 46%), var(--c);
+  box-shadow: 0 0 0 1px rgba(240, 250, 255, 0.8), 0 2px 0 rgba(2, 20, 44, 0.5);
+}
+
+:root[data-design="blueprint"] .panel-strip {
+  border-color: rgba(234, 246, 255, 0.72);
+}
+
+/* нижние кнопки */
+:root[data-design="blueprint"] .ctrl-btn {
+  border-radius: 0;
+  border: 2px solid rgba(234, 246, 255, 0.82);
+  background: rgba(7, 44, 78, 0.62);
+  color: var(--bp-paper);
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 rgba(2, 22, 44, 0.52);
+}
+
+:root[data-design="blueprint"] .ctrl-btn svg {
+  color: var(--bp-cyan);
+}
+
+:root[data-design="blueprint"] .ctrl-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 rgba(2, 22, 44, 0.52);
+}
+
+:root[data-design="blueprint"] .btn-hint-small {
+  position: relative;
+  border-radius: 0;
+  border: 0;
+  color: #062b4b;
+  background: linear-gradient(180deg, #9ff4f9 0%, #55deec 52%, #3cc7de 100%);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  box-shadow: none;
+  filter: drop-shadow(4px 4px 0 rgba(2, 22, 44, 0.62));
+  padding: 0 10px 0 7px;
+  gap: 8px;
+}
+
+:root[data-design="blueprint"] .btn-hint-small::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1.5px dashed rgba(6, 43, 75, 0.4);
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+  pointer-events: none;
+}
+
+:root[data-design="blueprint"] .btn-hint-small:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  filter: drop-shadow(2px 2px 0 rgba(2, 22, 44, 0.62));
+  box-shadow: none;
+}
+
+:root[data-design="blueprint"] .btn-hint-small:disabled {
+  filter: drop-shadow(2px 2px 0 rgba(2, 22, 44, 0.4));
+}
+
+:root[data-design="blueprint"] .hint-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 0;
+  background: #09365f;
+  box-shadow: none;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+:root[data-design="blueprint"] .hint-ico svg {
+  width: 24px;
+  height: 24px;
+}
+
+:root[data-design="blueprint"] .hint-copy b {
+  font-family: Bahnschrift, "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+}
+
+:root[data-design="blueprint"] .hint-copy small {
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 9.5px;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+  opacity: 0.95;
+  color: #083a5c;
+}
+
+/* ---------- Оверлей, модалки, тосты ---------- */
+:root[data-design="blueprint"] .overlay {
+  background: rgba(2, 20, 42, 0.64);
+}
+
+:root[data-design="blueprint"] .modal {
+  position: relative;
+  border-radius: 0;
+  border: 2px solid rgba(234, 246, 255, 0.82);
+  color: var(--bp-paper);
+  background:
+    linear-gradient(var(--bp-cyan), var(--bp-cyan)) left 0 top 0 / 16px 3px no-repeat,
+    linear-gradient(var(--bp-cyan), var(--bp-cyan)) left 0 top 0 / 3px 16px no-repeat,
+    linear-gradient(var(--bp-yellow), var(--bp-yellow)) right 0 bottom 0 / 16px 3px no-repeat,
+    linear-gradient(var(--bp-yellow), var(--bp-yellow)) right 0 bottom 0 / 3px 16px no-repeat,
+    linear-gradient(rgba(170, 220, 255, 0.07) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(90deg, rgba(170, 220, 255, 0.07) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(160deg, #104a79 0%, #0a3a64 55%, #072c50 100%);
+  box-shadow: 7px 7px 0 rgba(2, 18, 38, 0.55), 0 24px 48px rgba(0, 12, 28, 0.5), inset 0 0 0 4px rgba(7, 46, 82, 0.5), inset 0 0 0 5px rgba(160, 214, 245, 0.2);
+}
+
+:root[data-design="blueprint"] .modal::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1.5px solid rgba(190, 232, 255, 0.3);
+  pointer-events: none;
+}
+
+:root[data-design="blueprint"] .modal > * {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-design="blueprint"] .modal-title {
+  font-family: Bahnschrift, "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  color: #f2fbff;
+  text-shadow: 2px 2px 0 rgba(2, 20, 44, 0.6);
+}
+
+:root[data-design="blueprint"] .modal-sub {
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--bp-muted);
+}
+
+:root[data-design="blueprint"] .result-badge {
+  border-radius: 0;
+  background: linear-gradient(180deg, #ffe07a, #ffd45c 55%, #f0b93a);
+  border: 2px solid var(--bp-paper);
+  color: #0a3157;
+  box-shadow: 4px 4px 0 rgba(2, 22, 44, 0.6);
+}
+
+:root[data-design="blueprint"] .star {
+  color: rgba(160, 214, 245, 0.26);
+}
+
+:root[data-design="blueprint"] .star.on {
+  color: var(--bp-yellow);
+  filter: drop-shadow(2px 2px 0 rgba(2, 20, 44, 0.65));
+}
+
+:root[data-design="blueprint"] .rstat {
+  border-radius: 0;
+  background: rgba(7, 44, 78, 0.58);
+  border: 1px solid rgba(160, 214, 245, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+:root[data-design="blueprint"] .rstat b {
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  color: var(--bp-cyan);
+  text-shadow: 0 1px 2px rgba(1, 16, 38, 0.6);
+}
+
+:root[data-design="blueprint"] .rstat span {
+  font-family: var(--bp-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--bp-muted);
+}
+
+:root[data-design="blueprint"] .link-btn {
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--bp-yellow);
+}
+
+:root[data-design="blueprint"] .dot-sep {
+  color: var(--bp-cyan);
+}
+
+:root[data-design="blueprint"] .levels-modal .icon-btn {
+  border-radius: 0;
+  border: 2px solid rgba(234, 246, 255, 0.82);
+  background: rgba(7, 44, 78, 0.62);
+  color: var(--bp-cyan);
+  box-shadow: 3px 3px 0 rgba(2, 22, 44, 0.5);
+}
+
+:root[data-design="blueprint"] .level-btn {
+  border-radius: 0;
+  border: 1.5px solid rgba(190, 232, 255, 0.36);
+  background: rgba(7, 44, 78, 0.58);
+  color: var(--bp-paper);
+  box-shadow: 2px 2px 0 rgba(2, 22, 44, 0.45);
+}
+
+:root[data-design="blueprint"] .lvl-num {
+  font-family: var(--bp-mono);
+  font-weight: 700;
+}
+
+:root[data-design="blueprint"] .lvl-sub {
+  font-family: var(--bp-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.3px;
+  color: var(--bp-muted);
+}
+
+:root[data-design="blueprint"] .level-btn.completed {
+  background: rgba(107, 231, 255, 0.18);
+  border-color: var(--bp-cyan);
+  color: #e6fdff;
+  box-shadow: 2px 2px 0 rgba(2, 22, 44, 0.45), inset 0 0 0 1px rgba(107, 231, 255, 0.25);
+}
+
+:root[data-design="blueprint"] .level-btn.completed .lvl-sub {
+  color: #9feefa;
+}
+
+:root[data-design="blueprint"] .level-btn.current {
+  border: 2px solid var(--bp-yellow);
+  background: rgba(255, 212, 92, 0.16);
+  box-shadow: 0 0 0 2px rgba(255, 212, 92, 0.25), 2px 2px 0 rgba(2, 22, 44, 0.45);
+}
+
+:root[data-design="blueprint"] .level-btn.locked {
+  background: rgba(7, 44, 78, 0.28);
+  border: 1.5px dashed rgba(190, 232, 255, 0.26);
+  color: rgba(160, 200, 230, 0.45);
+  box-shadow: none;
+}
+
+:root[data-design="blueprint"] .lvl-stars {
+  color: var(--bp-yellow);
+}
+
+:root[data-design="blueprint"] .demo-link {
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--bp-yellow);
+}
+
+:root[data-design="blueprint"] .toast {
+  font-family: var(--bp-mono);
+  font-weight: 700;
+  font-size: 11.5px;
+  background: rgba(7, 44, 78, 0.97);
+  color: var(--bp-paper);
+  border: 1.5px solid var(--bp-cyan);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 rgba(2, 18, 38, 0.65);
+}
+
+:root[data-design="blueprint"] .toast.success {
+  border-color: #8ff4dd;
+  color: #e6fff8;
+}
+
+:root[data-design="blueprint"] .toast.error {
+  border-color: #ff887a;
+  color: #ffe6e0;
+  background: rgba(70, 28, 40, 0.97);
+}

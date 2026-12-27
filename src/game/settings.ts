@@ -1,6 +1,58 @@
-export type LineStyleId = 'classic' | 'ribbon' | 'thread' | 'dashed';
-export type PanelStyleId = 'set' | 'halves' | 'dice' | 'strip';
+export type DesignStyleId =
+  | 'classic'
+  | 'clay'
+  | 'sumi'
+  | 'herbarium'
+  | 'bauhaus'
+  | 'crystals'
+  | 'knit'
+  | 'aquarium'
+  | 'blueprint'
+  | 'toy'
+  | 'graffiti';
+export type LineStyleId =
+  | 'classic'
+  | 'ribbon'
+  | 'thread'
+  | 'dashed'
+  | 'bolt'
+  | 'chain'
+  | 'chalk'
+  | 'snake'
+  | 'train'
+  | 'water';
+export type PanelStyleId =
+  | 'set'
+  | 'halves'
+  | 'dice'
+  | 'strip'
+  | 'pair'
+  | 'scales'
+  | 'glasses'
+  | 'pie'
+  | 'mosaic';
 export type MotionStyleId = 'soft' | 'spring' | 'snap' | 'wave' | 'float' | 'none';
+
+export interface DesignStyleInfo {
+  id: DesignStyleId;
+  name: string;
+  short: string;
+  sw: string;
+}
+
+export const DESIGN_STYLES: DesignStyleInfo[] = [
+  { id: 'classic', name: 'Классика', short: 'Классика', sw: 'linear-gradient(135deg,#f2b94c 0 33%,#3f98a4 33% 66%,#ee6b5c 66%)' },
+  { id: 'clay', name: 'Глина и глазурь', short: 'Глина', sw: 'linear-gradient(135deg,#c97852,#5fc1b3)' },
+  { id: 'sumi', name: 'Суми-э', short: 'Суми-э', sw: 'linear-gradient(135deg,#25211c,#c24732)' },
+  { id: 'herbarium', name: 'Гербарий', short: 'Гербарий', sw: 'linear-gradient(135deg,#3e503e,#c9a35f)' },
+  { id: 'bauhaus', name: 'Баухаус', short: 'Баухаус', sw: 'linear-gradient(90deg,#f2b705 0 25%,#e33a24 25% 50%,#1d8e86 50% 75%,#2b4fbe 75%)' },
+  { id: 'crystals', name: 'Кристаллы', short: 'Кристаллы', sw: 'linear-gradient(135deg,#34c6a8,#7180f4,#e85f76)' },
+  { id: 'knit', name: 'Бабушкин плед', short: 'Плед', sw: 'linear-gradient(135deg,#efbf5b 0 50%,#df8069 50% 100%)' },
+  { id: 'aquarium', name: 'Аквариум', short: 'Аквариум', sw: 'linear-gradient(135deg,#8ce8df,#ffd569 50%,#ff917c)' },
+  { id: 'blueprint', name: 'Чертёж', short: 'Чертёж', sw: 'linear-gradient(135deg,#135180,#6bf2dd 60%,#ffd45c)' },
+  { id: 'toy', name: 'Деревянная игрушка', short: 'Игрушка', sw: 'linear-gradient(135deg,#eec793,#f8cb5e 50%,#72c2b0)' },
+  { id: 'graffiti', name: 'Уличное граффити', short: 'Граффити', sw: 'linear-gradient(135deg,#e8f74a 0 25%,#ff539c 25% 50%,#4be9dc 50% 75%,#a07bff 75%)' },
+];
 
 export interface LineStyleInfo {
   id: LineStyleId;
@@ -14,6 +66,12 @@ export const LINE_STYLES: LineStyleInfo[] = [
   { id: 'ribbon', name: 'Лента', short: 'Лента', hint: 'Кремовая лента с бирюзовой строчкой' },
   { id: 'thread', name: 'Золотая нить', short: 'Нить', hint: 'Тёплое свечение и белая сердцевина' },
   { id: 'dashed', name: 'Пунктир', short: 'Пунктир', hint: 'Пунктирный разрез с ножницами на конце' },
+  { id: 'bolt', name: 'Молния', short: 'Молния', hint: 'Живой электрический разряд: зигзаг, искры и плазменный шар' },
+  { id: 'chain', name: 'Цепь', short: 'Цепь', hint: 'Стальная цепь со звеньями, кольцами на поворотах и карабином' },
+  { id: 'chalk', name: 'Мелок', short: 'Мелок', hint: 'Белый школьный мел по грифельной подложке: крошится и пылит' },
+  { id: 'snake', name: 'Змейка', short: 'Змейка', hint: 'Добрая зелёная змейка: тело в ромбиках и голова-ручка с язычком' },
+  { id: 'train', name: 'Паровозик', short: 'Паровозик', hint: 'Игрушечная железная дорога: шпалы, рельсы и паровозик впереди' },
+  { id: 'water', name: 'Ручей', short: 'Ручей', hint: 'Струя воды с бликами, пузырьками и каплей-ручкой' },
 ];
 
 export interface PanelStyleInfo {
@@ -27,6 +85,11 @@ export const PANEL_STYLES: PanelStyleInfo[] = [
   { id: 'halves', name: 'Равные половины', short: 'Половины' },
   { id: 'dice', name: 'Фишки', short: 'Фишки' },
   { id: 'strip', name: 'Строка', short: 'Строка' },
+  { id: 'pair', name: 'Две плитки', short: 'Плитки' },
+  { id: 'scales', name: 'Весы', short: 'Весы' },
+  { id: 'glasses', name: 'Два стаканчика', short: 'Стаканы' },
+  { id: 'pie', name: 'Пирог пополам', short: 'Пирог' },
+  { id: 'mosaic', name: 'Мозаика 2×2', short: 'Мозаика' },
 ];
 
 export interface MotionStyleInfo {
@@ -46,6 +109,7 @@ export const MOTION_STYLES: MotionStyleInfo[] = [
 ];
 
 export interface Settings {
+  designStyle: DesignStyleId;
   lineStyle: LineStyleId;
   panelStyle: PanelStyleId;
   motionStyle: MotionStyleId;
@@ -53,6 +117,7 @@ export interface Settings {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
+  designStyle: 'classic',
   lineStyle: 'ribbon',
   panelStyle: 'set',
   motionStyle: 'soft',
@@ -61,6 +126,7 @@ export const DEFAULT_SETTINGS: Settings = {
 
 const KEY = 'popolam.settings.v1';
 
+const VALID_DESIGNS = new Set<string>(DESIGN_STYLES.map((s) => s.id));
 const VALID_STYLES = new Set<string>(LINE_STYLES.map((s) => s.id));
 const VALID_PANELS = new Set<string>(PANEL_STYLES.map((s) => s.id));
 const VALID_MOTIONS = new Set<string>(MOTION_STYLES.map((s) => s.id));
@@ -71,6 +137,10 @@ export function loadSettings(): Settings {
     if (!raw) return { ...DEFAULT_SETTINGS };
     const parsed = JSON.parse(raw) as Partial<Settings>;
     return {
+      designStyle:
+        typeof parsed.designStyle === 'string' && VALID_DESIGNS.has(parsed.designStyle)
+          ? (parsed.designStyle as DesignStyleId)
+          : DEFAULT_SETTINGS.designStyle,
       lineStyle:
         typeof parsed.lineStyle === 'string' && VALID_STYLES.has(parsed.lineStyle)
           ? parsed.lineStyle
@@ -113,7 +183,9 @@ export interface SegmentStyle {
   layers: SegmentLayer[];
 }
 
-export const SEGMENT_STYLES: Record<Exclude<LineStyleId, 'classic'>, SegmentStyle> = {
+export type SegmentStyleId = 'ribbon' | 'thread' | 'dashed';
+
+export const SEGMENT_STYLES: Record<SegmentStyleId, SegmentStyle> = {
   ribbon: {
     layers: [
       { cls: 'lay-halo', width: 0.215, color: '#fffaf0', grow: true },

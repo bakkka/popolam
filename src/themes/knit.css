@@ -1,0 +1,991 @@
+﻿/* ==========================================================================
+   Тема «knit» — Бабушкин плед (тёплый лоскутный плед, шерсть, пуговицы)
+   Все правила скоуплены под :root[data-design="knit"].
+   ========================================================================== */
+
+:root[data-design="knit"] {
+  --serif: Georgia, "Times New Roman", serif;
+  --ink: #57321f;
+  --ink-2: #7a4c34;
+  --knit-cream: #f9f0e1;
+  --knit-brown: #5a3220;
+  --knit-brown-2: #8a5a3c;
+  --knit-line: #d1ae8b;
+  --knit-line-deep: #ba8e68;
+  --knit-red: #c45f49;
+  --knit-red-deep: #a84c3a;
+  --knit-amber: #d8a039;
+  --knit-teal: #488d85;
+  --knit-script: "Segoe Print", "Comic Sans MS", "Bradley Hand", cursive;
+}
+
+:root[data-design="knit"] body {
+  background: #d6bfa2;
+}
+
+/* ---------- Фон-плед ---------- */
+:root[data-design="knit"] .phone {
+  background:
+    repeating-linear-gradient(0deg, rgba(126, 93, 58, 0.06) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(126, 93, 58, 0.055) 0 1px, transparent 1px 4px),
+    radial-gradient(420px 320px at 14% 4%, rgba(255, 251, 240, 0.85), rgba(255, 251, 240, 0) 72%),
+    radial-gradient(360px 300px at 92% 22%, rgba(211, 158, 104, 0.24), rgba(211, 158, 104, 0) 72%),
+    radial-gradient(420px 360px at 88% 96%, rgba(100, 132, 116, 0.22), rgba(100, 132, 116, 0) 72%),
+    linear-gradient(158deg, #f1e5d2 0%, #e9d8c1 56%, #dfcab0 100%);
+}
+
+/* штопаные лоскутки на фоне */
+:root[data-design="knit"] .phone::before {
+  background:
+    linear-gradient(145deg, #d8b083, #c19164) 0 0 / 100% 100% no-repeat;
+  opacity: 1;
+  inset: auto;
+  width: 150px;
+  height: 150px;
+  left: -72px;
+  top: 112px;
+  border-radius: 24px;
+  border: 2px dashed rgba(255, 250, 240, 0.55);
+  box-shadow: inset 0 0 0 2px rgba(255, 250, 240, 0.35), 0 8px 18px rgba(88, 52, 28, 0.14);
+  transform: rotate(14deg);
+  opacity: 0.5;
+  -webkit-mask-image: none;
+  mask-image: none;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(170, 120, 80, 0.18) 0 2px, transparent 2px 10px),
+    linear-gradient(145deg, #d8b083, #c19164);
+}
+
+:root[data-design="knit"] .phone::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  width: 150px;
+  height: 150px;
+  right: -76px;
+  top: 290px;
+  border-radius: 26px;
+  border: 2px dashed rgba(255, 250, 240, 0.5);
+  box-shadow: inset 0 0 0 2px rgba(255, 250, 240, 0.3), 0 8px 18px rgba(60, 80, 72, 0.16);
+  transform: rotate(-10deg);
+  opacity: 0.42;
+  background:
+    repeating-linear-gradient(-45deg, rgba(70, 110, 104, 0.2) 0 2px, transparent 2px 11px),
+    linear-gradient(145deg, #a5c4b5, #7da495);
+}
+
+:root[data-design="knit"] .phone.home::after {
+  top: 320px;
+}
+
+:root[data-design="knit"] .phone.game::after {
+  top: 150px;
+  right: -86px;
+}
+
+/* ---------- Главный экран ---------- */
+:root[data-design="knit"] .brand-badge {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fff8ec, #e8d3b8 66%, #cfb08c);
+  border: 2px dashed rgba(150, 103, 70, 0.5);
+  box-shadow: 0 4px 0 #b08662, 0 8px 12px rgba(88, 52, 28, 0.24), inset 0 2px 2px rgba(255, 255, 255, 0.7);
+}
+
+:root[data-design="knit"] .brand-name {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #5a3220;
+  letter-spacing: 2.4px;
+  text-shadow: 0 1.5px 0 rgba(255, 250, 240, 0.75);
+}
+
+:root[data-design="knit"] .brand-sub {
+  font-family: var(--knit-script);
+  font-weight: 700;
+  color: #9b684c;
+  font-size: 11px;
+}
+
+:root[data-design="knit"] .pill-btn {
+  font-family: var(--knit-script);
+  font-weight: 700;
+  color: #633924;
+  border-radius: 14px 17px 13px 18px / 16px 13px 18px 14px;
+  border: 2px solid var(--knit-line);
+  background: linear-gradient(180deg, #fcf5e8, #f0dfc9);
+  box-shadow: 0 4px 0 var(--knit-line-deep), 0 8px 12px rgba(88, 52, 28, 0.18), inset 0 2px 0 rgba(255, 255, 255, 0.85);
+  transform: rotate(-1.2deg);
+  height: 38px;
+  font-size: 13px;
+}
+
+:root[data-design="knit"] .pill-btn svg {
+  color: #8a5138;
+}
+
+:root[data-design="knit"] .pill-btn:active {
+  transform: rotate(-1.2deg) translateY(2px);
+  box-shadow: 0 2px 0 var(--knit-line-deep), 0 4px 7px rgba(88, 52, 28, 0.18), inset 0 2px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* лоскутное панно вокруг героя */
+:root[data-design="knit"] .hero-art {
+  position: relative;
+  padding: 9px;
+  border-radius: 20px 17px 22px 18px / 18px 22px 17px 21px;
+  background:
+    radial-gradient(120% 80% at 18% 8%, rgba(255, 252, 244, 0.9), rgba(255, 252, 244, 0) 72%),
+    repeating-linear-gradient(45deg, rgba(177, 142, 102, 0.15) 0 1.5px, transparent 1.5px 11px),
+    repeating-linear-gradient(-45deg, rgba(177, 142, 102, 0.15) 0 1.5px, transparent 1.5px 11px),
+    linear-gradient(155deg, #f8eedc 0%, #f2e3cd 58%, #ebd8be 100%);
+  border: 2px dashed rgba(169, 124, 86, 0.55);
+  box-shadow: 0 5px 0 rgba(148, 102, 66, 0.3), 0 12px 20px rgba(82, 50, 25, 0.22), inset 0 0 0 3px rgba(255, 250, 240, 0.6);
+}
+
+:root[data-design="knit"] .hero-art::before,
+:root[data-design="knit"] .hero-art::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f4d7ad, #c5905b 58%, #8c5c35);
+  box-shadow: 0 1.5px 2px rgba(72, 42, 20, 0.4), inset 0 0 0 1px rgba(110, 72, 40, 0.3);
+  z-index: 2;
+}
+
+:root[data-design="knit"] .hero-art::before {
+  left: 3px;
+  top: 3px;
+}
+
+:root[data-design="knit"] .hero-art::after {
+  right: 3px;
+  bottom: 3px;
+}
+
+:root[data-design="knit"] .hero-art svg {
+  filter: drop-shadow(0 2px 2px rgba(88, 52, 28, 0.18));
+}
+
+:root[data-design="knit"] .home-title {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--knit-brown);
+  text-shadow: 0 2px 0 rgba(255, 250, 240, 0.8);
+  letter-spacing: 0.4px;
+}
+
+:root[data-design="knit"] .home-tagline {
+  font-family: var(--knit-script);
+  font-weight: 700;
+  color: #6d432e;
+  text-shadow: 0 1px 0 rgba(255, 250, 240, 0.8);
+  font-size: 12.5px;
+  line-height: 1.45;
+  max-width: 300px;
+}
+
+@media (max-height: 820px) {
+  :root[data-design="knit"] .home-tagline {
+    font-size: 11.5px;
+  }
+}
+
+/* вязаная пуговица «Играть» */
+:root[data-design="knit"] .btn-play {
+  height: 70px;
+  border-radius: 26px 30px 26px 32px / 28px 26px 32px 26px;
+  color: #fff2e1;
+  border: 2px solid rgba(255, 238, 219, 0.78);
+  background:
+    radial-gradient(160px 54px at 16% 12%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 72%),
+    repeating-linear-gradient(120deg, rgba(255, 245, 232, 0.08) 0 2px, rgba(255, 245, 232, 0) 2px 8px),
+    linear-gradient(180deg, #d87a61 0%, #be5e49 58%, #a84c3a 100%);
+  box-shadow: 0 7px 0 #7e3628, 0 14px 20px rgba(80, 45, 25, 0.28), inset 0 3px 0 rgba(255, 255, 255, 0.28);
+  position: relative;
+}
+
+:root[data-design="knit"] .btn-play::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 20px 24px 20px 26px / 22px 20px 26px 20px;
+  border: 1.5px dashed rgba(255, 238, 219, 0.55);
+  pointer-events: none;
+}
+
+:root[data-design="knit"] .btn-play:active {
+  box-shadow: 0 3px 0 #7e3628, 0 6px 10px rgba(80, 45, 25, 0.26), inset 0 3px 0 rgba(255, 255, 255, 0.28);
+}
+
+:root[data-design="knit"] .play-ico {
+  background: radial-gradient(circle at 36% 28%, #fffaf0, #efdcc1);
+  color: #a84c3a;
+  box-shadow: inset 0 2px 4px rgba(110, 62, 32, 0.24), 0 0 0 2px rgba(255, 238, 219, 0.35);
+}
+
+:root[data-design="knit"] .play-copy b {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: 23px;
+  letter-spacing: 0.4px;
+}
+
+:root[data-design="knit"] .play-copy small {
+  font-family: var(--knit-script);
+  font-weight: 700;
+  font-size: 11.5px;
+  opacity: 0.95;
+  color: #f7dcc8;
+  margin-top: 3px;
+}
+
+:root[data-design="knit"] .btn-soft {
+  height: 46px;
+  font-family: var(--knit-script);
+  font-weight: 700;
+  font-size: 14.5px;
+  color: #633924;
+  border-radius: 16px 20px 16px 22px / 20px 16px 22px 18px;
+  border: 2px solid var(--knit-line);
+  background: linear-gradient(180deg, #fcf5e8, #f0dfc9);
+  box-shadow: 0 4px 0 var(--knit-line-deep), 0 8px 12px rgba(88, 52, 28, 0.16), inset 0 2px 0 rgba(255, 255, 255, 0.85);
+}
+
+:root[data-design="knit"] .btn-soft:active {
+  box-shadow: 0 2px 0 var(--knit-line-deep), 0 4px 7px rgba(88, 52, 28, 0.16), inset 0 2px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* карточки-лоскуты */
+:root[data-design="knit"] .home-progress,
+:root[data-design="knit"] .lab-card {
+  position: relative;
+  border-radius: 20px 24px 20px 26px / 22px 20px 26px 20px;
+  background: linear-gradient(180deg, rgba(253, 247, 236, 0.97), rgba(244, 231, 212, 0.97));
+  border: 2px solid #d4b796;
+  box-shadow: 0 5px 0 rgba(150, 104, 68, 0.3), 0 12px 20px rgba(82, 50, 25, 0.18), inset 0 2px 0 rgba(255, 255, 255, 0.85);
+}
+
+:root[data-design="knit"] .home-progress::before,
+:root[data-design="knit"] .lab-card::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 16px 20px 16px 22px / 18px 16px 22px 16px;
+  border: 1.5px dashed rgba(166, 120, 84, 0.38);
+  pointer-events: none;
+}
+
+:root[data-design="knit"] .home-progress {
+  padding: 11px 16px 12px;
+}
+
+:root[data-design="knit"] .hp-row {
+  font-family: var(--knit-script);
+  font-weight: 700;
+  color: #916249;
+  font-size: 12px;
+}
+
+:root[data-design="knit"] .hp-row b {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #a84e37;
+  font-size: 15.5px;
+}
+
+:root[data-design="knit"] .bar {
+  height: 10px;
+  border-radius: 6px;
+  background: #e7d3b8;
+  box-shadow: inset 0 2px 3px rgba(96, 62, 34, 0.22);
+  border: 1px solid rgba(150, 104, 68, 0.25);
+}
+
+:root[data-design="knit"] .bar > i {
+  border-radius: 5px;
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 246, 232, 0.35) 0 2px, transparent 2px 6px),
+    linear-gradient(90deg, #e0a23a 0%, #cf7c50 55%, #b5563f 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+:root[data-design="knit"] .lab-card {
+  padding: 9px 11px 10px;
+}
+
+:root[data-design="knit"] .lab-head,
+:root[data-design="knit"] .pick-row {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-design="knit"] .lab-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: #593220;
+}
+
+:root[data-design="knit"] .lab-title small {
+  font-family: var(--knit-script);
+  font-weight: 700;
+  color: #9d6b4f;
+  font-size: 9.5px;
+}
+
+:root[data-design="knit"] .sound-toggle {
+  font-family: var(--knit-script);
+  font-weight: 700;
+  color: #633924;
+  border: 1.5px solid var(--knit-line);
+  border-radius: 11px 14px 11px 15px;
+  background: linear-gradient(180deg, #fcf5e8, #f0dfc9);
+  box-shadow: 0 2.5px 0 var(--knit-line-deep), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+:root[data-design="knit"] .sound-toggle svg {
+  color: #a84c3a;
+}
+
+:root[data-design="knit"] .sound-toggle:not(.on) {
+  color: #9a7a60;
+  background: #ecdbc4;
+  box-shadow: 0 2.5px 0 #c4a17d, inset 0 1px 2px rgba(120, 80, 50, 0.14);
+}
+
+:root[data-design="knit"] .sound-toggle:not(.on) svg {
+  color: #9a7a60;
+}
+
+:root[data-design="knit"] .pick-label {
+  font-family: var(--knit-script);
+  font-weight: 700;
+  color: #916249;
+  font-size: 10px;
+}
+
+:root[data-design="knit"] .pick-opt {
+  font-family: var(--knit-script);
+  font-weight: 700;
+  font-size: 10px;
+  color: #6b432c;
+  border-radius: 9px 12px 9px 13px / 11px 9px 13px 10px;
+  border: 1.5px solid #d9c0a2;
+  background: linear-gradient(180deg, #fffaf0, #f3e4cf);
+  box-shadow: 0 2px 0 rgba(160, 118, 80, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  padding: 0 9px;
+}
+
+:root[data-design="knit"] .pick-opt.active {
+  color: #fff2e1;
+  border: 1.5px solid #8c3a29;
+  background: linear-gradient(180deg, #d87a61, #b85743);
+  box-shadow: 0 2px 0 #7e3628, 0 0 0 2px rgba(216, 122, 97, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+:root[data-design="knit"] .pick-dot {
+  box-shadow: 0 0 0 1.5px #fbf2e3, 0 0 0 2.5px rgba(140, 94, 60, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+:root[data-design="knit"] .home-foot {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: rgba(104, 68, 44, 0.68);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+/* ---------- Игровой экран ---------- */
+:root[data-design="knit"] .game-top {
+  position: relative;
+}
+
+:root[data-design="knit"] .icon-btn {
+  color: #633c27;
+  border-radius: 50%;
+  border: 2px solid var(--knit-line);
+  background: radial-gradient(circle at 36% 28%, #fcf5e8, #ecd8bd 66%, #d8bb98);
+  box-shadow: 0 4px 0 #b08662, 0 8px 12px rgba(88, 52, 28, 0.22), inset 0 0 0 3px rgba(255, 250, 240, 0.45);
+}
+
+:root[data-design="knit"] .icon-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #b08662, 0 4px 7px rgba(88, 52, 28, 0.22), inset 0 0 0 3px rgba(255, 250, 240, 0.45);
+}
+
+:root[data-design="knit"] .level-name {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--knit-brown);
+  text-shadow: 0 1.5px 0 rgba(255, 250, 240, 0.8);
+  letter-spacing: 0.3px;
+}
+
+:root[data-design="knit"] .level-sub {
+  font-family: var(--knit-script);
+  font-weight: 700;
+  color: #9b684c;
+  font-size: 10.5px;
+}
+
+:root[data-design="knit"] .timer {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #633924;
+  border-radius: 13px 16px 13px 17px / 15px 13px 17px 14px;
+  border: 2px solid var(--knit-line);
+  background: linear-gradient(180deg, #fcf5e8, #f0dfc9);
+  box-shadow: 0 4px 0 var(--knit-line-deep), 0 7px 10px rgba(88, 52, 28, 0.16), inset 0 2px 0 rgba(255, 255, 255, 0.85);
+  height: 36px;
+}
+
+/* лоскутное одеяло-поле */
+:root[data-design="knit"] .board-card {
+  position: relative;
+  padding: 20px 14px 14px;
+  border-radius: 26px 22px 28px 22px / 24px 28px 22px 28px;
+  border: 2.5px dashed rgba(169, 124, 86, 0.55);
+  background:
+    radial-gradient(280px 180px at 16% 6%, rgba(255, 252, 244, 0.88), rgba(255, 252, 244, 0) 72%),
+    repeating-linear-gradient(45deg, rgba(177, 142, 102, 0.14) 0 1.5px, transparent 1.5px 16px),
+    repeating-linear-gradient(-45deg, rgba(177, 142, 102, 0.14) 0 1.5px, transparent 1.5px 16px),
+    linear-gradient(155deg, #f8eedc 0%, #f2e3cd 58%, #ebd8be 100%);
+  box-shadow: 0 7px 0 rgba(148, 102, 66, 0.3), 0 18px 28px rgba(82, 50, 25, 0.24), inset 0 0 0 4px rgba(255, 250, 240, 0.55), inset 0 0 26px rgba(140, 100, 62, 0.12);
+}
+
+:root[data-design="knit"] .board-card::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 20px 16px 22px 16px / 18px 22px 16px 22px;
+  border: 1.5px dashed rgba(169, 124, 86, 0.38);
+  pointer-events: none;
+}
+
+/* тканевая бирка на одеяле */
+:root[data-design="knit"] .board-card::after {
+  content: "ручная вязка · тёплый плед";
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: -8px;
+  transform: translateX(-50%) rotate(-1deg);
+  padding: 1px 10px 2px;
+  background: #f9f0e1;
+  border: 1.5px solid rgba(160, 115, 78, 0.45);
+  border-radius: 7px;
+  font-family: var(--knit-script);
+  font-weight: 700;
+  font-size: 9.5px;
+  color: #876048;
+  white-space: nowrap;
+  box-shadow: 0 2px 3px rgba(90, 55, 30, 0.14);
+  pointer-events: none;
+}
+
+:root[data-design="knit"] .board-wrap {
+  z-index: 1;
+}
+
+/* вязаные клетки-лоскуты */
+:root[data-design="knit"] .cell {
+  border-radius: 20% 16% 21% 15% / 17% 21% 16% 20%;
+  background: var(--c);
+  background:
+    radial-gradient(75% 58% at 28% 20%, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 66%),
+    radial-gradient(86% 70% at 78% 92%, rgba(30, 18, 8, 0.22), rgba(30, 18, 8, 0) 72%),
+    linear-gradient(145deg, color-mix(in srgb, var(--c), #fff 12%) 0%, color-mix(in srgb, var(--c), #2a1608 16%) 100%);
+  box-shadow:
+    0 3px 0 rgba(84, 52, 28, 0.32),
+    0 6px 8px rgba(84, 52, 28, 0.24),
+    inset 0 2px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -3px 0 rgba(30, 18, 8, 0.16);
+}
+
+/* вязка-ёлочка */
+:root[data-design="knit"] .cell::before {
+  inset: 0;
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  border-radius: inherit;
+  transform: none;
+  opacity: 0.9;
+  background:
+    repeating-linear-gradient(56deg, rgba(255, 250, 240, 0.24) 0 1.5px, transparent 1.5px 6px),
+    repeating-linear-gradient(-56deg, rgba(34, 20, 8, 0.24) 0 1.5px, transparent 1.5px 6px),
+    radial-gradient(circle at 24% 22%, rgba(255, 255, 255, 0.35) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 72% 70%, rgba(0, 0, 0, 0.2) 0 1px, transparent 1.8px);
+}
+
+/* стежки по краю лоскута */
+:root[data-design="knit"] .cell::after {
+  inset: 11%;
+  right: auto;
+  bottom: auto;
+  width: auto;
+  height: auto;
+  border-radius: 12%;
+  background: none;
+  border: 1.5px dashed rgba(255, 247, 235, 0.72);
+  opacity: 0.85;
+}
+
+/* маркеры и линия */
+:root[data-design="knit"] .cut-layer:not([data-style="classic"]) .segments {
+  display: inline;
+}
+
+:root[data-design="knit"] .cut-layer .notch-start {
+  fill: #c45f49;
+  stroke: #fff5e4;
+  stroke-width: 0.06;
+}
+
+:root[data-design="knit"] .cut-layer .notch-start-dot {
+  fill: #fff5e4;
+}
+
+:root[data-design="knit"] .cut-layer .notch-end {
+  fill: rgba(255, 247, 233, 0.8);
+  stroke: #a16845;
+  stroke-width: 0.05;
+  stroke-dasharray: 0.07 0.075;
+}
+
+:root[data-design="knit"] .cut-layer .notch-end-dot {
+  fill: #8a5a3c;
+}
+
+:root[data-design="knit"] .cut-layer .tip-pulse {
+  display: block;
+  fill: rgba(216, 160, 57, 0.32);
+}
+
+:root[data-design="knit"] .cut-layer .tip-body {
+  fill: #d4a16c;
+  stroke: #fff4e1;
+  stroke-width: 0.055;
+}
+
+:root[data-design="knit"] .cut-layer .tip-core {
+  display: block;
+  fill: #5f3c22;
+}
+
+:root[data-design="knit"] .cut-layer .tip-grip {
+  display: block;
+  stroke: #fff4e1;
+  stroke-width: 0.03;
+}
+
+:root[data-design="knit"] .cut-layer .tip-scissors {
+  display: none;
+}
+
+:root[data-design="knit"] #lineHalo {
+  stroke: rgba(255, 247, 233, 0.92);
+}
+
+:root[data-design="knit"] #lineMain {
+  stroke: #6a442b;
+}
+
+:root[data-design="knit"] .cut-layer.invalid #lineMain {
+  stroke: #c7544a;
+}
+
+:root[data-design="knit"] .status {
+  font-family: var(--knit-script);
+  font-weight: 700;
+  color: #6d432e;
+  font-size: 11.5px;
+  text-shadow: 0 1px 0 rgba(255, 250, 240, 0.75);
+}
+
+:root[data-design="knit"] .status.error {
+  color: #a8402f;
+}
+
+:root[data-design="knit"] .status.success {
+  color: #2f6f59;
+}
+
+:root[data-design="knit"] .status.hint {
+  color: #a35f17;
+}
+
+/* панель цветов: клубочки в кармашках */
+:root[data-design="knit"] .panel-set {
+  padding: 12px 14px 13px;
+  border-radius: 20px 24px 20px 26px / 22px 20px 26px 20px;
+  border: 2px solid #d4b796;
+  background:
+    radial-gradient(200px 70px at 16% 8%, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, rgba(253, 247, 236, 0.98), rgba(244, 231, 212, 0.98));
+  box-shadow: 0 5px 0 rgba(150, 104, 68, 0.32), 0 12px 20px rgba(82, 50, 25, 0.2), inset 0 2px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 4px rgba(255, 250, 240, 0.45);
+  position: relative;
+}
+
+:root[data-design="knit"] .set-row {
+  gap: 10px;
+}
+
+:root[data-design="knit"] .set-tile {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px 22px 18px 24px / 22px 18px 24px 20px;
+  background: var(--c);
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 40%),
+    repeating-linear-gradient(56deg, rgba(255, 250, 240, 0.26) 0 1.5px, transparent 1.5px 6px),
+    repeating-linear-gradient(-56deg, rgba(34, 20, 8, 0.24) 0 1.5px, transparent 1.5px 6px),
+    linear-gradient(145deg, color-mix(in srgb, var(--c), #fff 14%) 0%, color-mix(in srgb, var(--c), #2a1608 18%) 100%);
+  box-shadow:
+    0 3px 0 rgba(84, 52, 28, 0.36),
+    0 6px 9px rgba(84, 52, 28, 0.24),
+    inset 0 2px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -4px 0 rgba(30, 18, 8, 0.16);
+}
+
+:root[data-design="knit"] .set-tile::before {
+  inset: 5px;
+  left: 5px;
+  top: 5px;
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  transform: none;
+  background: none;
+  border: 1.5px dashed rgba(255, 247, 235, 0.72);
+  opacity: 0.9;
+}
+
+:root[data-design="knit"] .set-tile::after {
+  display: none;
+}
+
+:root[data-design="knit"] .set-tile b {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: 27px;
+  color: #fffaf2;
+  text-shadow: 0 2px 0 rgba(50, 26, 12, 0.45);
+  transform: translateY(-1px);
+}
+
+:root[data-design="knit"] .set-tile.c-y b {
+  color: #5b3b0a;
+  text-shadow: 0 1px 0 rgba(255, 250, 240, 0.4);
+}
+
+:root[data-design="knit"] .panel-halves .half-box,
+:root[data-design="knit"] .panel-dice {
+  border-radius: 20px 24px 20px 26px / 22px 20px 26px 20px;
+  border: 2px solid #d4b796;
+  background: linear-gradient(180deg, rgba(253, 247, 236, 0.97), rgba(244, 231, 212, 0.97));
+  box-shadow: 0 5px 0 rgba(150, 104, 68, 0.3), 0 10px 16px rgba(82, 50, 25, 0.18), inset 0 2px 0 rgba(255, 255, 255, 0.85);
+}
+
+:root[data-design="knit"] .half-label {
+  font-family: var(--knit-script);
+  color: #9d6b4f;
+  letter-spacing: 0.6px;
+}
+
+:root[data-design="knit"] .half-chip {
+  background: linear-gradient(180deg, #fffaf0, #f1e0c9);
+  border: 1px solid #e0c9a9;
+  box-shadow: 0 2px 0 rgba(150, 104, 68, 0.2), inset 0 1px 0 #fff;
+}
+
+:root[data-design="knit"] .mini-gem {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 33% 28%, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0) 38%),
+    repeating-linear-gradient(42deg, rgba(255, 255, 255, 0.28) 0 1.5px, transparent 1.5px 5px),
+    linear-gradient(145deg, color-mix(in srgb, var(--c), #fff 12%), color-mix(in srgb, var(--c), #2a1608 18%));
+  box-shadow: 0 0 0 1.5px #fbf2e3, 0 0 0 2.5px rgba(140, 94, 60, 0.34), 0 1.5px 2px rgba(94, 60, 34, 0.24);
+}
+
+:root[data-design="knit"] .mini-pip {
+  background:
+    radial-gradient(circle at 33% 28%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 42%),
+    linear-gradient(145deg, color-mix(in srgb, var(--c), #fff 12%), color-mix(in srgb, var(--c), #2a1608 18%));
+  box-shadow: 0 0 0 1px #fbf2e3, 0 0 0 1.8px rgba(140, 94, 60, 0.32), 0 1.5px 0 rgba(94, 60, 34, 0.22);
+}
+
+:root[data-design="knit"] .eq-badge {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #fff2e1;
+  background: radial-gradient(circle at 35% 28%, #d87a61, #b85743 70%, #a84c3a);
+  border: 1.5px dashed rgba(255, 238, 219, 0.7);
+  box-shadow: 0 3px 0 #7e3628, 0 6px 9px rgba(80, 45, 25, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+:root[data-design="knit"] .panel-title {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #593220;
+}
+
+:root[data-design="knit"] .panel-sub {
+  font-family: var(--knit-script);
+  color: #9d6b4f;
+}
+
+:root[data-design="knit"] .die-token {
+  background: radial-gradient(circle at 34% 28%, #fffdf8 0%, var(--soft) 100%);
+  border: 2px solid #e2cba9;
+  box-shadow: inset 0 2px 0 #fff, 0 3px 0 rgba(150, 104, 68, 0.3), 0 7px 10px rgba(82, 50, 25, 0.16);
+}
+
+:root[data-design="knit"] .panel-strip {
+  border-radius: 16px 20px 16px 22px;
+  border: 2px solid #d4b796;
+  background: linear-gradient(180deg, rgba(253, 247, 236, 0.96), rgba(244, 231, 212, 0.96));
+  box-shadow: 0 4px 0 rgba(150, 104, 68, 0.3), 0 8px 14px rgba(82, 50, 25, 0.16), inset 0 2px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* нижние кнопки */
+:root[data-design="knit"] .ctrl-btn {
+  font-family: var(--knit-script);
+  font-weight: 700;
+  color: #633924;
+  border-radius: 14px 17px 13px 18px / 16px 13px 18px 14px;
+  border: 2px solid var(--knit-line);
+  background: linear-gradient(180deg, #fcf5e8, #f0dfc9);
+  box-shadow: 0 4px 0 var(--knit-line-deep), 0 8px 12px rgba(88, 52, 28, 0.16), inset 0 2px 0 rgba(255, 255, 255, 0.85);
+}
+
+:root[data-design="knit"] .ctrl-btn svg {
+  color: #8a5138;
+}
+
+:root[data-design="knit"] .ctrl-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--knit-line-deep), 0 4px 7px rgba(88, 52, 28, 0.16), inset 0 2px 0 rgba(255, 255, 255, 0.85);
+}
+
+:root[data-design="knit"] .btn-hint-small {
+  position: relative;
+  border-radius: 22px 26px 22px 28px / 24px 22px 28px 22px;
+  border: 2px solid rgba(255, 238, 219, 0.8);
+  color: #fff2e1;
+  background:
+    radial-gradient(110px 46px at 16% 12%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 72%),
+    repeating-linear-gradient(120deg, rgba(255, 245, 232, 0.08) 0 2px, rgba(255, 245, 232, 0) 2px 8px),
+    linear-gradient(180deg, #d87a61 0%, #be5e49 58%, #a84c3a 100%);
+  box-shadow: 0 5px 0 #7e3628, 0 10px 16px rgba(80, 45, 25, 0.26), inset 0 2px 0 rgba(255, 255, 255, 0.28);
+}
+
+:root[data-design="knit"] .btn-hint-small::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 17px 21px 17px 23px / 19px 17px 23px 17px;
+  border: 1.5px dashed rgba(255, 238, 219, 0.5);
+  pointer-events: none;
+}
+
+:root[data-design="knit"] .btn-hint-small:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #7e3628, 0 5px 8px rgba(80, 45, 25, 0.24), inset 0 2px 0 rgba(255, 255, 255, 0.28);
+}
+
+:root[data-design="knit"] .hint-ico {
+  background: radial-gradient(circle at 36% 28%, #fffaf0, #efdcc1);
+  box-shadow: inset 0 2px 3px rgba(110, 62, 32, 0.22), 0 0 0 2px rgba(255, 238, 219, 0.35);
+  width: 38px;
+  height: 38px;
+}
+
+:root[data-design="knit"] .hint-ico svg {
+  width: 24px;
+  height: 24px;
+}
+
+:root[data-design="knit"] .hint-copy b {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.2px;
+}
+
+:root[data-design="knit"] .hint-copy small {
+  font-family: var(--knit-script);
+  font-weight: 700;
+  font-size: 10.5px;
+  color: #f7dcc8;
+  opacity: 0.95;
+}
+
+/* ---------- Оверлей, модалки, тосты ---------- */
+:root[data-design="knit"] .overlay {
+  background: rgba(62, 38, 20, 0.52);
+}
+
+:root[data-design="knit"] .modal {
+  border-radius: 26px 30px 26px 32px / 28px 26px 32px 26px;
+  border: 2px solid #d4b796;
+  background:
+    repeating-linear-gradient(45deg, rgba(177, 142, 102, 0.1) 0 1.5px, transparent 1.5px 18px),
+    repeating-linear-gradient(-45deg, rgba(177, 142, 102, 0.1) 0 1.5px, transparent 1.5px 18px),
+    linear-gradient(180deg, #fdf7ec 0%, #f4e7d4 100%);
+  box-shadow: 0 7px 0 rgba(150, 104, 68, 0.32), 0 24px 44px rgba(50, 28, 12, 0.42), inset 0 0 0 4px rgba(255, 250, 240, 0.55);
+  color: #593220;
+}
+
+:root[data-design="knit"] .modal::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 20px;
+  border: 1.5px dashed rgba(166, 120, 84, 0.34);
+  pointer-events: none;
+}
+
+:root[data-design="knit"] .modal {
+  position: relative;
+}
+
+:root[data-design="knit"] .modal > * {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-design="knit"] .modal-title {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #593220;
+  text-shadow: 0 1.5px 0 rgba(255, 250, 240, 0.8);
+}
+
+:root[data-design="knit"] .modal-sub {
+  font-family: var(--knit-script);
+  color: #9d6b4f;
+  font-weight: 700;
+}
+
+:root[data-design="knit"] .result-badge {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #f4d7ad, #c5905b 58%, #8c5c35);
+  border: 2px dashed rgba(255, 244, 226, 0.8);
+  color: #fff8ec;
+  box-shadow: 0 5px 0 #7e5535, 0 12px 18px rgba(80, 45, 25, 0.3), inset 0 0 0 3px rgba(110, 72, 40, 0.22);
+}
+
+:root[data-design="knit"] .star {
+  color: #e3d2ba;
+}
+
+:root[data-design="knit"] .star.on {
+  color: #e0a23a;
+  filter: drop-shadow(0 3px 0 rgba(140, 86, 36, 0.45));
+}
+
+:root[data-design="knit"] .rstat {
+  border-radius: 14px 17px 14px 18px;
+  background: linear-gradient(180deg, #fffaf0, #f1e1ca);
+  border: 1.5px solid #e0c9a9;
+  box-shadow: 0 2px 0 rgba(150, 104, 68, 0.22), inset 0 1px 0 #fff;
+}
+
+:root[data-design="knit"] .rstat b {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #a84e37;
+}
+
+:root[data-design="knit"] .rstat span {
+  font-family: var(--knit-script);
+  color: #916249;
+}
+
+:root[data-design="knit"] .btn-with-ico {
+  border-radius: 22px 26px 22px 28px / 24px 22px 28px 22px;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #fff2e1;
+  border: 2px solid rgba(255, 238, 219, 0.78);
+  background:
+    repeating-linear-gradient(120deg, rgba(255, 245, 232, 0.08) 0 2px, rgba(255, 245, 232, 0) 2px 8px),
+    linear-gradient(180deg, #d87a61 0%, #be5e49 58%, #a84c3a 100%);
+  box-shadow: 0 6px 0 #7e3628, 0 12px 18px rgba(80, 45, 25, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.28);
+}
+
+:root[data-design="knit"] .link-btn {
+  font-family: var(--knit-script);
+  color: #a84e37;
+  font-weight: 700;
+}
+
+:root[data-design="knit"] .dot-sep {
+  color: #b99b7c;
+}
+
+:root[data-design="knit"] .levels-modal .icon-btn {
+  background: radial-gradient(circle at 36% 28%, #fcf5e8, #ecd8bd);
+  border: 2px solid var(--knit-line);
+  box-shadow: 0 3px 0 #b08662, inset 0 0 0 2px rgba(255, 250, 240, 0.45);
+}
+
+:root[data-design="knit"] .level-btn {
+  border-radius: 13px 16px 13px 17px;
+  border: 1.5px solid #d9c0a2;
+  background: linear-gradient(180deg, #fffaf0, #f1e1ca);
+  color: #633924;
+  box-shadow: 0 2.5px 0 rgba(160, 118, 80, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+:root[data-design="knit"] .level-btn.completed {
+  background: linear-gradient(180deg, #e3f1e8, #c9e2d4);
+  border-color: #93bba6;
+  color: #2f6f59;
+  box-shadow: 0 2.5px 0 rgba(80, 128, 106, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+:root[data-design="knit"] .level-btn.completed .lvl-sub {
+  color: #5d8a76;
+}
+
+:root[data-design="knit"] .level-btn.current {
+  border: 2px solid #a84c3a;
+  background: #fff5e6;
+  box-shadow: 0 0 0 3px rgba(196, 95, 73, 0.22), 0 2.5px 0 rgba(160, 118, 80, 0.36);
+}
+
+:root[data-design="knit"] .level-btn.locked {
+  background: rgba(241, 233, 220, 0.55);
+  border: 1.5px dashed #ddcdb5;
+  color: #c0ad95;
+  box-shadow: none;
+}
+
+:root[data-design="knit"] .lvl-sub {
+  font-family: var(--knit-script);
+  color: #9d6b4f;
+}
+
+:root[data-design="knit"] .lvl-stars {
+  color: #d8922c;
+}
+
+:root[data-design="knit"] .demo-link {
+  font-family: var(--knit-script);
+  color: #a84e37;
+}
+
+:root[data-design="knit"] .toast {
+  font-family: var(--knit-script);
+  font-weight: 700;
+  background: rgba(74, 44, 26, 0.96);
+  color: #fff2e1;
+  border: 1.5px dashed rgba(255, 238, 219, 0.55);
+  border-radius: 14px 18px 14px 20px;
+  box-shadow: 0 5px 0 rgba(50, 28, 12, 0.35), 0 10px 20px rgba(50, 28, 12, 0.3);
+}
+
+:root[data-design="knit"] .toast.error {
+  background: rgba(150, 66, 48, 0.96);
+}
+
+:root[data-design="knit"] .toast.success {
+  background: rgba(62, 124, 108, 0.96);
+}

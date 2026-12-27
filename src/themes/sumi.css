@@ -1,0 +1,1399 @@
+﻿/* ============================================================
+   Тема «Суми-э» (sumi)
+   Рисовая бумага с волокнами, тушь и красная печать,
+   круг энсо за полем, клетки — тушёные кляксы с размывом,
+   линейки-реестры, чёрная кисть-подсказка.
+   Все правила скоуплены под :root[data-design="sumi"].
+   ============================================================ */
+
+:root[data-design="sumi"] {
+  --su-paper-hi: #f8f1e2;
+  --su-paper: #f4eddf;
+  --su-paper-lo: #e6d9c3;
+  --su-ink: #25211c;
+  --su-ink-2: #3a3229;
+  --su-ink-soft: #746653;
+  --su-red: #c24732;
+  --su-red-deep: #a93826;
+  --su-serif: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+  --su-sans: "Segoe UI", Tahoma, Arial, sans-serif;
+  --su-mono: Consolas, "Courier New", monospace;
+  --su-enso: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' fill='none'><g transform='rotate(-28 500 500)' stroke='%232c2620' stroke-linecap='round'><circle cx='500' cy='500' r='450' stroke-width='8' stroke-dasharray='1180 1650' opacity='.3'/><circle cx='500' cy='500' r='444' stroke-width='24' stroke-dasharray='2540 250' opacity='.76'/><circle cx='500' cy='500' r='444' stroke-width='6' stroke-dasharray='120 690 40 900' opacity='.35'/><circle cx='500' cy='500' r='434' stroke-width='2.5' stroke-dasharray='380 1400' opacity='.3'/></g></svg>");
+}
+
+:root[data-design="sumi"] body {
+  background: #efe7d7;
+}
+
+/* ---------- Фон: бумага, волокна, красная дымка, тушь внизу ---------- */
+:root[data-design="sumi"] .phone.home,
+:root[data-design="sumi"] .phone.game {
+  background:
+    radial-gradient(360px 240px at 86% 2%, rgba(194, 71, 50, 0.14), rgba(194, 71, 50, 0) 70%),
+    radial-gradient(280px 200px at 14% 10%, rgba(255, 251, 240, 0.8), rgba(255, 251, 240, 0) 72%),
+    radial-gradient(380px 340px at 4% 98%, rgba(60, 52, 42, 0.14), rgba(60, 52, 42, 0) 72%),
+    linear-gradient(158deg, #f4eddf 0%, #ede3d0 52%, #e6d9c3 100%);
+}
+
+:root[data-design="sumi"] .phone::before {
+  -webkit-mask-image: none;
+  mask-image: none;
+  opacity: 0.65;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='340' height='340'><g fill='none' stroke='%239c8a6f' stroke-width='1' opacity='.36'><path d='M18 52c38-14 64 8 104-5'/><path d='M184 28c26 18 60-2 92 12'/><path d='M44 142c22-20 52-8 82-16'/><path d='M232 120c34 12 62-14 88 2'/><path d='M12 238c36 10 58-14 98-4'/><path d='M168 210c22 16 50 2 84 14'/><path d='M96 306c28-18 62 8 96-6'/><path d='M282 284c18-14 36-6 52-14'/></g><g fill='%237e6b50' opacity='.2'><circle cx='66' cy='98' r='1.4'/><circle cx='152' cy='70' r='1'/><circle cx='282' cy='58' r='1.3'/><circle cx='118' cy='188' r='1.2'/><circle cx='236' cy='182' r='1.1'/><circle cx='58' cy='286' r='1.5'/><circle cx='208' cy='312' r='1.2'/><circle cx='308' cy='220' r='1'/></g></svg>");
+  background-size: 250px 250px;
+}
+
+/* тушь-волны у нижнего края (на главном экране) */
+:root[data-design="sumi"] .phone.home::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  height: 76px;
+  pointer-events: none;
+  opacity: 0.8;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90' fill='none'><path d='M-20 46C44 30 96 44 148 36c50-8 88 8 136 0 48-8 88 8 136-2v56H-20z' fill='%233a3229' opacity='.13'/><path d='M-20 62c64-12 104 4 158-2 50-6 94 10 144 4 48-6 92 6 138-8v34H-20z' fill='%232b251f' opacity='.14'/></svg>")
+    center bottom / 100% 100% no-repeat;
+}
+
+/* красный солнечный диск-печать у правого края на игровом экране */
+:root[data-design="sumi"] .phone.game::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: 16px;
+  bottom: 150px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 36% 30%, rgba(224, 106, 82, 0.95), rgba(189, 64, 44, 0.9) 62%, rgba(160, 48, 32, 0.85));
+  opacity: 0.12;
+}
+
+/* ---------- Главный экран: шапка ---------- */
+:root[data-design="sumi"] .brand-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 6px;
+  transform: rotate(-2.5deg);
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'><circle cx='23' cy='23' r='15.5' stroke='%23fbecdb' stroke-width='2.6' fill='none'/><path d='M23 7.5a15.5 15.5 0 010 31z' fill='%23fbecdb'/><path d='M23 6v34' stroke='%23fbecdb' stroke-width='3'/></svg>")
+      center / 72% no-repeat,
+    linear-gradient(150deg, #cc523c, #a93826);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 236, 214, 0.45),
+    0 4px 8px rgba(120, 40, 25, 0.28);
+}
+
+:root[data-design="sumi"] .brand-badge svg {
+  opacity: 0;
+}
+
+:root[data-design="sumi"] .brand-name {
+  font-family: var(--su-serif);
+  font-weight: 700;
+  font-size: 23px;
+  letter-spacing: 3.2px;
+  color: #26211c;
+}
+
+:root[data-design="sumi"] .brand-sub {
+  margin-top: 5px;
+  font-family: var(--su-sans);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #7f715d;
+}
+
+:root[data-design="sumi"] .pill-btn {
+  height: 38px;
+  padding: 0 12px 0 10px;
+  border-radius: 3px;
+  border: 2px solid #2b251f;
+  background: rgba(248, 241, 228, 0.55);
+  color: #2b251f;
+  font-family: var(--su-serif);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  box-shadow:
+    inset 0 0 0 2px rgba(43, 37, 31, 0.07),
+    3px 3px 0 rgba(43, 37, 31, 0.16);
+}
+
+:root[data-design="sumi"] .pill-btn svg {
+  color: var(--su-red);
+}
+
+:root[data-design="sumi"] .pill-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow:
+    inset 0 0 0 2px rgba(43, 37, 31, 0.07),
+    1px 1px 0 rgba(43, 37, 31, 0.16);
+}
+
+/* ---------- Главный экран: герой в круге энсо ---------- */
+:root[data-design="sumi"] .hero-art {
+  width: min(48vw, 166px);
+  background: var(--su-enso) center / 104% no-repeat;
+  filter: saturate(0.92) contrast(1.02);
+}
+
+:root[data-design="sumi"] .home-title {
+  font-family: var(--su-serif);
+  font-weight: 700;
+  font-size: 36px;
+  letter-spacing: 3.5px;
+  color: #26211c;
+  margin-top: 3px;
+  text-shadow: 0 1px 0 rgba(255, 251, 240, 0.7);
+}
+
+:root[data-design="sumi"] .home-tagline {
+  font-family: var(--su-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: #3a3129;
+  letter-spacing: 0.1px;
+  margin-top: 5px;
+}
+
+/* ---------- Главный экран: кнопки-кисти ---------- */
+:root[data-design="sumi"] .home-actions {
+  margin-top: 12px;
+  gap: 9px;
+}
+
+:root[data-design="sumi"] .btn-primary {
+  color: #f6eddc;
+  background:
+    radial-gradient(180px 70px at 20% 10%, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(155deg, #342d26 0%, #211c17 60%, #191511 100%);
+  border: 0;
+  border-radius: 14px 38px 16px 34px / 34px 14px 38px 16px;
+  box-shadow:
+    4px 5px 0 rgba(43, 37, 31, 0.16),
+    0 10px 18px rgba(43, 37, 31, 0.24),
+    inset 0 1px 0 rgba(255, 240, 216, 0.2);
+}
+
+:root[data-design="sumi"] .btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 10px 32px 12px 28px / 28px 10px 32px 12px;
+  border: 1px solid rgba(246, 237, 220, 0.24);
+  pointer-events: none;
+}
+
+:root[data-design="sumi"] .btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+:root[data-design="sumi"] .btn-primary:active {
+  box-shadow:
+    1px 2px 0 rgba(43, 37, 31, 0.16),
+    0 4px 8px rgba(43, 37, 31, 0.22),
+    inset 0 1px 0 rgba(255, 240, 216, 0.2);
+}
+
+:root[data-design="sumi"] .btn-play {
+  height: 72px;
+  padding: 0 20px;
+  gap: 14px;
+  justify-content: flex-start;
+}
+
+:root[data-design="sumi"] .play-ico {
+  width: 44px;
+  height: 44px;
+  background: radial-gradient(circle at 36% 30%, #e06a52, #bd402c);
+  color: #f6eddc;
+  transform: rotate(-3deg);
+  box-shadow:
+    0 0 0 2px rgba(246, 237, 220, 0.85),
+    0 0 0 5px rgba(194, 71, 50, 0.25);
+}
+
+:root[data-design="sumi"] .play-copy b {
+  font-family: var(--su-serif);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 1px;
+  color: #f6eddc;
+}
+
+:root[data-design="sumi"] .play-copy small {
+  font-family: var(--su-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: #d9c7aa;
+  opacity: 1;
+  margin-top: 4px;
+}
+
+:root[data-design="sumi"] .btn-soft {
+  height: 44px;
+  border-radius: 3px;
+  background: rgba(248, 241, 228, 0.55);
+  border: 2px solid #2b251f;
+  color: #2b251f;
+  font-family: var(--su-serif);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.6px;
+  box-shadow:
+    inset 0 0 0 3px rgba(43, 37, 31, 0.06),
+    3px 3px 0 rgba(43, 37, 31, 0.14);
+}
+
+:root[data-design="sumi"] .btn-soft:active {
+  transform: translate(2px, 2px);
+  box-shadow:
+    inset 0 0 0 3px rgba(43, 37, 31, 0.06),
+    1px 1px 0 rgba(43, 37, 31, 0.14);
+}
+
+/* ---------- Главный экран: прогресс — размеченная строка-реестр ---------- */
+:root[data-design="sumi"] .home-progress {
+  position: relative;
+  margin-top: 13px;
+  padding: 14px 8px 16px;
+  border-radius: 0;
+  border-top: 2px solid #2b251f;
+  border-bottom: 1.5px solid rgba(43, 37, 31, 0.6);
+  background: rgba(247, 239, 224, 0.72);
+  box-shadow: none;
+}
+
+:root[data-design="sumi"] .home-progress::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 1px;
+  background: rgba(43, 37, 31, 0.45);
+}
+
+:root[data-design="sumi"] .home-progress::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 1px;
+  background: rgba(43, 37, 31, 0.35);
+}
+
+:root[data-design="sumi"] .hp-row {
+  position: relative;
+  z-index: 1;
+  align-items: center;
+  font-family: var(--su-sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #81725d;
+}
+
+:root[data-design="sumi"] .hp-row b {
+  font-family: var(--su-serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: none;
+  color: #2b251f;
+}
+
+:root[data-design="sumi"] .hp-row b::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  background: var(--su-red);
+  transform: rotate(45deg) translateY(-1px);
+}
+
+:root[data-design="sumi"] .bar {
+  position: relative;
+  z-index: 1;
+  height: 5px;
+  border-radius: 0;
+  background: rgba(43, 37, 31, 0.14);
+  box-shadow: none;
+  margin-top: 9px;
+}
+
+:root[data-design="sumi"] .bar > i {
+  border-radius: 0 2px 2px 0;
+  background:
+    repeating-linear-gradient(100deg, rgba(255, 250, 238, 0.14) 0 2px, transparent 2px 7px),
+    linear-gradient(90deg, #3a3229, #25211c);
+}
+
+/* ---------- Главный экран: лаборатория — реестр в линейках ---------- */
+:root[data-design="sumi"] .lab-card {
+  position: relative;
+  margin-top: 11px;
+  padding: 11px 6px 13px;
+  border-radius: 0;
+  background: rgba(247, 239, 224, 0.8);
+  border-top: 2px solid #2b251f;
+  border-bottom: 1.5px solid rgba(43, 37, 31, 0.55);
+  box-shadow: none;
+}
+
+:root[data-design="sumi"] .lab-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 1px;
+  background: rgba(43, 37, 31, 0.42);
+}
+
+:root[data-design="sumi"] .lab-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 1px;
+  background: rgba(43, 37, 31, 0.32);
+}
+
+:root[data-design="sumi"] .lab-head,
+:root[data-design="sumi"] .lab-card .pick-row {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-design="sumi"] .lab-title {
+  font-family: var(--su-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #2b251f;
+}
+
+:root[data-design="sumi"] .lab-title small {
+  font-family: var(--su-sans);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #8b7b65;
+  margin-left: 4px;
+}
+
+:root[data-design="sumi"] .sound-toggle {
+  height: 28px;
+  padding: 0 9px 0 7px;
+  border-radius: 3px;
+  border: 1.5px solid #2b251f;
+  background: rgba(248, 241, 228, 0.55);
+  color: #2b251f;
+  font-family: var(--su-sans);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  box-shadow: 2px 2px 0 rgba(43, 37, 31, 0.14);
+}
+
+:root[data-design="sumi"] .sound-toggle svg {
+  color: var(--su-red);
+  width: 14px;
+  height: 14px;
+}
+
+:root[data-design="sumi"] .sound-toggle:not(.on) {
+  color: #8b7b65;
+  background: transparent;
+  border: 1.5px dashed rgba(43, 37, 31, 0.45);
+  box-shadow: none;
+}
+
+:root[data-design="sumi"] .pick-row {
+  gap: 5px;
+  margin-top: 7px;
+}
+
+:root[data-design="sumi"] .pick-label {
+  width: 60px;
+  font-family: var(--su-sans);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #81725d;
+}
+
+:root[data-design="sumi"] .pick-opt {
+  height: 29px;
+  padding: 0 8px;
+  border-radius: 3px;
+  border: 1.25px solid rgba(43, 37, 31, 0.5);
+  background: rgba(248, 241, 228, 0.5);
+  color: #2b251f;
+  font-family: var(--su-serif);
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+:root[data-design="sumi"] .pick-opt.active {
+  background: #2b251f;
+  border-color: #2b251f;
+  color: #f6eddc;
+  box-shadow: 2px 2px 0 rgba(194, 71, 50, 0.6);
+}
+
+:root[data-design="sumi"] .pick-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 46% 54% 48% 52% / 52% 46% 54% 48%;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(35, 28, 20, 0.28),
+    inset -2px -2px 3px rgba(20, 15, 10, 0.2);
+}
+
+:root[data-design="sumi"] .pick-opt.active .pick-dot {
+  box-shadow: inset 0 0 0 1.5px rgba(248, 241, 226, 0.6);
+}
+
+:root[data-design="sumi"] .home-foot {
+  font-family: var(--su-sans);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+  color: rgba(80, 68, 54, 0.62);
+  padding-top: 5px;
+}
+
+/* ============================================================
+   ИГРОВОЙ ЭКРАН
+   ============================================================ */
+:root[data-design="sumi"] .game {
+  padding-left: 13px;
+  padding-right: 13px;
+  gap: 6px;
+}
+
+:root[data-design="sumi"] .game-top {
+  height: 44px;
+}
+
+:root[data-design="sumi"] .icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(248, 241, 228, 0.55);
+  border: 2px solid #2b251f;
+  color: #2b251f;
+  box-shadow:
+    inset 0 0 0 4px rgba(43, 37, 31, 0.06),
+    2px 2px 0 rgba(43, 37, 31, 0.14);
+}
+
+:root[data-design="sumi"] .icon-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: inset 0 0 0 4px rgba(43, 37, 31, 0.06);
+}
+
+:root[data-design="sumi"] .level-name {
+  font-family: var(--su-serif);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 1.6px;
+  color: #26211c;
+}
+
+:root[data-design="sumi"] .level-sub {
+  font-family: var(--su-sans);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #7f715d;
+  margin-top: 3px;
+}
+
+:root[data-design="sumi"] .timer {
+  height: 34px;
+  min-width: 72px;
+  padding: 0 8px;
+  border-radius: 0;
+  background: transparent;
+  color: #25211c;
+  font-family: var(--su-mono);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: none;
+  border-bottom: 1.5px solid rgba(37, 33, 28, 0.45);
+}
+
+:root[data-design="sumi"] .game-main {
+  gap: 6px;
+}
+
+/* ---------- Поле: энсо прямо на бумаге, без карточки ---------- */
+:root[data-design="sumi"] .board-card {
+  position: relative;
+  padding: 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+:root[data-design="sumi"] .board-card::before {
+  content: "";
+  position: absolute;
+  inset: -13px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--su-enso) center / contain no-repeat;
+  opacity: 0.62;
+}
+
+:root[data-design="sumi"] .board-wrap {
+  z-index: 1;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* ---------- Клетки-кляксы туши ---------- */
+:root[data-design="sumi"] .cell {
+  margin: calc(var(--gap) * 0.32);
+  border-radius: 44% 41% 43% 42% / 42% 44% 41% 43%;
+  background:
+    radial-gradient(62% 55% at 29% 23%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 66%),
+    radial-gradient(86% 72% at 78% 92%, rgba(20, 15, 10, 0.26), rgba(20, 15, 10, 0) 72%),
+    linear-gradient(148deg, rgba(255, 255, 255, 0.08) 0%, rgba(52, 40, 28, 0.2) 100%),
+    var(--c);
+  box-shadow:
+    inset 0 0 0 1.4px rgba(35, 28, 20, 0.34),
+    inset -3px -4px 7px rgba(25, 18, 12, 0.22),
+    inset 2px 2px 5px rgba(255, 246, 230, 0.16),
+    0 3px 5px rgba(42, 31, 20, 0.22);
+  filter: saturate(0.86) contrast(1.03);
+}
+
+:root[data-design="sumi"] .cell::before {
+  inset: 0;
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  border-radius: inherit;
+  transform: none;
+  opacity: 0.7;
+  mix-blend-mode: multiply;
+  background:
+    repeating-linear-gradient(112deg, rgba(255, 250, 238, 0.14) 0 1px, rgba(255, 250, 238, 0) 1px 6px, rgba(20, 15, 10, 0.08) 6px 7.5px, rgba(20, 15, 10, 0) 7.5px 14px),
+    radial-gradient(30% 18% at 26% 78%, rgba(20, 15, 10, 0.18), rgba(20, 15, 10, 0) 70%);
+}
+
+:root[data-design="sumi"] .cell::after {
+  inset: auto;
+  right: 15%;
+  top: 13%;
+  width: 30%;
+  height: 9%;
+  border-radius: 50%;
+  background: linear-gradient(90deg, rgba(255, 250, 238, 0.55), rgba(255, 250, 238, 0));
+  transform: rotate(-18deg);
+  filter: blur(0.4px);
+  opacity: 0.75;
+}
+
+/* ---------- Линия и засечки ---------- */
+:root[data-design="sumi"] .notch-start {
+  fill: #f8f1e2;
+  stroke: #2a241f;
+  stroke-width: 0.052;
+}
+
+:root[data-design="sumi"] .notch-start-dot {
+  fill: #2a241f;
+}
+
+:root[data-design="sumi"] .notch-end {
+  fill: rgba(246, 238, 223, 0.55);
+  stroke: #2b251f;
+  stroke-width: 0.045;
+  stroke-dasharray: 0.06 0.075;
+}
+
+:root[data-design="sumi"] .notch-end-dot {
+  fill: #bf432f;
+}
+
+:root[data-design="sumi"] #lineHalo {
+  stroke: rgba(248, 241, 226, 0.97);
+  stroke-width: 0.23;
+}
+
+:root[data-design="sumi"] #lineMain {
+  stroke: #2a241f;
+  stroke-width: 0.11;
+}
+
+:root[data-design="sumi"] .cut-layer.invalid #lineMain {
+  stroke: #b5402d;
+}
+
+:root[data-design="sumi"] .cut-layer.success #lineMain {
+  stroke: #428373;
+}
+
+:root[data-design="sumi"] .cut-layer[data-style="classic"] .tip-body {
+  fill: #c74834;
+  stroke: #fbf2df;
+  stroke-width: 0.055;
+}
+
+:root[data-design="sumi"] .cut-layer[data-style="classic"] .tip-grip {
+  stroke: #fff3dd;
+  stroke-width: 0.032;
+}
+
+:root[data-design="sumi"] .cut-layer[data-style="classic"] .tip-pulse {
+  fill: rgba(199, 72, 52, 0.28);
+}
+
+:root[data-design="sumi"] .status {
+  font-family: var(--su-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 13.5px;
+  line-height: 1.3;
+  color: #3a3129;
+}
+
+:root[data-design="sumi"] .status.error {
+  color: #b5402d;
+  font-style: normal;
+  font-weight: 700;
+}
+
+:root[data-design="sumi"] .status.success {
+  color: #428373;
+  font-weight: 700;
+}
+
+:root[data-design="sumi"] .status.hint {
+  color: #a73c29;
+  font-weight: 700;
+}
+
+/* ---------- Панель цветов: линейки и печати ---------- */
+:root[data-design="sumi"] .panel-set {
+  position: relative;
+  padding: 13px 4px 16px;
+  border-radius: 0;
+  border-top: 2px solid #2b251f;
+  border-bottom: 1.5px solid rgba(43, 37, 31, 0.6);
+  background: rgba(248, 241, 228, 0.34);
+  box-shadow: none;
+}
+
+:root[data-design="sumi"] .panel-set::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 1px;
+  background: rgba(43, 37, 31, 0.45);
+}
+
+:root[data-design="sumi"] .panel-set::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 1px;
+  background: rgba(43, 37, 31, 0.35);
+}
+
+:root[data-design="sumi"] .set-row {
+  gap: 12px;
+}
+
+:root[data-design="sumi"] .set-tile {
+  width: 60px;
+  height: 60px;
+  border-radius: 44% 41% 43% 42% / 42% 44% 41% 43%;
+  background:
+    radial-gradient(62% 55% at 29% 23%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 66%),
+    radial-gradient(86% 72% at 78% 92%, rgba(20, 15, 10, 0.26), rgba(20, 15, 10, 0) 72%),
+    linear-gradient(148deg, var(--c-hi) 0%, var(--c) 46%, var(--c-lo) 100%);
+  box-shadow:
+    inset 0 0 0 1.4px rgba(35, 28, 20, 0.36),
+    inset -3px -4px 7px rgba(25, 18, 12, 0.22),
+    inset 2px 2px 5px rgba(255, 246, 230, 0.16),
+    0 3px 5px rgba(42, 31, 20, 0.22);
+  filter: saturate(0.88) contrast(1.03);
+}
+
+:root[data-design="sumi"] .set-tile::before {
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  inset: 0;
+  border-radius: inherit;
+  transform: none;
+  opacity: 0.7;
+  mix-blend-mode: multiply;
+  background:
+    repeating-linear-gradient(112deg, rgba(255, 250, 238, 0.14) 0 1px, rgba(255, 250, 238, 0) 1px 6px, rgba(20, 15, 10, 0.08) 6px 7.5px, rgba(20, 15, 10, 0) 7.5px 14px),
+    radial-gradient(30% 18% at 26% 78%, rgba(20, 15, 10, 0.18), rgba(20, 15, 10, 0) 70%);
+}
+
+:root[data-design="sumi"] .set-tile::after {
+  inset: auto;
+  right: 15%;
+  top: 13%;
+  width: 30%;
+  height: 9%;
+  border-radius: 50%;
+  background: linear-gradient(90deg, rgba(255, 250, 238, 0.55), rgba(255, 250, 238, 0));
+  transform: rotate(-18deg);
+  filter: blur(0.4px);
+  opacity: 0.75;
+}
+
+:root[data-design="sumi"] .set-tile b {
+  font-family: var(--su-serif);
+  font-size: 28px;
+  font-weight: 700;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+}
+
+/* Равные половины */
+:root[data-design="sumi"] .panel-halves {
+  position: relative;
+  gap: 4px;
+  padding: 12px 0 13px;
+  border-radius: 0;
+  border-top: 2px solid #2b251f;
+  border-bottom: 1.5px solid rgba(43, 37, 31, 0.6);
+}
+
+:root[data-design="sumi"] .panel-halves::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 1px;
+  background: rgba(43, 37, 31, 0.45);
+}
+
+:root[data-design="sumi"] .panel-halves::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 1px;
+  background: rgba(43, 37, 31, 0.35);
+}
+
+:root[data-design="sumi"] .half-box {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 2px 4px 2px 7px;
+  border-left: 1px solid rgba(43, 37, 31, 0.24);
+}
+
+:root[data-design="sumi"] .half-box.left {
+  border-left: 0;
+  padding-left: 5px;
+}
+
+:root[data-design="sumi"] .half-label {
+  font-family: var(--su-sans);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  color: #81725d;
+  margin-bottom: 4px;
+}
+
+:root[data-design="sumi"] .half-chip {
+  height: 20px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 3px;
+}
+
+:root[data-design="sumi"] .mini-gem {
+  width: 13px;
+  height: 13px;
+  border-radius: 46% 54% 48% 52% / 52% 46% 54% 48%;
+  background: linear-gradient(148deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0) 55%), var(--c);
+  box-shadow:
+    inset 0 0 0 1.1px rgba(35, 28, 20, 0.32),
+    inset -1.5px -1.5px 2px rgba(20, 15, 10, 0.2);
+}
+
+:root[data-design="sumi"] .mini-pip {
+  width: 6.5px;
+  height: 6.5px;
+  background: radial-gradient(circle at 32% 27%, rgba(255, 250, 240, 0.55), rgba(255, 250, 240, 0) 44%), var(--c);
+  box-shadow:
+    inset 0 0 0 1px rgba(35, 28, 20, 0.26),
+    0 1px 1px rgba(35, 28, 20, 0.2);
+}
+
+:root[data-design="sumi"] .eq-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  background: linear-gradient(150deg, #cc523c, #a93826);
+  color: #fbecdb;
+  font-family: var(--su-serif);
+  font-size: 19px;
+  font-weight: 700;
+  padding-bottom: 1px;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 236, 214, 0.45),
+    2px 3px 0 rgba(120, 40, 25, 0.2);
+}
+
+/* Фишки-кубики */
+:root[data-design="sumi"] .panel-dice {
+  border-radius: 0;
+  border-top: 2px solid #2b251f;
+  border-bottom: 1.5px solid rgba(43, 37, 31, 0.6);
+  background: rgba(248, 241, 228, 0.34);
+  box-shadow: none;
+  border-left: 0;
+  border-right: 0;
+  padding: 8px 2px 10px;
+  position: relative;
+}
+
+:root[data-design="sumi"] .panel-dice::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 1px;
+  background: rgba(43, 37, 31, 0.42);
+}
+
+:root[data-design="sumi"] .panel-dice::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 1px;
+  background: rgba(43, 37, 31, 0.32);
+}
+
+:root[data-design="sumi"] .panel-head {
+  position: relative;
+  z-index: 1;
+  padding: 0 4px 5px;
+}
+
+:root[data-design="sumi"] .panel-title {
+  font-family: var(--su-serif);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #2b251f;
+}
+
+:root[data-design="sumi"] .panel-sub {
+  font-family: var(--su-serif);
+  font-style: italic;
+  font-size: 11px;
+  font-weight: 400;
+  color: #746653;
+}
+
+:root[data-design="sumi"] .dice-row {
+  position: relative;
+  z-index: 1;
+  gap: 12px;
+}
+
+:root[data-design="sumi"] .die-token {
+  width: 58px;
+  height: 58px;
+  background: radial-gradient(circle at 36% 28%, #fbf2df, #eee1c9 66%, #ddcdae);
+  border: 1.5px solid #2b251f;
+  box-shadow:
+    inset 0 0 0 3px rgba(43, 37, 31, 0.07),
+    2px 3px 0 rgba(43, 37, 31, 0.16);
+}
+
+:root[data-design="sumi"] .die-pip {
+  width: 9px;
+  height: 9px;
+  background: radial-gradient(circle at 32% 27%, rgba(255, 250, 240, 0.55), rgba(255, 250, 240, 0) 44%), var(--c);
+  box-shadow:
+    inset 0 0 0 1px rgba(35, 28, 20, 0.26),
+    0 1px 1px rgba(35, 28, 20, 0.2);
+}
+
+/* Строка */
+:root[data-design="sumi"] .panel-strip {
+  border-radius: 0;
+  border-top: 2px solid #2b251f;
+  border-bottom: 1.5px solid rgba(43, 37, 31, 0.6);
+  background: rgba(248, 241, 228, 0.34);
+  box-shadow: none;
+  padding: 10px 8px;
+}
+
+:root[data-design="sumi"] .panel-strip .mini-gem {
+  border-radius: 46% 54% 48% 52% / 52% 46% 54% 48%;
+}
+
+/* ---------- Нижние кнопки игры ---------- */
+:root[data-design="sumi"] .game-controls {
+  gap: 8px;
+}
+
+:root[data-design="sumi"] .ctrl-btn {
+  width: 70px;
+  height: 54px;
+  border-radius: 3px;
+  border: 2px solid #2b251f;
+  background: rgba(248, 241, 228, 0.55);
+  color: #2b251f;
+  font-family: var(--su-sans);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  box-shadow:
+    inset 0 0 0 3px rgba(43, 37, 31, 0.06),
+    3px 3px 0 rgba(43, 37, 31, 0.16);
+}
+
+:root[data-design="sumi"] .ctrl-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: inset 0 0 0 3px rgba(43, 37, 31, 0.06);
+}
+
+:root[data-design="sumi"] .ctrl-btn:disabled {
+  opacity: 0.42;
+}
+
+:root[data-design="sumi"] .btn-hint-small {
+  height: 54px;
+  padding: 0 10px 0 7px;
+  gap: 9px;
+  border: 0;
+  border-radius: 12px 32px 14px 30px / 30px 12px 32px 14px;
+  position: relative;
+  color: #f6eddc;
+  background:
+    radial-gradient(200px 70px at 20% 8%, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(155deg, #342d26 0%, #211c17 60%, #191511 100%);
+  box-shadow:
+    4px 5px 0 rgba(43, 37, 31, 0.16),
+    0 10px 16px rgba(43, 37, 31, 0.24),
+    inset 0 1px 0 rgba(255, 240, 216, 0.2);
+}
+
+:root[data-design="sumi"] .btn-hint-small::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 9px 27px 11px 25px / 25px 9px 27px 11px;
+  border: 1px solid rgba(246, 237, 220, 0.24);
+  pointer-events: none;
+}
+
+:root[data-design="sumi"] .btn-hint-small:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow:
+    1px 2px 0 rgba(43, 37, 31, 0.16),
+    0 4px 8px rgba(43, 37, 31, 0.22),
+    inset 0 1px 0 rgba(255, 240, 216, 0.2);
+}
+
+:root[data-design="sumi"] .hint-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #e06a52, #bd402c);
+  color: #f6eddc;
+  transform: rotate(-3deg);
+  box-shadow:
+    0 0 0 1.5px rgba(246, 237, 220, 0.85),
+    0 0 0 4px rgba(194, 71, 50, 0.25);
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-design="sumi"] .hint-ico svg {
+  width: 23px;
+  height: 23px;
+}
+
+:root[data-design="sumi"] .hint-copy b {
+  font-family: var(--su-serif);
+  font-weight: 700;
+  font-size: 17.5px;
+  letter-spacing: 0.5px;
+}
+
+:root[data-design="sumi"] .hint-copy small {
+  font-family: var(--su-sans);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: #d9c7aa;
+  opacity: 1;
+  margin-top: 3px;
+}
+
+/* ============================================================
+   МОДАЛКИ И ТОСТЫ
+   ============================================================ */
+:root[data-design="sumi"] .overlay {
+  background: rgba(28, 24, 20, 0.55);
+}
+
+:root[data-design="sumi"] .modal {
+  background:
+    radial-gradient(260px 160px at 14% 6%, rgba(255, 252, 242, 0.8), rgba(255, 252, 242, 0) 70%),
+    linear-gradient(180deg, #f8f1e4 0%, #efe5d2 100%);
+  border: 2px solid #2b251f;
+  border-radius: 4px;
+  box-shadow:
+    7px 9px 0 rgba(43, 37, 31, 0.2),
+    0 22px 44px rgba(20, 16, 12, 0.42);
+  padding: 24px 20px 20px;
+}
+
+:root[data-design="sumi"] .modal-title {
+  font-family: var(--su-serif);
+  font-weight: 700;
+  color: #25211c;
+  letter-spacing: 1px;
+}
+
+:root[data-design="sumi"] .modal-sub {
+  font-family: var(--su-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 13px;
+  color: #746653;
+}
+
+:root[data-design="sumi"] .result-badge {
+  width: 60px;
+  height: 60px;
+  border-radius: 7px;
+  transform: rotate(-3deg);
+  background: linear-gradient(150deg, #cc523c, #a93826);
+  color: #fbecdb;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 236, 214, 0.45),
+    0 4px 0 rgba(120, 40, 25, 0.3),
+    0 8px 12px rgba(43, 37, 31, 0.22);
+}
+
+:root[data-design="sumi"] .result-stars {
+  gap: 6px;
+}
+
+:root[data-design="sumi"] .star {
+  color: rgba(43, 37, 31, 0.16);
+}
+
+:root[data-design="sumi"] .star.on {
+  color: var(--su-red);
+  filter: drop-shadow(2px 2px 0 rgba(43, 37, 31, 0.16));
+}
+
+:root[data-design="sumi"] .result-stats {
+  gap: 0;
+  margin: 12px 0 16px;
+}
+
+:root[data-design="sumi"] .rstat {
+  background: transparent;
+  border-radius: 0;
+  border-left: 1px solid rgba(43, 37, 31, 0.24);
+  border-top: 2px solid #2b251f;
+  box-shadow: none;
+  padding: 9px 4px 7px;
+}
+
+:root[data-design="sumi"] .rstat:first-child {
+  border-left: 0;
+}
+
+:root[data-design="sumi"] .rstat b {
+  font-family: var(--su-serif);
+  font-weight: 700;
+  color: #25211c;
+}
+
+:root[data-design="sumi"] .rstat span {
+  font-family: var(--su-sans);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #81725d;
+}
+
+:root[data-design="sumi"] .btn-with-ico {
+  height: 58px;
+  border-radius: 14px 34px 16px 32px / 30px 14px 34px 16px;
+  font-family: var(--su-serif);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 0.6px;
+}
+
+:root[data-design="sumi"] .link-btn {
+  font-family: var(--su-serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: #a73c29;
+  text-decoration-color: rgba(167, 60, 41, 0.45);
+  text-underline-offset: 3px;
+}
+
+:root[data-design="sumi"] .dot-sep {
+  color: #b9a88c;
+}
+
+:root[data-design="sumi"] .levels-modal .icon-btn {
+  width: 36px;
+  height: 36px;
+  background: rgba(248, 241, 228, 0.55);
+  border: 2px solid #2b251f;
+  box-shadow:
+    inset 0 0 0 4px rgba(43, 37, 31, 0.06),
+    2px 2px 0 rgba(43, 37, 31, 0.14);
+}
+
+:root[data-design="sumi"] .levels-grid {
+  gap: 7px;
+}
+
+:root[data-design="sumi"] .level-btn {
+  height: 56px;
+  border-radius: 3px;
+  background: rgba(248, 241, 228, 0.55);
+  border: 1.5px solid rgba(43, 37, 31, 0.55);
+  box-shadow: 2px 2px 0 rgba(43, 37, 31, 0.14);
+  color: #2b251f;
+}
+
+:root[data-design="sumi"] .lvl-num {
+  font-family: var(--su-serif);
+  font-weight: 700;
+}
+
+:root[data-design="sumi"] .lvl-sub {
+  font-family: var(--su-sans);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #81725d;
+}
+
+:root[data-design="sumi"] .lvl-stars {
+  color: #c24732;
+}
+
+:root[data-design="sumi"] .level-btn.completed {
+  background: rgba(194, 71, 50, 0.14);
+  border-color: #b33f2c;
+  color: #a93826;
+  box-shadow: 2px 2px 0 rgba(179, 63, 44, 0.3);
+}
+
+:root[data-design="sumi"] .level-btn.current {
+  border: 2px solid var(--su-red);
+  background: #f9ecd8;
+  box-shadow: 2px 2px 0 rgba(194, 71, 50, 0.4);
+}
+
+:root[data-design="sumi"] .level-btn.locked {
+  background: rgba(240, 233, 220, 0.4);
+  border: 1.5px dashed rgba(43, 37, 31, 0.32);
+  box-shadow: none;
+  color: #b3a58f;
+}
+
+:root[data-design="sumi"] .level-btn.locked .lvl-sub {
+  color: #b3a58f;
+}
+
+:root[data-design="sumi"] .demo-link {
+  font-family: var(--su-serif);
+  font-size: 12px;
+}
+
+:root[data-design="sumi"] .toast {
+  background: rgba(37, 33, 28, 0.96);
+  color: #f6eddc;
+  border-radius: 3px;
+  border: 1px solid rgba(246, 237, 220, 0.22);
+  box-shadow:
+    3px 4px 0 rgba(43, 37, 31, 0.22),
+    0 10px 20px rgba(43, 37, 31, 0.28);
+  font-family: var(--su-serif);
+  font-size: 13px;
+  font-weight: 400;
+  font-style: italic;
+}
+
+:root[data-design="sumi"] .toast.error {
+  background: rgba(169, 56, 38, 0.97);
+  border-color: rgba(255, 236, 214, 0.4);
+}
+
+:root[data-design="sumi"] .toast.success {
+  background: rgba(58, 108, 94, 0.97);
+  border-color: rgba(255, 240, 216, 0.35);
+}
+
+/* ---------- Компактные высоты ---------- */
+@media (max-height: 860px) {
+  :root[data-design="sumi"] .hero-art {
+    width: min(45vw, 156px);
+  }
+}
+
+@media (max-height: 820px) {
+  :root[data-design="sumi"] .hero-art {
+    width: min(41vw, 134px);
+  }
+  :root[data-design="sumi"] .home-title {
+    font-size: 32px;
+    margin-top: 2px;
+  }
+  :root[data-design="sumi"] .home-tagline {
+    font-size: 13px;
+    margin-top: 3px;
+  }
+  :root[data-design="sumi"] .home-actions {
+    margin-top: 8px;
+    gap: 7px;
+  }
+  :root[data-design="sumi"] .btn-play {
+    height: 64px;
+  }
+  :root[data-design="sumi"] .btn-soft {
+    height: 40px;
+  }
+  :root[data-design="sumi"] .home-progress {
+    margin-top: 9px;
+    padding: 10px 8px 11px;
+  }
+  :root[data-design="sumi"] .lab-card {
+    margin-top: 8px;
+    padding: 9px 6px 10px;
+  }
+  :root[data-design="sumi"] .home-foot {
+    padding-top: 4px;
+  }
+  :root[data-design="sumi"] .game {
+    gap: 4px;
+  }
+  :root[data-design="sumi"] .ctrl-btn,
+  :root[data-design="sumi"] .btn-hint-small {
+    height: 50px;
+  }
+  :root[data-design="sumi"] .hint-ico {
+    width: 34px;
+    height: 34px;
+  }
+  :root[data-design="sumi"] .hint-ico svg {
+    width: 21px;
+    height: 21px;
+  }
+  :root[data-design="sumi"] .hint-copy b {
+    font-size: 16px;
+  }
+}
+
+@media (max-height: 740px) {
+  :root[data-design="sumi"] .hero-art {
+    width: 126px;
+  }
+  :root[data-design="sumi"] .home-title {
+    font-size: 28px;
+  }
+  :root[data-design="sumi"] .btn-play {
+    height: 58px;
+  }
+  :root[data-design="sumi"] .btn-soft {
+    height: 36px;
+  }
+}
+
+/* ---------- Модалка «Идеи» и ссылка в футере (общие элементы приложения) ---------- */
+:root[data-design="sumi"] .foot-ideas {
+  color: var(--su-red);
+  font-family: var(--su-serif);
+  font-style: italic;
+  text-decoration-color: rgba(194, 71, 50, 0.5);
+  text-underline-offset: 3px;
+}
+
+:root[data-design="sumi"] .ideas-section h3 {
+  font-family: var(--su-serif);
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #2b251f;
+}
+
+:root[data-design="sumi"] .ideas-section h3 span {
+  font-family: var(--su-sans);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #81725d;
+}
+
+:root[data-design="sumi"] .idea-card {
+  border-radius: 2px;
+  background: rgba(248, 241, 228, 0.62);
+  border: 1px solid rgba(43, 37, 31, 0.35);
+  box-shadow: 2px 2px 0 rgba(43, 37, 31, 0.12);
+}

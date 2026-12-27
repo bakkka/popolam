@@ -1,0 +1,989 @@
+﻿/* ==========================================================================
+   Тема «aquarium» — Аквариум (морское стекло, лучи, пузырьки, жемчуг)
+   Все правила скоуплены под :root[data-design="aquarium"].
+   ========================================================================== */
+
+:root[data-design="aquarium"] {
+  --serif: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  --ink: #063a55;
+  --ink-2: #0b5772;
+  --aq-cyan: #8ff4fa;
+  --aq-amber: #ffd569;
+  --aq-coral: #ff917c;
+  --aq-deep: #073a64;
+  --aq-glass-border: rgba(190, 248, 252, 0.55);
+  --aq-caustics: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='240'%3E%3Cg fill='none' stroke='%239df4f4' stroke-width='1.8' opacity='.34'%3E%3Cpath d='M-14 48c40-34 74 24 114 3s72-42 109-8 75 35 114 2 66-37 104-3'/%3E%3Cpath d='M-20 124c48-40 83 32 131 6s82-46 122-8 82 37 125 3 72-32 104-5'/%3E%3Cpath d='M-8 198c43-29 75 21 118 2s77-37 115-5 77 29 118 0 69-27 104-5'/%3E%3C/g%3E%3C/svg%3E");
+  --aq-sea: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='800' viewBox='0 0 360 800' fill='none'%3E%3Cg transform='translate(300 96) rotate(-8) scale(.62)' opacity='.9'%3E%3Cpath d='M0 20C18 4 44 4 60 20 44 36 18 36 0 20z' fill='%23063b57'/%3E%3Cpath d='M60 20l20-14v28z' fill='%23063b57'/%3E%3Ccircle cx='16' cy='17' r='2.6' fill='%23d8ffff'/%3E%3C/g%3E%3Cg transform='translate(12 452) rotate(8) scale(.56)' opacity='.55'%3E%3Cpath d='M0 20C18 4 44 4 60 20 44 36 18 36 0 20z' fill='%2306496a'/%3E%3Cpath d='M60 20l20-14v28z' fill='%2306496a'/%3E%3Ccircle cx='16' cy='17' r='2.4' fill='%23d8ffff'/%3E%3C/g%3E%3Cpath d='M10 800c-8-52 4-82-2-130-5-42 11-66 7-100-3-25 4-43 9-62 3 24-3 43 0 62 5 34-7 58-2 101 5 46-7 77 1 129z' fill='%230a6c84' opacity='.8'/%3E%3Cpath d='M32 800c-5-48 9-82 5-126-4-39 12-65 6-99-4-27 6-47 12-72 3 33-5 58-1 84 5 33-8 62-1 105 5 45-8 74 0 108z' fill='%230c7a8d' opacity='.62'/%3E%3Cpath d='M336 800c7-52-5-84 1-132 5-42-10-64-5-99 4-31-4-50-10-68-2 27 4 45 1 64-5 34 7 60 2 102-5 45 6 78 0 133z' fill='%230a6c84' opacity='.8'/%3E%3Cg fill='%23e9675c' opacity='.85'%3E%3Cpath d='M326 800v-66c0-17-11-27-12-44-1-11 6-19 12-15 4 4 3 15 1 23-4 12 4 22 4 35v67z'/%3E%3Cpath d='M328 782c2-15 11-23 13-38 2-11-5-20-10-16-6 4-4 15-1 23 3 12-4 19-2 31z'/%3E%3C/g%3E%3Cg transform='translate(18 726) rotate(6) scale(.42)' opacity='.5'%3E%3Cpath d='M0 20C18 4 44 4 60 20 44 36 18 36 0 20z' fill='%23c9f6fb'/%3E%3Cpath d='M60 20l20-14v28z' fill='%23c9f6fb'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+:root[data-design="aquarium"] body {
+  background: #07426c;
+}
+
+/* ---------- Фон: вода, лучи, каустика, пузырьки, рыбки ---------- */
+:root[data-design="aquarium"] .phone {
+  background:
+    radial-gradient(340px 200px at 24% 0%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, #8ce8df 0%, #55cfd0 8%, #27a8c4 20%, #0f75a4 38%, #0a517f 62%, #073a64 100%);
+}
+
+/* лучи света + блики на воде */
+:root[data-design="aquarium"] .phone::before {
+  background:
+    linear-gradient(104deg, transparent 0 12%, rgba(255, 255, 255, 0.16) 12% 18%, transparent 18% 24%, rgba(255, 255, 255, 0.12) 24% 31%, transparent 31% 37%, rgba(255, 255, 255, 0.1) 37% 44%, transparent 44% 50%, rgba(255, 255, 255, 0.07) 50% 57%, transparent 57%) 0 0 / 100% 78% no-repeat,
+    var(--aq-caustics) 0 0 / 330px 220px repeat;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.72) 40%, transparent 80%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.72) 40%, transparent 80%);
+}
+
+/* пузырьки и подводные растения */
+:root[data-design="aquarium"] .phone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.2) 40%, rgba(190, 247, 255, 0.28) 70%, rgba(190, 247, 255, 0.05) 100%) 26px 132px / 13px 13px no-repeat,
+    radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.2) 40%, rgba(190, 247, 255, 0.28) 70%, rgba(190, 247, 255, 0.05) 100%) 40px 160px / 7px 7px no-repeat,
+    radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.2) 40%, rgba(190, 247, 255, 0.28) 70%, rgba(190, 247, 255, 0.05) 100%) right 30px top 118px / 9px 9px no-repeat,
+    radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.2) 40%, rgba(190, 247, 255, 0.28) 70%, rgba(190, 247, 255, 0.05) 100%) right 18px top 420px / 16px 16px no-repeat,
+    radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.2) 40%, rgba(190, 247, 255, 0.28) 70%, rgba(190, 247, 255, 0.05) 100%) right 34px top 448px / 7px 7px no-repeat,
+    var(--aq-sea) center bottom / 100% auto no-repeat;
+}
+
+:root[data-design="aquarium"] .phone.game::after {
+  background-position: 26px 84px, 40px 110px, right 30px top 76px, right 18px top 300px, right 34px top 326px, center bottom;
+}
+
+/* ---------- Главный экран ---------- */
+:root[data-design="aquarium"] .brand-badge {
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.94), rgba(213, 250, 248, 0.7) 58%, rgba(107, 214, 215, 0.65));
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 0 rgba(15, 112, 144, 0.36), 0 8px 14px rgba(6, 62, 95, 0.25), inset 0 2px 3px rgba(255, 255, 255, 0.8);
+}
+
+:root[data-design="aquarium"] .brand-name {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #063b57;
+  letter-spacing: 2.6px;
+  text-shadow: 0 1.5px 0 rgba(255, 255, 255, 0.5), 0 5px 10px rgba(4, 64, 96, 0.16);
+}
+
+:root[data-design="aquarium"] .brand-sub {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #0b5772;
+  letter-spacing: 0.8px;
+}
+
+:root[data-design="aquarium"] .pill-btn {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #08405c;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(219, 250, 250, 0.34));
+  box-shadow: 0 4px 0 rgba(15, 112, 144, 0.34), 0 8px 12px rgba(6, 62, 95, 0.18), inset 0 2px 0 rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  height: 38px;
+  font-size: 13.5px;
+}
+
+:root[data-design="aquarium"] .pill-btn svg {
+  color: #08405c;
+}
+
+:root[data-design="aquarium"] .pill-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 rgba(15, 112, 144, 0.34), 0 4px 7px rgba(6, 62, 95, 0.18), inset 0 2px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* герой — стеклянный аквариум */
+:root[data-design="aquarium"] .hero-art {
+  position: relative;
+  padding: 8px;
+  border-radius: 24px 22px 26px 21px;
+  border: 2px solid var(--aq-glass-border);
+  background:
+    radial-gradient(70% 50% at 18% 8%, rgba(160, 246, 247, 0.34), rgba(160, 246, 247, 0) 70%),
+    radial-gradient(80% 60% at 86% 94%, rgba(2, 28, 60, 0.42), rgba(2, 28, 60, 0) 72%),
+    linear-gradient(155deg, rgba(12, 92, 134, 0.86) 0%, rgba(7, 60, 102, 0.9) 48%, rgba(5, 37, 74, 0.94) 100%);
+  box-shadow: 0 7px 0 rgba(4, 42, 76, 0.45), 0 16px 26px rgba(2, 32, 62, 0.38), inset 0 3px 0 rgba(255, 255, 255, 0.34), inset 0 0 26px rgba(2, 30, 64, 0.45);
+  overflow: hidden;
+}
+
+:root[data-design="aquarium"] .hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(104deg, transparent 30%, rgba(255, 255, 255, 0.14) 30% 37%, rgba(255, 255, 255, 0.03) 37% 41%, transparent 41%),
+    radial-gradient(ellipse at 26% 12%, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0) 46%);
+  pointer-events: none;
+}
+
+:root[data-design="aquarium"] .hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 18px 16px 20px 15px;
+  border: 1px solid rgba(170, 243, 248, 0.32);
+  pointer-events: none;
+}
+
+:root[data-design="aquarium"] .hero-art svg {
+  position: relative;
+  z-index: 1;
+  filter: saturate(1.18) brightness(1.06) drop-shadow(0 5px 7px rgba(0, 20, 50, 0.4));
+}
+
+:root[data-design="aquarium"] .home-title {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #f4ffff;
+  letter-spacing: 0.6px;
+  text-shadow: 0 2px 0 rgba(0, 43, 78, 0.5), 0 6px 14px rgba(0, 30, 60, 0.35);
+}
+
+:root[data-design="aquarium"] .home-tagline {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #e8fcff;
+  text-shadow: 0 1px 2px rgba(0, 35, 70, 0.55);
+}
+
+/* тёплая коралловая кнопка «Играть» */
+:root[data-design="aquarium"] .btn-play {
+  height: 70px;
+  border-radius: 28px;
+  color: #fffaf0;
+  border: 2px solid rgba(255, 238, 212, 0.88);
+  background:
+    radial-gradient(170px 60px at 16% 10%, rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, #ffbd71 0%, #ff9563 52%, #f4735d 100%);
+  box-shadow: 0 7px 0 #b54c43, 0 14px 22px rgba(2, 24, 52, 0.38), inset 0 3px 0 rgba(255, 255, 255, 0.46), inset 0 -5px 0 rgba(140, 45, 45, 0.14);
+}
+
+:root[data-design="aquarium"] .btn-play:active {
+  box-shadow: 0 3px 0 #b54c43, 0 7px 12px rgba(2, 24, 52, 0.34), inset 0 3px 0 rgba(255, 255, 255, 0.46);
+}
+
+:root[data-design="aquarium"] .play-ico {
+  background: radial-gradient(circle at 36% 28%, #ffffff, #ffe7cf);
+  color: #e4634f;
+  box-shadow: inset 0 2px 4px rgba(140, 60, 40, 0.24), 0 0 0 2px rgba(255, 246, 236, 0.4);
+}
+
+:root[data-design="aquarium"] .play-copy b {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 0.3px;
+  text-shadow: 0 2px 3px rgba(120, 40, 30, 0.28);
+}
+
+:root[data-design="aquarium"] .play-copy small {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #fff0dc;
+  opacity: 0.95;
+}
+
+/* стеклянная кнопка «Все уровни» */
+:root[data-design="aquarium"] .btn-soft {
+  height: 46px;
+  border-radius: 22px;
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: 15.5px;
+  color: #f2ffff;
+  border: 2px solid rgba(200, 248, 252, 0.62);
+  background: linear-gradient(180deg, rgba(200, 247, 251, 0.32), rgba(72, 170, 206, 0.26));
+  box-shadow: 0 5px 0 rgba(4, 42, 76, 0.45), 0 10px 16px rgba(2, 28, 58, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.44);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  text-shadow: 0 1px 2px rgba(0, 30, 60, 0.45);
+}
+
+:root[data-design="aquarium"] .btn-soft:active {
+  box-shadow: 0 2px 0 rgba(4, 42, 76, 0.45), 0 5px 9px rgba(2, 28, 58, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.44);
+}
+
+/* стеклянные панели */
+:root[data-design="aquarium"] .home-progress,
+:root[data-design="aquarium"] .lab-card {
+  position: relative;
+  border-radius: 22px;
+  border: 2px solid rgba(186, 246, 250, 0.46);
+  background: linear-gradient(180deg, rgba(175, 240, 245, 0.2) 0%, rgba(100, 196, 226, 0.12) 100%);
+  box-shadow: 0 6px 0 rgba(4, 40, 74, 0.36), 0 12px 22px rgba(2, 28, 58, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.36), inset 0 0 24px rgba(120, 224, 240, 0.08);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+
+:root[data-design="aquarium"] .home-progress::before,
+:root[data-design="aquarium"] .lab-card::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 17px;
+  border: 1.5px dashed rgba(190, 246, 250, 0.26);
+  pointer-events: none;
+}
+
+:root[data-design="aquarium"] .home-progress {
+  padding: 11px 16px 12px;
+}
+
+:root[data-design="aquarium"] .lab-card {
+  background: linear-gradient(180deg, rgba(10, 74, 116, 0.62) 0%, rgba(5, 46, 86, 0.7) 100%);
+  border-color: rgba(186, 246, 250, 0.4);
+  padding: 9px 11px 10px;
+}
+
+:root[data-design="aquarium"] .hp-row {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #c9f2f7;
+  font-size: 12.5px;
+}
+
+:root[data-design="aquarium"] .hp-row b {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #ffe08a;
+  font-size: 15.5px;
+  text-shadow: 0 1px 2px rgba(0, 25, 55, 0.5);
+}
+
+:root[data-design="aquarium"] .bar {
+  height: 10px;
+  border-radius: 6px;
+  background: rgba(4, 42, 76, 0.55);
+  border: 1px solid rgba(190, 246, 250, 0.28);
+  box-shadow: inset 0 2px 3px rgba(0, 20, 50, 0.5);
+}
+
+:root[data-design="aquarium"] .bar > i {
+  border-radius: 5px;
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.22) 0 2px, transparent 2px 7px),
+    linear-gradient(90deg, #7cf0e2 0%, #ffd569 100%);
+  box-shadow: 0 0 8px rgba(124, 240, 226, 0.5);
+}
+
+:root[data-design="aquarium"] .lab-head,
+:root[data-design="aquarium"] .pick-row {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-design="aquarium"] .lab-title {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: #f2ffff;
+  text-shadow: 0 1px 2px rgba(0, 25, 55, 0.5);
+}
+
+:root[data-design="aquarium"] .lab-title small {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #9fdfe9;
+}
+
+:root[data-design="aquarium"] .sound-toggle {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #eafeff;
+  border: 1.5px solid rgba(200, 248, 252, 0.62);
+  border-radius: 15px;
+  background: linear-gradient(180deg, rgba(200, 247, 251, 0.28), rgba(72, 170, 206, 0.24));
+  box-shadow: 0 2.5px 0 rgba(4, 42, 76, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+:root[data-design="aquarium"] .sound-toggle svg {
+  color: #ffe08a;
+}
+
+:root[data-design="aquarium"] .sound-toggle:not(.on) {
+  color: #a9d3df;
+  background: rgba(4, 42, 76, 0.42);
+  border-color: rgba(186, 246, 250, 0.3);
+  box-shadow: inset 0 1px 2px rgba(0, 20, 50, 0.3);
+}
+
+:root[data-design="aquarium"] .sound-toggle:not(.on) svg {
+  color: #a9d3df;
+}
+
+:root[data-design="aquarium"] .pick-label {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #a9e6ee;
+  font-size: 11px;
+}
+
+:root[data-design="aquarium"] .pick-opt {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  color: #dff8fc;
+  border-radius: 12px;
+  border: 1.5px solid rgba(186, 246, 250, 0.36);
+  background: linear-gradient(180deg, rgba(34, 108, 150, 0.7), rgba(8, 58, 98, 0.66));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 2px 0 rgba(3, 30, 58, 0.4);
+}
+
+:root[data-design="aquarium"] .pick-opt.active {
+  color: #063b57;
+  border: 1.5px solid #fff3d0;
+  background: linear-gradient(180deg, #ffe08a 0%, #ffb95a 100%);
+  box-shadow: 0 2.5px 0 #b56d22, 0 0 10px rgba(255, 213, 105, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  text-shadow: none;
+}
+
+:root[data-design="aquarium"] .pick-dot {
+  box-shadow: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.65), 0 0 0 1.5px rgba(255, 255, 255, 0.75), 0 1px 3px rgba(0, 20, 50, 0.5);
+}
+
+:root[data-design="aquarium"] .home-foot {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.6px;
+  color: rgba(200, 240, 248, 0.82);
+  text-shadow: 0 1px 3px rgba(0, 25, 55, 0.55);
+}
+
+/* ---------- Игровой экран ---------- */
+:root[data-design="aquarium"] .phone.game {
+  background:
+    radial-gradient(340px 200px at 24% 0%, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, #6fdfdc 0%, #2fb4c8 12%, #127fae 34%, #0a517f 68%, #062f57 100%);
+}
+
+:root[data-design="aquarium"] .icon-btn {
+  color: #f2ffff;
+  border-radius: 50%;
+  border: 2px solid rgba(200, 248, 252, 0.66);
+  background: linear-gradient(180deg, rgba(200, 247, 251, 0.34), rgba(72, 170, 206, 0.28));
+  box-shadow: 0 4px 0 rgba(4, 42, 76, 0.45), 0 8px 12px rgba(2, 28, 58, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.44);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+:root[data-design="aquarium"] .icon-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 rgba(4, 42, 76, 0.45), 0 4px 7px rgba(2, 28, 58, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.44);
+}
+
+:root[data-design="aquarium"] .level-name {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #f4ffff;
+  letter-spacing: 0.4px;
+  text-shadow: 0 2px 3px rgba(0, 30, 60, 0.5);
+}
+
+:root[data-design="aquarium"] .level-sub {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #c4f2f8;
+  text-shadow: 0 1px 2px rgba(0, 30, 60, 0.45);
+}
+
+:root[data-design="aquarium"] .timer {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #ffe9b8;
+  border-radius: 16px;
+  border: 2px solid rgba(200, 248, 252, 0.6);
+  background: linear-gradient(180deg, rgba(200, 247, 251, 0.3), rgba(72, 170, 206, 0.26));
+  box-shadow: 0 4px 0 rgba(4, 42, 76, 0.45), 0 8px 12px rgba(2, 28, 58, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.42);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  height: 36px;
+  text-shadow: 0 1px 2px rgba(0, 30, 60, 0.5);
+}
+
+/* аквариум-резервуар вокруг поля */
+:root[data-design="aquarium"] .board-card {
+  position: relative;
+  padding: 24px 14px 14px;
+  border-radius: 26px 24px 28px 22px;
+  border: 2px solid var(--aq-glass-border);
+  background:
+    radial-gradient(260px 170px at 18% 6%, rgba(160, 246, 247, 0.28), rgba(160, 246, 247, 0) 70%),
+    radial-gradient(240px 190px at 86% 94%, rgba(2, 28, 60, 0.42), rgba(2, 28, 60, 0) 72%),
+    linear-gradient(155deg, rgba(8, 78, 118, 0.86) 0%, rgba(6, 54, 92, 0.9) 48%, rgba(5, 37, 74, 0.94) 100%);
+  box-shadow: 0 8px 0 rgba(4, 42, 76, 0.5), 0 18px 30px rgba(2, 32, 62, 0.42), inset 0 3px 0 rgba(255, 255, 255, 0.34), inset 0 0 30px rgba(2, 30, 64, 0.42);
+  overflow: hidden;
+}
+
+/* внутренняя рамка стекла */
+:root[data-design="aquarium"] .board-card::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 21px 19px 23px 17px;
+  border: 1.5px solid rgba(170, 243, 248, 0.3);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* блик стекла */
+:root[data-design="aquarium"] .board-card::after {
+  content: "";
+  position: absolute;
+  left: 14%;
+  top: -25%;
+  width: 15%;
+  height: 150%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.11) 42%, rgba(255, 255, 255, 0.03) 58%, rgba(255, 255, 255, 0));
+  transform: rotate(24deg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+:root[data-design="aquarium"] .board-wrap {
+  z-index: 1;
+  border-radius: 16px;
+  background:
+    radial-gradient(80% 60% at 20% 10%, rgba(160, 246, 247, 0.2), rgba(160, 246, 247, 0) 70%),
+    var(--aq-caustics) 0 0 / 240px 160px,
+    rgba(3, 34, 66, 0.36);
+  box-shadow: inset 0 0 22px rgba(2, 24, 54, 0.55), inset 0 0 0 1.5px rgba(190, 246, 250, 0.28);
+}
+
+/* клетки — морские стекляшки */
+:root[data-design="aquarium"] .cell {
+  border-radius: 32% 25% 34% 27% / 27% 33% 26% 34%;
+  background: var(--c);
+  background:
+    radial-gradient(64% 42% at 27% 19%, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0) 64%),
+    radial-gradient(42% 26% at 22% 14%, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 72%),
+    radial-gradient(96% 66% at 76% 90%, rgba(0, 32, 72, 0.34), rgba(0, 32, 72, 0) 70%),
+    linear-gradient(148deg, color-mix(in srgb, var(--c), #fff 16%) 0%, color-mix(in srgb, var(--c), #001a3a 20%) 100%);
+  box-shadow:
+    0 4px 0 rgba(0, 34, 66, 0.36),
+    0 8px 12px rgba(0, 24, 54, 0.36),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.44),
+    inset 0 -6px 9px rgba(0, 30, 70, 0.24),
+    inset 0 0 14px rgba(160, 244, 250, 0.24);
+  filter: saturate(1.22) brightness(1.05);
+}
+
+/* блики-пузырьки и кольцо-рефлекс */
+:root[data-design="aquarium"] .cell::before {
+  inset: 0;
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  border-radius: inherit;
+  transform: none;
+  background:
+    radial-gradient(circle at 72% 24%, rgba(255, 255, 255, 0.78) 0 1.2px, rgba(255, 255, 255, 0) 2px),
+    radial-gradient(circle at 81% 35%, rgba(255, 255, 255, 0.55) 0 1px, rgba(255, 255, 255, 0) 1.6px),
+    radial-gradient(circle at 62% 16%, rgba(255, 255, 255, 0.45) 0 1px, rgba(255, 255, 255, 0) 1.6px),
+    radial-gradient(ellipse at 76% 30%, transparent 42%, rgba(255, 255, 255, 0.26) 46%, rgba(255, 255, 255, 0.04) 56%, transparent 60%);
+}
+
+/* нижний световой мазок */
+:root[data-design="aquarium"] .cell::after {
+  left: 16%;
+  right: auto;
+  bottom: 8%;
+  width: 42%;
+  height: 9%;
+  border-radius: 50%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.03));
+  transform: rotate(-3deg);
+}
+
+/* маркеры и линия */
+:root[data-design="aquarium"] .cut-layer:not([data-style="classic"]) .segments {
+  display: inline;
+}
+
+:root[data-design="aquarium"] .cut-layer .notch-start {
+  fill: #f27662;
+  stroke: #fff4e2;
+  stroke-width: 0.07;
+  stroke-dasharray: 0.09 0.055;
+}
+
+:root[data-design="aquarium"] .cut-layer .notch-start-dot {
+  fill: #fff8e6;
+  stroke: #0a4c7c;
+  stroke-width: 0.035;
+}
+
+:root[data-design="aquarium"] .cut-layer .notch-end {
+  fill: rgba(6, 52, 90, 0.62);
+  stroke: #d7fbff;
+  stroke-width: 0.045;
+  stroke-dasharray: 0.07 0.085;
+}
+
+:root[data-design="aquarium"] .cut-layer .notch-end-dot {
+  fill: #8ff4fa;
+}
+
+:root[data-design="aquarium"] .cut-layer .tip-pulse {
+  display: block;
+  fill: rgba(143, 246, 255, 0.36);
+}
+
+:root[data-design="aquarium"] .cut-layer .tip-body {
+  fill: #eafcff;
+  stroke: #8ff4fa;
+  stroke-width: 0.055;
+}
+
+:root[data-design="aquarium"] .cut-layer .tip-core {
+  display: block;
+  fill: #ffd569;
+}
+
+:root[data-design="aquarium"] .cut-layer .tip-grip {
+  display: none;
+}
+
+:root[data-design="aquarium"] .cut-layer .tip-scissors {
+  display: none;
+}
+
+:root[data-design="aquarium"] #lineHalo {
+  stroke: rgba(4, 46, 84, 0.78);
+}
+
+:root[data-design="aquarium"] #lineMain {
+  stroke: #8ff4fa;
+}
+
+:root[data-design="aquarium"] .cut-layer.invalid #lineMain {
+  stroke: #ff9c8c;
+}
+
+:root[data-design="aquarium"] .cut-layer.success #lineMain {
+  stroke: #b6ffe6;
+}
+
+:root[data-design="aquarium"] .status {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #dcf8fc;
+  font-size: 12.5px;
+  text-shadow: 0 1px 3px rgba(0, 25, 55, 0.6);
+}
+
+:root[data-design="aquarium"] .status.error {
+  color: #ffd2c6;
+}
+
+:root[data-design="aquarium"] .status.success {
+  color: #b6ffe6;
+}
+
+:root[data-design="aquarium"] .status.hint {
+  color: #ffe08a;
+}
+
+/* панель цветов: жемчужины в стекле */
+:root[data-design="aquarium"] .panel-set {
+  padding: 12px 14px 13px;
+  border-radius: 24px;
+  border: 2px solid rgba(186, 246, 250, 0.48);
+  background: linear-gradient(180deg, rgba(175, 240, 245, 0.2) 0%, rgba(100, 196, 226, 0.12) 100%);
+  box-shadow: 0 6px 0 rgba(4, 40, 74, 0.36), 0 12px 20px rgba(2, 28, 58, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.36), inset 0 0 24px rgba(120, 224, 240, 0.08);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  position: relative;
+}
+
+:root[data-design="aquarium"] .panel-set::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 19px;
+  border: 1.5px dashed rgba(190, 246, 250, 0.26);
+  pointer-events: none;
+}
+
+:root[data-design="aquarium"] .set-row {
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-design="aquarium"] .set-tile {
+  width: 60px;
+  height: 60px;
+  border-radius: 46% 42% 48% 44% / 44% 48% 42% 46%;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  background: var(--c);
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0) 40%),
+    radial-gradient(circle at 74% 82%, rgba(0, 25, 55, 0.26), rgba(0, 25, 55, 0) 52%),
+    radial-gradient(ellipse at 76% 30%, transparent 44%, rgba(255, 255, 255, 0.24) 47%, rgba(255, 255, 255, 0.04) 56%, transparent 60%),
+    linear-gradient(148deg, color-mix(in srgb, var(--c), #fff 18%) 0%, color-mix(in srgb, var(--c), #001a3a 22%) 100%);
+  box-shadow:
+    inset 0 -6px 10px rgba(0, 30, 70, 0.3),
+    inset 0 0 12px rgba(255, 255, 255, 0.25),
+    0 4px 0 rgba(0, 30, 64, 0.42),
+    0 8px 14px rgba(0, 20, 50, 0.35),
+    0 0 14px rgba(140, 230, 245, 0.22);
+  filter: saturate(1.18);
+}
+
+:root[data-design="aquarium"] .set-tile::before {
+  left: 16%;
+  top: 12%;
+  width: 38%;
+  height: 16%;
+  transform: rotate(-18deg);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.08));
+}
+
+:root[data-design="aquarium"] .set-tile::after {
+  right: 18%;
+  bottom: 18%;
+  width: 8%;
+  height: 8%;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+:root[data-design="aquarium"] .set-tile b {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  color: #ffffff;
+  text-shadow: 0 2px 3px rgba(0, 25, 55, 0.6);
+}
+
+:root[data-design="aquarium"] .set-tile.c-y b {
+  color: #4a2c05;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+:root[data-design="aquarium"] .panel-halves .half-box,
+:root[data-design="aquarium"] .panel-dice {
+  border-radius: 22px;
+  border: 2px solid rgba(186, 246, 250, 0.46);
+  background: linear-gradient(180deg, rgba(175, 240, 245, 0.2) 0%, rgba(100, 196, 226, 0.12) 100%);
+  box-shadow: 0 6px 0 rgba(4, 40, 74, 0.36), 0 10px 18px rgba(2, 28, 58, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.36);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+
+:root[data-design="aquarium"] .half-label {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #a9e6ee;
+}
+
+:root[data-design="aquarium"] .half-chip {
+  background: linear-gradient(180deg, rgba(200, 247, 251, 0.28), rgba(8, 58, 98, 0.5));
+  border: 1px solid rgba(186, 246, 250, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+:root[data-design="aquarium"] .mini-gem {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.2) 34%, rgba(255, 255, 255, 0) 54%),
+    linear-gradient(148deg, color-mix(in srgb, var(--c), #fff 16%), color-mix(in srgb, var(--c), #001a3a 20%));
+  box-shadow: inset 0 -3px 4px rgba(0, 30, 70, 0.34), 0 2px 0 rgba(0, 30, 64, 0.4), 0 0 8px rgba(140, 230, 245, 0.35);
+}
+
+:root[data-design="aquarium"] .mini-pip {
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.2) 34%, rgba(255, 255, 255, 0) 54%),
+    linear-gradient(148deg, color-mix(in srgb, var(--c), #fff 16%), color-mix(in srgb, var(--c), #001a3a 20%));
+  box-shadow: inset 0 -2px 3px rgba(0, 30, 70, 0.34), 0 2px 0 rgba(0, 30, 64, 0.4), 0 0 6px rgba(140, 230, 245, 0.32);
+}
+
+:root[data-design="aquarium"] .eq-badge {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #063b57;
+  background: radial-gradient(circle at 34% 28%, #ffffff, #c7f6f7 34%, #75d3dc 66%, #2c8fb8 100%);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 3px 0 rgba(10, 88, 128, 0.6), 0 6px 10px rgba(0, 28, 58, 0.34), inset 0 -4px 6px rgba(12, 103, 144, 0.24);
+}
+
+:root[data-design="aquarium"] .panel-title {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #f4ffff;
+  text-shadow: 0 1px 2px rgba(0, 25, 55, 0.5);
+}
+
+:root[data-design="aquarium"] .panel-sub {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-style: italic;
+  color: #b8eff5;
+}
+
+:root[data-design="aquarium"] .die-token {
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.22) 36%, rgba(255, 255, 255, 0.04) 58%),
+    linear-gradient(180deg, #f4ffff 0%, var(--soft) 100%);
+  border: 2px solid rgba(200, 248, 252, 0.7);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), 0 4px 0 rgba(0, 30, 64, 0.42), 0 8px 12px rgba(0, 20, 50, 0.3);
+}
+
+:root[data-design="aquarium"] .die-pip {
+  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 46%), var(--c);
+  box-shadow: 0 1.5px 0 rgba(0, 30, 64, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+
+:root[data-design="aquarium"] .panel-strip {
+  border-radius: 20px;
+  border: 2px solid rgba(186, 246, 250, 0.46);
+  background: linear-gradient(180deg, rgba(175, 240, 245, 0.2) 0%, rgba(100, 196, 226, 0.12) 100%);
+  box-shadow: 0 6px 0 rgba(4, 40, 74, 0.36), 0 10px 18px rgba(2, 28, 58, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.36);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+
+/* нижние кнопки */
+:root[data-design="aquarium"] .ctrl-btn {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #f2ffff;
+  border-radius: 18px;
+  border: 2px solid rgba(200, 248, 252, 0.62);
+  background: linear-gradient(180deg, rgba(200, 247, 251, 0.3), rgba(72, 170, 206, 0.26));
+  box-shadow: 0 5px 0 rgba(4, 42, 76, 0.45), 0 9px 14px rgba(2, 28, 58, 0.32), inset 0 2px 0 rgba(255, 255, 255, 0.44);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  text-shadow: 0 1px 2px rgba(0, 30, 60, 0.5);
+}
+
+:root[data-design="aquarium"] .ctrl-btn svg {
+  color: #a8f4fb;
+  filter: drop-shadow(0 1px 1px rgba(0, 25, 55, 0.5));
+}
+
+:root[data-design="aquarium"] .ctrl-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(4, 42, 76, 0.45), 0 4px 8px rgba(2, 28, 58, 0.32), inset 0 2px 0 rgba(255, 255, 255, 0.44);
+}
+
+:root[data-design="aquarium"] .btn-hint-small {
+  border-radius: 22px;
+  border: 2px solid rgba(255, 238, 212, 0.86);
+  color: #fffaf0;
+  background:
+    radial-gradient(130px 46px at 16% 10%, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, #ffbd71 0%, #ff9563 52%, #f4735d 100%);
+  box-shadow: 0 5px 0 #b54c43, 0 10px 16px rgba(2, 24, 52, 0.38), inset 0 2px 0 rgba(255, 255, 255, 0.46), inset 0 -4px 0 rgba(140, 45, 45, 0.14);
+}
+
+:root[data-design="aquarium"] .btn-hint-small:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #b54c43, 0 5px 9px rgba(2, 24, 52, 0.34), inset 0 2px 0 rgba(255, 255, 255, 0.46);
+}
+
+:root[data-design="aquarium"] .hint-ico {
+  background: radial-gradient(circle at 36% 28%, #ffffff, #ffe7cf);
+  box-shadow: inset 0 2px 4px rgba(140, 60, 40, 0.24), 0 0 0 2px rgba(255, 246, 236, 0.38);
+  width: 38px;
+  height: 38px;
+}
+
+:root[data-design="aquarium"] .hint-ico svg {
+  width: 24px;
+  height: 24px;
+}
+
+:root[data-design="aquarium"] .hint-copy b {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  text-shadow: 0 1px 2px rgba(120, 40, 30, 0.28);
+}
+
+:root[data-design="aquarium"] .hint-copy small {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #fff0dc;
+  opacity: 0.95;
+}
+
+/* ---------- Оверлей, модалки, тосты ---------- */
+:root[data-design="aquarium"] .overlay {
+  background: rgba(2, 30, 58, 0.56);
+}
+
+:root[data-design="aquarium"] .modal {
+  position: relative;
+  border-radius: 28px;
+  border: 2px solid rgba(186, 246, 250, 0.5);
+  background:
+    radial-gradient(240px 150px at 16% 6%, rgba(160, 246, 247, 0.22), rgba(160, 246, 247, 0) 70%),
+    linear-gradient(180deg, #105c8c 0%, #093f6b 55%, #072f55 100%);
+  color: #f2ffff;
+  box-shadow: 0 8px 0 rgba(3, 28, 56, 0.55), 0 24px 48px rgba(0, 15, 35, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.3), inset 0 0 32px rgba(2, 24, 54, 0.35);
+}
+
+:root[data-design="aquarium"] .modal::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 22px;
+  border: 1.5px dashed rgba(190, 246, 250, 0.28);
+  pointer-events: none;
+}
+
+:root[data-design="aquarium"] .modal > * {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-design="aquarium"] .modal-title {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #f6ffff;
+  text-shadow: 0 2px 4px rgba(0, 30, 60, 0.5);
+}
+
+:root[data-design="aquarium"] .modal-sub {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #a9e6ee;
+}
+
+:root[data-design="aquarium"] .result-badge {
+  background: radial-gradient(circle at 34% 28%, #ffffff, #c7f6f7 34%, #75d3dc 62%, #2c8fb8 100%);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  color: #08405d;
+  box-shadow: 0 5px 0 rgba(10, 88, 128, 0.6), 0 12px 18px rgba(0, 20, 50, 0.4), inset 0 -6px 10px rgba(12, 103, 144, 0.24);
+}
+
+:root[data-design="aquarium"] .star {
+  color: rgba(150, 205, 222, 0.32);
+}
+
+:root[data-design="aquarium"] .star.on {
+  color: #ffd569;
+  filter: drop-shadow(0 3px 0 rgba(140, 88, 22, 0.5)) drop-shadow(0 0 8px rgba(255, 213, 105, 0.4));
+}
+
+:root[data-design="aquarium"] .rstat {
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(200, 247, 251, 0.18), rgba(4, 40, 76, 0.42));
+  border: 1.5px solid rgba(186, 246, 250, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+:root[data-design="aquarium"] .rstat b {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #ffe08a;
+  text-shadow: 0 1px 2px rgba(0, 25, 55, 0.5);
+}
+
+:root[data-design="aquarium"] .rstat span {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #a9dfe9;
+}
+
+:root[data-design="aquarium"] .btn-with-ico {
+  border-radius: 22px;
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+  color: #fffaf0;
+  border: 2px solid rgba(255, 238, 212, 0.86);
+  background:
+    radial-gradient(170px 56px at 16% 10%, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, #ffbd71 0%, #ff9563 52%, #f4735d 100%);
+  box-shadow: 0 6px 0 #b54c43, 0 12px 18px rgba(2, 24, 52, 0.38), inset 0 2px 0 rgba(255, 255, 255, 0.46);
+}
+
+:root[data-design="aquarium"] .link-btn {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #ffd569;
+}
+
+:root[data-design="aquarium"] .dot-sep {
+  color: #6aa9c0;
+}
+
+:root[data-design="aquarium"] .levels-modal .icon-btn {
+  background: linear-gradient(180deg, rgba(200, 247, 251, 0.3), rgba(72, 170, 206, 0.26));
+  border: 2px solid rgba(200, 248, 252, 0.62);
+  box-shadow: 0 3px 0 rgba(4, 42, 76, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+}
+
+:root[data-design="aquarium"] .level-btn {
+  border-radius: 14px;
+  border: 1.5px solid rgba(186, 246, 250, 0.3);
+  background: linear-gradient(180deg, rgba(34, 108, 150, 0.62), rgba(8, 58, 98, 0.58));
+  color: #eafcff;
+  box-shadow: 0 2.5px 0 rgba(2, 25, 50, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+:root[data-design="aquarium"] .level-btn.completed {
+  background: linear-gradient(180deg, rgba(95, 233, 210, 0.32), rgba(15, 150, 148, 0.34));
+  border-color: rgba(111, 230, 214, 0.7);
+  color: #eafffb;
+  box-shadow: 0 2.5px 0 rgba(4, 60, 74, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+:root[data-design="aquarium"] .level-btn.completed .lvl-sub {
+  color: #a8f4e8;
+}
+
+:root[data-design="aquarium"] .level-btn.current {
+  border: 2px solid #ffd569;
+  background: rgba(255, 213, 105, 0.18);
+  box-shadow: 0 0 0 3px rgba(255, 213, 105, 0.22), 0 2.5px 0 rgba(2, 25, 50, 0.45);
+}
+
+:root[data-design="aquarium"] .level-btn.locked {
+  background: rgba(4, 40, 76, 0.35);
+  border: 1.5px dashed rgba(186, 246, 250, 0.24);
+  color: rgba(190, 226, 240, 0.45);
+  box-shadow: none;
+}
+
+:root[data-design="aquarium"] .lvl-sub {
+  color: #9fdfe9;
+}
+
+:root[data-design="aquarium"] .lvl-stars {
+  color: #ffd569;
+}
+
+:root[data-design="aquarium"] .demo-link {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #ffd569;
+}
+
+:root[data-design="aquarium"] .toast {
+  font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  background: rgba(6, 52, 92, 0.96);
+  color: #eafcff;
+  border: 1.5px solid rgba(186, 246, 250, 0.5);
+  border-radius: 18px;
+  box-shadow: 0 4px 0 rgba(2, 24, 52, 0.5), 0 10px 22px rgba(0, 15, 35, 0.45);
+}
+
+:root[data-design="aquarium"] .toast.success {
+  background: rgba(15, 122, 108, 0.96);
+  border-color: rgba(143, 244, 220, 0.6);
+}
+
+:root[data-design="aquarium"] .toast.error {
+  background: rgba(172, 72, 62, 0.96);
+  border-color: rgba(255, 213, 190, 0.6);
+}

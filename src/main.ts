@@ -1,4 +1,15 @@
 import './style.css';
+import './themes/clay.css';
+import './themes/sumi.css';
+import './themes/herbarium.css';
+import './themes/bauhaus.css';
+import './themes/crystals.css';
+import './themes/knit.css';
+import './themes/aquarium.css';
+import './themes/blueprint.css';
+import './themes/toy.css';
+import './themes/graffiti.css';
+import './panels-extra.css';
 import levelsJson from './data/levels.json';
 import type { ColorKey, CutValidation, Level, LevelsFile, Point, Progress } from './game/types';
 import { colorInfo } from './game/colors';
@@ -12,17 +23,23 @@ import {
 } from './game/board';
 import { loadProgress, saveProgress } from './game/storage';
 import {
+  DESIGN_STYLES,
   LINE_STYLES,
   MOTION_STYLES,
   PANEL_STYLES,
   SEGMENT_STYLES,
   loadSettings,
   saveSettings,
+  type DesignStyleId,
   type LineStyleId,
   type MotionStyleId,
   type PanelStyleId,
+  type SegmentStyleId,
 } from './game/settings';
 import { sound } from './game/audio';
+import { GAME_IDEAS, KILLER_IDEAS, type IdeaItem } from './game/ideas';
+import { extraPanelMarkup, type ExtraPanelStyleId } from './game/panels-extra';
+import { clearExtraLine, isExtraLineStyle, renderExtraLine } from './game/lines-extra';
 
 const DATA = levelsJson as unknown as LevelsFile;
 const LEVELS: Level[] = DATA.levels;
@@ -144,6 +161,10 @@ function applyMotionStyle(): void {
   document.documentElement.dataset.motion = settings.motionStyle;
 }
 
+function applyDesignStyle(): void {
+  document.documentElement.dataset.design = settings.designStyle;
+}
+
 function renderHome(): void {
   stopClock();
   currentLevel = null;
@@ -185,46 +206,70 @@ function renderHome(): void {
 
         <div class="lab-card">
           <div class="lab-head">
-            <span class="lab-title">Стиль разреза <small>прототип</small></span>
+            <span class="lab-title">Лаборатория стилей <small>${DESIGN_STYLES.length} дизайнов</small></span>
             <button class="sound-toggle ${settings.sound ? 'on' : ''}" id="btnSound" aria-pressed="${settings.sound}">
               ${settings.sound ? ICON.soundOn : ICON.soundOff}<span>${settings.sound ? 'Звук вкл' : 'Звук выкл'}</span>
             </button>
           </div>
-          <div class="line-options">
-            ${LINE_STYLES.map(
-              (s) =>
-                `<button class="line-opt ${settings.lineStyle === s.id ? 'active' : ''}" data-style="${s.id}" title="${s.hint}">${s.short}</button>`,
-            ).join('')}
-          </div>
-          <div class="panel-row">
-            <span class="lab-title">Панель цветов</span>
-            <div class="panel-options">
-              ${PANEL_STYLES.map(
-                (p) =>
-                  `<button class="panel-opt ${settings.panelStyle === p.id ? 'active' : ''}" data-panel="${p.id}" title="${p.name}">${p.short}</button>`,
+          <div class="pick-row">
+            <span class="pick-label">Дизайн</span>
+            <div class="pick-scroll" data-pick="design">
+              ${DESIGN_STYLES.map(
+                (d) =>
+                  `<button class="pick-opt ${settings.designStyle === d.id ? 'active' : ''}" data-design="${d.id}" title="${d.name}"><i class="pick-dot" style="background:${d.sw}"></i>${d.short}</button>`,
               ).join('')}
             </div>
           </div>
-          <div class="motion-row">
-            <span class="lab-title">Анимация <small>прототип</small></span>
-            <div class="motion-options">
+          <div class="pick-row">
+            <span class="pick-label">Линия</span>
+            <div class="pick-scroll" data-pick="line">
+              ${LINE_STYLES.map(
+                (s) =>
+                  `<button class="pick-opt ${settings.lineStyle === s.id ? 'active' : ''}" data-style="${s.id}" title="${s.hint}">${s.short}</button>`,
+              ).join('')}
+            </div>
+          </div>
+          <div class="pick-row">
+            <span class="pick-label">Панель</span>
+            <div class="pick-scroll" data-pick="panel">
+              ${PANEL_STYLES.map(
+                (p) =>
+                  `<button class="pick-opt ${settings.panelStyle === p.id ? 'active' : ''}" data-panel="${p.id}" title="${p.name}">${p.short}</button>`,
+              ).join('')}
+            </div>
+          </div>
+          <div class="pick-row">
+            <span class="pick-label">Анимация</span>
+            <div class="pick-scroll" data-pick="motion">
               ${MOTION_STYLES.map(
                 (m) =>
-                  `<button class="motion-opt ${settings.motionStyle === m.id ? 'active' : ''}" data-motion="${m.id}" title="${m.hint}">${m.short}</button>`,
+                  `<button class="pick-opt ${settings.motionStyle === m.id ? 'active' : ''}" data-motion="${m.id}" title="${m.hint}">${m.short}</button>`,
               ).join('')}
             </div>
           </div>
         </div>
       </main>
 
-      <footer class="home-foot">Прототип 0.4 · офлайн · без рекламы</footer>
+      <footer class="home-foot"><button class="foot-ideas" id="btnIdeas">Идеи · ${KILLER_IDEAS.length + GAME_IDEAS.length}</button><span>Прототип 0.8 · офлайн</span></footer>
     </div>`;
 
   $('#btnPlay').onclick = () => startLevel(nextIdx);
   $('#btnLevels').onclick = () => showLevelsModal();
   $('#btnAllLevels').onclick = () => showLevelsModal();
+  $('#btnIdeas').onclick = () => showIdeasModal();
 
-  document.querySelectorAll<HTMLButtonElement>('.line-opt').forEach((btn) => {
+  document.querySelectorAll<HTMLButtonElement>('.pick-opt[data-design]').forEach((btn) => {
+    btn.onclick = () => {
+      const design = btn.dataset.design as DesignStyleId;
+      if (!design || design === settings.designStyle) return;
+      settings.designStyle = design;
+      applyDesignStyle();
+      saveSettings(settings);
+      renderHome();
+    };
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.pick-opt[data-style]').forEach((btn) => {
     btn.onclick = () => {
       const style = btn.dataset.style as LineStyleId;
       if (!style || style === settings.lineStyle) return;
@@ -234,7 +279,7 @@ function renderHome(): void {
     };
   });
 
-  document.querySelectorAll<HTMLButtonElement>('.panel-opt').forEach((btn) => {
+  document.querySelectorAll<HTMLButtonElement>('.pick-opt[data-panel]').forEach((btn) => {
     btn.onclick = () => {
       const panel = btn.dataset.panel as PanelStyleId;
       if (!panel || panel === settings.panelStyle) return;
@@ -244,7 +289,7 @@ function renderHome(): void {
     };
   });
 
-  document.querySelectorAll<HTMLButtonElement>('.motion-opt').forEach((btn) => {
+  document.querySelectorAll<HTMLButtonElement>('.pick-opt[data-motion]').forEach((btn) => {
     btn.onclick = () => {
       const motion = btn.dataset.motion as MotionStyleId;
       if (!motion || motion === settings.motionStyle) return;
@@ -253,6 +298,18 @@ function renderHome(): void {
       saveSettings(settings);
       renderHome();
     };
+  });
+
+  // активный вариант всегда виден в своей прокручиваемой строке
+  requestAnimationFrame(() => {
+    document.querySelectorAll<HTMLElement>('.pick-scroll').forEach((row) => {
+      const active = row.querySelector<HTMLElement>('.pick-opt.active');
+      if (!active) return;
+      const rowRect = row.getBoundingClientRect();
+      const activeRect = active.getBoundingClientRect();
+      const activeLeft = activeRect.left - rowRect.left + row.scrollLeft;
+      row.scrollLeft = Math.max(0, activeLeft - (row.clientWidth - activeRect.width) / 2);
+    });
   });
 
   const soundBtn = $('#btnSound');
@@ -386,6 +443,11 @@ function panelMarkup(levelData: Level): string {
     const info = colorInfo(ch);
     return { ch, info, half: Math.floor((totals[ch] ?? 0) / 2) };
   });
+
+  if (settings.panelStyle === 'pair' || settings.panelStyle === 'scales' || settings.panelStyle === 'glasses' || settings.panelStyle === 'pie' || settings.panelStyle === 'mosaic') {
+    const html = extraPanelMarkup(settings.panelStyle as ExtraPanelStyleId, items);
+    if (html) return html;
+  }
 
   if (settings.panelStyle === 'set') {
     return `<section class="color-panel panel-set" aria-label="Поровну в каждой половине">
@@ -603,7 +665,7 @@ function updateControls(): void {
 function createSegmentEl(
   a: Point,
   b: Point,
-  style: Exclude<LineStyleId, 'classic'>,
+  style: SegmentStyleId,
   delay: number,
 ): SVGGElement {
   const g = document.createElementNS(SVG_NS, 'g');
@@ -628,7 +690,7 @@ function createSegmentEl(
   return g;
 }
 
-function syncSegments(style: Exclude<LineStyleId, 'classic'>): void {
+function syncSegments(style: SegmentStyleId): void {
   const need = Math.max(0, currentPath.length - 1);
   let common = 0;
   while (common < renderedEdges.length && common < need) {
@@ -805,6 +867,18 @@ function renderLine(): void {
   if (lineGroup) lineGroup.style.display = isClassic && hasLine ? 'inline' : 'none';
   segmentsLayer.style.display = isClassic ? 'none' : 'inline';
 
+  if (isExtraLineStyle(style)) {
+    segmentsLayer.style.display = 'none';
+    tipHandle.style.display = 'none';
+    svgEl.classList.toggle('invalid', invalidPath && !solved);
+    svgEl.classList.toggle('success', solved);
+    renderExtraLine(svgEl, style, currentPath, { solved, invalid: invalidPath && !solved });
+    updateLiveSplit();
+    updateControls();
+    return;
+  }
+  clearExtraLine(svgEl);
+
   if (isClassic) {
     const pts = currentPath.map((p) => `${p[0]},${p[1]}`).join(' ');
     for (const el of [lineHalo, lineMain]) {
@@ -816,7 +890,7 @@ function renderLine(): void {
       }
     }
   } else {
-    syncSegments(style);
+    syncSegments(style as SegmentStyleId);
   }
 
   const tip = currentPath[currentPath.length - 1];
@@ -1087,6 +1161,46 @@ function showOverlay(html: string): void {
   overlayRoot.innerHTML = `<div class="overlay">${html}</div>`;
 }
 
+function ideaCards(items: IdeaItem[]): string {
+  return items
+    .map(
+      (it) => `<article class="idea-card${it.top ? ' top' : ''}">
+        ${it.top ? `<span class="idea-top">ТОП-${it.top}</span>` : ''}
+        <b>${it.title}</b>
+        <p>${it.text}</p>
+      </article>`,
+    )
+    .join('');
+}
+
+function showIdeasModal(): void {
+  showOverlay(`
+    <div class="modal ideas-modal">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title left">Банк идей</h2>
+          <div class="modal-sub left">${KILLER_IDEAS.length} киллер-фич · ${GAME_IDEAS.length} идей новых игр</div>
+        </div>
+        <button class="icon-btn" id="btnIdeasClose" aria-label="Закрыть">${ICON.close}</button>
+      </div>
+      <section class="ideas-section">
+        <h3>Киллер-фичи <span>что добавить в «Пополам»</span></h3>
+        <div class="ideas-list">${ideaCards(KILLER_IDEAS)}</div>
+      </section>
+      <section class="ideas-section">
+        <h3>Новые игры <span>на том же каркасе</span></h3>
+        <div class="ideas-list">${ideaCards(GAME_IDEAS)}</div>
+      </section>
+    </div>`);
+  $('#btnIdeasClose').onclick = () => hideOverlay();
+  const ov = overlayRoot.querySelector('.overlay');
+  if (ov) {
+    ov.addEventListener('pointerdown', (ev) => {
+      if (ev.target === ov) hideOverlay();
+    });
+  }
+}
+
 function starsMarkup(stars: number): string {
   return Array.from({ length: 3 }, (_, i) => `<span class="star ${i < stars ? 'on' : ''}">${ICON.star}</span>`).join('');
 }
@@ -1204,5 +1318,6 @@ document.addEventListener(
   true,
 );
 
+applyDesignStyle();
 applyMotionStyle();
 renderHome();

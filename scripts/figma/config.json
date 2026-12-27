@@ -1,0 +1,33 @@
+{
+  "board": {
+    "fileName": "Пополам — лаборатория",
+    "fileKey": "fJXYd5ATVlYLRSzlOIiVDz",
+    "fileUrl": "https://www.figma.com/design/fJXYd5ATVlYLRSzlOIiVDz",
+    "planKey": "team::1088882853308050757",
+    "editorType": "design"
+  },
+  "mcp": {
+    "server": "figma",
+    "url": "https://mcp.figma.com/mcp"
+  },
+  "sourcesRoot": "C:/Users/artem",
+  "pages": {
+    "hub": { "pageId": "0:1", "pageName": "00 · Обзор" },
+    "lab": { "pageId": "6:2", "pageName": "Лаборатория · материалы" },
+    "howto": { "pageId": "7:2", "pageName": "06 · Как пополнять" }
+  },
+  "labSections": {
+    "designs": { "sectionName": "01 · Дизайны · 10", "x": 0, "y": 0, "clearPage": true },
+    "panels": { "sectionName": "02 · Панели цветов · 6", "x": 2900, "y": 0 },
+    "lines": { "sectionName": "03 · Линии разреза · 6", "x": 5600, "y": 0 },
+    "killer": { "sectionName": "04 · Киллер-фичи · 10", "x": 0, "y": 13400 },
+    "ideas": { "sectionName": "05 · Идеи игр · 19", "x": 3000, "y": 13400 }
+  },
+  "folders": {
+    "designs": "C:/Users/artem/PopolamDesigns10",
+    "panels": "C:/Users/artem/PopolamPanelVariants",
+    "lines": "C:/Users/artem/PopolamLineVariants",
+    "killer": "C:/Users/artem/PopolamKillerIdeas",
+    "ideas": "C:/Users/artem/PopolamGameIdeas"
+  }
+}

@@ -1,0 +1,1425 @@
+﻿/* ============================================================
+   Тема «Минералогия: кристаллы» (crystals)
+   Прохладная лабораторная бумага в клетку, тёмная каменная плита
+   с болтами, гранёные самоцветы с ореолом, неоновый разлом,
+   янтарная кнопка-подсказка и тёмные жетоны.
+   Все правила скоуплены под :root[data-design="crystals"].
+   ============================================================ */
+
+:root[data-design="crystals"] {
+  --cr-bg-hi: #eef1ec;
+  --cr-bg-lo: #d5dcd8;
+  --cr-slab-1: #2a3639;
+  --cr-slab-2: #1c2528;
+  --cr-slab-3: #131a1d;
+  --cr-ink: #1e282b;
+  --cr-ink-2: #405154;
+  --cr-muted: #617072;
+  --cr-steel: #9ba7a5;
+  --cr-steel-2: #aab5b3;
+  --cr-cyan: #8fe6d6;
+  --cr-amber: #f1b54e;
+  --cr-amber-deep: #985f25;
+  --cr-teal: #1e9f8b;
+  --cr-head: Bahnschrift, "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  --cr-note: Corbel, "Segoe UI", Tahoma, sans-serif;
+  --cr-mono: Consolas, "Courier New", monospace;
+  --cr-sparkle: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z' fill='%23ffffff'/><circle cx='19' cy='19' r='1.6' fill='%23ffffff'/></svg>");
+  --cr-crystal-art: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 260' fill='none'><g stroke='%23385458' stroke-width='2' opacity='.34'><path d='M120 14l58 48-18 132-48 28-46-28-18-132z'/><path d='M120 14L90 92l48 28 48-28-66-78zM90 92l22 130M138 120l22 74M90 92l-24-56M138 120l40-58'/></g></svg>");
+}
+
+:root[data-design="crystals"] body {
+  background: #e7ebe6;
+}
+
+/* ---------- Фон: лабораторная сетка, блики, контурные кристаллы ---------- */
+:root[data-design="crystals"] .phone.home,
+:root[data-design="crystals"] .phone.game {
+  background:
+    radial-gradient(340px 240px at 12% 2%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 72%),
+    radial-gradient(300px 260px at 94% 22%, rgba(149, 199, 193, 0.3), rgba(149, 199, 193, 0) 72%),
+    radial-gradient(340px 300px at 6% 98%, rgba(108, 124, 128, 0.24), rgba(108, 124, 128, 0) 72%),
+    linear-gradient(160deg, var(--cr-bg-hi) 0%, #e2e7e2 54%, var(--cr-bg-lo) 100%);
+}
+
+:root[data-design="crystals"] .phone::before {
+  opacity: 0.75;
+  background:
+    linear-gradient(rgba(47, 72, 76, 0.07) 1.5px, transparent 1.5px) 0 0 / 30px 30px,
+    linear-gradient(90deg, rgba(47, 72, 76, 0.07) 1.5px, transparent 1.5px) 0 0 / 30px 30px;
+  -webkit-mask-image: radial-gradient(360px 320px at 50% 42%, #000 18%, transparent 86%);
+  mask-image: radial-gradient(360px 320px at 50% 42%, #000 18%, transparent 86%);
+}
+
+:root[data-design="crystals"] .phone::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  right: -26px;
+  top: 98px;
+  width: 148px;
+  height: 162px;
+  background: var(--cr-crystal-art) center / contain no-repeat;
+  opacity: 0.72;
+}
+
+:root[data-design="crystals"] .phone.game::after {
+  right: auto;
+  top: auto;
+  left: -20px;
+  bottom: 96px;
+  width: 108px;
+  height: 130px;
+  opacity: 0.6;
+}
+
+/* ---------- Главный экран: шапка ---------- */
+:root[data-design="crystals"] .brand-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46' fill='none'><path d='M23 4l15 12-4 20-11 7-12-7-4-20z' fill='%238fe6d6' opacity='.16'/><path d='M23 4l15 12-6 6-9-10-9 10-6-6z' fill='%238fe6d6'/><path d='M14 22l9 8-4 13-8-5z' fill='%232cbca1'/><path d='M32 22l-9 8 4 13 8-5z' fill='%23f1b54e'/><path d='M23 30l6 4-6 9-6-9z' fill='%23e65d73'/><path d='M6 16l8-12h18l8 12-4 20-13 7-13-7z' stroke='%238fe6d6' stroke-opacity='.75' stroke-width='1.8'/></svg>")
+      center / 82% no-repeat,
+    linear-gradient(150deg, #28363a, #151d20);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 4px 0 var(--cr-steel-2),
+    0 8px 12px rgba(30, 44, 48, 0.26);
+}
+
+:root[data-design="crystals"] .brand-badge svg {
+  opacity: 0;
+}
+
+:root[data-design="crystals"] .brand-name {
+  font-family: var(--cr-head);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 2.2px;
+  line-height: 1;
+  color: #1b2528;
+}
+
+:root[data-design="crystals"] .brand-sub {
+  margin-top: 5px;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #5d6c6e;
+}
+
+:root[data-design="crystals"] .pill-btn {
+  height: 36px;
+  padding: 0 10px 0 8px;
+  gap: 5px;
+  border-radius: 6px;
+  border: 1.5px solid #2b393c;
+  background: rgba(255, 255, 255, 0.62);
+  color: #222f32;
+  font-family: var(--cr-head);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.3px;
+  box-shadow: 2px 2px 0 rgba(43, 57, 60, 0.2);
+}
+
+:root[data-design="crystals"] .pill-btn svg {
+  width: 16px;
+  height: 16px;
+  color: var(--cr-teal);
+}
+
+:root[data-design="crystals"] .pill-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* ---------- Главный экран: герой — миниатюрная каменная плита ---------- */
+:root[data-design="crystals"] .hero-art {
+  position: relative;
+  width: min(42vw, 154px);
+  padding: 10px;
+  border-radius: 22px 19px 23px 18px / 19px 23px 18px 22px;
+  background:
+    radial-gradient(180px 120px at 18% 6%, rgba(90, 122, 124, 0.46), rgba(90, 122, 124, 0) 70%),
+    radial-gradient(160px 120px at 86% 96%, rgba(5, 10, 12, 0.58), rgba(5, 10, 12, 0) 72%),
+    linear-gradient(148deg, var(--cr-slab-1) 0%, var(--cr-slab-2) 44%, var(--cr-slab-3) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 4px 0 var(--cr-steel),
+    0 9px 15px rgba(28, 42, 46, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 20px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-design="crystals"] .hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 17px 15px 18px 14px / 15px 18px 14px 17px;
+  border: 1px solid rgba(176, 217, 212, 0.2);
+  pointer-events: none;
+}
+
+:root[data-design="crystals"] .home-title {
+  font-family: var(--cr-head);
+  font-weight: 700;
+  font-size: 35px;
+  letter-spacing: 1.2px;
+  color: var(--cr-ink);
+  margin-top: 5px;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.72);
+}
+
+:root[data-design="crystals"] .home-tagline {
+  font-family: var(--cr-note);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #3a4b4e;
+  letter-spacing: 0.1px;
+  margin-top: 4px;
+}
+
+/* ---------- Главный экран: кнопки ---------- */
+:root[data-design="crystals"] .home-actions {
+  margin-top: 11px;
+  gap: 9px;
+}
+
+:root[data-design="crystals"] .btn-primary {
+  color: #2b1c0b;
+  background:
+    radial-gradient(140px 56px at 18% 10%, rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, #f6be6d 0%, #e59b45 56%, #d48531 100%);
+  border: 1.5px solid rgba(255, 240, 214, 0.8);
+  border-radius: 18px;
+  box-shadow:
+    0 6px 0 var(--cr-amber-deep),
+    0 12px 18px rgba(52, 38, 20, 0.26),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+:root[data-design="crystals"] .btn-primary:active {
+  box-shadow:
+    0 2px 0 var(--cr-amber-deep),
+    0 5px 9px rgba(52, 38, 20, 0.24),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+:root[data-design="crystals"] .btn-play {
+  height: 70px;
+  padding: 0 18px;
+  gap: 13px;
+  justify-content: flex-start;
+}
+
+:root[data-design="crystals"] .play-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: linear-gradient(160deg, #2c3b3e, #182124);
+  color: var(--cr-cyan);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 3px 0 rgba(52, 32, 10, 0.36);
+}
+
+:root[data-design="crystals"] .play-copy b {
+  font-family: var(--cr-head);
+  font-weight: 700;
+  font-size: 23px;
+  letter-spacing: 0.3px;
+}
+
+:root[data-design="crystals"] .play-copy small {
+  font-family: var(--cr-note);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+  color: #5d3a12;
+  opacity: 0.95;
+  margin-top: 3px;
+}
+
+:root[data-design="crystals"] .btn-soft {
+  height: 44px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #fafbf7, #e6ebe6);
+  border: 1.5px solid #2c3a3d;
+  color: #1f2b2e;
+  font-family: var(--cr-head);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.4px;
+  box-shadow:
+    0 4px 0 var(--cr-steel-2),
+    0 8px 12px rgba(30, 44, 48, 0.2),
+    inset 0 1px 0 #fff;
+}
+
+:root[data-design="crystals"] .btn-soft:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 var(--cr-steel-2),
+    0 4px 8px rgba(30, 44, 48, 0.18),
+    inset 0 1px 0 #fff;
+}
+
+/* ---------- Главный экран: прогресс ---------- */
+:root[data-design="crystals"] .home-progress {
+  margin-top: 12px;
+  padding: 11px 13px 13px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(252, 253, 250, 0.95), rgba(238, 242, 237, 0.95));
+  border: 1.5px solid #2c3a3d;
+  box-shadow:
+    0 5px 0 rgba(43, 57, 60, 0.24),
+    0 12px 20px rgba(30, 44, 48, 0.17),
+    inset 0 1px 0 #fff;
+}
+
+:root[data-design="crystals"] .hp-row {
+  align-items: center;
+  font-family: var(--cr-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #405154;
+}
+
+:root[data-design="crystals"] .hp-row b {
+  font-family: var(--cr-head);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: none;
+  color: #1f2b2e;
+}
+
+:root[data-design="crystals"] .bar {
+  height: 8px;
+  border-radius: 3px;
+  background: #d6ddda;
+  box-shadow: inset 0 1px 2px rgba(28, 42, 46, 0.28);
+  margin-top: 8px;
+}
+
+:root[data-design="crystals"] .bar > i {
+  border-radius: 2px;
+  background: linear-gradient(90deg, #34c6a8, #7180f4 60%, #e85f76);
+}
+
+/* ---------- Главный экран: лаборатория ---------- */
+:root[data-design="crystals"] .lab-card {
+  margin-top: 10px;
+  padding: 9px 8px 10px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(252, 253, 250, 0.95), rgba(238, 242, 237, 0.95));
+  border: 1.5px solid #2c3a3d;
+  box-shadow:
+    0 5px 0 rgba(43, 57, 60, 0.24),
+    0 12px 20px rgba(30, 44, 48, 0.15),
+    inset 0 1px 0 #fff;
+}
+
+:root[data-design="crystals"] .lab-title {
+  font-family: var(--cr-head);
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: 0.4px;
+  color: #1f2b2e;
+}
+
+:root[data-design="crystals"] .lab-title small {
+  font-family: var(--cr-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: var(--cr-muted);
+  margin-left: 4px;
+}
+
+:root[data-design="crystals"] .sound-toggle {
+  height: 27px;
+  padding: 0 8px 0 6px;
+  gap: 4px;
+  border-radius: 8px;
+  border: 1px solid rgba(143, 230, 214, 0.42);
+  background: linear-gradient(180deg, #263437, #1a2427);
+  color: #dff6f2;
+  font-family: var(--cr-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+  box-shadow:
+    0 2px 0 var(--cr-steel),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+:root[data-design="crystals"] .sound-toggle svg {
+  width: 13px;
+  height: 13px;
+  color: var(--cr-cyan);
+}
+
+:root[data-design="crystals"] .sound-toggle:not(.on) {
+  background: #e3e9e5;
+  color: #62716f;
+  border-color: #b7c2bf;
+  box-shadow: inset 0 1px 2px rgba(28, 42, 46, 0.16);
+}
+
+:root[data-design="crystals"] .sound-toggle:not(.on) svg {
+  color: #62716f;
+}
+
+:root[data-design="crystals"] .pick-row {
+  gap: 5px;
+  margin-top: 6px;
+}
+
+:root[data-design="crystals"] .pick-label {
+  width: 58px;
+  font-family: var(--cr-mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--cr-muted);
+}
+
+:root[data-design="crystals"] .pick-scroll {
+  gap: 4px;
+  padding: 1px 2px 3px 1px;
+}
+
+:root[data-design="crystals"] .pick-opt {
+  height: 29px;
+  padding: 0 7px;
+  border-radius: 7px;
+  border: 1.5px solid #a6b3b1;
+  background: rgba(255, 255, 255, 0.62);
+  color: #263639;
+  font-family: var(--cr-head);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  box-shadow:
+    0 2px 0 #c3cdca,
+    inset 0 1px 0 #fff;
+}
+
+:root[data-design="crystals"] .pick-opt:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #c3cdca;
+}
+
+:root[data-design="crystals"] .pick-opt.active {
+  background: linear-gradient(180deg, #263437, #1a2427);
+  border-color: #263437;
+  color: #dff6f2;
+  box-shadow:
+    0 2px 0 #8f9c9a,
+    inset 0 0 0 1.2px rgba(143, 230, 214, 0.42);
+}
+
+:root[data-design="crystals"] .pick-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 1px 1px rgba(28, 42, 46, 0.35);
+}
+
+:root[data-design="crystals"] .pick-opt.active .pick-dot {
+  box-shadow: inset 0 0 0 1.2px rgba(223, 246, 242, 0.55);
+}
+
+:root[data-design="crystals"] .home-foot {
+  font-family: var(--cr-mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: rgba(58, 74, 77, 0.68);
+  padding-top: 5px;
+}
+
+/* ============================================================
+   ИГРОВОЙ ЭКРАН
+   ============================================================ */
+:root[data-design="crystals"] .game {
+  padding-left: 12px;
+  padding-right: 12px;
+  gap: 6px;
+}
+
+:root[data-design="crystals"] .game-top {
+  height: 42px;
+}
+
+:root[data-design="crystals"] .icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #2e3d40, #161f22);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  color: var(--cr-cyan);
+  box-shadow:
+    0 3px 0 var(--cr-steel),
+    0 6px 10px rgba(30, 44, 48, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+:root[data-design="crystals"] .icon-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 var(--cr-steel),
+    0 3px 6px rgba(30, 44, 48, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+:root[data-design="crystals"] .level-name {
+  font-family: var(--cr-head);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 0.4px;
+  color: #1b2528;
+}
+
+:root[data-design="crystals"] .level-sub {
+  margin-top: 3px;
+  font-family: var(--cr-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #5d6c6e;
+}
+
+:root[data-design="crystals"] .timer {
+  height: 34px;
+  min-width: 72px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1.5px solid #2b393c;
+  background: rgba(255, 255, 255, 0.62);
+  color: #1f2b2e;
+  font-family: var(--cr-mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  box-shadow: 2px 2px 0 rgba(43, 57, 60, 0.2);
+}
+
+:root[data-design="crystals"] .game-main {
+  gap: 6px;
+}
+
+/* ---------- Каменная плита с болтами ---------- */
+:root[data-design="crystals"] .board-card {
+  position: relative;
+  padding: 16px 14px 14px;
+  border-radius: 20px 18px 21px 17px / 18px 21px 17px 20px;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  background:
+    radial-gradient(360px 220px at 18% 6%, rgba(90, 122, 124, 0.44), rgba(90, 122, 124, 0) 70%),
+    radial-gradient(320px 230px at 86% 96%, rgba(5, 10, 12, 0.58), rgba(5, 10, 12, 0) 72%),
+    linear-gradient(148deg, var(--cr-slab-1) 0%, var(--cr-slab-2) 44%, var(--cr-slab-3) 100%);
+  box-shadow:
+    0 6px 0 var(--cr-steel),
+    0 14px 24px rgba(28, 42, 46, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 30px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-design="crystals"] .board-card::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: 1;
+  border-radius: 16px 14px 17px 13px / 14px 17px 13px 16px;
+  border: 1px solid rgba(176, 217, 212, 0.22);
+  pointer-events: none;
+}
+
+:root[data-design="crystals"] .board-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8px 8px, #dfe9e6 0 1px, #7f9190 1.3px 2.2px, #3c4a4c 2.7px, transparent 3.3px),
+    radial-gradient(circle at calc(100% - 8px) 8px, #dfe9e6 0 1px, #7f9190 1.3px 2.2px, #3c4a4c 2.7px, transparent 3.3px),
+    radial-gradient(circle at 8px calc(100% - 8px), #dfe9e6 0 1px, #7f9190 1.3px 2.2px, #3c4a4c 2.7px, transparent 3.3px),
+    radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), #dfe9e6 0 1px, #7f9190 1.3px 2.2px, #3c4a4c 2.7px, transparent 3.3px);
+}
+
+:root[data-design="crystals"] .board-wrap {
+  z-index: 2;
+  border-radius: 9px;
+  background: rgba(4, 9, 11, 0.38);
+  box-shadow:
+    inset 0 0 0 1px rgba(176, 217, 212, 0.09),
+    inset 0 4px 12px rgba(0, 0, 0, 0.38);
+}
+
+/* ---------- Клетки-самоцветы ---------- */
+:root[data-design="crystals"] .cell {
+  margin: calc(var(--gap) * 0.28);
+  border-radius: 0;
+  overflow: hidden;
+  clip-path: polygon(30% 2%, 72% 4%, 97% 28%, 96% 70%, 72% 97%, 28% 96%, 3% 72%, 6% 28%);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0 15%, rgba(255, 255, 255, 0.08) 15.5% 25%, rgba(255, 255, 255, 0) 25.5%),
+    linear-gradient(225deg, rgba(0, 0, 0, 0.32) 0 22%, rgba(0, 0, 0, 0) 22.5%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.26) 0 10%, rgba(255, 255, 255, 0) 10.5% 36%, rgba(0, 0, 0, 0.18) 36.5% 56%, rgba(0, 0, 0, 0) 56.5%),
+    radial-gradient(120% 100% at 26% 18%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 48%),
+    linear-gradient(148deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.26) 100%),
+    var(--c);
+  box-shadow: none;
+  filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.52)) drop-shadow(0 0 6px var(--c));
+}
+
+/* центральная грань-ромб */
+:root[data-design="crystals"] .cell::before {
+  content: "";
+  position: absolute;
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: 36%;
+  height: 36%;
+  border-radius: 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.24) 52%, rgba(0, 0, 0, 0.08));
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.42),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* искра в углу */
+:root[data-design="crystals"] .cell::after {
+  content: "";
+  position: absolute;
+  inset: auto;
+  right: 10%;
+  top: 8%;
+  width: 20%;
+  height: 20%;
+  border-radius: 0;
+  background: var(--cr-sparkle) center / contain no-repeat;
+  opacity: 0.9;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ---------- Линия-разлом и засечки ---------- */
+:root[data-design="crystals"] .notch-start {
+  fill: #162225;
+  stroke: #f5cf6e;
+  stroke-width: 0.055;
+}
+
+:root[data-design="crystals"] .notch-start-dot {
+  fill: var(--cr-cyan);
+}
+
+:root[data-design="crystals"] .notch-end {
+  fill: rgba(15, 24, 27, 0.68);
+  stroke: #9cecf2;
+  stroke-width: 0.045;
+  stroke-dasharray: 0.06 0.07;
+}
+
+:root[data-design="crystals"] .notch-end-dot {
+  fill: #ffd76e;
+}
+
+:root[data-design="crystals"] #lineHalo {
+  stroke: rgba(7, 14, 16, 0.8);
+  stroke-width: 0.24;
+}
+
+:root[data-design="crystals"] #lineMain {
+  stroke: #dffbff;
+  stroke-width: 0.1;
+  filter: drop-shadow(0 0 3px rgba(127, 233, 255, 0.9));
+}
+
+:root[data-design="crystals"] .cut-layer.invalid #lineMain {
+  stroke: #ff7386;
+  filter: drop-shadow(0 0 3px rgba(255, 115, 134, 0.9));
+}
+
+:root[data-design="crystals"] .cut-layer.success #lineMain {
+  stroke: var(--cr-cyan);
+  filter: drop-shadow(0 0 3px rgba(143, 230, 214, 0.9));
+}
+
+:root[data-design="crystals"] .cut-layer[data-style="classic"] .tip-body {
+  fill: var(--cr-cyan);
+  stroke: #132023;
+  stroke-width: 0.055;
+}
+
+:root[data-design="crystals"] .cut-layer[data-style="classic"] .tip-grip {
+  stroke: #132023;
+  stroke-width: 0.034;
+}
+
+:root[data-design="crystals"] .cut-layer[data-style="classic"] .tip-pulse {
+  fill: rgba(127, 233, 255, 0.35);
+}
+
+:root[data-design="crystals"] .status {
+  font-family: var(--cr-note);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--cr-ink-2);
+}
+
+:root[data-design="crystals"] .status.error {
+  color: #c33d57;
+  font-weight: 700;
+}
+
+:root[data-design="crystals"] .status.success {
+  color: #0f7a70;
+  font-weight: 700;
+}
+
+:root[data-design="crystals"] .status.hint {
+  color: var(--cr-amber-deep);
+  font-weight: 700;
+}
+
+/* ---------- Панель цветов: светлые карточки-реестры ---------- */
+:root[data-design="crystals"] .panel-set {
+  padding: 12px 12px 15px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(252, 253, 250, 0.95), rgba(238, 242, 237, 0.95));
+  border: 1.5px solid #2c3a3d;
+  box-shadow:
+    0 5px 0 rgba(43, 57, 60, 0.24),
+    0 12px 18px rgba(30, 44, 48, 0.17),
+    inset 0 1px 0 #fff;
+}
+
+:root[data-design="crystals"] .set-row {
+  gap: 10px;
+}
+
+:root[data-design="crystals"] .set-tile {
+  width: 58px;
+  height: 58px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  background:
+    radial-gradient(70px 50px at 20% 6%, rgba(96, 130, 132, 0.5), rgba(96, 130, 132, 0) 70%),
+    linear-gradient(148deg, var(--cr-slab-1) 0%, var(--cr-slab-2) 46%, var(--cr-slab-3) 100%);
+  box-shadow:
+    0 4px 0 var(--cr-steel),
+    0 8px 12px rgba(28, 42, 46, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 14px rgba(0, 0, 0, 0.4);
+  filter: none;
+}
+
+:root[data-design="crystals"] .set-tile::before {
+  content: "";
+  position: absolute;
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  border-radius: 0;
+  transform: rotate(45deg);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0 26%, rgba(255, 255, 255, 0.08) 46%, rgba(0, 0, 0, 0.32) 100%),
+    var(--c);
+  box-shadow:
+    0 0 13px var(--c),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.32);
+}
+
+:root[data-design="crystals"] .set-tile::after {
+  content: "";
+  position: absolute;
+  inset: auto;
+  left: auto;
+  right: 5px;
+  top: 4px;
+  bottom: auto;
+  width: 15px;
+  height: 15px;
+  border-radius: 0;
+  background: var(--cr-sparkle) center / contain no-repeat;
+  opacity: 0.85;
+}
+
+:root[data-design="crystals"] .set-tile b {
+  font-family: var(--cr-head);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--c-num);
+  transform: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+
+:root[data-design="crystals"] .set-tile.c-y b {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Равные половины */
+:root[data-design="crystals"] .panel-halves {
+  gap: 6px;
+}
+
+:root[data-design="crystals"] .half-box {
+  border-radius: 11px;
+  background: linear-gradient(180deg, rgba(252, 253, 250, 0.95), rgba(238, 242, 237, 0.95));
+  border: 1.5px solid #2c3a3d;
+  box-shadow:
+    0 3px 0 rgba(43, 57, 60, 0.24),
+    0 6px 10px rgba(30, 44, 48, 0.12),
+    inset 0 1px 0 #fff;
+  padding: 6px 4px 8px;
+}
+
+:root[data-design="crystals"] .half-label {
+  font-family: var(--cr-mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  color: #405154;
+}
+
+:root[data-design="crystals"] .half-chips {
+  gap: 3px 4px;
+}
+
+:root[data-design="crystals"] .half-chip {
+  height: 19px;
+  padding: 0 2px;
+  gap: 3px;
+  border-radius: 6px;
+  border: 1px solid #c3cdca;
+  background: #fbfdfb;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1px 0 rgba(43, 57, 60, 0.16);
+}
+
+:root[data-design="crystals"] .mini-gem {
+  width: 13px;
+  height: 13px;
+  border-radius: 2px;
+  clip-path: polygon(26% 0, 74% 0, 100% 26%, 100% 74%, 74% 100%, 26% 100%, 0 74%, 0 26%);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0 30%, rgba(255, 255, 255, 0) 31%),
+    linear-gradient(315deg, rgba(0, 0, 0, 0.24) 0 26%, rgba(0, 0, 0, 0) 27%),
+    var(--c);
+  box-shadow: none;
+}
+
+:root[data-design="crystals"] .mini-pip {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 1.5px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 55%), var(--c);
+  box-shadow: 0 1px 1px rgba(28, 42, 46, 0.3);
+}
+
+:root[data-design="crystals"] .eq-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #263437, #1a2427);
+  color: var(--cr-cyan);
+  font-family: var(--cr-head);
+  font-size: 20px;
+  font-weight: 700;
+  padding-bottom: 1px;
+  box-shadow:
+    0 3px 0 var(--cr-steel),
+    inset 0 1px 0 rgba(143, 230, 214, 0.3);
+}
+
+/* Фишки-кубики */
+:root[data-design="crystals"] .panel-dice {
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(252, 253, 250, 0.95), rgba(238, 242, 237, 0.95));
+  border: 1.5px solid #2c3a3d;
+  box-shadow:
+    0 5px 0 rgba(43, 57, 60, 0.24),
+    0 12px 18px rgba(30, 44, 48, 0.17),
+    inset 0 1px 0 #fff;
+  padding: 8px 11px 10px;
+}
+
+:root[data-design="crystals"] .panel-head {
+  padding: 0 2px 6px;
+  margin-bottom: 7px;
+  border-bottom: 1px solid rgba(43, 57, 60, 0.22);
+}
+
+:root[data-design="crystals"] .panel-title {
+  font-family: var(--cr-head);
+  font-weight: 700;
+  font-size: 14.5px;
+  letter-spacing: 0.2px;
+  color: #1f2b2e;
+}
+
+:root[data-design="crystals"] .panel-sub {
+  font-family: var(--cr-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--cr-muted);
+}
+
+:root[data-design="crystals"] .dice-row {
+  gap: 10px;
+}
+
+:root[data-design="crystals"] .die-token {
+  width: 54px;
+  height: 54px;
+  background:
+    radial-gradient(40px 30px at 26% 18%, rgba(112, 150, 150, 0.45), rgba(112, 150, 150, 0) 70%),
+    linear-gradient(160deg, #2e3d40, #161f22);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 3px 0 var(--cr-steel),
+    0 6px 9px rgba(28, 42, 46, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+:root[data-design="crystals"] .die-face {
+  grid-template-columns: repeat(3, 12px);
+  grid-template-rows: repeat(3, 12px);
+}
+
+:root[data-design="crystals"] .die-pip {
+  width: 8.5px;
+  height: 8.5px;
+  border-radius: 1.5px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%), var(--c);
+  box-shadow: 0 0 5px var(--c);
+}
+
+/* Строка */
+:root[data-design="crystals"] .panel-strip {
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(252, 253, 250, 0.95), rgba(238, 242, 237, 0.95));
+  border: 1.5px solid #2c3a3d;
+  box-shadow:
+    0 3px 0 rgba(43, 57, 60, 0.24),
+    0 8px 12px rgba(30, 44, 48, 0.12),
+    inset 0 1px 0 #fff;
+  padding: 9px 10px;
+}
+
+:root[data-design="crystals"] .panel-strip .mini-gem {
+  width: 14px;
+  height: 14px;
+}
+
+:root[data-design="crystals"] .panel-strip .mini-pip {
+  width: 7.5px;
+  height: 7.5px;
+}
+
+/* ---------- Нижние кнопки игры ---------- */
+:root[data-design="crystals"] .game-controls {
+  gap: 8px;
+}
+
+:root[data-design="crystals"] .ctrl-btn {
+  width: 68px;
+  height: 54px;
+  gap: 2px;
+  border-radius: 10px;
+  border: 1.5px solid #2c3a3d;
+  background: linear-gradient(180deg, #fafbf7, #e6ebe6);
+  color: #263639;
+  font-family: var(--cr-head);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  box-shadow:
+    0 4px 0 var(--cr-steel-2),
+    0 8px 12px rgba(30, 44, 48, 0.18),
+    inset 0 1px 0 #fff;
+}
+
+:root[data-design="crystals"] .ctrl-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+:root[data-design="crystals"] .ctrl-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 var(--cr-steel-2),
+    0 4px 8px rgba(30, 44, 48, 0.16),
+    inset 0 1px 0 #fff;
+}
+
+:root[data-design="crystals"] .ctrl-btn:disabled {
+  opacity: 0.46;
+}
+
+:root[data-design="crystals"] .btn-hint-small {
+  height: 54px;
+  padding: 0 9px 0 6px;
+  gap: 8px;
+  border-radius: 14px;
+  background:
+    radial-gradient(130px 50px at 16% 10%, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, #f6be6d 0%, #e59b45 56%, #d48531 100%);
+  border: 1.5px solid rgba(255, 240, 214, 0.8);
+  color: #2b1c0b;
+  box-shadow:
+    0 5px 0 var(--cr-amber-deep),
+    0 10px 16px rgba(52, 38, 20, 0.24),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+:root[data-design="crystals"] .btn-hint-small:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    0 2px 0 var(--cr-amber-deep),
+    0 5px 9px rgba(52, 38, 20, 0.22),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+:root[data-design="crystals"] .hint-ico {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #2c3b3e, #182124);
+  color: var(--cr-amber);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 3px 0 rgba(52, 32, 10, 0.36);
+}
+
+:root[data-design="crystals"] .hint-ico svg {
+  width: 22px;
+  height: 22px;
+}
+
+:root[data-design="crystals"] .hint-copy b {
+  font-family: var(--cr-head);
+  font-weight: 700;
+  font-size: 16.5px;
+  letter-spacing: 0.2px;
+}
+
+:root[data-design="crystals"] .hint-copy small {
+  margin-top: 2px;
+  font-family: var(--cr-note);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+  color: #5d3a12;
+  opacity: 0.95;
+}
+
+/* ============================================================
+   МОДАЛКИ И ТОСТЫ
+   ============================================================ */
+:root[data-design="crystals"] .overlay {
+  background: rgba(14, 22, 25, 0.62);
+}
+
+:root[data-design="crystals"] .modal {
+  background: linear-gradient(180deg, #fbfcf9 0%, #edf2ee 100%);
+  border: 1.5px solid #2c3a3d;
+  border-radius: 18px;
+  box-shadow:
+    0 7px 0 var(--cr-steel),
+    0 20px 40px rgba(14, 24, 27, 0.42),
+    inset 0 1px 0 #fff;
+  padding: 22px 19px 20px;
+}
+
+:root[data-design="crystals"] .modal-title {
+  font-family: var(--cr-head);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #1f2b2e;
+}
+
+:root[data-design="crystals"] .modal-sub {
+  font-family: var(--cr-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--cr-muted);
+  margin-top: 6px;
+}
+
+:root[data-design="crystals"] .result-badge {
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  background:
+    radial-gradient(40px 30px at 26% 18%, rgba(112, 150, 150, 0.45), rgba(112, 150, 150, 0) 70%),
+    linear-gradient(160deg, #2c3b3e, #182124);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  color: var(--cr-cyan);
+  box-shadow:
+    0 4px 0 var(--cr-steel),
+    0 8px 12px rgba(28, 42, 46, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+:root[data-design="crystals"] .result-stars {
+  gap: 7px;
+}
+
+:root[data-design="crystals"] .star {
+  color: #d3dbd8;
+}
+
+:root[data-design="crystals"] .star.on {
+  color: var(--cr-amber);
+  filter: drop-shadow(0 3px 5px rgba(226, 150, 40, 0.42));
+}
+
+:root[data-design="crystals"] .result-stats {
+  gap: 6px;
+}
+
+:root[data-design="crystals"] .rstat {
+  background: linear-gradient(180deg, #ffffff, #e9eeea);
+  border: 1px solid #b7c2bf;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 2px 0 rgba(43, 57, 60, 0.16);
+}
+
+:root[data-design="crystals"] .rstat b {
+  font-family: var(--cr-head);
+  font-weight: 700;
+  color: #1f2b2e;
+}
+
+:root[data-design="crystals"] .rstat span {
+  font-family: var(--cr-mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--cr-muted);
+}
+
+:root[data-design="crystals"] .btn-with-ico {
+  height: 58px;
+  border-radius: 14px;
+  font-family: var(--cr-head);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 0.2px;
+}
+
+:root[data-design="crystals"] .link-btn {
+  font-family: var(--cr-head);
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.3px;
+  color: #147a73;
+  text-decoration-color: rgba(20, 122, 115, 0.42);
+  text-underline-offset: 3px;
+}
+
+:root[data-design="crystals"] .dot-sep {
+  color: #a9b6b3;
+}
+
+:root[data-design="crystals"] .levels-modal .icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #2e3d40, #161f22);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  color: var(--cr-cyan);
+  box-shadow:
+    0 2px 0 var(--cr-steel),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+:root[data-design="crystals"] .levels-grid {
+  gap: 7px;
+}
+
+:root[data-design="crystals"] .level-btn {
+  height: 54px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fafbf7, #e6ebe6);
+  border: 1.5px solid #2c3a3d;
+  box-shadow:
+    0 2px 0 var(--cr-steel-2),
+    inset 0 1px 0 #fff;
+  color: #1f2b2e;
+}
+
+:root[data-design="crystals"] .level-btn:active:not(.locked) {
+  transform: translateY(2px);
+}
+
+:root[data-design="crystals"] .lvl-num {
+  font-family: var(--cr-head);
+  font-weight: 700;
+  font-size: 19px;
+}
+
+:root[data-design="crystals"] .lvl-sub {
+  font-family: var(--cr-mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #5d6c6e;
+}
+
+:root[data-design="crystals"] .lvl-stars {
+  color: #d48531;
+}
+
+:root[data-design="crystals"] .level-btn.completed {
+  background: linear-gradient(180deg, #dff5ef, #c2ebe2);
+  border-color: var(--cr-teal);
+  color: #0a5751;
+  box-shadow:
+    0 2px 0 #7fb9b0,
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+:root[data-design="crystals"] .level-btn.completed .lvl-sub {
+  color: #10766d;
+}
+
+:root[data-design="crystals"] .level-btn.current {
+  border: 2px solid #263437;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 3px rgba(143, 230, 214, 0.45),
+    0 2px 0 var(--cr-steel);
+}
+
+:root[data-design="crystals"] .level-btn.locked {
+  background: rgba(238, 242, 237, 0.55);
+  border: 1.5px dashed #aab5b3;
+  box-shadow: none;
+  color: #9aa8a6;
+}
+
+:root[data-design="crystals"] .level-btn.locked .lvl-sub {
+  color: #9aa8a6;
+}
+
+:root[data-design="crystals"] .demo-link {
+  font-family: var(--cr-head);
+  font-size: 11px;
+}
+
+:root[data-design="crystals"] .toast {
+  background: rgba(24, 34, 37, 0.97);
+  color: #e6f7f4;
+  border-radius: 10px;
+  border: 1.5px solid rgba(143, 230, 214, 0.35);
+  box-shadow:
+    0 4px 0 #0e1517,
+    0 12px 22px rgba(10, 18, 20, 0.4);
+  font-family: var(--cr-head);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+:root[data-design="crystals"] .toast.error {
+  background: rgba(149, 38, 63, 0.97);
+  color: #fff0f2;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+:root[data-design="crystals"] .toast.success {
+  background: rgba(15, 118, 108, 0.97);
+  color: #e6fff9;
+  border-color: rgba(143, 230, 214, 0.55);
+}
+
+/* ---------- Компактные высоты ---------- */
+@media (max-height: 860px) {
+  :root[data-design="crystals"] .hero-art {
+    width: min(40vw, 146px);
+  }
+}
+
+@media (max-height: 820px) {
+  :root[data-design="crystals"] .hero-art {
+    width: min(34vw, 124px);
+    padding: 8px;
+  }
+  :root[data-design="crystals"] .home-title {
+    font-size: 31px;
+    margin-top: 4px;
+  }
+  :root[data-design="crystals"] .home-tagline {
+    font-size: 12.5px;
+    margin-top: 3px;
+  }
+  :root[data-design="crystals"] .home-actions {
+    margin-top: 8px;
+    gap: 8px;
+  }
+  :root[data-design="crystals"] .btn-play {
+    height: 62px;
+  }
+  :root[data-design="crystals"] .btn-soft {
+    height: 40px;
+  }
+  :root[data-design="crystals"] .home-progress {
+    margin-top: 9px;
+    padding: 9px 12px 10px;
+  }
+  :root[data-design="crystals"] .lab-card {
+    margin-top: 8px;
+    padding: 8px 8px 9px;
+  }
+  :root[data-design="crystals"] .home-foot {
+    padding-top: 4px;
+  }
+  :root[data-design="crystals"] .board-card {
+    padding: 13px 11px 11px;
+  }
+  :root[data-design="crystals"] .game {
+    gap: 4px;
+  }
+  :root[data-design="crystals"] .ctrl-btn,
+  :root[data-design="crystals"] .btn-hint-small {
+    height: 50px;
+  }
+  :root[data-design="crystals"] .hint-ico {
+    width: 33px;
+    height: 33px;
+    border-radius: 9px;
+  }
+  :root[data-design="crystals"] .hint-ico svg {
+    width: 20px;
+    height: 20px;
+  }
+  :root[data-design="crystals"] .hint-copy b {
+    font-size: 16px;
+  }
+  :root[data-design="crystals"] .die-token {
+    width: 50px;
+    height: 50px;
+  }
+  :root[data-design="crystals"] .set-tile {
+    width: 54px;
+    height: 54px;
+  }
+  :root[data-design="crystals"] .set-tile::before {
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+  }
+}
+
+@media (max-height: 740px) {
+  :root[data-design="crystals"] .hero-art {
+    width: 118px;
+  }
+  :root[data-design="crystals"] .home-title {
+    font-size: 28px;
+  }
+  :root[data-design="crystals"] .btn-play {
+    height: 56px;
+  }
+  :root[data-design="crystals"] .btn-soft {
+    height: 36px;
+  }
+  :root[data-design="crystals"] .home-progress {
+    padding: 6px 12px 7px;
+  }
+}
+
+@media (max-width: 370px) {
+  :root[data-design="crystals"] .panel-strip {
+    padding: 8px 8px;
+    gap: 6px;
+  }
+  :root[data-design="crystals"] .strip-items {
+    gap: 5px 6px;
+  }
+  :root[data-design="crystals"] .panel-strip .mini-gem {
+    width: 13px;
+    height: 13px;
+  }
+  :root[data-design="crystals"] .panel-strip .mini-pip {
+    width: 7px;
+    height: 7px;
+  }
+}
+
+/* ---------- Модалка «Идеи» и ссылка в футере (общие элементы приложения) ---------- */
+:root[data-design="crystals"] .foot-ideas {
+  color: #147a73;
+  font-family: var(--cr-mono);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  text-decoration-color: rgba(20, 122, 115, 0.45);
+  text-underline-offset: 3px;
+}
+
+:root[data-design="crystals"] .ideas-section h3 {
+  font-family: var(--cr-head);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #1f2b2e;
+}
+
+:root[data-design="crystals"] .ideas-section h3 span {
+  font-family: var(--cr-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--cr-muted);
+}
+
+:root[data-design="crystals"] .idea-card {
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ffffff, #e9eeea);
+  border: 1px solid #b7c2bf;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 2px 0 rgba(43, 57, 60, 0.14);
+}

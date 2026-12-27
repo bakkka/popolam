@@ -1,0 +1,291 @@
+/* ============================================================
+   «Пополам» — дополнительные панели цветов (5 вариантов):
+     .panel-pair    — «Две плитки»
+     .panel-scales  — «Весы»
+     .panel-glasses — «Два стаканчика»
+     .panel-pie     — «Пирог пополам»
+     .panel-mosaic  — «Мозаика 2×2»
+   Скоуплено под классы панелей; размеры адаптированы под мобильную
+   ширину 330–350px: ширина 100%, высота панели ~90–105px.
+   ============================================================ */
+
+/* ---------- Общая карточка в стиле светлой кремово-бирюзовой «Классики» ---------- */
+:is(.panel-pair, .panel-scales, .panel-glasses, .panel-pie, .panel-mosaic) {
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 250, 242, 0.93), rgba(255, 247, 236, 0.8));
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 22px rgba(47, 76, 80, 0.1), inset 0 1px 0 #fff;
+  color: #2f454a;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+:is(.panel-pair, .panel-scales, .panel-glasses, .panel-pie, .panel-mosaic) *,
+:is(.panel-pair, .panel-scales, .panel-glasses, .panel-pie, .panel-mosaic) *::before,
+:is(.panel-pair, .panel-scales, .panel-glasses, .panel-pie, .panel-mosaic) *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Общий шов разреза с ножницами (pair, glasses, mosaic) ---------- */
+:is(.panel-pair, .panel-glasses, .panel-mosaic) .pe-seam {
+  position: relative;
+  flex: 0 0 38px;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+}
+
+:is(.panel-pair, .panel-glasses, .panel-mosaic) .pe-seam::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  bottom: 2px;
+  width: 2px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: repeating-linear-gradient(180deg, rgba(63, 131, 144, 0.42) 0 4.5px, transparent 4.5px 9px);
+}
+
+.panel-glasses .pe-seam::before {
+  top: 9px;
+  bottom: 9px;
+}
+
+:is(.panel-pair, .panel-glasses, .panel-mosaic) .pe-seam-badge {
+  position: relative;
+  z-index: 1;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #de8e2d;
+  background: linear-gradient(180deg, #fffaf2, #f7eddc);
+  box-shadow: 0 2px 0 rgba(150, 140, 120, 0.22), 0 4px 8px rgba(47, 76, 80, 0.1), inset 0 1px 0 #fff;
+}
+
+:is(.panel-pair, .panel-glasses, .panel-mosaic) .pe-seam-badge svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- 1. «Две плитки» — две одинаковые мини-мозаики из настоящих клеток ---------- */
+.panel-pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 12px 11px;
+}
+
+.panel-pair .pe-pair-board {
+  flex: 0 1 148px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr));
+  gap: 2px;
+  padding: 6px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f6eddf, #f0e4d3);
+  box-shadow: inset 0 2px 4px rgba(96, 74, 45, 0.1), 0 2px 0 rgba(255, 255, 255, 0.9);
+}
+
+.panel-pair .pe-cell {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 31%;
+  background:
+    radial-gradient(120% 85% at 28% 12%, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 44%, rgba(0, 0, 0, 0.06) 100%),
+    var(--c);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.12),
+    inset 0 -4px 5px rgba(0, 0, 0, 0.07),
+    0 1.5px 0 rgba(42, 66, 70, 0.22);
+}
+
+.panel-pair .pe-cell::before {
+  content: "";
+  position: absolute;
+  left: 14%;
+  top: 11%;
+  width: 44%;
+  height: 15%;
+  border-radius: 99px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.12));
+  transform: rotate(-11deg);
+}
+
+.panel-pair .pe-cell--r { --c: var(--k-r-c, #ee6b5c); }
+.panel-pair .pe-cell--y { --c: var(--k-y-c, #f2b94c); }
+.panel-pair .pe-cell--t { --c: var(--k-t-c, #3f98a4); }
+.panel-pair .pe-cell--b { --c: var(--k-b-c, #4f75c4); }
+.panel-pair .pe-cell--empty { visibility: hidden; }
+
+/* ---------- 2. «Весы» — две чаши с одинаковыми стопками и ровным коромыслом ---------- */
+.panel-scales {
+  display: flex;
+  justify-content: center;
+}
+
+.panel-scales .pe-scales-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 102px;
+}
+
+.panel-scales .pe-scales-svg text {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* ---------- 3. «Два стаканчика» — одинаковые слои в каждом стакане ---------- */
+.panel-glasses {
+  display: flex;
+  justify-content: center;
+  padding: 6px 10px 8px;
+}
+
+.panel-glasses .pe-glasses-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  height: 86px;
+}
+
+.panel-glasses .pe-glass {
+  display: block;
+  flex: none;
+  width: 70.25px;
+  height: 86px;
+  overflow: visible;
+}
+
+.panel-glasses .pe-glass text {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* ---------- 4. «Пирог пополам» — один овал, разрезанный на две половины ---------- */
+.panel-pie {
+  display: flex;
+  justify-content: center;
+}
+
+.panel-pie .pe-pie-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 102px;
+}
+
+.panel-pie .pe-pie-num {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+  text-anchor: middle;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* ---------- 5. «Мозаика 2×2» — две мозаики с крупными числами на плитках ---------- */
+.panel-mosaic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px 9px;
+}
+
+.panel-mosaic .pe-mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, 36px);
+  gap: 3px;
+  padding: 4.5px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f6eddf, #f0e4d3);
+  box-shadow: inset 0 2px 4px rgba(96, 74, 45, 0.1), 0 2px 0 rgba(255, 255, 255, 0.9);
+}
+
+.panel-mosaic .pe-mosaic--n1 {
+  grid-template-columns: 36px;
+}
+
+/* При 3 цветах третья плитка встаёт по центру второго ряда */
+.panel-mosaic .pe-mosaic--n3 .pe-tile:nth-child(3) {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.panel-mosaic .pe-tile {
+  position: relative;
+  overflow: hidden;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(120% 95% at 26% 12%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(158deg, var(--c-hi) 0%, var(--c) 44%, var(--c-lo) 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.5),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.11),
+    inset 0 -6px 8px rgba(0, 0, 0, 0.06),
+    0 2px 0 var(--c-deep),
+    0 4px 7px rgba(42, 76, 80, 0.13);
+}
+
+.panel-mosaic .pe-tile::before {
+  content: "";
+  position: absolute;
+  left: 12%;
+  top: 9%;
+  width: 42%;
+  height: 13%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.1));
+  transform: rotate(-11deg);
+}
+
+.panel-mosaic .pe-tile::after {
+  content: "";
+  position: absolute;
+  right: 13%;
+  bottom: 12%;
+  width: 8%;
+  height: 8%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.panel-mosaic .pe-tile b {
+  position: relative;
+  z-index: 1;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--c-num);
+  letter-spacing: -0.3px;
+  transform: translateY(-1px);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14);
+  font-variant-numeric: tabular-nums;
+}
+
+.panel-mosaic .pe-tile--light b {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+}

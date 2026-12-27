@@ -1,0 +1,736 @@
+/* ============================================================================
+ * Дополнительные стили линии: bolt, chain, chalk, snake, train, water.
+ * Всё скоупнуто через .cut-layer[data-extra="<style>"] .extra-line-layer —
+ * не влияет на встроенные стили (classic/ribbon/thread/dashed) и на разметку
+ * .markers. Бесконечные анимации висят только на постоянных узлах .xln-fx.
+ * ========================================================================== */
+
+.extra-line-layer,
+.extra-line-layer .xln-geom,
+.extra-line-layer .xln-fx {
+  pointer-events: none;
+}
+
+/* Пока активен дополнительный стиль (data-extra выставлен модулем), встроенная линия,
+ * сегментные стили и встроенная ручка гарантированно скрыты, даже если код после
+ * renderExtraLine попытается вернуть им inline-display. Снимается в clearExtraLine(). */
+.cut-layer[data-extra] .line-group,
+.cut-layer[data-extra] #segmentsLayer,
+.cut-layer[data-extra] #tipHandle {
+  display: none !important;
+}
+
+/* ============================================================================
+ * 1. МОЛНИЯ — неоновый зигзаг, свечение, искры, плазменный шар
+ * ========================================================================== */
+
+.cut-layer[data-extra="bolt"] .xln-bolt-pos {
+  /* позиция задаётся атрибутом transform */
+}
+
+.cut-layer[data-extra="bolt"] .xln-bolt-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnBltHalo 2.4s ease-in-out infinite;
+}
+@keyframes xlnBltHalo {
+  0%, 100% { transform: scale(0.92); opacity: 0.85; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+.cut-layer[data-extra="bolt"] .xln-bolt-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnBltPulse 2.1s ease-out infinite;
+}
+.cut-layer[data-extra="bolt"] .xln-bolt-pulse.p2 { animation-delay: -1.05s; }
+@keyframes xlnBltPulse {
+  0% { transform: scale(0.85); opacity: 0.75; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.cut-layer[data-extra="bolt"] .xln-bolt-orb {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnBltOrb 2.4s ease-in-out infinite;
+}
+@keyframes xlnBltOrb {
+  0%, 100% { transform: scale(0.965) rotate(-2deg); }
+  50% { transform: scale(1.045) rotate(3deg); }
+}
+
+.cut-layer[data-extra="bolt"] .xln-bolt-arcs {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnBltArc 1.9s steps(1, end) infinite;
+}
+@keyframes xlnBltArc {
+  0%, 100% { opacity: 1; }
+  22% { opacity: 0.25; }
+  34% { opacity: 1; }
+  58% { opacity: 0.4; }
+  70% { opacity: 0.95; }
+}
+
+.cut-layer[data-extra="bolt"] .xln-bolt-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnBltSpark 1.8s ease-in-out infinite;
+}
+@keyframes xlnBltSpark {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(0.55) rotate(18deg); opacity: 0.6; }
+}
+
+.cut-layer[data-extra="bolt"] .xln-bolt-flash { display: none; }
+
+/* ошибка: разряд срывается в красный и дрожит */
+.cut-layer.invalid[data-extra="bolt"] .xln-geom {
+  animation: xlnBltErrShake 0.2s steps(2, end) infinite;
+}
+@keyframes xlnBltErrShake {
+  0% { transform: translate(0, 0); opacity: 1; }
+  50% { transform: translate(0.012px, -0.008px); opacity: 0.72; }
+  100% { transform: translate(-0.01px, 0.008px); opacity: 0.95; }
+}
+.cut-layer.invalid[data-extra="bolt"] .xln-bolt-body,
+.cut-layer.invalid[data-extra="bolt"] .xln-bolt-aura {
+  filter: hue-rotate(112deg) saturate(1.95) brightness(1.02);
+}
+.cut-layer.invalid[data-extra="bolt"] .xln-bolt-orb {
+  filter: hue-rotate(112deg) saturate(1.7) brightness(0.95);
+  animation: xlnBltErrShake 0.2s steps(2, end) infinite;
+}
+.cut-layer.invalid[data-extra="bolt"] .xln-bolt-halo,
+.cut-layer.invalid[data-extra="bolt"] .xln-bolt-arcs {
+  filter: hue-rotate(112deg) saturate(2);
+}
+.cut-layer.invalid[data-extra="bolt"] .xln-bolt-pulse { display: none; }
+
+/* победа: вспышка, разряд растворяется */
+.cut-layer.success[data-extra="bolt"] .xln-geom {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnBltWinOut 0.62s ease-in forwards;
+}
+@keyframes xlnBltWinOut {
+  0% { opacity: 1; transform: scale(1); filter: brightness(1); }
+  35% { opacity: 1; transform: scale(1.02); filter: brightness(1.9); }
+  100% { opacity: 0; transform: scale(1.08); filter: brightness(2.4) blur(2px); }
+}
+.cut-layer.success[data-extra="bolt"] .xln-bolt-pulse { animation: xlnBltPulseWin 0.6s ease-out forwards; }
+.cut-layer.success[data-extra="bolt"] .xln-bolt-pulse.p2 { animation-delay: 0.08s; }
+@keyframes xlnBltPulseWin {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+.cut-layer.success[data-extra="bolt"] .xln-bolt-halo { animation: xlnBltHaloWin 0.7s ease-out forwards; }
+@keyframes xlnBltHaloWin {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.8); }
+}
+.cut-layer.success[data-extra="bolt"] .xln-bolt-arcs { animation: xlnBltArcWin 0.35s ease-out forwards; }
+@keyframes xlnBltArcWin {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.6) rotate(25deg); }
+}
+.cut-layer.success[data-extra="bolt"] .xln-bolt-orb {
+  animation: xlnBltWinOrb 0.8s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+@keyframes xlnBltWinOrb {
+  0% { transform: scale(1); opacity: 1; }
+  40% { transform: scale(1.35); opacity: 1; }
+  100% { transform: scale(0); opacity: 0; }
+}
+.cut-layer.success[data-extra="bolt"] .xln-bolt-flash {
+  display: block;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnBltWinFlash 0.7s ease-out forwards;
+}
+@keyframes xlnBltWinFlash {
+  0% { transform: scale(0.2); opacity: 1; }
+  70% { opacity: 0.7; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+.cut-layer.success[data-extra="bolt"] .xln-bolt-twinkle {
+  animation: xlnBltTwWin 0.6s ease-out forwards;
+}
+@keyframes xlnBltTwWin {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2.4) rotate(40deg); opacity: 0; }
+}
+
+/* ============================================================================
+ * 2. ЦЕПЬ — стальные звенья, кольца на поворотах, карабин с эмалью
+ * ========================================================================== */
+
+.cut-layer[data-extra="chain"] .xln-chain-swing {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: xlnChnSwing 2.4s ease-in-out infinite;
+}
+@keyframes xlnChnSwing {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+.cut-layer[data-extra="chain"] .xln-chain-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnChnPulse 2.2s ease-out infinite;
+}
+@keyframes xlnChnPulse {
+  0% { transform: scale(0.8); opacity: 0.65; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+/* ошибка: сталь раскаляется красным и дребезжит */
+.cut-layer.invalid[data-extra="chain"] .xln-chain-body {
+  filter: sepia(1) saturate(8) hue-rotate(-34deg) brightness(1.04);
+}
+.cut-layer.invalid[data-extra="chain"] .xln-geom {
+  animation: xlnChnRattle 0.11s linear infinite;
+}
+@keyframes xlnChnRattle {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-0.013px, 0.008px) rotate(-0.35deg); }
+  75% { transform: translate(0.013px, -0.008px) rotate(0.35deg); }
+}
+.cut-layer.invalid[data-extra="chain"] .xln-chain-pos {
+  filter: sepia(1) saturate(7) hue-rotate(-34deg) brightness(1.02);
+}
+.cut-layer.invalid[data-extra="chain"] .xln-chain-swing {
+  animation: xlnChnSwingErr 0.16s linear infinite;
+}
+@keyframes xlnChnSwingErr {
+  0%, 100% { transform: rotate(-5deg) translateX(-0.008px); }
+  50% { transform: rotate(5deg) translateX(0.008px); }
+}
+.cut-layer.invalid[data-extra="chain"] .xln-chain-pulse { display: none; }
+
+/* победа: звенья расстёгиваются и разлетаются */
+.cut-layer.success[data-extra="chain"] .xln-chain-link {
+  animation: xlnChnFly 0.8s cubic-bezier(0.2, 0.65, 0.35, 1) both;
+  animation-delay: calc(var(--i, 0) * 14ms);
+}
+@keyframes xlnChnFly {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  45% { opacity: 1; }
+  100% {
+    transform: translate(calc(var(--rx, 0) * 1px), calc(var(--ry, 0) * 1px)) rotate(calc(var(--rr, 90) * 1deg));
+    opacity: 0;
+  }
+}
+.cut-layer.success[data-extra="chain"] .xln-chain-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnChnRingPop 0.6s ease-in forwards;
+}
+@keyframes xlnChnRingPop {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: scale(0) rotate(160deg); opacity: 0; }
+}
+.cut-layer.success[data-extra="chain"] .xln-chain-swing {
+  animation: xlnChnWin 0.8s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+@keyframes xlnChnWin {
+  0% { opacity: 1; transform: rotate(0deg) scale(1); }
+  35% { opacity: 1; transform: translate(0, -0.04px) rotate(-8deg) scale(1.08); }
+  100% { opacity: 0; transform: translate(0, -0.3px) rotate(38deg) scale(0.4); }
+}
+.cut-layer.success[data-extra="chain"] .xln-chain-pulse {
+  animation: xlnChnPulseWin 0.6s ease-out forwards;
+}
+@keyframes xlnChnPulseWin {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+/* ============================================================================
+ * 3. МЕЛОК — белый мел по грифельной подложке, крошка, пыль
+ * ========================================================================== */
+
+.extra-line-layer[data-extra-style="chalk"] {
+  --xln-chk-slate: #26434b;
+  --xln-chk-slate2: #2f5059;
+  --xln-chk-mint: #8fd9d2;
+  --xln-chk-white: #fffdf4;
+  --xln-chk-scuffL: #9adfd7;
+  --xln-chk-scuffD: #17313a;
+  --xln-chk-dustA: #fffdf4;
+  --xln-chk-dustB: #a9e3dc;
+  --xln-chk-puff: #fffdf4;
+  --xln-chk-stick: #fffdf4;
+  --xln-chk-stickS: #26434b;
+}
+
+.cut-layer[data-extra="chalk"] .xln-chk-stick-anim {
+  transform-box: fill-box;
+  transform-origin: 50% 60%;
+  animation: xlnChkStick 1.9s ease-in-out infinite;
+}
+@keyframes xlnChkStick {
+  0%, 100% { transform: rotate(-2.4deg) translateY(0); }
+  50% { transform: rotate(2.6deg) translateY(-0.012px); }
+}
+
+.cut-layer[data-extra="chalk"] .xln-chk-puff {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnChkPuff 2.2s ease-out infinite;
+}
+.cut-layer[data-extra="chalk"] .xln-chk-puff.p2 { animation-delay: -0.8s; }
+.cut-layer[data-extra="chalk"] .xln-chk-puff.p3 { animation-delay: -1.5s; }
+@keyframes xlnChkPuff {
+  0% { transform: translate(0, 0.02px) scale(0.45); opacity: 0; }
+  22% { opacity: 0.72; }
+  100% { transform: translate(0.03px, -0.08px) scale(1.45); opacity: 0; }
+}
+
+.cut-layer[data-extra="chalk"] .xln-chk-burst { display: none; }
+
+/* ошибка: мел краснеет, крошится и дрожит */
+.cut-layer.invalid[data-extra="chalk"] .extra-line-layer[data-extra-style="chalk"] {
+  --xln-chk-slate: #5b2630;
+  --xln-chk-slate2: #74313a;
+  --xln-chk-mint: #f0a39a;
+  --xln-chk-white: #ffe7e0;
+  --xln-chk-scuffL: #ffb3a8;
+  --xln-chk-scuffD: #360f16;
+  --xln-chk-dustA: #ffe7e0;
+  --xln-chk-dustB: #f0a39a;
+  --xln-chk-puff: #ffd9d0;
+  --xln-chk-stick: #ffe3dc;
+  --xln-chk-stickS: #4a1c24;
+}
+.cut-layer.invalid[data-extra="chalk"] .xln-chk-body {
+  animation: xlnChkShiver 0.15s linear infinite;
+}
+@keyframes xlnChkShiver {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-0.01px, 0.005px); }
+  50% { transform: translate(0.007px, -0.007px); }
+  75% { transform: translate(0.01px, 0.005px); }
+}
+.cut-layer.invalid[data-extra="chalk"] .xln-chk-stick-anim {
+  animation: xlnChkStickErr 0.16s linear infinite;
+}
+@keyframes xlnChkStickErr {
+  0%, 100% { transform: rotate(-5deg) translateX(-0.008px); }
+  50% { transform: rotate(5deg) translateX(0.008px); }
+}
+.cut-layer.invalid[data-extra="chalk"] .xln-chk-puff { animation: none; opacity: 0; }
+
+/* победа: мел стирается, разлетается крошкой */
+.cut-layer.success[data-extra="chalk"] .xln-chk-body {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnChkWipe 0.7s ease-in forwards;
+}
+@keyframes xlnChkWipe {
+  0% { opacity: 1; transform: scale(1); filter: brightness(1) blur(0); }
+  35% { opacity: 0.95; transform: scale(1.005); filter: brightness(1.35) blur(0); }
+  100% { opacity: 0; transform: scale(1.04); filter: brightness(1.5) blur(1.6px); }
+}
+.cut-layer.success[data-extra="chalk"] .xln-chk-stick-anim {
+  animation: xlnChkWinStick 0.8s cubic-bezier(0.3, 0.7, 0.3, 1) forwards;
+}
+@keyframes xlnChkWinStick {
+  0% { opacity: 1; transform: rotate(0deg) scale(1); }
+  40% { opacity: 1; transform: rotate(-18deg) translate(0, -0.05px) scale(1.05); }
+  100% { opacity: 0; transform: rotate(140deg) translate(0, -0.3px) scale(0.35); }
+}
+.cut-layer.success[data-extra="chalk"] .xln-chk-puff { animation: none; opacity: 0; }
+.cut-layer.success[data-extra="chalk"] .xln-chk-burst { display: block; }
+.cut-layer.success[data-extra="chalk"] .xln-chk-burst-i {
+  animation: xlnChkBurst 0.85s ease-out both;
+  animation-delay: calc(var(--i, 0) * 18ms);
+}
+@keyframes xlnChkBurst {
+  0% { transform: translate(0, 0) scale(0.3); opacity: 0; }
+  25% { opacity: 0.95; }
+  100% {
+    transform: translate(calc(var(--dx, 0) * 1px), calc(var(--dy, 0) * 1px)) scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* ============================================================================
+ * 4. ЗМЕЙКА — зелёное тело с ромбиками, голова-ручка с глазками и язычком
+ * ========================================================================== */
+
+.cut-layer[data-extra="snake"] .xln-snk-sheen { animation: xlnSnkSheen 1.5s linear infinite; }
+@keyframes xlnSnkSheen {
+  to { stroke-dashoffset: -1.98; }
+}
+
+.cut-layer[data-extra="snake"] .xln-snk-head-anim {
+  transform-box: fill-box;
+  transform-origin: 50% 42%;
+  animation: xlnSnkSway 2.6s ease-in-out infinite;
+}
+@keyframes xlnSnkSway {
+  0%, 100% { transform: rotate(-4.5deg); }
+  50% { transform: rotate(4.5deg); }
+}
+
+.cut-layer[data-extra="snake"] .xln-snk-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnSnkBlink 4.6s ease-in-out infinite;
+}
+@keyframes xlnSnkBlink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.08); }
+}
+
+.cut-layer[data-extra="snake"] .xln-snk-pupils { animation: xlnSnkLook 3.6s ease-in-out infinite; }
+@keyframes xlnSnkLook {
+  0%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(-0.014px, 0.008px); }
+  62% { transform: translate(0.014px, 0.008px); }
+}
+
+.cut-layer[data-extra="snake"] .xln-snk-tongue {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: xlnSnkTongue 1.5s ease-in-out -0.5s infinite;
+}
+@keyframes xlnSnkTongue {
+  0%, 100% { transform: scaleY(0.8) rotate(-4deg); }
+  50% { transform: scaleY(1.1) rotate(4deg); }
+}
+
+.cut-layer[data-extra="snake"] .xln-snk-xeyes { display: none; }
+.cut-layer[data-extra="snake"] .xln-snk-joypos { display: none; }
+
+/* ошибка: змейка жмурится крестиками, бледнеет и мотает головой */
+.cut-layer.invalid[data-extra="snake"] .xln-snk-eyes { display: none; }
+.cut-layer.invalid[data-extra="snake"] .xln-snk-xeyes { display: block; }
+.cut-layer.invalid[data-extra="snake"] .xln-snk-bodywrap {
+  filter: grayscale(0.55) brightness(1.05) hue-rotate(18deg);
+}
+.cut-layer.invalid[data-extra="snake"] .xln-snk-cast { opacity: 0.14; }
+.cut-layer.invalid[data-extra="snake"] .xln-snk-head-anim {
+  animation: xlnSnkNo 0.28s linear infinite;
+}
+@keyframes xlnSnkNo {
+  0%, 100% { transform: rotate(-9deg) translateX(-0.012px); }
+  50% { transform: rotate(9deg) translateX(0.012px); }
+}
+.cut-layer.invalid[data-extra="snake"] .xln-snk-tongue {
+  transform: scaleY(0.55) rotate(18deg);
+  transform-origin: 50% 0%;
+  opacity: 0.7;
+  animation: none;
+}
+.cut-layer.invalid[data-extra="snake"] .xln-snk-sheen { animation: none; opacity: 0; }
+.cut-layer.invalid[data-extra="snake"] .xln-snk-pupils,
+.cut-layer.invalid[data-extra="snake"] .xln-snk-eyes { animation: none; }
+
+/* победа: змейка кружится, рассыпается звёздочками */
+.cut-layer.success[data-extra="snake"] .xln-snk-cast,
+.cut-layer.success[data-extra="snake"] .xln-snk-bodywrap {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnSnkWin 0.7s ease-in forwards;
+}
+@keyframes xlnSnkWin {
+  0% { opacity: 1; transform: scale(1); filter: blur(0); }
+  100% { opacity: 0; transform: scale(1.05); filter: blur(1.5px); }
+}
+.cut-layer.success[data-extra="snake"] .xln-snk-sheen { animation: none; opacity: 0; }
+.cut-layer.success[data-extra="snake"] .xln-snk-head-anim {
+  animation: xlnSnkSpin 0.8s cubic-bezier(0.3, 0.7, 0.3, 1) forwards;
+}
+@keyframes xlnSnkSpin {
+  0% { transform: rotate(0deg) scale(1); opacity: 1; }
+  55% { opacity: 1; transform: rotate(200deg) scale(1.15); }
+  100% { transform: rotate(360deg) scale(0); opacity: 0; }
+}
+.cut-layer.success[data-extra="snake"] .xln-snk-joypos { display: block; }
+.cut-layer.success[data-extra="snake"] .xln-snk-joy {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnSnkJoy 0.85s ease-out both;
+}
+@keyframes xlnSnkJoy {
+  0% { transform: scale(0.2) rotate(-30deg); opacity: 0; }
+  35% { opacity: 1; }
+  70% { transform: scale(1.15) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1.45) rotate(16deg); opacity: 0; }
+}
+
+/* ============================================================================
+ * 5. ПАРОВОЗИК — шпалы, два рельса, игрушечный паровозик с трубой
+ * ========================================================================== */
+
+.extra-line-layer[data-extra-style="train"] {
+  --xln-trn-puff: #eef3f5;
+  --xln-trn-puffS: #8fa1a8;
+}
+
+.cut-layer[data-extra="train"] .xln-trn-bounce {
+  transform-box: fill-box;
+  transform-origin: 50% 62%;
+  animation: xlnTrnChug 0.62s ease-in-out infinite;
+}
+@keyframes xlnTrnChug {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(0.006px, -0.004px) rotate(-1.1deg); }
+  75% { transform: translate(-0.004px, 0.005px) rotate(1.1deg); }
+}
+
+.cut-layer[data-extra="train"] .xln-trn-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnTrnSpin 1.5s linear infinite;
+}
+.cut-layer[data-extra="train"] .xln-trn-wheel.small { animation-duration: 1.1s; }
+@keyframes xlnTrnSpin {
+  to { transform: rotate(360deg); }
+}
+
+.cut-layer[data-extra="train"] .xln-trn-rod { animation: xlnTrnRod 0.62s ease-in-out infinite alternate; }
+@keyframes xlnTrnRod {
+  0% { transform: translateX(-0.008px); }
+  100% { transform: translateX(0.01px); }
+}
+
+.cut-layer[data-extra="train"] .xln-trn-puff {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnTrnPuff 2.4s ease-out infinite;
+}
+.cut-layer[data-extra="train"] .xln-trn-puff.p1 { animation-delay: -0.15s; }
+.cut-layer[data-extra="train"] .xln-trn-puff.p2 { animation-delay: -0.75s; }
+.cut-layer[data-extra="train"] .xln-trn-puff.p3 { animation-delay: -1.35s; }
+.cut-layer[data-extra="train"] .xln-trn-puff.p4 { animation-delay: -1.95s; }
+@keyframes xlnTrnPuff {
+  0% { transform: translate(-0.02px, 0.03px) scale(0.45); opacity: 0; }
+  18% { opacity: 0.96; }
+  70% { opacity: 0.8; }
+  100% { transform: translate(0.07px, -0.08px) scale(1.22); opacity: 0; }
+}
+
+.cut-layer[data-extra="train"] .xln-trn-alertpos,
+.cut-layer[data-extra="train"] .xln-trn-cheer-pos { display: none; }
+
+/* ошибка: паровозик тормозит, сигналит красным, пар чернеет */
+.cut-layer.invalid[data-extra="train"] .extra-line-layer[data-extra-style="train"] {
+  --xln-trn-puff: #5c6a70;
+  --xln-trn-puffS: #333f44;
+}
+.cut-layer.invalid[data-extra="train"] .xln-trn-alertpos { display: block; }
+.cut-layer.invalid[data-extra="train"] .xln-trn-alert {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnTrnAlert 0.5s ease-in-out infinite;
+}
+@keyframes xlnTrnAlert {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+.cut-layer.invalid[data-extra="train"] .xln-trn-bounce {
+  animation: xlnTrnBrake 0.1s linear infinite;
+}
+@keyframes xlnTrnBrake {
+  0%, 100% { transform: translate(0, 0) rotate(-2.4deg); }
+  50% { transform: translate(0.018px, -0.008px) rotate(1.4deg); }
+}
+.cut-layer.invalid[data-extra="train"] .xln-trn-wheel { animation-play-state: paused; }
+.cut-layer.invalid[data-extra="train"] .xln-trn-puff { animation-duration: 1.1s; }
+.cut-layer.invalid[data-extra="train"] .xln-trn-sleepers,
+.cut-layer.invalid[data-extra="train"] .xln-trn-rails {
+  filter: sepia(1) saturate(5.5) hue-rotate(-38deg) brightness(0.98);
+}
+.cut-layer.invalid[data-extra="train"] .xln-trn-ballast {
+  filter: sepia(1) saturate(4) hue-rotate(-38deg);
+}
+
+/* победа: паровозик даёт гудок, взлетает на облаке пара */
+.cut-layer.success[data-extra="train"] .xln-trn-sleepers,
+.cut-layer.success[data-extra="train"] .xln-trn-rails,
+.cut-layer.success[data-extra="train"] .xln-trn-ballast {
+  animation: xlnTrnFade 0.65s ease-in forwards;
+}
+@keyframes xlnTrnFade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.cut-layer.success[data-extra="train"] .xln-trn-cast {
+  animation: xlnTrnCastFade 0.6s ease-in forwards;
+}
+@keyframes xlnTrnCastFade {
+  from { opacity: 0.3; }
+  to { opacity: 0; }
+}
+.cut-layer.success[data-extra="train"] .xln-trn-smokepos { display: none; }
+.cut-layer.success[data-extra="train"] .xln-trn-bounce {
+  animation: xlnTrnWin 0.8s cubic-bezier(0.25, 0.8, 0.3, 1) forwards;
+}
+@keyframes xlnTrnWin {
+  0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+  40% { opacity: 1; transform: translate(0, -0.03px) scale(1.04) rotate(-3deg); }
+  100% { opacity: 0; transform: translate(0, -0.22px) scale(0.55) rotate(14deg); }
+}
+.cut-layer.success[data-extra="train"] .xln-trn-cheer-pos { display: block; }
+.cut-layer.success[data-extra="train"] .xln-trn-burst {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnTrnBurst 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+@keyframes xlnTrnBurst {
+  0% { transform: scale(0.2); opacity: 0; }
+  30% { opacity: 0.96; }
+  100% { transform: scale(1.35) translate(0, -0.05px); opacity: 0; }
+}
+.cut-layer.success[data-extra="train"] .xln-trn-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnTrnStar 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes xlnTrnStar {
+  0% { transform: scale(0) rotate(-40deg); opacity: 0; }
+  40% { transform: scale(1.25) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(20deg) translate(0, -0.08px); opacity: 0; }
+}
+.cut-layer.success[data-extra="train"] .xln-trn-cheer-pos.c2 .xln-trn-burst,
+.cut-layer.success[data-extra="train"] .xln-trn-cheer-pos.c2 .xln-trn-star { animation-delay: 0.07s; }
+.cut-layer.success[data-extra="train"] .xln-trn-cheer-pos.c3 .xln-trn-burst,
+.cut-layer.success[data-extra="train"] .xln-trn-cheer-pos.c3 .xln-trn-star { animation-delay: 0.14s; }
+.cut-layer.success[data-extra="train"] .xln-trn-cheer-pos.c4 .xln-trn-burst { animation-delay: 0.2s; }
+.cut-layer.success[data-extra="train"] .xln-trn-cheer-pos.c5 .xln-trn-burst { animation-delay: 0.26s; }
+
+/* ============================================================================
+ * 6. РУЧЕЙ — полупрозрачная бирюзовая струя, блики, пузырьки, капля-ручка
+ * ========================================================================== */
+
+.cut-layer[data-extra="water"] .xln-wat-glint.g1 { animation: xlnWatFlow 1.7s linear infinite; }
+.cut-layer[data-extra="water"] .xln-wat-glint.g2 { animation: xlnWatFlow2 2.3s linear infinite reverse; }
+@keyframes xlnWatFlow {
+  to { stroke-dashoffset: -1.38; }
+}
+@keyframes xlnWatFlow2 {
+  to { stroke-dashoffset: -1.5; }
+}
+
+.cut-layer[data-extra="water"] .xln-wat-bubble {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnWatBob 2.6s ease-in-out infinite;
+}
+@keyframes xlnWatBob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(0.012px, -0.022px) scale(1.1); }
+}
+
+.cut-layer[data-extra="water"] .xln-wat-bead {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnWatBead 2.4s ease-in-out infinite;
+}
+@keyframes xlnWatBead {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(0, -0.022px) scale(1.07); }
+}
+
+.cut-layer[data-extra="water"] .xln-wat-drop {
+  transform-box: fill-box;
+  transform-origin: 50% 78%;
+  animation: xlnWatSquish 2.1s ease-in-out infinite;
+}
+@keyframes xlnWatSquish {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); }
+  30% { transform: scale(1.05, 0.95) rotate(-2deg); }
+  65% { transform: scale(0.96, 1.05) rotate(2deg); }
+}
+
+.cut-layer[data-extra="water"] .xln-wat-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnWatRipple 2.2s ease-out infinite;
+}
+.cut-layer[data-extra="water"] .xln-wat-ripple.r2 { animation-delay: -1.1s; }
+@keyframes xlnWatRipple {
+  0% { transform: scale(0.62); opacity: 0.7; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.cut-layer[data-extra="water"] .xln-wat-spray-pos { display: none; }
+
+/* ошибка: вода мутнеет, капля обмякает */
+.cut-layer.invalid[data-extra="water"] .xln-wat-body {
+  filter: grayscale(0.35) sepia(0.7) saturate(1.1) brightness(0.82) contrast(1.08);
+  transition: filter 0.2s;
+}
+.cut-layer.invalid[data-extra="water"] .xln-wat-drop {
+  animation: xlnWatSad 0.5s ease-out forwards;
+}
+@keyframes xlnWatSad {
+  to { transform: scale(1.14, 0.72) translate(0, 0.02px); }
+}
+.cut-layer.invalid[data-extra="water"] .xln-wat-ripple { display: none; }
+.cut-layer.invalid[data-extra="water"] .xln-wat-glints { opacity: 0.35; }
+.cut-layer.invalid[data-extra="water"] .xln-wat-glint { animation-play-state: paused; }
+.cut-layer.invalid[data-extra="water"] .xln-wat-bubble { animation-play-state: paused; opacity: 0.6; }
+.cut-layer.invalid[data-extra="water"] .xln-wat-beadpos { opacity: 0.4; }
+
+/* победа: струя и капля разлетаются брызгами */
+.cut-layer.success[data-extra="water"] .xln-wat-body,
+.cut-layer.success[data-extra="water"] .xln-wat-glints,
+.cut-layer.success[data-extra="water"] .xln-wat-bubbles,
+.cut-layer.success[data-extra="water"] .xln-wat-bead {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnWatBurst 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+@keyframes xlnWatBurst {
+  0% { opacity: 1; transform: scale(1); filter: blur(0); }
+  55% { opacity: 0.85; transform: scale(1.03); filter: blur(0); }
+  100% { opacity: 0; transform: scale(1.14); filter: blur(1.5px); }
+}
+.cut-layer.success[data-extra="water"] .xln-wat-drop {
+  animation: xlnWatDropWin 0.8s cubic-bezier(0.25, 0.8, 0.3, 1) forwards;
+}
+@keyframes xlnWatDropWin {
+  0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+  45% { opacity: 1; transform: translate(0, -0.06px) scale(1.1) rotate(0deg); }
+  100% { opacity: 0; transform: translate(0, -0.3px) scale(0.35) rotate(24deg); }
+}
+.cut-layer.success[data-extra="water"] .xln-wat-ripple { animation: none; opacity: 0; }
+.cut-layer.success[data-extra="water"] .xln-wat-spray-pos { display: block; }
+.cut-layer.success[data-extra="water"] .xln-wat-spray-dot {
+  animation: xlnWatSpray 0.75s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 25ms);
+}
+@keyframes xlnWatSpray {
+  0% { transform: translate(0, 0) scale(0.3); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(0, -0.46px) scale(0.9); opacity: 0; }
+}
+.cut-layer.success[data-extra="water"] .xln-wat-spray-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xlnWatSprayRing 0.7s ease-out forwards;
+}
+@keyframes xlnWatSprayRing {
+  0% { transform: scale(0.2); opacity: 0.9; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* ============================================================================
+ * Доступность: уважаем «уменьшить движение» — гасим бесконечные анимации
+ * (линия и ручки остаются на месте, победа/ошибка продолжают работать).
+ * ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cut-layer[data-extra] .extra-line-layer .xln-fx * {
+    animation-iteration-count: 1 !important;
+  }
+  .cut-layer[data-extra] .extra-line-layer .xln-snk-sheen,
+  .cut-layer[data-extra] .extra-line-layer .xln-wat-glint {
+    animation: none !important;
+  }
+}
