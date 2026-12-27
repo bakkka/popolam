@@ -1,4 +1,5 @@
 export type LineStyleId = 'classic' | 'ribbon' | 'thread' | 'dashed';
+export type PanelStyleId = 'halves' | 'dice' | 'strip';
 
 export interface LineStyleInfo {
   id: LineStyleId;
@@ -14,19 +15,34 @@ export const LINE_STYLES: LineStyleInfo[] = [
   { id: 'dashed', name: 'Пунктир', short: 'Пунктир', hint: 'Пунктирный разрез с ножницами на конце' },
 ];
 
+export interface PanelStyleInfo {
+  id: PanelStyleId;
+  name: string;
+  short: string;
+}
+
+export const PANEL_STYLES: PanelStyleInfo[] = [
+  { id: 'halves', name: 'Равные половины', short: 'Половины' },
+  { id: 'dice', name: 'Фишки', short: 'Фишки' },
+  { id: 'strip', name: 'Строка', short: 'Строка' },
+];
+
 export interface Settings {
   lineStyle: LineStyleId;
+  panelStyle: PanelStyleId;
   sound: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
   lineStyle: 'ribbon',
+  panelStyle: 'halves',
   sound: true,
 };
 
 const KEY = 'popolam.settings.v1';
 
 const VALID_STYLES = new Set<string>(LINE_STYLES.map((s) => s.id));
+const VALID_PANELS = new Set<string>(PANEL_STYLES.map((s) => s.id));
 
 export function loadSettings(): Settings {
   try {
@@ -34,7 +50,14 @@ export function loadSettings(): Settings {
     if (!raw) return { ...DEFAULT_SETTINGS };
     const parsed = JSON.parse(raw) as Partial<Settings>;
     return {
-      lineStyle: typeof parsed.lineStyle === 'string' && VALID_STYLES.has(parsed.lineStyle) ? parsed.lineStyle : DEFAULT_SETTINGS.lineStyle,
+      lineStyle:
+        typeof parsed.lineStyle === 'string' && VALID_STYLES.has(parsed.lineStyle)
+          ? parsed.lineStyle
+          : DEFAULT_SETTINGS.lineStyle,
+      panelStyle:
+        typeof parsed.panelStyle === 'string' && VALID_PANELS.has(parsed.panelStyle)
+          ? parsed.panelStyle
+          : DEFAULT_SETTINGS.panelStyle,
       sound: typeof parsed.sound === 'boolean' ? parsed.sound : DEFAULT_SETTINGS.sound,
     };
   } catch {

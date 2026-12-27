@@ -13,10 +13,12 @@ import {
 import { loadProgress, saveProgress } from './game/storage';
 import {
   LINE_STYLES,
+  PANEL_STYLES,
   SEGMENT_STYLES,
   loadSettings,
   saveSettings,
   type LineStyleId,
+  type PanelStyleId,
 } from './game/settings';
 import { sound } from './game/audio';
 
@@ -188,10 +190,19 @@ function renderHome(): void {
                 `<button class="line-opt ${settings.lineStyle === s.id ? 'active' : ''}" data-style="${s.id}" title="${s.hint}">${s.short}</button>`,
             ).join('')}
           </div>
+          <div class="panel-row">
+            <span class="lab-title">Панель цветов</span>
+            <div class="panel-options">
+              ${PANEL_STYLES.map(
+                (p) =>
+                  `<button class="panel-opt ${settings.panelStyle === p.id ? 'active' : ''}" data-panel="${p.id}" title="${p.name}">${p.short}</button>`,
+              ).join('')}
+            </div>
+          </div>
         </div>
       </main>
 
-      <footer class="home-foot">Прототип 0.2 · офлайн · без рекламы</footer>
+      <footer class="home-foot">Прототип 0.3 · офлайн · без рекламы</footer>
     </div>`;
 
   $('#btnPlay').onclick = () => startLevel(nextIdx);
@@ -203,6 +214,16 @@ function renderHome(): void {
       const style = btn.dataset.style as LineStyleId;
       if (!style || style === settings.lineStyle) return;
       settings.lineStyle = style;
+      saveSettings(settings);
+      renderHome();
+    };
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.panel-opt').forEach((btn) => {
+    btn.onclick = () => {
+      const panel = btn.dataset.panel as PanelStyleId;
+      if (!panel || panel === settings.panelStyle) return;
+      settings.panelStyle = panel;
       saveSettings(settings);
       renderHome();
     };
@@ -241,6 +262,11 @@ let segmentsLayer: SVGGElement;
 let renderedEdges: Array<[Point, Point]> = [];
 let tipHandle: SVGGElement;
 let cellEls: HTMLElement[] = [];
+let lastCellVars: string[] = [];
+const SPLIT_FINAL_TX = 15;
+const SPLIT_FINAL_TY = 1.4;
+const SPLIT_FINAL_ROT = 1.6;
+const LIVE_SPLIT_MAX = 0.7;
 let statusEl: HTMLElement;
 let timerEl: HTMLElement;
 let level: Level;
@@ -302,27 +328,86 @@ function colorTotal(levelData: Level): Record<string, number> {
   return totals;
 }
 
-function goalMarkup(levelData: Level): string {
+const SPLIT_ICON = `<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="#3f98a4"/><path d="M20 6a14 14 0 010 28z" fill="#ee6b5c"/><path d="M20 4.5v31" stroke="#fff8ea" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="20" r="14" stroke="#2f454a" stroke-width="2.4"/></svg>`;
+
+function miniPips(count: number, color: string): string {
+  return Array.from({ length: count }, () => `<span class="mini-pip" style="--c:${color}"></span>`).join('');
+}
+
+function diePips(count: number, color: string): string {
+  const layouts: Record<number, Array<[number, number]>> = {
+    1: [[2, 2]],
+    2: [[1, 1], [3, 3]],
+    3: [[1, 1], [2, 2], [3, 3]],
+    4: [[1, 1], [1, 3], [3, 1], [3, 3]],
+    5: [[1, 1], [1, 3], [2, 2], [3, 1], [3, 3]],
+    6: [[1, 1], [1, 3], [2, 1], [2, 3], [3, 1], [3, 3]],
+    7: [[1, 1], [1, 3], [2, 1], [2, 2], [2, 3], [3, 1], [3, 3]],
+    8: [[1, 1], [1, 2], [1, 3], [2, 1], [2, 3], [3, 1], [3, 2], [3, 3]],
+    9: [[1, 1], [1, 2], [1, 3], [2, 1], [2, 2], [2, 3], [3, 1], [3, 2], [3, 3]],
+  };
+  const pos = layouts[count] ?? layouts[5];
+  return pos
+    .map(([row, col]) => `<span class="die-pip" style="--c:${color};grid-area:${row}/${col}"></span>`)
+    .join('');
+}
+
+function panelMarkup(levelData: Level): string {
   const totals = colorTotal(levelData);
   const order = COLOR_ORDER.filter((c) => levelData.colors.includes(c));
-  const items = order
-    .map((ch) => {
-      const info = colorInfo(ch);
-      const half = Math.floor((totals[ch] ?? 0) / 2);
-      const pips = Array.from({ length: half }, () => `<span class="goal-pip" style="--c:${info.hex}"></span>`).join('');
-      return `<div class="goal-item" style="--soft:${info.soft}">
-          <span class="goal-gem" style="--c:${info.hex}"></span>
-          <div class="goal-pips">${pips}</div>
-        </div>`;
-    })
-    .join('');
-  return `<div class="goal-card">
-      <div class="goal-head">
-        <span class="goal-title">Поровну</span>
-        <span class="goal-sub">в каждой половине — по столько</span>
+  const items = order.map((ch) => {
+    const info = colorInfo(ch);
+    return { ch, info, half: Math.floor((totals[ch] ?? 0) / 2) };
+  });
+
+  if (settings.panelStyle === 'dice') {
+    return `<section class="color-panel panel-dice" aria-label="Поровну в каждой половине">
+        <div class="panel-head">
+          <span class="panel-title"><span class="panel-ico">${SPLIT_ICON}</span>Поровну</span>
+          <span class="panel-sub">в каждой половине</span>
+        </div>
+        <div class="dice-row">
+          ${items
+            .map(
+              (it) =>
+                `<div class="die-token" style="--soft:${it.info.soft}"><div class="die-face">${diePips(it.half, it.info.hex)}</div></div>`,
+            )
+            .join('')}
+        </div>
+      </section>`;
+  }
+
+  if (settings.panelStyle === 'strip') {
+    return `<section class="color-panel panel-strip" aria-label="Поровну в каждой половине">
+        <span class="strip-ico">${SPLIT_ICON}</span>
+        <div class="strip-items">
+          ${items
+            .map(
+              (it) =>
+                `<div class="strip-item"><span class="mini-gem" style="--c:${it.info.hex}"></span><span class="mini-pips">${miniPips(it.half, it.info.hex)}</span></div>`,
+            )
+            .join('')}
+        </div>
+      </section>`;
+  }
+
+  const side = (label: string, cls: string): string => `<div class="half-box ${cls}">
+      <div class="half-label">${label}</div>
+      <div class="half-chips">
+        ${items
+          .map(
+            (it) =>
+              `<div class="half-chip" style="--soft:${it.info.soft}"><span class="mini-gem" style="--c:${it.info.hex}"></span><span class="mini-pips">${miniPips(it.half, it.info.hex)}</span></div>`,
+          )
+          .join('')}
       </div>
-      <div class="goal-row" style="--cols:${order.length}">${items}</div>
     </div>`;
+
+  return `<section class="color-panel panel-halves" aria-label="Поровну: слева и справа одинаково">
+      ${side('слева', 'left')}
+      <div class="eq-badge" aria-hidden="true">=</div>
+      ${side('справа', 'right')}
+    </section>`;
 }
 
 function cutLayerMarkup(levelData: Level): string {
@@ -395,7 +480,7 @@ function startLevel(index: number): void {
 
         <div class="status" id="status">${DEFAULT_STATUS}</div>
 
-        ${goalMarkup(level)}
+        ${panelMarkup(level)}
       </div>
 
       <footer class="game-controls">
@@ -436,6 +521,7 @@ function startLevel(index: number): void {
     }
   }
   boardEl.appendChild(frag);
+  lastCellVars = new Array(cellEls.length).fill('');
 
   wrapEl.addEventListener('pointerdown', onPointerDown);
   wrapEl.addEventListener('pointermove', onPointerMove);
@@ -513,6 +599,68 @@ function syncSegments(style: Exclude<LineStyleId, 'classic'>): void {
   }
 }
 
+// ---------- Живое разъединение клеток ----------
+function pointInPolygon(px: number, py: number, poly: Point[]): boolean {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i][0];
+    const yi = poly[i][1];
+    const xj = poly[j][0];
+    const yj = poly[j][1];
+    const intersects = yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi;
+    if (intersects) inside = !inside;
+  }
+  return inside;
+}
+
+function setCellSplit(index: number, side: -1 | 0 | 1, factor: number): void {
+  const cell = cellEls[index];
+  if (!cell) return;
+  const tx = side * SPLIT_FINAL_TX * factor;
+  const ty = side !== 0 ? SPLIT_FINAL_TY * factor : 0;
+  const rot = side * SPLIT_FINAL_ROT * factor;
+  const key = `${tx.toFixed(2)}|${ty.toFixed(2)}|${rot.toFixed(2)}`;
+  if (lastCellVars[index] === key) return;
+  lastCellVars[index] = key;
+  cell.style.setProperty('--tx', `${tx.toFixed(2)}%`);
+  cell.style.setProperty('--ty', `${ty.toFixed(2)}%`);
+  cell.style.setProperty('--rot', `${rot.toFixed(2)}deg`);
+}
+
+/**
+ * Пока линия ведётся, клетки по сторонам от неё понемногу расходятся.
+ * Левая и правая области строятся замыканием линии к верхним углам поля:
+ * клетки ниже кончика линии остаются на месте, а те, что уже «разрезаны», — отходят.
+ */
+function updateLiveSplit(): void {
+  if (!level || !cellEls.length) return;
+  if (solved) return;
+
+  if (invalidPath || currentPath.length < 2) {
+    for (let i = 0; i < cellEls.length; i++) setCellSplit(i, 0, 1);
+    return;
+  }
+
+  const n = level.size;
+  const tip = currentPath[currentPath.length - 1];
+  const progress = Math.max(0, Math.min(1, tip[1] / n));
+  const factor = LIVE_SPLIT_MAX * (0.4 + 0.6 * progress);
+
+  const leftPoly: Point[] = [...currentPath, [0, tip[1]], [0, 0]];
+  const rightPoly: Point[] = [...currentPath, [n, tip[1]], [n, 0]];
+
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      const px = c + 0.5;
+      const py = r + 0.5;
+      let side: -1 | 0 | 1 = 0;
+      if (pointInPolygon(px, py, leftPoly)) side = -1;
+      else if (pointInPolygon(px, py, rightPoly)) side = 1;
+      setCellSplit(r * n + c, side, factor);
+    }
+  }
+}
+
 function renderLine(): void {
   const style = settings.lineStyle;
   const hasLine = currentPath.length >= 2;
@@ -543,6 +691,7 @@ function renderLine(): void {
   if (tip) tipHandle.setAttribute('transform', `translate(${tip[0]} ${tip[1]})`);
   svgEl.classList.toggle('invalid', invalidPath && !solved);
   svgEl.classList.toggle('success', solved);
+  updateLiveSplit();
   updateControls();
 }
 
@@ -757,7 +906,9 @@ function onSolved(validation: CutValidation): void {
   svgEl.classList.remove('invalid');
   svgEl.classList.add('success');
   for (let i = 0; i < cellEls.length; i++) {
-    cellEls[i].classList.add(validation.side[i] === 0 ? 'side-0' : 'side-1');
+    const isLeft = validation.side[i] === 0;
+    cellEls[i].classList.add(isLeft ? 'side-0' : 'side-1');
+    setCellSplit(i, isLeft ? -1 : 1, 1);
   }
   wrapEl.classList.add('solved');
   setStatus('Поровну! Отличный разрез', 'success');
