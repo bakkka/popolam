@@ -519,7 +519,7 @@ button {
   gap: 4px;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 2px 1px;
+  padding: 7px 2px;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x proximity;
@@ -1879,7 +1879,7 @@ button {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: calc(88px + var(--safe-bottom));
+  top: calc(10px + var(--safe-top));
   z-index: 80;
   display: flex;
   justify-content: center;
@@ -1909,6 +1909,191 @@ button {
 
 .toast.error { background: rgba(150, 50, 44, 0.95); }
 .toast.success { background: rgba(43, 110, 100, 0.95); }
+
+.lab-hint {
+  margin-top: 5px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+  color: #9a8c77;
+}
+
+.set-row.has-mismatch .set-tile:not(.mismatch) {
+  opacity: 0.52;
+}
+
+.set-tile.mismatch {
+  outline: 3px solid #d8564c;
+  outline-offset: 2px;
+}
+
+.result-rule {
+  margin: 9px 0 0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: #8a948e;
+}
+
+.result-rule + .btn {
+  margin-top: 12px;
+}
+
+/* Увеличиваем невидимые зоны нажатия до ~44px, не раздувая интерфейс */
+.icon-btn,
+.pick-opt,
+.sound-toggle,
+.link-btn,
+.foot-ideas {
+  position: relative;
+}
+
+.foot-ideas::after {
+  content: "";
+  position: absolute;
+  inset: -15px -8px;
+}
+
+.link-btn::after {
+  content: "";
+  position: absolute;
+  inset: -10px -5px;
+}
+
+.icon-btn::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+}
+
+.pick-opt::after {
+  content: "";
+  position: absolute;
+  inset: -7px -2px;
+}
+
+.sound-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -7px -2px;
+  border-radius: inherit;
+}
+
+/* ================= LANDSCAPE PHONE ================= */
+@media (orientation: landscape) and (max-height: 560px) {
+  .phone.home {
+    height: 100dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .phone.game {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(230px, 0.92fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "top top"
+      "board side"
+      "status controls";
+    gap: 4px 12px;
+    padding: calc(6px + var(--safe-top)) 12px calc(6px + var(--safe-bottom));
+  }
+  .game-top {
+    grid-area: top;
+    height: 34px;
+  }
+  .game-main {
+    display: contents;
+  }
+  .board-card {
+    grid-area: board;
+    justify-self: center;
+    align-self: center;
+    width: auto;
+    height: 100%;
+    max-height: 296px;
+    aspect-ratio: 1 / 1;
+    padding: 8px !important;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .board-wrap,
+  .board-card .board-wrap {
+    width: auto !important;
+    height: 100% !important;
+    max-height: 280px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto !important;
+  }
+  .status {
+    grid-area: status;
+    align-self: start;
+    font-size: 11px;
+    min-height: 16px;
+    padding: 0 2px;
+  }
+  .color-panel {
+    grid-area: side;
+    align-self: center;
+  }
+  .panel-set {
+    padding: 4px 8px 7px;
+  }
+  .set-row {
+    gap: 6px;
+  }
+  .set-tile {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+  }
+  .set-tile b {
+    font-size: 22px;
+  }
+  .game-controls {
+    grid-area: controls;
+    align-self: end;
+    gap: 6px;
+    padding-top: 0;
+  }
+  .ctrl-btn,
+  .btn-hint-small {
+    height: 46px;
+  }
+  .ctrl-btn {
+    width: 62px;
+    font-size: 9.5px;
+  }
+  .hint-ico {
+    width: 30px;
+    height: 30px;
+  }
+  .hint-copy b {
+    font-size: 14px;
+  }
+  .hint-copy small {
+    font-size: 9px;
+  }
+  .level-name {
+    font-size: 20px;
+  }
+  .level-sub {
+    font-size: 10px;
+  }
+  .timer {
+    height: 32px;
+    font-size: 13px;
+  }
+}
 
 /* ================= COMPACT / SMALL ================= */
 @media (max-height: 860px) {

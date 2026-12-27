@@ -15,6 +15,7 @@ import { colorInfo } from './game/colors';
 import {
   formatTime,
   mismatchText,
+  plural,
   samePoint,
   starsForResult,
   validateCut,
@@ -180,6 +181,7 @@ function applyDesignStyle(): void {
 function renderHome(): void {
   stopClock();
   currentLevel = null;
+  document.title = 'Пополам';
   const done = completedCount();
   const pct = Math.round((done / LEVELS.length) * 100);
   const nextIdx = nextLevelIndex();
@@ -250,6 +252,7 @@ function renderHome(): void {
               ).join('')}
             </div>
           </div>
+          <div class="lab-hint">Ленты листаются вбок — внутри ещё есть варианты →</div>
         </div>
       </main>
 
@@ -409,6 +412,17 @@ function resetClock(): void {
 function setStatus(text: string, kind: '' | 'error' | 'success' | 'hint' = ''): void {
   statusEl.textContent = text;
   statusEl.className = 'status' + (kind ? ` ${kind}` : '');
+  if (kind !== 'error') highlightMismatchColors([]);
+}
+
+/** Подсвечивает на панели цветов плитки, по которым разрез не поровну. */
+function highlightMismatchColors(colors: string[]): void {
+  const bad = new Set(colors.map((c) => c.toLowerCase()));
+  const row = document.querySelector<HTMLElement>('.set-row');
+  if (row) row.classList.toggle('has-mismatch', bad.size > 0);
+  document.querySelectorAll<HTMLElement>('.set-row .set-tile').forEach((tile) => {
+    tile.classList.toggle('mismatch', bad.has(tile.dataset.color ?? ''));
+  });
 }
 
 // ---------- Game markup ----------
@@ -433,7 +447,7 @@ function panelMarkup(levelData: Level): string {
         ${items
           .map(
             (it) =>
-              `<div class="set-tile c-${it.ch.toLowerCase()}" style="--c:${it.info.hex}"><b>${it.half}</b></div>`,
+              `<div class="set-tile c-${it.ch.toLowerCase()}" data-color="${it.ch.toLowerCase()}" style="--c:${it.info.hex}"><b>${it.half}</b></div>`,
           )
           .join('')}
       </div>
@@ -561,7 +575,8 @@ function startLevel(index: number): void {
   cellUnitW = wr.width > 10 && cr ? (cr.width / wr.width) * n : 0.82;
   cellUnitH = wr.height > 10 && cr ? (cr.height / wr.height) * n : cellUnitW;
 
-  wrapEl.addEventListener('pointerdown', onPointerDown);
+  const boardCard = wrapEl.closest('.board-card') as HTMLElement | null;
+  (boardCard ?? wrapEl).addEventListener('pointerdown', onPointerDown);
   wrapEl.addEventListener('pointermove', onPointerMove);
   wrapEl.addEventListener('pointerup', onPointerEnd);
   wrapEl.addEventListener('pointercancel', onPointerEnd);
@@ -1067,6 +1082,9 @@ function afterPathChanged(): void {
     invalidPath = true;
     svgEl.classList.add('invalid');
     setStatus(mismatchText(level, validation), 'error');
+    highlightMismatchColors(
+      level.colors.filter((ch) => (validation.left[ch] ?? 0) !== (validation.right[ch] ?? 0)),
+    );
     if (!wasInvalid) sound.invalid();
   } else {
     setStatus(DEFAULT_STATUS, '');
@@ -1129,7 +1147,10 @@ function onHint(): void {
   if (solved) return;
   ensureClockStarted();
   const next = withHint(level, currentPath);
-  if (next.length === currentPath.length) return;
+  const samePath =
+    next.length === currentPath.length && next.every((p, i) => samePoint(p, currentPath[i]));
+  if (samePath) return;
+  const hadWrongTail = !currentPath.every((p, i) => i < next.length && samePoint(p, next[i]));
   currentPath = next;
   hintsUsed++;
   invalidPath = false;
@@ -1143,7 +1164,10 @@ function onHint(): void {
     }
   }
   sound.hint();
-  setStatus('Подсказка: добавлен один отрезок', 'hint');
+  setStatus(
+    hadWrongTail ? 'Подсказка: путь исправлен, добавлен отрезок' : 'Подсказка: добавлен один отрезок',
+    'hint',
+  );
   renderLine();
 }
 
@@ -1213,7 +1237,14 @@ function onSolved(validation: CutValidation): void {
     }
   }
   wrapEl.classList.add('solved');
-  setStatus('Поровну! Отличный разрез', 'success');
+  setStatus(
+    hintsUsed === 0
+      ? 'Поровну! Отличный разрез'
+      : hintsUsed <= 2
+        ? 'Поровну! Уровень пройден'
+        : 'Поровну! Решено с подсказками',
+    'success',
+  );
   renderLine();
   launchCelebration();
 
@@ -1344,9 +1375,10 @@ function showResultModal(levelData: Level, timeMs: number, hints: number, stars:
       <div class="result-stars">${starsMarkup(stars)}</div>
       <div class="result-stats">
         <div class="rstat"><b>${formatTime(timeMs)}</b><span>время</span></div>
-        <div class="rstat"><b>${hints}</b><span>подсказок</span></div>
-        <div class="rstat"><b>${stars}</b><span>звезды</span></div>
+        <div class="rstat"><b>${hints}</b><span>${plural(hints, ['подсказка', 'подсказки', 'подсказок'])}</span></div>
+        <div class="rstat"><b>${stars}</b><span>${plural(stars, ['звезда', 'звезды', 'звёзд'])}</span></div>
       </div>
+      <div class="result-rule">Звёзды: 0 подсказок — 3★ · 1–2 — 2★ · 3 и больше — 1★</div>
       <button class="btn btn-primary btn-with-ico" id="btnNext">
         ${isLast ? 'К уровням' : 'Следующий уровень'}${ICON.play}
       </button>

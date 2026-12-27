@@ -112,17 +112,36 @@ export function withHint(level: Level, path: Point[]): Point[] {
 }
 
 export function mismatchText(level: Level, validation: CutValidation): string {
+  const horizontal =
+    level.orientation === 'h' ||
+    (!level.orientation &&
+      (level.start[0] === 0 ||
+        level.start[0] === level.size ||
+        level.end[0] === 0 ||
+        level.end[0] === level.size));
+  const firstSide = horizontal ? 'сверху' : 'слева';
+  const secondSide = horizontal ? 'снизу' : 'справа';
   const parts: string[] = [];
   for (const ch of level.colors) {
     const a = validation.left[ch] ?? 0;
     const b = validation.right[ch] ?? 0;
     if (a !== b) {
       const name = COLORS[ch as keyof typeof COLORS]?.name ?? ch;
-      parts.push(`${name} — ${a} и ${b}`);
+      parts.push(`${name} — ${firstSide} ${a}, ${secondSide} ${b}`);
     }
   }
   if (parts.length === 0) return 'Почти! Попробуй ещё раз';
-  return `Не поровну: ${parts.join(', ')}`;
+  return `Не поровну: ${parts.join('; ')}`;
+}
+
+/** Русское склонение: plural(1, ['звезда', 'звезды', 'звёзд']) → «звезда». */
+export function plural(n: number, forms: [string, string, string]): string {
+  const abs = Math.abs(Math.trunc(n)) % 100;
+  const last = abs % 10;
+  if (abs > 10 && abs < 20) return forms[2];
+  if (last === 1) return forms[0];
+  if (last >= 2 && last <= 4) return forms[1];
+  return forms[2];
 }
 
 export function formatTime(ms: number): string {
