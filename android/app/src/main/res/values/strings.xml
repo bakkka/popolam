@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Пополам</string>
+    <string name="title_activity_main">Пополам</string>
+    <string name="package_name">com.popolam.app</string>
+    <string name="custom_url_scheme">com.popolam.app</string>
+</resources>
