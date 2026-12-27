@@ -1476,8 +1476,6 @@ button {
   justify-content: center;
   padding: 20px;
   background: rgba(24, 42, 46, 0.48);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
   pointer-events: auto;
   animation: fadeIn var(--fade-dur, 0.2s) ease;
 }

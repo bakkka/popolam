@@ -152,7 +152,6 @@
 }
 
 :root[data-design="bauhaus"] .hero-art svg {
-  filter: saturate(1.45) contrast(1.08);
 }
 
 :root[data-design="bauhaus"] .home-title {
@@ -721,7 +720,6 @@
   border: 3px solid var(--bh-ink);
   background: var(--bh-card);
   box-shadow: 4px 4px 0 var(--bh-ink);
-  filter: none;
 }
 
 :root[data-design="bauhaus"] .set-tile::before {
@@ -1053,8 +1051,6 @@
    ============================================================ */
 :root[data-design="bauhaus"] .overlay {
   background: rgba(22, 19, 15, 0.56);
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
 }
 
 :root[data-design="bauhaus"] .modal {
@@ -1116,7 +1112,6 @@
 
 :root[data-design="bauhaus"] .star.on {
   color: var(--bh-yellow);
-  filter: drop-shadow(2px 2px 0 var(--bh-ink));
 }
 
 :root[data-design="bauhaus"] .result-stats {

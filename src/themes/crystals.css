@@ -581,14 +581,11 @@
   overflow: hidden;
   clip-path: polygon(30% 2%, 72% 4%, 97% 28%, 96% 70%, 72% 97%, 28% 96%, 3% 72%, 6% 28%);
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0 15%, rgba(255, 255, 255, 0.08) 15.5% 25%, rgba(255, 255, 255, 0) 25.5%),
-    linear-gradient(225deg, rgba(0, 0, 0, 0.32) 0 22%, rgba(0, 0, 0, 0) 22.5%),
-    linear-gradient(45deg, rgba(255, 255, 255, 0.26) 0 10%, rgba(255, 255, 255, 0) 10.5% 36%, rgba(0, 0, 0, 0.18) 36.5% 56%, rgba(0, 0, 0, 0) 56.5%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0 15%, rgba(255, 255, 255, 0.08) 15.5% 25%, rgba(255, 255, 255, 0) 25.5%),
+    linear-gradient(225deg, rgba(0, 0, 0, 0.3) 0 22%, rgba(0, 0, 0, 0) 22.5%),
     radial-gradient(120% 100% at 26% 18%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 48%),
-    linear-gradient(148deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.26) 100%),
+    linear-gradient(148deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.24) 100%),
     var(--c);
-  box-shadow: none;
-  filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.52)) drop-shadow(0 0 6px var(--c));
 }
 
 /* центральная грань-ромб */
@@ -656,17 +653,14 @@
 :root[data-design="crystals"] #lineMain {
   stroke: #dffbff;
   stroke-width: 0.1;
-  filter: drop-shadow(0 0 3px rgba(127, 233, 255, 0.9));
 }
 
 :root[data-design="crystals"] .cut-layer.invalid #lineMain {
   stroke: #ff7386;
-  filter: drop-shadow(0 0 3px rgba(255, 115, 134, 0.9));
 }
 
 :root[data-design="crystals"] .cut-layer.success #lineMain {
   stroke: var(--cr-cyan);
-  filter: drop-shadow(0 0 3px rgba(143, 230, 214, 0.9));
 }
 
 :root[data-design="crystals"] .cut-layer[data-style="classic"] .tip-body {
@@ -736,7 +730,6 @@
     0 8px 12px rgba(28, 42, 46, 0.28),
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
     inset 0 0 14px rgba(0, 0, 0, 0.4);
-  filter: none;
 }
 
 :root[data-design="crystals"] .set-tile::before {
@@ -1109,7 +1102,6 @@
 
 :root[data-design="crystals"] .star.on {
   color: var(--cr-amber);
-  filter: drop-shadow(0 3px 5px rgba(226, 150, 40, 0.42));
 }
 
 :root[data-design="crystals"] .result-stats {

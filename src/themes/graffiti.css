@@ -44,7 +44,6 @@
 :root[data-design="graffiti"] .phone::before {
   background: var(--gr-wall) 0 0 / 200px 200px repeat;
   opacity: 0.8;
-  mix-blend-mode: multiply;
   -webkit-mask-image: none;
   mask-image: none;
 }
@@ -140,7 +139,6 @@
   border-radius: 0;
   background: var(--gr-poster);
   clip-path: var(--gr-torn);
-  filter: drop-shadow(5px 6px 0 rgba(12, 12, 12, 0.5)) drop-shadow(0 10px 10px rgba(0, 0, 0, 0.3));
 }
 
 :root[data-design="graffiti"] .hero-art::before {
@@ -178,7 +176,6 @@
 :root[data-design="graffiti"] .hero-art svg {
   position: relative;
   z-index: 1;
-  filter: saturate(1.3) contrast(1.05) drop-shadow(2px 2px 0 rgba(17, 17, 17, 0.4));
 }
 
 @media (max-width: 380px) {
@@ -518,7 +515,6 @@
   padding: 23px 14px 13px;
   background: var(--gr-poster);
   clip-path: var(--gr-torn);
-  filter: drop-shadow(5px 6px 0 rgba(12, 12, 12, 0.5)) drop-shadow(0 12px 14px rgba(0, 0, 0, 0.3));
 }
 
 :root[data-design="graffiti"] .board-card::before {
@@ -563,7 +559,6 @@
     3px 3px 0 var(--gr-black),
     inset 0 2px 0 rgba(255, 255, 255, 0.45),
     inset -3px -4px 0 rgba(0, 0, 0, 0.17);
-  filter: saturate(1.45) contrast(1.05);
 }
 
 /* полутон-точки в углу */
@@ -722,7 +717,6 @@
     3px 3px 0 var(--gr-black),
     inset 0 2px 0 rgba(255, 255, 255, 0.42),
     inset -3px -4px 0 rgba(0, 0, 0, 0.18);
-  filter: saturate(1.4) contrast(1.04);
 }
 
 :root[data-design="graffiti"] .set-tile::before {
@@ -795,7 +789,6 @@
     radial-gradient(circle at 32% 27%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 38%),
     linear-gradient(148deg, color-mix(in srgb, var(--c), #fff 10%), color-mix(in srgb, var(--c), #000 16%));
   box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9), 0 2.5px 0 rgba(0, 0, 0, 0.5);
-  filter: saturate(1.35);
 }
 
 :root[data-design="graffiti"] .mini-pip {
@@ -803,7 +796,6 @@
     radial-gradient(circle at 32% 27%, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0) 38%),
     linear-gradient(148deg, color-mix(in srgb, var(--c), #fff 10%), color-mix(in srgb, var(--c), #000 16%));
   box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9), 0 2px 0 rgba(0, 0, 0, 0.52);
-  filter: saturate(1.4);
 }
 
 :root[data-design="graffiti"] .eq-badge {
@@ -841,7 +833,6 @@
 :root[data-design="graffiti"] .die-pip {
   background: radial-gradient(circle at 32% 27%, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 46%), var(--c);
   box-shadow: 0 1.5px 0 rgba(0, 0, 0, 0.35);
-  filter: saturate(1.4);
 }
 
 :root[data-design="graffiti"] .panel-strip {
@@ -1016,7 +1007,6 @@
 
 :root[data-design="graffiti"] .star.on {
   color: var(--gr-lime);
-  filter: drop-shadow(2px 2px 0 var(--gr-black));
 }
 
 :root[data-design="graffiti"] .rstat {

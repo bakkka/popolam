@@ -139,7 +139,6 @@
 :root[data-design="toy"] .hero-art svg {
   position: relative;
   z-index: 1;
-  filter: drop-shadow(0 2px 1px rgba(92, 58, 28, 0.22));
 }
 
 :root[data-design="toy"] .home-title {
@@ -848,7 +847,6 @@
 
 :root[data-design="toy"] .star.on {
   color: #f0a237;
-  filter: drop-shadow(0 3px 0 rgba(160, 96, 30, 0.45));
 }
 
 :root[data-design="toy"] .rstat {

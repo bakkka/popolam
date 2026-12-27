@@ -103,22 +103,35 @@ for (const design of designs) {
   await page.waitForTimeout(220);
   await page.screenshot({ path: `qa/lab-design-${design}-game.png` });
   await page.mouse.up();
-  const gameInfo = await page.evaluate(() => ({
-    sw: document.documentElement.scrollWidth,
-    iw: innerWidth,
-    sh: document.documentElement.scrollHeight,
-    ih: innerHeight,
-  }));
+  const gameInfo = await page.evaluate(() => {
+    const cut = document.querySelector('.cut-layer');
+    const board = document.querySelector('.board');
+    const cell = document.querySelector('.cell');
+    const cs = cell ? getComputedStyle(cell) : null;
+    return {
+      sw: document.documentElement.scrollWidth,
+      iw: innerWidth,
+      sh: document.documentElement.scrollHeight,
+      ih: innerHeight,
+      cutZ: cut ? Number(getComputedStyle(cut).zIndex) : 0,
+      boardZ: board ? Number(getComputedStyle(board).zIndex) : 0,
+      cellFilter: cs?.filter ?? 'none',
+      cellBackdrop: cs?.backdropFilter ?? 'none',
+    };
+  });
+  const perfOk = gameInfo.cutZ > gameInfo.boardZ && gameInfo.cellFilter === 'none' && gameInfo.cellBackdrop === 'none';
   console.log(
     design,
     '| home:',
     JSON.stringify(homeInfo),
     '| game:',
     JSON.stringify(gameInfo),
+    '| perf:',
+    perfOk ? 'ok' : 'FAIL',
     '| errors:',
     errors.length ? errors : 'none',
   );
-  if (homeInfo.design !== design || homeInfo.sw > homeInfo.iw || gameInfo.sw > gameInfo.iw || errors.length) {
+  if (homeInfo.design !== design || homeInfo.sw > homeInfo.iw || gameInfo.sw > gameInfo.iw || !perfOk || errors.length) {
     process.exitCode = 1;
   }
   await context.close();

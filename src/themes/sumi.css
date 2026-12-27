@@ -39,7 +39,6 @@
   -webkit-mask-image: none;
   mask-image: none;
   opacity: 0.65;
-  mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='340' height='340'><g fill='none' stroke='%239c8a6f' stroke-width='1' opacity='.36'><path d='M18 52c38-14 64 8 104-5'/><path d='M184 28c26 18 60-2 92 12'/><path d='M44 142c22-20 52-8 82-16'/><path d='M232 120c34 12 62-14 88 2'/><path d='M12 238c36 10 58-14 98-4'/><path d='M168 210c22 16 50 2 84 14'/><path d='M96 306c28-18 62 8 96-6'/><path d='M282 284c18-14 36-6 52-14'/></g><g fill='%237e6b50' opacity='.2'><circle cx='66' cy='98' r='1.4'/><circle cx='152' cy='70' r='1'/><circle cx='282' cy='58' r='1.3'/><circle cx='118' cy='188' r='1.2'/><circle cx='236' cy='182' r='1.1'/><circle cx='58' cy='286' r='1.5'/><circle cx='208' cy='312' r='1.2'/><circle cx='308' cy='220' r='1'/></g></svg>");
   background-size: 250px 250px;
 }
@@ -143,7 +142,6 @@
 :root[data-design="sumi"] .hero-art {
   width: min(48vw, 166px);
   background: var(--su-enso) center / 104% no-repeat;
-  filter: saturate(0.92) contrast(1.02);
 }
 
 :root[data-design="sumi"] .home-title {
@@ -593,7 +591,6 @@
     inset -3px -4px 7px rgba(25, 18, 12, 0.22),
     inset 2px 2px 5px rgba(255, 246, 230, 0.16),
     0 3px 5px rgba(42, 31, 20, 0.22);
-  filter: saturate(0.86) contrast(1.03);
 }
 
 :root[data-design="sumi"] .cell::before {
@@ -605,7 +602,6 @@
   border-radius: inherit;
   transform: none;
   opacity: 0.7;
-  mix-blend-mode: multiply;
   background:
     repeating-linear-gradient(112deg, rgba(255, 250, 238, 0.14) 0 1px, rgba(255, 250, 238, 0) 1px 6px, rgba(20, 15, 10, 0.08) 6px 7.5px, rgba(20, 15, 10, 0) 7.5px 14px),
     radial-gradient(30% 18% at 26% 78%, rgba(20, 15, 10, 0.18), rgba(20, 15, 10, 0) 70%);
@@ -620,7 +616,6 @@
   border-radius: 50%;
   background: linear-gradient(90deg, rgba(255, 250, 238, 0.55), rgba(255, 250, 238, 0));
   transform: rotate(-18deg);
-  filter: blur(0.4px);
   opacity: 0.75;
 }
 
@@ -752,7 +747,6 @@
     inset -3px -4px 7px rgba(25, 18, 12, 0.22),
     inset 2px 2px 5px rgba(255, 246, 230, 0.16),
     0 3px 5px rgba(42, 31, 20, 0.22);
-  filter: saturate(0.88) contrast(1.03);
 }
 
 :root[data-design="sumi"] .set-tile::before {
@@ -764,7 +758,6 @@
   border-radius: inherit;
   transform: none;
   opacity: 0.7;
-  mix-blend-mode: multiply;
   background:
     repeating-linear-gradient(112deg, rgba(255, 250, 238, 0.14) 0 1px, rgba(255, 250, 238, 0) 1px 6px, rgba(20, 15, 10, 0.08) 6px 7.5px, rgba(20, 15, 10, 0) 7.5px 14px),
     radial-gradient(30% 18% at 26% 78%, rgba(20, 15, 10, 0.18), rgba(20, 15, 10, 0) 70%);
@@ -779,7 +772,6 @@
   border-radius: 50%;
   background: linear-gradient(90deg, rgba(255, 250, 238, 0.55), rgba(255, 250, 238, 0));
   transform: rotate(-18deg);
-  filter: blur(0.4px);
   opacity: 0.75;
 }
 
@@ -1138,7 +1130,6 @@
 
 :root[data-design="sumi"] .star.on {
   color: var(--su-red);
-  filter: drop-shadow(2px 2px 0 rgba(43, 37, 31, 0.16));
 }
 
 :root[data-design="sumi"] .result-stats {

@@ -511,6 +511,7 @@ function startLevel(index: number): void {
   wrapEl = $('#boardWrap');
   boardEl = $('#board');
   svgEl = $('#cutLayer') as unknown as SVGSVGElement;
+  svgEl.style.zIndex = '3';
   lineHalo = $('#lineHalo') as unknown as SVGPolylineElement;
   lineMain = $('#lineMain') as unknown as SVGPolylineElement;
   segmentsLayer = $('#segmentsLayer') as unknown as SVGGElement;

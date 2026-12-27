@@ -49,7 +49,6 @@
   background: var(--bp-noise) 0 0 / 180px 180px repeat;
   box-shadow: inset 0 0 70px rgba(1, 16, 38, 0.55);
   opacity: 0.55;
-  mix-blend-mode: screen;
 }
 
 /* ---------- Главный экран ---------- */
@@ -191,7 +190,6 @@
 }
 
 :root[data-design="blueprint"] .hero-art svg {
-  filter: saturate(1.18) contrast(1.04) drop-shadow(2px 3px 0 rgba(2, 20, 44, 0.5));
 }
 
 :root[data-design="blueprint"] .home-title {
@@ -233,7 +231,6 @@
     linear-gradient(180deg, #9ff4f9 0%, #55deec 52%, #3cc7de 100%);
   clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
   box-shadow: none;
-  filter: drop-shadow(5px 5px 0 rgba(2, 22, 44, 0.62));
 }
 
 :root[data-design="blueprint"] .btn-play {
@@ -254,7 +251,6 @@
 
 :root[data-design="blueprint"] .btn-play:active {
   transform: translate(3px, 3px);
-  filter: drop-shadow(2px 2px 0 rgba(2, 22, 44, 0.62));
   box-shadow: none;
 }
 
@@ -270,7 +266,6 @@
 
 :root[data-design="blueprint"] .btn-with-ico:active {
   transform: translate(3px, 3px);
-  filter: drop-shadow(2px 2px 0 rgba(2, 22, 44, 0.62));
   box-shadow: none;
 }
 
@@ -629,7 +624,6 @@
     inset 0 0 0 1.5px rgba(234, 246, 255, 0.92),
     inset 0 0 14px color-mix(in srgb, var(--c), #fff 25%),
     0 3px 0 rgba(3, 22, 42, 0.48);
-  filter: saturate(1.28) brightness(1.13);
 }
 
 /* угловые засечки */
@@ -798,7 +792,6 @@
   box-shadow:
     inset 0 0 0 1.5px rgba(240, 250, 255, 0.92),
     0 3px 0 rgba(3, 22, 42, 0.48);
-  filter: saturate(1.15) brightness(1.08);
 }
 
 :root[data-design="blueprint"] .set-tile::before {
@@ -946,7 +939,6 @@
   background: linear-gradient(180deg, #9ff4f9 0%, #55deec 52%, #3cc7de 100%);
   clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
   box-shadow: none;
-  filter: drop-shadow(4px 4px 0 rgba(2, 22, 44, 0.62));
   padding: 0 10px 0 7px;
   gap: 8px;
 }
@@ -962,12 +954,10 @@
 
 :root[data-design="blueprint"] .btn-hint-small:active:not(:disabled) {
   transform: translate(2px, 2px);
-  filter: drop-shadow(2px 2px 0 rgba(2, 22, 44, 0.62));
   box-shadow: none;
 }
 
 :root[data-design="blueprint"] .btn-hint-small:disabled {
-  filter: drop-shadow(2px 2px 0 rgba(2, 22, 44, 0.4));
 }
 
 :root[data-design="blueprint"] .hint-ico {
@@ -1068,7 +1058,6 @@
 
 :root[data-design="blueprint"] .star.on {
   color: var(--bp-yellow);
-  filter: drop-shadow(2px 2px 0 rgba(2, 20, 44, 0.65));
 }
 
 :root[data-design="blueprint"] .rstat {
