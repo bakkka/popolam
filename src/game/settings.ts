@@ -1,5 +1,6 @@
 export type LineStyleId = 'classic' | 'ribbon' | 'thread' | 'dashed';
 export type PanelStyleId = 'halves' | 'dice' | 'strip';
+export type MotionStyleId = 'soft' | 'spring' | 'snap' | 'wave' | 'none';
 
 export interface LineStyleInfo {
   id: LineStyleId;
@@ -27,15 +28,32 @@ export const PANEL_STYLES: PanelStyleInfo[] = [
   { id: 'strip', name: 'Строка', short: 'Строка' },
 ];
 
+export interface MotionStyleInfo {
+  id: MotionStyleId;
+  name: string;
+  short: string;
+  hint: string;
+}
+
+export const MOTION_STYLES: MotionStyleInfo[] = [
+  { id: 'soft', name: 'Плавно', short: 'Плавно', hint: 'Мягкие спокойные движения' },
+  { id: 'spring', name: 'Пружинка', short: 'Пружинка', hint: 'Клетки пружинят и подпрыгивают' },
+  { id: 'snap', name: 'Щелчок', short: 'Щелчок', hint: 'Быстро и чётко, без плавных пауз' },
+  { id: 'wave', name: 'Волна', short: 'Волна', hint: 'Клетки расходятся волной от разреза' },
+  { id: 'none', name: 'Без анимации', short: 'Без аним.', hint: 'Мгновенные переходы' },
+];
+
 export interface Settings {
   lineStyle: LineStyleId;
   panelStyle: PanelStyleId;
+  motionStyle: MotionStyleId;
   sound: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
   lineStyle: 'ribbon',
   panelStyle: 'halves',
+  motionStyle: 'soft',
   sound: true,
 };
 
@@ -43,6 +61,7 @@ const KEY = 'popolam.settings.v1';
 
 const VALID_STYLES = new Set<string>(LINE_STYLES.map((s) => s.id));
 const VALID_PANELS = new Set<string>(PANEL_STYLES.map((s) => s.id));
+const VALID_MOTIONS = new Set<string>(MOTION_STYLES.map((s) => s.id));
 
 export function loadSettings(): Settings {
   try {
@@ -58,6 +77,10 @@ export function loadSettings(): Settings {
         typeof parsed.panelStyle === 'string' && VALID_PANELS.has(parsed.panelStyle)
           ? parsed.panelStyle
           : DEFAULT_SETTINGS.panelStyle,
+      motionStyle:
+        typeof parsed.motionStyle === 'string' && VALID_MOTIONS.has(parsed.motionStyle)
+          ? parsed.motionStyle
+          : DEFAULT_SETTINGS.motionStyle,
       sound: typeof parsed.sound === 'boolean' ? parsed.sound : DEFAULT_SETTINGS.sound,
     };
   } catch {

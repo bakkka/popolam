@@ -16,6 +16,90 @@
   --serif: Georgia, "Times New Roman", serif;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Тайминги анимаций (переопределяются через data-motion) */
+  --seg-dur: 0.17s;
+  --seg-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --cell-dur: 0.36s;
+  --cell-ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --solve-dur: 0.62s;
+  --flow-dur: 1.05s;
+  --tip-pulse-dur: 1.7s;
+  --notch-pulse-dur: 2.2s;
+  --modal-dur: 0.24s;
+  --modal-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fade-dur: 0.2s;
+  --hero-dur: 4.8s;
+  --hero-ease: ease-in-out;
+}
+
+/* ================= ВАРИАНТЫ АНИМАЦИИ ================= */
+:root[data-motion="spring"] {
+  --seg-dur: 0.19s;
+  --seg-ease: cubic-bezier(0.25, 0.9, 0.3, 1);
+  --cell-dur: 0.52s;
+  --cell-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --solve-dur: 0.82s;
+  --flow-dur: 0.9s;
+  --tip-pulse-dur: 1.05s;
+  --notch-pulse-dur: 1.5s;
+  --modal-dur: 0.42s;
+  --modal-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --fade-dur: 0.16s;
+  --hero-dur: 4.2s;
+  --hero-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root[data-motion="snap"] {
+  --seg-dur: 0.075s;
+  --seg-ease: ease-out;
+  --cell-dur: 0.14s;
+  --cell-ease: cubic-bezier(0.25, 0.6, 0.3, 1);
+  --solve-dur: 0.22s;
+  --flow-dur: 0.75s;
+  --tip-pulse-dur: 1.1s;
+  --notch-pulse-dur: 1.5s;
+  --modal-dur: 0.12s;
+  --modal-ease: ease-out;
+  --fade-dur: 0.1s;
+  --hero-dur: 3.2s;
+  --hero-ease: cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+:root[data-motion="wave"] {
+  --seg-dur: 0.2s;
+  --seg-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --cell-dur: 0.5s;
+  --cell-ease: cubic-bezier(0.22, 0.8, 0.25, 1);
+  --solve-dur: 0.55s;
+  --flow-dur: 1.2s;
+  --tip-pulse-dur: 1.7s;
+  --notch-pulse-dur: 2.2s;
+  --modal-dur: 0.32s;
+  --modal-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fade-dur: 0.22s;
+  --hero-dur: 5.6s;
+  --hero-ease: ease-in-out;
+}
+
+:root[data-motion="none"] .cell,
+:root[data-motion="none"] .modal,
+:root[data-motion="none"] .overlay,
+:root[data-motion="none"] .toast,
+:root[data-motion="none"] .seg-line,
+:root[data-motion="none"] .tip-pulse,
+:root[data-motion="none"] .notch-end,
+:root[data-motion="none"] .hero-half {
+  animation: none !important;
+  transition: none !important;
+}
+
+:root[data-motion="none"] .seg.grow .seg-line.growable {
+  stroke-dashoffset: 0 !important;
+}
+
+:root[data-motion="none"] .seg.grow .seg-line.flow {
+  opacity: 1 !important;
 }
 
 * {
@@ -180,7 +264,7 @@ button {
 }
 
 .hero-art {
-  width: min(60vw, 230px);
+  width: min(54vw, 196px);
   aspect-ratio: 1 / 1;
   margin-top: 2px;
 }
@@ -191,27 +275,54 @@ button {
   display: block;
 }
 
+.hero-half {
+  transform-box: view-box;
+  transform-origin: 124px 124px;
+}
+
+.hero-left {
+  animation: heroLeft var(--hero-dur, 4.8s) var(--hero-ease, ease-in-out) infinite;
+}
+
+.hero-right {
+  animation: heroRight var(--hero-dur, 4.8s) var(--hero-ease, ease-in-out) infinite;
+}
+
+@keyframes heroLeft {
+  0%, 100% { transform: translate(-10px, 3px) rotate(-2.3deg); }
+  50% { transform: translate(-19px, 4px) rotate(-3deg); }
+}
+
+@keyframes heroRight {
+  0%, 100% { transform: translate(11px, 1px) rotate(2.1deg); }
+  50% { transform: translate(20px, 2px) rotate(2.8deg); }
+}
+
+:root[data-motion="none"] .hero-half {
+  animation: none !important;
+}
+
 .home-title {
   font-family: var(--serif);
-  font-size: 40px;
+  font-size: 38px;
   font-weight: 700;
   color: var(--ink);
-  margin: 4px 0 0;
+  margin: 2px 0 0;
   letter-spacing: 0.2px;
 }
 
 .home-tagline {
-  margin: 8px auto 0;
+  margin: 6px auto 0;
   max-width: 320px;
-  font-size: 15.5px;
-  line-height: 1.42;
+  font-size: 15px;
+  line-height: 1.4;
   color: #67797a;
   font-weight: 600;
 }
 
 .home-actions {
   width: 100%;
-  margin-top: 18px;
+  margin-top: 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -303,7 +414,7 @@ button {
 
 .home-progress {
   width: 100%;
-  margin-top: 18px;
+  margin-top: 14px;
   background: rgba(255, 250, 242, 0.78);
   border-radius: 22px;
   padding: 13px 16px 15px;
@@ -344,7 +455,7 @@ button {
 
 .lab-card {
   width: 100%;
-  margin-top: 12px;
+  margin-top: 10px;
   padding: 9px 11px 10px;
   border-radius: 22px;
   background: rgba(255, 250, 242, 0.7);
@@ -471,6 +582,47 @@ button {
 }
 
 .panel-opt.active {
+  background: linear-gradient(180deg, #fff8e9, #fbedd5);
+  border: 1.5px solid var(--amber);
+  color: #a85d15;
+  box-shadow: 0 0 0 3px rgba(238, 173, 77, 0.16);
+}
+
+.motion-row {
+  margin-top: 8px;
+}
+
+.motion-row .lab-title {
+  display: block;
+  margin-bottom: 5px;
+  padding-left: 2px;
+  text-align: left;
+}
+
+.motion-options {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+
+.motion-opt {
+  height: 30px;
+  padding: 0 2px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: #f4ecdf;
+  box-shadow: inset 0 1px 3px rgba(83, 62, 38, 0.08);
+  font-size: 11px;
+  font-weight: 800;
+  color: #5b6f71;
+  white-space: nowrap;
+}
+
+.motion-opt:active {
+  transform: translateY(1px);
+}
+
+.motion-opt.active {
   background: linear-gradient(180deg, #fff8e9, #fbedd5);
   border: 1.5px solid var(--amber);
   color: #a85d15;
@@ -625,7 +777,9 @@ button {
     0 4px 0 rgba(42, 66, 70, 0.2),
     0 8px 14px rgba(42, 76, 80, 0.16);
   transform: translate(var(--tx, 0%), var(--ty, 0%)) rotate(var(--rot, 0deg));
-  transition: transform 0.36s cubic-bezier(0.2, 0.75, 0.2, 1), box-shadow 0.3s;
+  transition:
+    transform var(--cell-dur, 0.36s) var(--cell-ease, cubic-bezier(0.2, 0.75, 0.2, 1)) var(--split-delay, 0ms),
+    box-shadow 0.3s ease;
   will-change: transform;
 }
 
@@ -657,7 +811,7 @@ button {
 }
 
 .board-wrap.solved .cell {
-  transition-duration: 0.62s, 0.3s;
+  transition-duration: var(--solve-dur, 0.62s), 0.3s;
 }
 
 .cut-layer {
@@ -760,13 +914,13 @@ button {
 }
 
 .seg.grow .seg-line.growable {
-  animation: segDraw 0.17s cubic-bezier(0.2, 0.75, 0.25, 1) var(--seg-delay, 0ms) forwards;
+  animation: segDraw var(--seg-dur, 0.17s) var(--seg-ease, cubic-bezier(0.2, 0.75, 0.25, 1)) var(--seg-delay, 0ms) forwards;
 }
 
 .seg-line.flow {
   stroke-dasharray: 0.11 0.12;
   --flow-cycle: -0.23;
-  animation: flowDash 1.05s linear infinite;
+  animation: flowDash var(--flow-dur, 1.05s) linear infinite;
 }
 
 .cut-layer[data-style="thread"] .seg-line.flow {
@@ -781,7 +935,7 @@ button {
 
 .seg.grow .seg-line.flow {
   opacity: 0;
-  animation: flowDash 1.05s linear infinite, flowFade 0.16s ease-out var(--flow-delay, 80ms) forwards;
+  animation: flowDash var(--flow-dur, 1.05s) linear infinite, flowFade 0.16s ease-out var(--flow-delay, 80ms) forwards;
 }
 
 @keyframes segDraw {
@@ -813,7 +967,7 @@ button {
 .cut-layer[data-style="dashed"] .notch-end-dot { fill: #2f5a62; }
 
 .cut-layer:not([data-style="classic"]) .notch-end {
-  animation: notchPulse 2.2s ease-in-out infinite;
+  animation: notchPulse var(--notch-pulse-dur, 2.2s) ease-in-out infinite;
 }
 
 @keyframes notchPulse {
@@ -831,7 +985,7 @@ button {
   fill: rgba(63, 131, 144, 0.28);
   transform-box: fill-box;
   transform-origin: center;
-  animation: tipPulse 1.7s ease-out infinite;
+  animation: tipPulse var(--tip-pulse-dur, 1.7s) ease-out infinite;
 }
 .cut-layer[data-style="ribbon"] .tip-grip { display: none; }
 .cut-layer[data-style="ribbon"] .tip-core {
@@ -848,7 +1002,7 @@ button {
   fill: rgba(243, 169, 60, 0.34);
   transform-box: fill-box;
   transform-origin: center;
-  animation: tipPulse 1.7s ease-out infinite;
+  animation: tipPulse var(--tip-pulse-dur, 1.7s) ease-out infinite;
 }
 .cut-layer[data-style="thread"] .tip-grip { display: none; }
 .cut-layer[data-style="thread"] .tip-core {
@@ -1262,7 +1416,7 @@ button {
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   pointer-events: auto;
-  animation: fadeIn 0.2s ease;
+  animation: fadeIn var(--fade-dur, 0.2s) ease;
 }
 
 .modal {
@@ -1275,7 +1429,7 @@ button {
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow: 0 26px 60px rgba(20, 40, 45, 0.35), inset 0 2px 0 #fff;
   padding: 22px 20px 20px;
-  animation: popIn 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: popIn var(--modal-dur, 0.24s) var(--modal-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 @keyframes popIn {
@@ -1578,6 +1732,8 @@ button {
   .line-opt { height: 29px; font-size: 12px; }
   .panel-row { margin-top: 6px; }
   .panel-opt { height: 27px; font-size: 11.5px; }
+  .motion-row { margin-top: 6px; }
+  .motion-opt { height: 27px; font-size: 10.5px; }
   .home-foot { padding-top: 3px; }
   .game { gap: 5px; padding-top: calc(6px + var(--safe-top)); padding-bottom: calc(8px + var(--safe-bottom)); }
   .game-top { height: 40px; }

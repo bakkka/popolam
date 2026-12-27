@@ -13,11 +13,13 @@ import {
 import { loadProgress, saveProgress } from './game/storage';
 import {
   LINE_STYLES,
+  MOTION_STYLES,
   PANEL_STYLES,
   SEGMENT_STYLES,
   loadSettings,
   saveSettings,
   type LineStyleId,
+  type MotionStyleId,
   type PanelStyleId,
 } from './game/settings';
 import { sound } from './game/audio';
@@ -133,9 +135,13 @@ function heroSvg(): string {
     </defs>
     <circle cx="124" cy="124" r="118" fill="rgba(255,255,255,.55)"/>
     <circle cx="124" cy="124" r="118" fill="none" stroke="rgba(63,123,132,.14)" stroke-width="2" stroke-dasharray="4 9"/>
-    <g filter="url(#heroShadow)" transform="translate(-10 3) rotate(-2.3 124 124)">${left}</g>
-    <g filter="url(#heroShadow)" transform="translate(11 1) rotate(2.1 124 124)">${right}</g>
+    <g class="hero-half hero-left" filter="url(#heroShadow)" transform="translate(-10 3) rotate(-2.3 124 124)">${left}</g>
+    <g class="hero-half hero-right" filter="url(#heroShadow)" transform="translate(11 1) rotate(2.1 124 124)">${right}</g>
   </svg>`;
+}
+
+function applyMotionStyle(): void {
+  document.documentElement.dataset.motion = settings.motionStyle;
 }
 
 function renderHome(): void {
@@ -199,10 +205,19 @@ function renderHome(): void {
               ).join('')}
             </div>
           </div>
+          <div class="motion-row">
+            <span class="lab-title">Анимация <small>прототип</small></span>
+            <div class="motion-options">
+              ${MOTION_STYLES.map(
+                (m) =>
+                  `<button class="motion-opt ${settings.motionStyle === m.id ? 'active' : ''}" data-motion="${m.id}" title="${m.hint}">${m.short}</button>`,
+              ).join('')}
+            </div>
+          </div>
         </div>
       </main>
 
-      <footer class="home-foot">Прототип 0.3 · офлайн · без рекламы</footer>
+      <footer class="home-foot">Прототип 0.4 · офлайн · без рекламы</footer>
     </div>`;
 
   $('#btnPlay').onclick = () => startLevel(nextIdx);
@@ -224,6 +239,17 @@ function renderHome(): void {
       const panel = btn.dataset.panel as PanelStyleId;
       if (!panel || panel === settings.panelStyle) return;
       settings.panelStyle = panel;
+      saveSettings(settings);
+      renderHome();
+    };
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.motion-opt').forEach((btn) => {
+    btn.onclick = () => {
+      const motion = btn.dataset.motion as MotionStyleId;
+      if (!motion || motion === settings.motionStyle) return;
+      settings.motionStyle = motion;
+      applyMotionStyle();
       saveSettings(settings);
       renderHome();
     };
@@ -613,18 +639,20 @@ function pointInPolygon(px: number, py: number, poly: Point[]): boolean {
   return inside;
 }
 
-function setCellSplit(index: number, side: -1 | 0 | 1, factor: number): void {
+function setCellSplit(index: number, side: -1 | 0 | 1, factor: number, delayMs = 0): void {
   const cell = cellEls[index];
   if (!cell) return;
   const tx = side * SPLIT_FINAL_TX * factor;
   const ty = side !== 0 ? SPLIT_FINAL_TY * factor : 0;
   const rot = side * SPLIT_FINAL_ROT * factor;
-  const key = `${tx.toFixed(2)}|${ty.toFixed(2)}|${rot.toFixed(2)}`;
+  const delay = settings.motionStyle === 'wave' ? Math.max(0, Math.round(delayMs)) : 0;
+  const key = `${tx.toFixed(2)}|${ty.toFixed(2)}|${rot.toFixed(2)}|${delay}`;
   if (lastCellVars[index] === key) return;
   lastCellVars[index] = key;
   cell.style.setProperty('--tx', `${tx.toFixed(2)}%`);
   cell.style.setProperty('--ty', `${ty.toFixed(2)}%`);
   cell.style.setProperty('--rot', `${rot.toFixed(2)}deg`);
+  cell.style.setProperty('--split-delay', `${delay}ms`);
 }
 
 /**
@@ -637,7 +665,7 @@ function updateLiveSplit(): void {
   if (solved) return;
 
   if (invalidPath || currentPath.length < 2) {
-    for (let i = 0; i < cellEls.length; i++) setCellSplit(i, 0, 1);
+    for (let i = 0; i < cellEls.length; i++) setCellSplit(i, 0, 1, 0);
     return;
   }
 
@@ -656,7 +684,8 @@ function updateLiveSplit(): void {
       let side: -1 | 0 | 1 = 0;
       if (pointInPolygon(px, py, leftPoly)) side = -1;
       else if (pointInPolygon(px, py, rightPoly)) side = 1;
-      setCellSplit(r * n + c, side, factor);
+      const delay = settings.motionStyle === 'wave' ? (Math.abs(px - tip[0]) + Math.abs(py - tip[1])) * 14 : 0;
+      setCellSplit(r * n + c, side, factor, delay);
     }
   }
 }
@@ -905,10 +934,17 @@ function onSolved(validation: CutValidation): void {
   sound.success();
   svgEl.classList.remove('invalid');
   svgEl.classList.add('success');
+  const start = level.start;
   for (let i = 0; i < cellEls.length; i++) {
     const isLeft = validation.side[i] === 0;
     cellEls[i].classList.add(isLeft ? 'side-0' : 'side-1');
-    setCellSplit(i, isLeft ? -1 : 1, 1);
+    const r = Math.floor(i / level.size);
+    const c = i % level.size;
+    const delay =
+      settings.motionStyle === 'wave'
+        ? (Math.abs(c + 0.5 - start[0]) + Math.abs(r + 0.5 - start[1])) * 34
+        : 0;
+    setCellSplit(i, isLeft ? -1 : 1, 1, delay);
   }
   wrapEl.classList.add('solved');
   setStatus('Поровну! Отличный разрез', 'success');
@@ -1053,4 +1089,5 @@ document.addEventListener(
   true,
 );
 
+applyMotionStyle();
 renderHome();
