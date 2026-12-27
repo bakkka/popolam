@@ -1,0 +1,230 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright-core';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const levels = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data/levels.json'), 'utf8')).levels;
+const QUICK = process.argv.includes('--quick');
+
+const HALF = {
+  classic: 0.13,
+  ribbon: 0.13,
+  thread: 0.16,
+  dashed: 0.12,
+  bolt: 0.22,
+  chain: 0.16,
+  chalk: 0.2,
+  snake: 0.17,
+  train: 0.27,
+  water: 0.2,
+  glow: 0.21,
+};
+
+const browser = await chromium.launch({
+  executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  headless: true,
+});
+
+let totalChecks = 0;
+let totalOverlaps = 0;
+
+async function openCase(design, style, levelIndex) {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 1,
+    isMobile: true,
+    hasTouch: true,
+    locale: 'ru-RU',
+  });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('console', (m) => {
+    if (m.type() === 'error') errors.push(m.text());
+  });
+  await page.addInitScript(
+    ({ design, style, levelIndex }) => {
+      localStorage.setItem(
+        'popolam.settings.v1',
+        JSON.stringify({ designStyle: design, lineStyle: style, panelStyle: 'set', motionStyle: 'soft', sound: false }),
+      );
+      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true }));
+    },
+    { design, style, levelIndex },
+  );
+  await page.goto('http://localhost:5173/', { waitUntil: 'networkidle' });
+  await page.click('#btnLevels');
+  await page.waitForSelector('.levels-modal');
+  await page.click(`.level-btn[data-level="${levelIndex}"]`);
+  await page.waitForSelector('#boardWrap');
+  await page.waitForTimeout(180);
+  return { context, page, errors };
+}
+
+async function findOverlaps(page, n, pathPts, halfUnits) {
+  return page.evaluate(
+    ({ n, pathPts, halfUnits }) => {
+      const wrap = document.querySelector('#boardWrap');
+      const wr = wrap.getBoundingClientRect();
+      const w = wr.width;
+      const h = wr.height;
+      const toPx = ([gx, gy]) => [wr.left + (gx / n) * w, wr.top + (gy / n) * h];
+      const segs = [];
+      for (let i = 0; i + 1 < pathPts.length; i++) {
+        const a = toPx(pathPts[i]);
+        const b = toPx(pathPts[i + 1]);
+        const hp = halfUnits * w / n;
+        segs.push({
+          minX: Math.min(a[0], b[0]) - hp,
+          maxX: Math.max(a[0], b[0]) + hp,
+          minY: Math.min(a[1], b[1]) - hp,
+          maxY: Math.max(a[1], b[1]) + hp,
+          idx: i,
+        });
+      }
+      const cells = [...document.querySelectorAll('.cell')];
+      const hits = [];
+      function overlapQuadRect(q, r) {
+        const rect = [
+          [r.minX, r.minY],
+          [r.maxX, r.minY],
+          [r.maxX, r.maxY],
+          [r.minX, r.maxY],
+        ];
+        const axes = [
+          [1, 0],
+          [0, 1],
+        ];
+        for (let i = 0; i < 4; i++) {
+          const a = q[i];
+          const b = q[(i + 1) % 4];
+          axes.push([-(b[1] - a[1]), b[0] - a[0]]);
+        }
+        for (const [ax, ay] of axes) {
+          let qMin = Infinity,
+            qMax = -Infinity,
+            rMin = Infinity,
+            rMax = -Infinity;
+          for (const p of q) {
+            const v = p[0] * ax + p[1] * ay;
+            if (v < qMin) qMin = v;
+            if (v > qMax) qMax = v;
+          }
+          for (const p of rect) {
+            const v = p[0] * ax + p[1] * ay;
+            if (v < rMin) rMin = v;
+            if (v > rMax) rMax = v;
+          }
+          if (qMax <= rMin + 0.01 || rMax <= qMin + 0.01) return false;
+        }
+        return true;
+      }
+      cells.forEach((cell, ci) => {
+        if (typeof cell.getBoxQuads !== 'function') return;
+        const quads = cell.getBoxQuads({ box: 'border' });
+        if (!quads || !quads.length) return;
+        const qd = quads[0];
+        const q = [qd.p1, qd.p2, qd.p3, qd.p4].map((p) => [p.x, p.y]);
+        for (const seg of segs) {
+          if (overlapQuadRect(q, seg)) {
+            hits.push({
+              cell: ci,
+              seg: seg.idx,
+              r: Math.floor(ci / n),
+              c: ci % n,
+              tx: cell.style.getPropertyValue('--tx'),
+              ty: cell.style.getPropertyValue('--ty'),
+              sc: cell.style.getPropertyValue('--cell-scale') || '1',
+            });
+            break;
+          }
+        }
+      });
+      return hits;
+    },
+    { n, pathPts, halfUnits },
+  );
+}
+
+async function runCase(levelIndex, design, style, opts = { partial: false, midOnly: false }) {
+  const lvl = levels[levelIndex];
+  const { context, page, errors } = await openCase(design, style, levelIndex);
+  const box = await page.locator('#boardWrap').boundingBox();
+  const n = lvl.size;
+  const pt = ([x, y]) => [box.x + (x / n) * box.width, box.y + (y / n) * box.height];
+  const sol = lvl.solution;
+  const half = HALF[style] ?? 0.16;
+  const overlaps = [];
+  await page.mouse.move(...pt(sol[0]));
+  await page.mouse.down();
+  const mid = Math.max(2, Math.floor(sol.length * 0.65));
+  if (opts.partial) {
+    for (let i = 1; i < sol.length; i++) {
+      await page.mouse.move(...pt(sol[i]), { steps: 2 });
+      if (!opts.midOnly || i === mid) await page.waitForTimeout(opts.midOnly ? 430 : 390);
+      if (!opts.midOnly || i === mid) {
+        const hits = await findOverlaps(page, n, sol.slice(0, i + 1), half);
+        totalChecks++;
+        if (hits.length) overlaps.push({ at: i, hits });
+      }
+    }
+  } else {
+    for (let i = 1; i < sol.length; i++) await page.mouse.move(...pt(sol[i]), { steps: 2 });
+    await page.waitForTimeout(430);
+    if (opts.midOnly) {
+      const hits = await findOverlaps(page, n, sol.slice(0, mid + 1), half);
+      totalChecks++;
+      if (hits.length) overlaps.push({ at: 'mid', hits });
+      await page.mouse.up();
+    }
+  }
+  if (!opts.midOnly) {
+    await page.mouse.up();
+    await page.waitForTimeout(900);
+    const hits = await findOverlaps(page, n, sol, half);
+    totalChecks++;
+    if (hits.length) overlaps.push({ at: 'final', hits });
+  }
+  await context.close();
+  const label = `L${lvl.id} ${design}/${style}${opts.partial ? ' [steps]' : ''}${opts.midOnly ? ' [mid]' : ''}`;
+  if (overlaps.length || errors.length) {
+    totalOverlaps += overlaps.length;
+    console.log('FAIL', label, 'overlaps:', overlaps.length, 'errors:', errors.length ? errors : 'none');
+    for (const o of overlaps.slice(0, 3)) {
+      console.log('  at', o.at, 'cells:', o.hits.slice(0, 8).map((h) => `${h.r},${h.c}(${h.tx},${h.ty},s${h.sc})`).join(' '));
+    }
+    return false;
+  }
+  console.log('ok  ', label);
+  return true;
+}
+
+// 1) Жёсткий зигзаг уровня 25: все 11 стилей линий, на каждом шаге и в финале
+for (const style of Object.keys(HALF)) {
+  await runCase(24, 'classic', style, { partial: true });
+  if (QUICK) break;
+}
+
+// 2) Все самые зигзагообразные уровни (6–8 поворотов) в финале, ключевые стили
+if (!QUICK) {
+  const zig = [25, 26, 29, 32, 34, 35, 36, 37, 38, 39];
+  for (const idx of zig) {
+    for (const style of ['ribbon', 'dashed', 'glow', 'train']) {
+      await runCase(idx, 'classic', style);
+    }
+  }
+}
+
+// 3) Темы с разной геометрией клеток: финал + середина зигзага
+if (!QUICK) {
+  for (const design of ['crystals', 'herbarium', 'aquarium', 'graffiti', 'clay', 'sumi']) {
+    for (const style of ['ribbon', 'dashed', 'glow']) {
+      await runCase(24, design, style, { midOnly: true });
+    }
+  }
+}
+
+console.log(`\nChecks: ${totalChecks}, overlap cases: ${totalOverlaps}`);
+if (totalOverlaps) process.exitCode = 1;
+await browser.close();

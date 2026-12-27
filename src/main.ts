@@ -340,10 +340,26 @@ let tipHandle: SVGGElement;
 let cellEls: HTMLElement[] = [];
 let lastCellVars: string[] = [];
 let lastCellSide: number[] = [];
+let cellUnitW = 1;
+let cellUnitH = 1;
 const SPLIT_DIST_PCT = 30;
 const FLOAT_SPREAD_MULT = 1.28;
 const SPLIT_ROT_DEG = 2.4;
 const LIVE_SPLIT_MAX = 0.98;
+/** Приблизительная видимая полуширина штриха линии в клетках — для зазора от кубиков. */
+const LINE_HALF_WIDTH: Record<LineStyleId, number> = {
+  classic: 0.13,
+  ribbon: 0.13,
+  thread: 0.16,
+  dashed: 0.12,
+  bolt: 0.22,
+  chain: 0.16,
+  chalk: 0.2,
+  snake: 0.17,
+  train: 0.27,
+  water: 0.2,
+  glow: 0.21,
+};
 let statusEl: HTMLElement;
 let timerEl: HTMLElement;
 let level: Level;
@@ -546,6 +562,11 @@ function startLevel(index: number): void {
   boardEl.appendChild(frag);
   lastCellVars = new Array(cellEls.length).fill('');
   lastCellSide = new Array(cellEls.length).fill(0);
+  // реальный размер клетки в единицах сетки (темы меняют отступы/скругления)
+  const wr = wrapEl.getBoundingClientRect();
+  const cr = cellEls[0]?.getBoundingClientRect();
+  cellUnitW = wr.width > 10 && cr ? (cr.width / wr.width) * n : 0.82;
+  cellUnitH = wr.height > 10 && cr ? (cr.height / wr.height) * n : cellUnitW;
 
   wrapEl.addEventListener('pointerdown', onPointerDown);
   wrapEl.addEventListener('pointermove', onPointerMove);
@@ -695,6 +716,84 @@ function pathLength(path: Point[]): number {
   return len;
 }
 
+interface CutSegmentBox {
+  minX: number;
+  maxX: number;
+  minY: number;
+  maxY: number;
+}
+
+function cutSegmentBoxes(path: Point[]): CutSegmentBox[] {
+  const out: CutSegmentBox[] = [];
+  for (let i = 0; i + 1 < path.length; i++) {
+    const a = path[i];
+    const b = path[i + 1];
+    out.push({
+      minX: Math.min(a[0], b[0]),
+      maxX: Math.max(a[0], b[0]),
+      minY: Math.min(a[1], b[1]),
+      maxY: Math.max(a[1], b[1]),
+    });
+  }
+  return out;
+}
+
+/**
+ * Подбирает сдвиг и масштаб клетки так, чтобы она не пересекала НИ ОДИН участок линии:
+ * сначала пробуем отойти от ближайшего участка на полный разлёт, если мешает другой
+ * участок (зигзаг/коридор) — уменьшаем сдвиг, а если клетка зажата с двух сторон —
+ * слегка уменьшаем её, чтобы линия прошла с зазором.
+ */
+function placeCell(
+  cx: number,
+  cy: number,
+  nx: number,
+  ny: number,
+  distPct: number,
+  rotDeg: number,
+  segments: CutSegmentBox[],
+): { frac: number; scale: number } {
+  if (distPct <= 0 || segments.length === 0) return { frac: 1, scale: 1 };
+  const unit = (cellUnitW + cellUnitH) / 2;
+  const maxT = (distPct / 100) * unit;
+  const rot = (Math.abs(rotDeg) * Math.PI) / 180;
+  const cos = Math.abs(Math.cos(rot));
+  const sin = Math.abs(Math.sin(rot));
+  const motionPad =
+    settings.motionStyle === 'float' ? 0.08 : settings.motionStyle === 'spring' ? 0.025 : 0;
+  const clearance = (LINE_HALF_WIDTH[settings.lineStyle] ?? 0.16) + 0.03 + motionPad;
+  const steps = Math.max(14, Math.ceil((maxT / 0.02) * 1));
+  const hw = cellUnitW / 2;
+  const hh = cellUnitH / 2;
+
+  for (let s = 0; s <= 12; s++) {
+    const scale = 1 - s * 0.04;
+    const ex = (hw * cos + hh * sin) * scale;
+    const ey = (hw * sin + hh * cos) * scale;
+    for (let k = steps; k >= 0; k--) {
+      const frac = k / steps;
+      const t = maxT * frac;
+      const x = cx + nx * t;
+      const y = cy + ny * t;
+      let ok = true;
+      for (let i = 0; i < segments.length; i++) {
+        const g = segments[i];
+        if (
+          x + ex > g.minX - clearance &&
+          x - ex < g.maxX + clearance &&
+          y + ey > g.minY - clearance &&
+          y - ey < g.maxY + clearance
+        ) {
+          ok = false;
+          break;
+        }
+      }
+      if (ok) return { frac, scale };
+    }
+  }
+  return { frac: 0, scale: 0.52 };
+}
+
 function setCellSplit(
   index: number,
   side: -1 | 0 | 1,
@@ -702,16 +801,19 @@ function setCellSplit(
   delayMs = 0,
   nx = 0,
   ny = 0,
+  scale = 1,
+  moveFrac = 1,
 ): void {
   const cell = cellEls[index];
   if (!cell) return;
   const spread = SPLIT_DIST_PCT * (settings.motionStyle === 'float' ? FLOAT_SPREAD_MULT : 1);
-  const dist = side === 0 ? 0 : spread * factor;
+  const dist = side === 0 ? 0 : spread * factor * moveFrac;
   const tx = nx * dist;
   const ty = ny * dist;
   const rot = side * SPLIT_ROT_DEG * factor;
   const delay = settings.motionStyle === 'wave' ? Math.max(0, Math.round(delayMs)) : 0;
   const prevSide = lastCellSide[index] ?? 0;
+  const cellScale = side === 0 ? 1 : scale;
 
   // «Парение»: разрезанные клетки тихонько покачиваются
   if (settings.motionStyle === 'float') {
@@ -720,12 +822,13 @@ function setCellSplit(
     cell.classList.remove('floating');
   }
 
-  const key = `${tx.toFixed(2)}|${ty.toFixed(2)}|${rot.toFixed(2)}|${delay}`;
+  const key = `${tx.toFixed(2)}|${ty.toFixed(2)}|${rot.toFixed(2)}|${delay}|${cellScale.toFixed(3)}`;
   if (lastCellVars[index] !== key) {
     lastCellVars[index] = key;
     cell.style.setProperty('--tx', `${tx.toFixed(2)}%`);
     cell.style.setProperty('--ty', `${ty.toFixed(2)}%`);
     cell.style.setProperty('--rot', `${rot.toFixed(2)}deg`);
+    cell.style.setProperty('--cell-scale', `${cellScale.toFixed(3)}`);
     cell.style.setProperty('--split-delay', `${delay}ms`);
   }
 
@@ -740,7 +843,8 @@ function setCellSplit(
  * Пока линия ведётся, ВСЕ клетки отходят от ближайшего участка разреза —
  * независимо от того, с какой стороны старт и куда сейчас идёт линия.
  * Вертикальный участок раздвигает клетки влево-вправо, горизонтальный —
- * вверх-вниз, поворот раскрывает угол по диагонали.
+ * вверх-вниз, поворот раскрывает угол по диагонали. Сдвиг ограничивается так,
+ * чтобы клетка не наехала на другой участок линии в зигзаге.
  */
 function updateLiveSplit(): void {
   if (!level || !cellEls.length) return;
@@ -756,6 +860,8 @@ function updateLiveSplit(): void {
   const total = Math.max(0.0001, pathLength(level.solution));
   const progress = Math.max(0, Math.min(1, pathLength(currentPath) / total));
   const factor = LIVE_SPLIT_MAX * (0.78 + 0.22 * progress);
+  const spread = SPLIT_DIST_PCT * (settings.motionStyle === 'float' ? FLOAT_SPREAD_MULT : 1);
+  const segs = cutSegmentBoxes(currentPath);
 
   for (let r = 0; r < n; r++) {
     for (let c = 0; c < n; c++) {
@@ -765,7 +871,16 @@ function updateLiveSplit(): void {
       const cut = nearestCut(px, py, currentPath);
       const delay =
         settings.motionStyle === 'wave' ? Math.hypot(px - tip[0], py - tip[1]) * 22 : 0;
-      setCellSplit(idx, cut.side, factor, delay, cut.x, cut.y);
+      const placed = placeCell(
+        px,
+        py,
+        cut.x,
+        cut.y,
+        spread * factor,
+        cut.side * SPLIT_ROT_DEG * factor,
+        segs,
+      );
+      setCellSplit(idx, cut.side, factor, delay, cut.x, cut.y, placed.scale, placed.frac);
     }
   }
 }
@@ -1035,6 +1150,8 @@ function onSolved(validation: CutValidation): void {
   const start = level.start;
   const isWave = settings.motionStyle === 'wave';
   const isSpring = settings.motionStyle === 'spring';
+  const segs = cutSegmentBoxes(currentPath);
+  const spread = SPLIT_DIST_PCT * (settings.motionStyle === 'float' ? FLOAT_SPREAD_MULT : 1);
   if (isSpring) {
     for (const cell of cellEls) cell.classList.remove('bounce');
     void boardEl.offsetWidth;
@@ -1048,7 +1165,17 @@ function onSolved(validation: CutValidation): void {
     const distFromStart = Math.abs(c + 0.5 - start[0]) + Math.abs(r + 0.5 - start[1]);
     const delay = isWave ? distFromStart * 40 : 0;
     const normal = nearestCut(c + 0.5, r + 0.5, currentPath);
-    setCellSplit(i, isLeft ? -1 : 1, 1, delay, normal.x, normal.y);
+    const sideSign: -1 | 1 = isLeft ? -1 : 1;
+    const placed = placeCell(
+      c + 0.5,
+      r + 0.5,
+      normal.x,
+      normal.y,
+      spread,
+      sideSign * SPLIT_ROT_DEG,
+      segs,
+    );
+    setCellSplit(i, sideSign, 1, delay, normal.x, normal.y, placed.scale, placed.frac);
     if (isSpring) {
       // пружинистая волна: клетки подпрыгивают по очереди от старта
       triggerCellBounce(cell, distFromStart * 24, false);
