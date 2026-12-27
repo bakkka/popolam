@@ -548,17 +548,24 @@
 }
 
 /* клетки — яркие стикеры в толстой чёрной обводке */
+/* исходная неоновая палитра кубиков из макета «Уличное граффити» (без GPU-фильтра) */
+:root[data-design="graffiti"] .cell[data-color="r"] { --gr-c1: #ff5ca6; --gr-c2: #e62a7b; }
+:root[data-design="graffiti"] .cell[data-color="y"] { --gr-c1: #f1fb62; --gr-c2: #c6dd1f; }
+:root[data-design="graffiti"] .cell[data-color="t"] { --gr-c1: #67f5e9; --gr-c2: #12bfc1; }
+:root[data-design="graffiti"] .cell[data-color="b"] { --gr-c1: #b195ff; --gr-c2: #6d45ea; }
+
 :root[data-design="graffiti"] .cell {
   border-radius: 24% 19% 26% 20%;
   border: 2px solid var(--gr-black);
-  background: var(--c);
+  background: var(--gr-c2, var(--c));
   background:
-    radial-gradient(circle at 26% 20%, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0) 46%),
-    linear-gradient(148deg, color-mix(in srgb, var(--c), #fff 10%) 0%, color-mix(in srgb, var(--c), #000 16%) 100%);
+    radial-gradient(circle at 26% 20%, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0) 46%),
+    radial-gradient(circle at 76% 82%, rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0) 55%),
+    linear-gradient(148deg, var(--gr-c1, var(--c)) 0%, var(--gr-c2, var(--c)) 100%);
   box-shadow:
     3px 3px 0 var(--gr-black),
-    inset 0 2px 0 rgba(255, 255, 255, 0.45),
-    inset -3px -4px 0 rgba(0, 0, 0, 0.17);
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    inset -3px -4px 0 rgba(0, 0, 0, 0.18);
 }
 
 /* полутон-точки в углу */

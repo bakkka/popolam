@@ -348,17 +348,17 @@ const SPLIT_ROT_DEG = 2.4;
 const LIVE_SPLIT_MAX = 0.98;
 /** Приблизительная видимая полуширина штриха линии в клетках — для зазора от кубиков. */
 const LINE_HALF_WIDTH: Record<LineStyleId, number> = {
-  classic: 0.13,
-  ribbon: 0.13,
-  thread: 0.16,
-  dashed: 0.12,
-  bolt: 0.22,
-  chain: 0.16,
-  chalk: 0.2,
-  snake: 0.17,
-  train: 0.27,
-  water: 0.2,
-  glow: 0.21,
+  classic: 0.105,
+  ribbon: 0.108,
+  thread: 0.135,
+  dashed: 0.095,
+  bolt: 0.17,
+  chain: 0.14,
+  chalk: 0.17,
+  snake: 0.145,
+  train: 0.25,
+  water: 0.195,
+  glow: 0.18,
 };
 let statusEl: HTMLElement;
 let timerEl: HTMLElement;
@@ -548,6 +548,7 @@ function startLevel(index: number): void {
       cell.className = 'cell';
       cell.style.setProperty('--c', info.hex);
       cell.dataset.cell = String(r * n + c);
+      cell.dataset.color = ch.toLowerCase();
       // индивидуальные параметры «парения» для режима float
       const idx = r * n + c;
       const sign = idx % 2 === 0 ? 1 : -1;
@@ -760,14 +761,14 @@ function placeCell(
   const cos = Math.abs(Math.cos(rot));
   const sin = Math.abs(Math.sin(rot));
   const motionPad =
-    settings.motionStyle === 'float' ? 0.08 : settings.motionStyle === 'spring' ? 0.025 : 0;
-  const clearance = (LINE_HALF_WIDTH[settings.lineStyle] ?? 0.16) + 0.03 + motionPad;
-  const steps = Math.max(14, Math.ceil((maxT / 0.02) * 1));
+    settings.motionStyle === 'float' ? 0.075 : settings.motionStyle === 'spring' ? 0.02 : 0;
+  const clearance = (LINE_HALF_WIDTH[settings.lineStyle] ?? 0.15) + 0.014 + motionPad;
+  const steps = Math.max(20, Math.ceil(maxT / 0.012));
   const hw = cellUnitW / 2;
   const hh = cellUnitH / 2;
 
-  for (let s = 0; s <= 12; s++) {
-    const scale = 1 - s * 0.04;
+  for (let s = 0; s <= 24; s++) {
+    const scale = 1 - s * 0.02;
     const ex = (hw * cos + hh * sin) * scale;
     const ey = (hw * sin + hh * cos) * scale;
     for (let k = steps; k >= 0; k--) {

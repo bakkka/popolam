@@ -8,17 +8,17 @@ const levels = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data/l
 const QUICK = process.argv.includes('--quick');
 
 const HALF = {
-  classic: 0.13,
-  ribbon: 0.13,
-  thread: 0.16,
-  dashed: 0.12,
-  bolt: 0.22,
-  chain: 0.16,
-  chalk: 0.2,
-  snake: 0.17,
-  train: 0.27,
-  water: 0.2,
-  glow: 0.21,
+  classic: 0.105,
+  ribbon: 0.108,
+  thread: 0.135,
+  dashed: 0.095,
+  bolt: 0.17,
+  chain: 0.14,
+  chalk: 0.17,
+  snake: 0.145,
+  train: 0.25,
+  water: 0.195,
+  glow: 0.18,
 };
 
 const browser = await chromium.launch({

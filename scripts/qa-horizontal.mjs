@@ -56,6 +56,7 @@ for (const v of variants) {
         tx: parseFloat(c.style.getPropertyValue('--tx') || '0'),
         ty: parseFloat(c.style.getPropertyValue('--ty') || '0'),
         rot: parseFloat(c.style.getPropertyValue('--rot') || '0'),
+        sc: parseFloat(c.style.getPropertyValue('--cell-scale') || '1'),
       })),
     );
   }
@@ -75,7 +76,7 @@ for (const v of variants) {
   const up = live.filter((c) => c.ty < -0.01).length;
   const down = live.filter((c) => c.ty > 0.01).length;
   const zero = live.filter((c) => Math.abs(c.ty) < 0.01).length;
-  const moved = live.filter((c) => Math.hypot(c.tx, c.ty) > 0.01).length;
+  const moved = live.filter((c) => Math.hypot(c.tx, c.ty) > 0.01 || c.sc < 0.995).length;
   console.log(
     `${v.label} (level #${lvl.id}, ${n}×${n}, start ${JSON.stringify(lvl.start)}, end ${JSON.stringify(lvl.end)}) live: moved=${moved}/${live.length} up=${up} down=${down} zeroY=${zero} sample=${JSON.stringify(live.find((c) => Math.abs(c.ty) > 0.01) || live[0])}`,
   );
