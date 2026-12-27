@@ -11,12 +11,23 @@ import {
   withHint,
 } from './game/board';
 import { loadProgress, saveProgress } from './game/storage';
+import {
+  LINE_STYLES,
+  SEGMENT_STYLES,
+  loadSettings,
+  saveSettings,
+  type LineStyleId,
+} from './game/settings';
+import { sound } from './game/audio';
 
 const DATA = levelsJson as unknown as LevelsFile;
 const LEVELS: Level[] = DATA.levels;
 const COLOR_ORDER: ColorKey[] = ['R', 'Y', 'T', 'B'];
+const SVG_NS = 'http://www.w3.org/2000/svg';
 
 let progress: Progress = loadProgress();
+let settings = loadSettings();
+sound.enabled = settings.sound;
 let currentLevel: Level | null = null;
 let currentIndex = 0;
 
@@ -42,6 +53,8 @@ const ICON = {
   check: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   lock: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="10" rx="2.6" stroke="currentColor" stroke-width="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
   backspace: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5.5h10a2 2 0 012 2v9a2 2 0 01-2 2H9l-6-6.5L9 5.5z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M11.5 9.5l5 5M16.5 9.5l-5 5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>`,
+  soundOn: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L11 6v12l-3.8-3.5H4z" fill="currentColor"/><path d="M14.5 9.2a4 4 0 010 5.6M17 6.8a7.2 7.2 0 010 10.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  soundOff: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L11 6v12l-3.8-3.5H4z" fill="currentColor"/><path d="M15 9.5l5 5M20 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
 };
 
 // ---------- Helpers ----------
@@ -162,19 +175,47 @@ function renderHome(): void {
           <div class="bar"><i style="width:${pct}%"></i></div>
         </div>
 
-        <div class="home-feats">
-          <div class="feat"><span class="feat-dot teal"></span>Один разрез</div>
-          <div class="feat"><span class="feat-dot amber"></span>Поля 4×4 и 6×6</div>
-          <div class="feat"><span class="feat-dot coral"></span>${LEVELS.length} уровней</div>
+        <div class="lab-card">
+          <div class="lab-head">
+            <span class="lab-title">Стиль разреза <small>прототип</small></span>
+            <button class="sound-toggle ${settings.sound ? 'on' : ''}" id="btnSound" aria-pressed="${settings.sound}">
+              ${settings.sound ? ICON.soundOn : ICON.soundOff}<span>${settings.sound ? 'Звук вкл' : 'Звук выкл'}</span>
+            </button>
+          </div>
+          <div class="line-options">
+            ${LINE_STYLES.map(
+              (s) =>
+                `<button class="line-opt ${settings.lineStyle === s.id ? 'active' : ''}" data-style="${s.id}" title="${s.hint}">${s.short}</button>`,
+            ).join('')}
+          </div>
         </div>
       </main>
 
-      <footer class="home-foot">Прототип 0.1 · офлайн · без рекламы</footer>
+      <footer class="home-foot">Прототип 0.2 · офлайн · без рекламы</footer>
     </div>`;
 
   $('#btnPlay').onclick = () => startLevel(nextIdx);
   $('#btnLevels').onclick = () => showLevelsModal();
   $('#btnAllLevels').onclick = () => showLevelsModal();
+
+  document.querySelectorAll<HTMLButtonElement>('.line-opt').forEach((btn) => {
+    btn.onclick = () => {
+      const style = btn.dataset.style as LineStyleId;
+      if (!style || style === settings.lineStyle) return;
+      settings.lineStyle = style;
+      saveSettings(settings);
+      renderHome();
+    };
+  });
+
+  const soundBtn = $('#btnSound');
+  soundBtn.onclick = () => {
+    settings.sound = !settings.sound;
+    sound.setEnabled(settings.sound);
+    saveSettings(settings);
+    renderHome();
+    if (settings.sound) sound.click();
+  };
 }
 
 // ---------- Game state ----------
@@ -196,6 +237,8 @@ let boardEl: HTMLElement;
 let svgEl: SVGSVGElement;
 let lineHalo: SVGPolylineElement;
 let lineMain: SVGPolylineElement;
+let segmentsLayer: SVGGElement;
+let renderedEdges: Array<[Point, Point]> = [];
 let tipHandle: SVGGElement;
 let cellEls: HTMLElement[] = [];
 let statusEl: HTMLElement;
@@ -259,24 +302,27 @@ function colorTotal(levelData: Level): Record<string, number> {
   return totals;
 }
 
-function balanceMarkup(levelData: Level): string {
+function goalMarkup(levelData: Level): string {
   const totals = colorTotal(levelData);
   const order = COLOR_ORDER.filter((c) => levelData.colors.includes(c));
-  return order
+  const items = order
     .map((ch) => {
       const info = colorInfo(ch);
       const half = Math.floor((totals[ch] ?? 0) / 2);
-      const pips = Array.from({ length: half }, () => `<span class="pip" style="--c:${info.hex}"></span>`).join('');
-      return `<div class="bal-row">
-        <div class="bal-name"><span class="swatch" style="--c:${info.hex}"></span>${info.name}</div>
-        <div class="pips">${pips}</div>
-        <div class="split-ico">
-          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="#3f98a4"/><path d="M20 6a14 14 0 010 28z" fill="#ee6b5c"/><path d="M20 4.5v31" stroke="#fff8ea" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="20" r="14" stroke="#2f454a" stroke-width="2.4"/></svg>
-        </div>
-        <div class="pips">${pips}</div>
-      </div>`;
+      const pips = Array.from({ length: half }, () => `<span class="goal-pip" style="--c:${info.hex}"></span>`).join('');
+      return `<div class="goal-item" style="--soft:${info.soft}">
+          <span class="goal-gem" style="--c:${info.hex}"></span>
+          <div class="goal-pips">${pips}</div>
+        </div>`;
     })
     .join('');
+  return `<div class="goal-card">
+      <div class="goal-head">
+        <span class="goal-title">Поровну</span>
+        <span class="goal-sub">в каждой половине — по столько</span>
+      </div>
+      <div class="goal-row" style="--cols:${order.length}">${items}</div>
+    </div>`;
 }
 
 function cutLayerMarkup(levelData: Level): string {
@@ -293,10 +339,18 @@ function cutLayerMarkup(levelData: Level): string {
       <polyline id="lineHalo" points="" fill="none" style="display:none"/>
       <polyline id="lineMain" points="" fill="none" style="display:none"/>
     </g>
+    <g class="segments" id="segmentsLayer"></g>
     <g id="tipHandle" class="tip-handle" style="display:none">
       <circle class="tip-pulse" r="0.31"/>
       <circle class="tip-body" r="0.2"/>
       <path class="tip-grip" d="M-0.075 -0.035 H0.075 M-0.075 0.035 H0.075"/>
+      <g class="tip-scissors">
+        <circle cx="-0.055" cy="-0.068" r="0.036"/>
+        <circle cx="0.055" cy="-0.068" r="0.036"/>
+        <path d="M-0.038 -0.036 L0.058 0.078 M0.038 -0.036 L-0.058 0.078"/>
+        <circle class="tip-pivot" cx="0" cy="0.014" r="0.015"/>
+      </g>
+      <circle class="tip-core" r="0.06"/>
     </g>`;
 }
 
@@ -315,6 +369,7 @@ function startLevel(index: number): void {
   hintsUsed = 0;
   invalidPath = false;
   activePointerId = null;
+  renderedEdges = [];
 
   const n = level.size;
   document.title = `Пополам · Уровень ${level.id}`;
@@ -334,17 +389,13 @@ function startLevel(index: number): void {
         <div class="board-card">
           <div class="board-wrap" id="boardWrap" style="--n:${n}">
             <div class="board" id="board"></div>
-            <svg class="cut-layer" id="cutLayer" viewBox="0 0 ${n} ${n}" aria-hidden="true">${cutLayerMarkup(level)}</svg>
+            <svg class="cut-layer" id="cutLayer" data-style="${settings.lineStyle}" viewBox="0 0 ${n} ${n}" aria-hidden="true">${cutLayerMarkup(level)}</svg>
           </div>
         </div>
 
         <div class="status" id="status">${DEFAULT_STATUS}</div>
 
-        <div class="balance-card">
-          <div class="balance-head"><span>Баланс цветов</span><small>слева и справа — поровну</small></div>
-          <div class="bal-labels"><span class="b-name">Цвет</span><span>Слева</span><span></span><span>Справа</span></div>
-          <div class="balance-rows">${balanceMarkup(level)}</div>
-        </div>
+        ${goalMarkup(level)}
       </div>
 
       <footer class="game-controls">
@@ -362,6 +413,8 @@ function startLevel(index: number): void {
   svgEl = $('#cutLayer') as unknown as SVGSVGElement;
   lineHalo = $('#lineHalo') as unknown as SVGPolylineElement;
   lineMain = $('#lineMain') as unknown as SVGPolylineElement;
+  segmentsLayer = $('#segmentsLayer') as unknown as SVGGElement;
+  segmentsLayer.innerHTML = '';
   tipHandle = $('#tipHandle') as unknown as SVGGElement;
   statusEl = $('#status');
   timerEl = $('#timer');
@@ -411,17 +464,79 @@ function updateControls(): void {
 }
 
 // ---------- Line rendering ----------
-function renderLine(): void {
-  const hasLine = currentPath.length >= 2;
-  const pts = currentPath.map((p) => `${p[0]},${p[1]}`).join(' ');
-  for (const el of [lineHalo, lineMain]) {
-    if (hasLine) {
-      el.setAttribute('points', pts);
-      el.style.display = '';
-    } else {
-      el.style.display = 'none';
-    }
+function createSegmentEl(
+  a: Point,
+  b: Point,
+  style: Exclude<LineStyleId, 'classic'>,
+  delay: number,
+): SVGGElement {
+  const g = document.createElementNS(SVG_NS, 'g');
+  g.setAttribute('class', 'seg grow');
+  g.style.setProperty('--seg-delay', `${delay}ms`);
+  g.style.setProperty('--flow-delay', `${delay + 80}ms`);
+  for (const layer of SEGMENT_STYLES[style].layers) {
+    const line = document.createElementNS(SVG_NS, 'line');
+    line.setAttribute('x1', String(a[0]));
+    line.setAttribute('y1', String(a[1]));
+    line.setAttribute('x2', String(b[0]));
+    line.setAttribute('y2', String(b[1]));
+    line.setAttribute('pathLength', '1');
+    line.setAttribute(
+      'class',
+      `seg-line ${layer.cls}${layer.grow ? ' growable' : ''}${layer.flow ? ' flow' : ''}`,
+    );
+    line.style.setProperty('--col', layer.color);
+    line.style.setProperty('--w', String(layer.width));
+    g.appendChild(line);
   }
+  return g;
+}
+
+function syncSegments(style: Exclude<LineStyleId, 'classic'>): void {
+  const need = Math.max(0, currentPath.length - 1);
+  let common = 0;
+  while (common < renderedEdges.length && common < need) {
+    const prev = renderedEdges[common];
+    if (!samePoint(prev[0], currentPath[common]) || !samePoint(prev[1], currentPath[common + 1])) break;
+    common++;
+  }
+  while (renderedEdges.length > common) {
+    renderedEdges.pop();
+    segmentsLayer.lastElementChild?.remove();
+  }
+  for (let i = common; i < need; i++) {
+    const a = currentPath[i];
+    const b = currentPath[i + 1];
+    const el = createSegmentEl(a, b, style, (i - common) * 45);
+    segmentsLayer.appendChild(el);
+    renderedEdges.push([a, b]);
+  }
+}
+
+function renderLine(): void {
+  const style = settings.lineStyle;
+  const hasLine = currentPath.length >= 2;
+  const isClassic = style === 'classic';
+  svgEl.dataset.style = style;
+
+  const lineGroup = svgEl.querySelector('.line-group') as SVGGElement | null;
+  if (lineGroup) lineGroup.style.display = isClassic && hasLine ? 'inline' : 'none';
+  segmentsLayer.style.display = isClassic ? 'none' : 'inline';
+
+  if (isClassic) {
+    const pts = currentPath.map((p) => `${p[0]},${p[1]}`).join(' ');
+    for (const el of [lineHalo, lineMain]) {
+      if (hasLine) {
+        el.setAttribute('points', pts);
+        el.style.display = '';
+      } else {
+        el.style.display = 'none';
+      }
+    }
+  } else {
+    syncSegments(style);
+  }
+
   const tip = currentPath[currentPath.length - 1];
   const showHandle = hasLine && !solved && Boolean(tip);
   tipHandle.style.display = showHandle ? '' : 'none';
@@ -473,12 +588,14 @@ function onPointerDown(ev: PointerEvent): void {
   }
   drawing = true;
   ensureClockStarted();
+  sound.unlock();
 
   if (nearStart) {
     currentPath = [[start[0], start[1]]];
     invalidPath = false;
     svgEl.classList.remove('invalid');
     setStatus(DEFAULT_STATUS, '');
+    sound.start();
   }
   renderLine();
 }
@@ -525,6 +642,7 @@ function applyStepTo(tx: number, ty: number): boolean {
 }
 
 function afterPathChanged(): void {
+  const wasInvalid = invalidPath;
   invalidPath = false;
   svgEl.classList.remove('invalid');
   const tip = currentPath[currentPath.length - 1];
@@ -537,6 +655,7 @@ function afterPathChanged(): void {
     invalidPath = true;
     svgEl.classList.add('invalid');
     setStatus(mismatchText(level, validation), 'error');
+    if (!wasInvalid) sound.invalid();
   } else {
     setStatus(DEFAULT_STATUS, '');
   }
@@ -550,8 +669,19 @@ function onPointerMove(ev: PointerEvent): void {
   if (gx < -0.75 || gx > n + 0.75 || gy < -0.75 || gy > n + 0.75) return;
   const tx = Math.min(n, Math.max(0, Math.round(gx)));
   const ty = Math.min(n, Math.max(0, Math.round(gy)));
+  const beforeLen = currentPath.length;
   const changed = applyStepTo(tx, ty);
-  if (changed) afterPathChanged();
+  if (changed) {
+    const afterLen = currentPath.length;
+    if (afterLen > beforeLen) {
+      for (let i = beforeLen - 1; i < afterLen - 1; i++) {
+        sound.step(i, (i - (beforeLen - 1)) * 45);
+      }
+    } else if (afterLen < beforeLen) {
+      sound.back();
+    }
+    afterPathChanged();
+  }
 }
 
 function onPointerEnd(ev: PointerEvent): void {
@@ -570,11 +700,13 @@ function onUndo(): void {
   if (solved || currentPath.length <= 1) return;
   currentPath.pop();
   invalidPath = false;
+  sound.back();
   afterPathChanged();
 }
 
 function onReset(): void {
   if (solved) return;
+  if (currentPath.length > 0) sound.reset();
   currentPath = [];
   invalidPath = false;
   afterPathChanged();
@@ -597,6 +729,7 @@ function onHint(): void {
       return;
     }
   }
+  sound.hint();
   setStatus('Подсказка: добавлен один отрезок', 'hint');
   renderLine();
 }
@@ -620,6 +753,7 @@ function onSolved(validation: CutValidation): void {
   drawing = false;
   invalidPath = false;
   stopClock();
+  sound.success();
   svgEl.classList.remove('invalid');
   svgEl.classList.add('success');
   for (let i = 0; i < cellEls.length; i++) {
@@ -756,4 +890,16 @@ function showLevelsModal(): void {
 }
 
 // ---------- Boot ----------
+document.addEventListener(
+  'click',
+  (ev) => {
+    const target = ev.target as Element | null;
+    const btn = target?.closest('button') as HTMLButtonElement | null;
+    if (!btn || btn.disabled) return;
+    sound.unlock();
+    if (settings.sound) sound.click();
+  },
+  true,
+);
+
 renderHome();
