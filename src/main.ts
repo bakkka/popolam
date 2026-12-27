@@ -1068,7 +1068,7 @@ function onSolved(validation: CutValidation): void {
     if (currentLevel && currentLevel.id === levelId && solved) {
       showResultModal(level, timeMs, hints, stars);
     }
-  }, 950);
+  }, 1300);
 }
 
 // ---------- Modals ----------
@@ -1077,24 +1077,22 @@ function hideOverlay(): void {
 }
 
 function showOverlay(html: string): void {
-  const fx = overlayRoot.querySelector('.fx-layer');
   overlayRoot.innerHTML = `<div class="overlay">${html}</div>`;
-  const ov = overlayRoot.querySelector('.overlay');
-  if (ov && fx) {
-    ov.classList.add('with-fx');
-    ov.prepend(fx);
-  }
 }
 
-/** Небольшой праздничный фейерверк после верного разреза. */
+/** Небольшой праздничный фейерверк на заднем фоне после верного разреза. */
 function launchCelebration(): void {
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  const host = wrapEl;
+  if (!host) return;
   const pal = HERO_PALETTES[settings.designStyle] ?? HERO_PALETTES.classic;
   const colors = [...Object.values(pal), '#fff6d6', '#ffd45c'];
   const bursts = [
-    { x: 17, y: 24, n: 15, base: 58, spread: 78, delay: 0 },
-    { x: 83, y: 20, n: 15, base: 54, spread: 74, delay: 110 },
-    { x: 50, y: 14, n: 19, base: 54, spread: 78, delay: 220 },
+    { x: 8, y: 16, n: 12, base: 42, spread: 58, delay: 0, rays: 5 },
+    { x: 92, y: 14, n: 12, base: 40, spread: 54, delay: 70, rays: 5 },
+    { x: 7, y: 84, n: 12, base: 42, spread: 56, delay: 180, rays: 5 },
+    { x: 93, y: 86, n: 12, base: 44, spread: 56, delay: 260, rays: 5 },
+    { x: 50, y: 6, n: 14, base: 38, spread: 54, delay: 360, rays: 5 },
   ];
   const layer = document.createElement('div');
   layer.className = 'fx-layer';
@@ -1103,32 +1101,34 @@ function launchCelebration(): void {
   bursts.forEach((b, bi) => {
     html += `<span class="fw-glow" style="--x:${b.x}%;--y:${b.y}%;--clr:${colors[(bi * 2) % colors.length]};--delay:${b.delay}ms"></span>`;
     html += `<span class="fw-ring" style="--x:${b.x}%;--y:${b.y}%;--clr:${colors[(bi * 2 + 1) % colors.length]};--delay:${b.delay + 30}ms"></span>`;
+    for (let r = 0; r < b.rays; r++) {
+      const ang = (r / b.rays) * 360 + bi * 37 + ((r * 13) % 9) * 3;
+      const dist = b.base + 28 + ((r * 31 + bi * 11) % b.spread);
+      const len = 24 + ((r * 11 + bi * 7) % 24);
+      const delay = b.delay + 18 + (r % 3) * 16;
+      const dur = 640 + ((r * 5 + bi) % 4) * 90;
+      const clr = colors[(r + bi) % colors.length];
+      html += `<span class="fw-streak" style="--x:${b.x}%;--y:${b.y}%;--ang:${ang.toFixed(0)}deg;--dist:${dist.toFixed(0)}px;--len:${len}px;--clr:${clr};--delay:${delay}ms;--dur:${dur}ms"></span>`;
+    }
     for (let i = 0; i < b.n; i++) {
       const ang = (i / b.n) * Math.PI * 2 + bi * 0.37 + ((i * 17) % 7) * 0.035;
       const dist = b.base + ((i * 29 + bi * 13) % b.spread);
       const dx = Math.cos(ang) * dist;
-      const dy = Math.sin(ang) * dist * 0.88 - 12;
+      const dy = Math.sin(ang) * dist * 0.9 - 8;
       const dx1 = dx * 0.25;
       const dy1 = dy * 0.25;
-      const size = 4 + ((i * 5 + bi) % 5);
-      const dur = 820 + ((i * 7 + bi) % 6) * 85;
+      const size = 3 + ((i * 5 + bi) % 5);
+      const dur = 760 + ((i * 7 + bi) % 6) * 85;
       const delay = b.delay + (i % 4) * 16;
       const clr = colors[(i + bi * 2) % colors.length];
       html += `<span class="fw-particle" style="--x:${b.x}%;--y:${b.y}%;--dx:${dx.toFixed(0)}px;--dy:${dy.toFixed(0)}px;--dx1:${dx1.toFixed(0)}px;--dy1:${dy1.toFixed(0)}px;--sz:${size}px;--clr:${clr};--delay:${delay}ms;--dur:${dur}ms"></span>`;
     }
   });
   layer.innerHTML = html;
-  const old = overlayRoot.querySelector('.fx-layer');
+  const old = host.querySelector('.fx-layer');
   if (old) old.remove();
-  let ov = overlayRoot.querySelector('.overlay');
-  if (!ov) {
-    overlayRoot.innerHTML = '<div class="overlay celebrate-stage"></div>';
-    ov = overlayRoot.querySelector('.overlay');
-  }
-  if (!ov) return;
-  ov.classList.add('celebrate-stage');
-  ov.prepend(layer);
-  window.setTimeout(() => layer.remove(), 2600);
+  host.prepend(layer);
+  window.setTimeout(() => layer.remove(), 2800);
 }
 
 function ideaCards(items: IdeaItem[]): string {
