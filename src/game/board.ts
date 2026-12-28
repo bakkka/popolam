@@ -102,7 +102,9 @@ export function validateCut(level: Level, path: Point[]): CutValidation {
  * с решением и добавляет следующий правильный отрезок.
  */
 export function withHint(level: Level, path: Point[]): Point[] {
-  const sol = level.solution;
+  // Линию можно вести с любого конца: если путь начат с финиша, подсказка идёт по решению назад.
+  const fromEnd = path.length > 0 && samePoint(path[0], level.end);
+  const sol = fromEnd ? [...level.solution].reverse() : level.solution;
   let common = 0;
   while (common < path.length && common < sol.length && samePoint(path[common], sol[common])) {
     common++;

@@ -431,7 +431,7 @@ let statusEl: HTMLElement;
 let timerEl: HTMLElement;
 let level: Level;
 
-const DEFAULT_STATUS = 'Веди линию от стартовой засечки к финишной';
+const DEFAULT_STATUS = 'Веди линию от любой засечки к другой';
 
 function updateTimerText(): void {
   if (timerEl) timerEl.textContent = formatTime(elapsedMs);
@@ -524,10 +524,10 @@ function cutLayerMarkup(levelData: Level): string {
   const [ex, ey] = levelData.end;
   return `
     <g class="markers">
+      <circle class="notch-end" cx="${sx}" cy="${sy}" r="0.23"/>
+      <circle class="notch-end-dot" cx="${sx}" cy="${sy}" r="0.055"/>
       <circle class="notch-end" cx="${ex}" cy="${ey}" r="0.23"/>
       <circle class="notch-end-dot" cx="${ex}" cy="${ey}" r="0.055"/>
-      <circle class="notch-start" cx="${sx}" cy="${sy}" r="0.15"/>
-      <circle class="notch-start-dot" cx="${sx}" cy="${sy}" r="0.05"/>
     </g>
     <g class="line-group">
       <polyline id="lineHalo" points="" fill="none" style="display:none"/>
@@ -1043,8 +1043,19 @@ function eventToGrid(ev: PointerEvent): { gx: number; gy: number } {
   };
 }
 
-function isEndPoint(p: Point): boolean {
-  return p[0] === level.end[0] && p[1] === level.end[1];
+function isEndpoint(p: Point): boolean {
+  return (
+    (p[0] === level.start[0] && p[1] === level.start[1]) ||
+    (p[0] === level.end[0] && p[1] === level.end[1])
+  );
+}
+
+/** Конец пути — это вторая засечка (не та, с которой начали вести линию). */
+function isFinishOfPath(p: Point): boolean {
+  if (currentPath.length < 2) return false;
+  const origin = currentPath[0];
+  const target = samePoint(origin, level.start) ? level.end : level.start;
+  return p[0] === target[0] && p[1] === target[1];
 }
 
 function isBoundary(p: Point): boolean {
@@ -1057,14 +1068,18 @@ function onPointerDown(ev: PointerEvent): void {
   if (ev.button !== undefined && ev.button !== 0 && ev.pointerType === 'mouse') return;
   const { gx, gy } = eventToGrid(ev);
   const start = level.start;
+  const end = level.end;
   const tip = currentPath[currentPath.length - 1];
   const distStart = Math.hypot(gx - start[0], gy - start[1]);
+  const distEnd = Math.hypot(gx - end[0], gy - end[1]);
   const distTip = tip ? Math.hypot(gx - tip[0], gy - tip[1]) : Infinity;
 
   const nearStart = distStart <= 0.58;
+  const nearEnd = distEnd <= 0.58;
+  const nearEndpoint = nearStart || nearEnd;
   const canResume = currentPath.length >= 2 && distTip <= 0.58;
 
-  if (!nearStart && !canResume) return;
+  if (!nearEndpoint && !canResume) return;
 
   ev.preventDefault();
   activePointerId = ev.pointerId;
@@ -1077,8 +1092,10 @@ function onPointerDown(ev: PointerEvent): void {
   ensureClockStarted();
   sound.unlock();
 
-  if (nearStart) {
-    currentPath = [[start[0], start[1]]];
+  if (nearEndpoint) {
+    // Линию можно начать с любой из двух одинаковых засечек.
+    const origin = nearStart && (!nearEnd || distStart <= distEnd) ? start : end;
+    currentPath = [[origin[0], origin[1]]];
     invalidPath = false;
     svgEl.classList.remove('invalid');
     setStatus(DEFAULT_STATUS, '');
@@ -1118,12 +1135,12 @@ function applyStepTo(tx: number, ty: number): boolean {
       }
       break; // пересекать или заходить на дальнюю часть линии нельзя
     }
-    if (isBoundary(candidate) && !isEndPoint(candidate)) break;
+    if (isBoundary(candidate) && !isEndpoint(candidate)) break;
     if (currentPath.length >= 2 && currentPath.some((p) => samePoint(p, candidate))) break;
 
     currentPath.push(candidate);
     changed = true;
-    if (isEndPoint(candidate)) break;
+    if (isEndpoint(candidate)) break;
   }
   return changed;
 }
@@ -1133,7 +1150,7 @@ function afterPathChanged(): void {
   invalidPath = false;
   svgEl.classList.remove('invalid');
   const tip = currentPath[currentPath.length - 1];
-  if (tip && isEndPoint(tip)) {
+  if (tip && isFinishOfPath(tip)) {
     const validation = validateCut(level, currentPath);
     if (validation.valid) {
       onSolved(validation);
@@ -1216,7 +1233,7 @@ function onHint(): void {
   invalidPath = false;
   svgEl.classList.remove('invalid');
   const tip = currentPath[currentPath.length - 1];
-  if (tip && isEndPoint(tip)) {
+  if (tip && isFinishOfPath(tip)) {
     const validation = validateCut(level, currentPath);
     if (validation.valid) {
       onSolved(validation);
