@@ -61,6 +61,8 @@ export interface UnlockStats {
   completedIds: Set<string>;
   noHintCount: number;
   totalStars: number;
+  /** Тестовый режим: открыты все стили и линии независимо от прогресса. */
+  testMode: boolean;
 }
 
 export function getUnlockStats(progress: Progress): UnlockStats {
@@ -71,10 +73,17 @@ export function getUnlockStats(progress: Progress): UnlockStats {
     if (result.hints === 0) noHintCount++;
     totalStars += result.stars;
   }
-  return { completedCount: completedIds.size, completedIds, noHintCount, totalStars };
+  return {
+    completedCount: completedIds.size,
+    completedIds,
+    noHintCount,
+    totalStars,
+    testMode: Boolean(progress.demoUnlockAll),
+  };
 }
 
 export function isRuleMet(rule: UnlockRule, stats: UnlockStats): boolean {
+  if (stats.testMode) return true;
   switch (rule.type) {
     case 'default':
       return true;

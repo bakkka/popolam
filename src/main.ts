@@ -120,6 +120,7 @@ const ICON = {
   soundOn: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L11 6v12l-3.8-3.5H4z" fill="currentColor"/><path d="M14.5 9.2a4 4 0 010 5.6M17 6.8a7.2 7.2 0 010 10.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
   soundOff: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L11 6v12l-3.8-3.5H4z" fill="currentColor"/><path d="M15 9.5l5 5M20 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
   palette: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.4 0 2.2-.8 2.2-1.9 0-.5-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 004-4C21 6.5 17 3 12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10" cy="7.5" r="1.3" fill="currentColor"/><circle cx="14.5" cy="7.5" r="1.3" fill="currentColor"/></svg>`,
+  test: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 3h6M10 3v6.2L4.8 18a2 2 0 001.7 3h11a2 2 0 001.7-3L14 9.2V3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
 };
 
 // ---------- Helpers ----------
@@ -227,6 +228,16 @@ function normalizeSettingsToUnlocked(): void {
   if (changed) saveSettings(settings);
 }
 
+/** Тестовый режим: все уровни, стили и линии открыты, прогресс не подменяется. */
+function setTestMode(on: boolean): void {
+  progress.demoUnlockAll = on;
+  saveProgress(progress);
+  if (!on) {
+    normalizeSettingsToUnlocked();
+    applyDesignStyle();
+  }
+}
+
 interface RewardCandidate {
   kind: 'style' | 'line';
   id: DesignStyleId | LineStyleId;
@@ -324,6 +335,16 @@ function renderHome(): void {
             ${settings.sound ? ICON.soundOn : ICON.soundOff}
           </button>
         </div>
+
+        ${
+          progress.demoUnlockAll
+            ? `<button type="button" class="test-mode-chip" id="btnTestOff" aria-label="Тестовый режим включён. Выйти">
+                <span class="test-mode-dot" aria-hidden="true"></span>
+                <span>Тестовый режим: всё открыто</span>
+                <b>Выйти</b>
+              </button>`
+            : ''
+        }
       </main>
 
       <footer class="home-foot"><span>Пополам · офлайн</span></footer>
@@ -333,6 +354,15 @@ function renderHome(): void {
   $('#btnLevels').onclick = () => showLevelsModal();
   $('#btnAllLevels').onclick = () => showLevelsModal();
   $('#btnCollection').onclick = () => showCollectionModal('styles');
+
+  const testOff = document.getElementById('btnTestOff');
+  if (testOff) {
+    testOff.onclick = () => {
+      setTestMode(false);
+      renderHome();
+      showToast('Тестовый режим выключен', 'info');
+    };
+  }
 
   const soundBtn = $('#btnSound');
   soundBtn.onclick = () => {
@@ -1429,6 +1459,7 @@ function showLevelsModal(): void {
     return `<button class="${classes.join(' ')}" data-level="${i}" ${unlocked ? '' : 'aria-disabled="true"'}>${inner}</button>`;
   }).join('');
 
+  const testOn = Boolean(progress.demoUnlockAll);
   showOverlay(`
     <div class="modal levels-modal">
       <div class="modal-head">
@@ -1438,13 +1469,33 @@ function showLevelsModal(): void {
         </div>
         <button class="icon-btn" id="btnCloseLevels" aria-label="Закрыть">${ICON.close}</button>
       </div>
+      <button type="button" class="test-mode-btn ${testOn ? 'active' : ''}" id="btnTestMode" aria-pressed="${testOn}">
+        <span class="test-mode-ico" aria-hidden="true">${ICON.test}</span>
+        <span class="test-mode-text">
+          <b>${testOn ? 'Тестовый режим включён' : 'Тестовый режим'}</b>
+          <small>${testOn ? 'Все уровни, стили и линии открыты — нажми, чтобы выйти' : 'Открыть все уровни, стили и линии'}</small>
+        </span>
+        <span class="test-mode-arrow">${testOn ? 'Выйти' : 'Включить'}</span>
+      </button>
       <div class="levels-grid">${items}</div>
     </div>`);
 
-  $('#btnCloseLevels').onclick = () => hideOverlay();
+  const closeLevels = (): void => {
+    hideOverlay();
+    renderHome();
+  };
+  $('#btnCloseLevels').onclick = closeLevels;
   overlayRoot.querySelector('.overlay')?.addEventListener('click', (ev) => {
-    if (ev.target === ev.currentTarget) hideOverlay();
+    if (ev.target === ev.currentTarget) closeLevels();
   });
+  $('#btnTestMode').onclick = () => {
+    setTestMode(!progress.demoUnlockAll);
+    showLevelsModal();
+    showToast(
+      progress.demoUnlockAll ? 'Тестовый режим: все уровни, стили и линии открыты' : 'Тестовый режим выключен',
+      'info',
+    );
+  };
 
   overlayRoot.querySelectorAll<HTMLButtonElement>('.level-btn').forEach((btn) => {
     btn.onclick = () => {
@@ -1521,7 +1572,11 @@ function showCollectionModal(initialTab: 'styles' | 'lines' = 'styles'): void {
           <button type="button" class="ctab ${tab === 'styles' ? 'active' : ''}" data-tab="styles" role="tab" aria-selected="${tab === 'styles'}">Стили <span>${stylesOpen}/${DESIGN_STYLES.length}</span></button>
           <button type="button" class="ctab ${tab === 'lines' ? 'active' : ''}" data-tab="lines" role="tab" aria-selected="${tab === 'lines'}">Линии <span>${linesOpen}/${LINE_STYLES.length}</span></button>
         </div>
-        <div class="collection-note">Новые стили и линии открываются за пройденные уровни и задания. Закрытые варианты видны сразу.</div>
+        <div class="collection-note">${
+          progress.demoUnlockAll
+            ? 'Тестовый режим: все стили и линии открыты — можно выбрать любой вариант.'
+            : 'Новые стили и линии открываются за пройденные уровни и задания. Закрытые варианты видны сразу.'
+        }</div>
         <div class="collect-grid">${grid}</div>
       </div>`);
 
