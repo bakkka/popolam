@@ -22,6 +22,16 @@ const HALF = {
   train: 0.25,
   water: 0.195,
   glow: 0.18,
+  laser: 0.15,
+  rainbow: 0.12,
+  aurora: 0.15,
+  vine: 0.17,
+  soap: 0.16,
+  crystal: 0.14,
+  candy: 0.13,
+  piano: 0.13,
+  metro: 0.12,
+  circuit: 0.12,
 };
 
 const browser = await chromium.launch({

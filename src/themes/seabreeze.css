@@ -1,0 +1,811 @@
+﻿/* ============================================================================
+   Тема «seabreeze» — Морской бриз
+   Солнечный берег: белёные стены, бирюзовое море, песок, тельняшка и коралл.
+   Кубики — глядят, как морская галька и стекляшки, с пузырьками-бликами.
+   Все правила скоуплены под :root[data-design="seabreeze"].
+   ========================================================================== */
+
+:root[data-design="seabreeze"] {
+  --serif: "Trebuchet MS", "Segoe UI", sans-serif;
+  --ink: #1e3a66;
+  --ink-2: #35577c;
+  --muted: #6f8ea6;
+  --sb-white: #ffffff;
+  --sb-cream: #fbf8f0;
+  --sb-sand: #f0e3c8;
+  --sb-sand-2: #e6d5b3;
+  --sb-sky: #cfeefa;
+  --sb-azure: #1f8fbf;
+  --sb-azure-hi: #39b6d6;
+  --sb-azure-deep: #155f8a;
+  --sb-teal: #2bb3bf;
+  --sb-navy: #1e3a66;
+  --sb-coral: #ef6f61;
+  --sb-coral-deep: #c9584a;
+  --sb-sun: #f8c650;
+  --sb-sun-hi: #ffe08a;
+  --sb-text: #1e3a66;
+  --sb-dim: #4f718c;
+}
+
+:root[data-design="seabreeze"] body {
+  background: #bfe0ec;
+}
+
+/* ---------- Фон: небо, солнце, море и песок ---------- */
+:root[data-design="seabreeze"] .phone.home,
+:root[data-design="seabreeze"] .phone.game {
+  background:
+    linear-gradient(180deg, rgba(31, 143, 191, 0) 0%, rgba(31, 143, 191, 0) 75%, rgba(43, 179, 191, 0.26) 75.2%, rgba(31, 143, 191, 0.34) 79%, rgba(31, 143, 191, 0.2) 83%, rgba(240, 227, 200, 0) 85%),
+    radial-gradient(70% 32% at 88% 6%, rgba(255, 224, 138, 0.55), rgba(255, 224, 138, 0) 70%),
+    radial-gradient(60% 30% at 8% 0%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #cdebf8 0%, #e8f6fb 28%, #faf6ec 56%, #f3e7ce 80%, #ecdbb9 100%);
+}
+
+:root[data-design="seabreeze"] .phone::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: auto;
+  top: -22px;
+  right: 22px;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, #fff3c4 0 24%, #ffd76a 25% 38%, rgba(255, 215, 106, 0.42) 39% 47%, rgba(255, 215, 106, 0.16) 48% 60%, rgba(255, 215, 106, 0) 62%);
+  opacity: 0.9;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+:root[data-design="seabreeze"] .phone::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: auto 0 0 0;
+  height: 18px;
+  pointer-events: none;
+  background: repeating-linear-gradient(135deg, rgba(30, 58, 102, 0.75) 0 9px, rgba(255, 255, 255, 0.85) 9px 18px);
+  opacity: 0.42;
+}
+
+/* ---------- Главный экран ---------- */
+:root[data-design="seabreeze"] .brand-badge {
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 26%, #ffffff, #f1f7f9 74%, #dcecf2);
+  border: 2px solid var(--sb-navy);
+  box-shadow: 0 4px 0 #9fc6d8, 0 8px 14px rgba(30, 58, 102, 0.2), inset 0 2px 0 #ffffff;
+}
+
+:root[data-design="seabreeze"] .brand-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: 2.6px;
+  color: var(--sb-navy);
+  text-shadow: 0 1.5px 0 rgba(255, 255, 255, 0.9);
+}
+
+:root[data-design="seabreeze"] .brand-sub {
+  font-family: var(--serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #3f6884;
+}
+
+:root[data-design="seabreeze"] .pill-btn {
+  height: 38px;
+  border-radius: 19px;
+  border: 2px solid var(--sb-navy);
+  background: linear-gradient(180deg, #ffffff, #eef6f9);
+  color: var(--sb-navy);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 4px 0 #9fc6d8, 0 8px 14px rgba(30, 90, 130, 0.16);
+}
+
+:root[data-design="seabreeze"] .pill-btn svg {
+  color: var(--sb-coral);
+}
+
+:root[data-design="seabreeze"] .pill-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #9fc6d8, 0 4px 8px rgba(30, 90, 130, 0.16);
+}
+
+:root[data-design="seabreeze"] .hero-art {
+  position: relative;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.9) 0%, rgba(191, 232, 246, 0.7) 44%, rgba(191, 232, 246, 0) 70%);
+}
+
+:root[data-design="seabreeze"] .hero-art svg > circle:nth-of-type(1) {
+  fill: rgba(255, 255, 255, 0.78);
+}
+
+:root[data-design="seabreeze"] .hero-art svg > circle:nth-of-type(2) {
+  stroke: rgba(31, 143, 191, 0.45);
+}
+
+:root[data-design="seabreeze"] .home-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 38px;
+  letter-spacing: 0.4px;
+  color: var(--sb-navy);
+  text-shadow: 0 2px 0 #ffffff, 0 4px 10px rgba(30, 90, 130, 0.2);
+}
+
+:root[data-design="seabreeze"] .home-tagline {
+  color: #3f6884;
+  font-weight: 600;
+}
+
+/* Кнопки */
+:root[data-design="seabreeze"] .btn-primary {
+  color: #ffffff;
+  background: linear-gradient(180deg, #45c2e0 0%, #2496c6 46%, #1a7fb2 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 6px 0 var(--sb-azure-deep), 0 14px 22px rgba(24, 90, 130, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+:root[data-design="seabreeze"] .btn-primary:active {
+  box-shadow: 0 3px 0 var(--sb-azure-deep), 0 6px 12px rgba(24, 90, 130, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+:root[data-design="seabreeze"] .btn-play {
+  border-radius: 26px;
+}
+
+:root[data-design="seabreeze"] .play-ico {
+  background: radial-gradient(circle at 35% 28%, #fff3c4, var(--sb-sun) 62%, #eaa62e 100%);
+  color: var(--sb-navy);
+  box-shadow: 0 0 0 2px #ffffff, 0 3px 0 2px rgba(18, 80, 120, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.6);
+}
+
+:root[data-design="seabreeze"] .play-copy small {
+  opacity: 0.86;
+}
+
+:root[data-design="seabreeze"] .btn-soft {
+  height: 48px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #ffffff, #f1f8fa);
+  color: var(--sb-navy);
+  border: 1.5px solid rgba(30, 58, 102, 0.14);
+  font-family: var(--serif);
+  font-weight: 700;
+  box-shadow: 0 5px 0 rgba(30, 100, 136, 0.24), 0 10px 16px rgba(30, 90, 130, 0.14), inset 0 1px 0 #ffffff;
+}
+
+:root[data-design="seabreeze"] .btn-soft:active {
+  box-shadow: 0 2px 0 rgba(30, 100, 136, 0.24), 0 4px 8px rgba(30, 90, 130, 0.14);
+}
+
+/* Прогресс и коллекция: белёные карточки */
+:root[data-design="seabreeze"] .home-progress {
+  background: linear-gradient(180deg, #ffffff 0%, #f3f9fb 100%);
+  border: 1.5px solid #ffffff;
+  border-radius: 22px;
+  box-shadow: 0 8px 0 rgba(30, 100, 136, 0.14), 0 16px 26px rgba(30, 90, 130, 0.14), inset 0 0 0 1px rgba(30, 58, 102, 0.06);
+}
+
+:root[data-design="seabreeze"] .hp-row {
+  color: #4f718c;
+  font-family: var(--serif);
+}
+
+:root[data-design="seabreeze"] .hp-row b {
+  color: var(--sb-azure);
+  font-family: var(--serif);
+  font-size: 15px;
+}
+
+:root[data-design="seabreeze"] .bar {
+  background: #e3eef2;
+  border-radius: 5px;
+  box-shadow: inset 0 1px 2px rgba(30, 90, 130, 0.2);
+}
+
+:root[data-design="seabreeze"] .bar > i {
+  background: linear-gradient(90deg, var(--sb-azure-hi) 0%, var(--sb-teal) 55%, var(--sb-azure) 100%);
+  border-radius: 5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+:root[data-design="seabreeze"] .home-collection-row {
+  margin-top: 10px;
+}
+
+:root[data-design="seabreeze"] .lab-card,
+:root[data-design="seabreeze"] .collection-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f8fa 100%);
+  border: 1.5px solid #ffffff;
+  border-radius: 22px;
+  color: var(--sb-navy);
+  box-shadow: 0 8px 0 rgba(30, 100, 136, 0.14), 0 16px 26px rgba(30, 90, 130, 0.14), inset 0 0 0 1px rgba(30, 58, 102, 0.06);
+}
+
+:root[data-design="seabreeze"] .collection-icon,
+:root[data-design="seabreeze"] .lab-title::before {
+  background: radial-gradient(circle at 35% 28%, #fff3c4, var(--sb-sun) 64%, #eaa62e 100%);
+  color: var(--sb-navy);
+  border-radius: 50%;
+  box-shadow: 0 3px 0 rgba(190, 130, 26, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+:root[data-design="seabreeze"] .collection-copy b {
+  color: var(--sb-navy);
+  font-family: var(--serif);
+  font-size: 15.5px;
+}
+
+:root[data-design="seabreeze"] .collection-copy small {
+  color: #4f718c;
+}
+
+:root[data-design="seabreeze"] .collection-copy .collection-next {
+  color: var(--sb-coral-deep);
+}
+
+:root[data-design="seabreeze"] .collection-arrow {
+  color: var(--sb-coral);
+}
+
+:root[data-design="seabreeze"] .sound-toggle,
+:root[data-design="seabreeze"] .collection-sound {
+  background: linear-gradient(180deg, #ffffff, #e9f4f8);
+  color: var(--sb-azure);
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 5px 0 rgba(30, 100, 136, 0.2), 0 8px 14px rgba(30, 90, 130, 0.14);
+}
+
+:root[data-design="seabreeze"] .sound-toggle:not(.on) {
+  background: linear-gradient(180deg, #e2edf1, #cbdde4);
+  color: #7c9db0;
+}
+
+:root[data-design="seabreeze"] .lab-title,
+:root[data-design="seabreeze"] .pick-label {
+  color: #4f718c;
+}
+
+:root[data-design="seabreeze"] .lab-title small {
+  color: #8296a4;
+}
+
+:root[data-design="seabreeze"] .pick-opt {
+  background: linear-gradient(180deg, #ffffff, #eaf3f6);
+  border: 1px solid rgba(30, 90, 130, 0.2);
+  color: #35577c;
+  box-shadow: inset 0 1px 2px rgba(30, 90, 130, 0.08);
+}
+
+:root[data-design="seabreeze"] .pick-opt.active {
+  background: linear-gradient(180deg, #fff8e4, #ffeec8);
+  border: 1.5px solid var(--sb-azure);
+  color: #155f8a;
+  box-shadow: 0 0 0 3px rgba(31, 143, 191, 0.16);
+}
+
+:root[data-design="seabreeze"] .home-foot {
+  color: rgba(30, 58, 102, 0.62);
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+:root[data-design="seabreeze"] .foot-ideas {
+  color: var(--sb-coral-deep);
+}
+
+/* ---------- Игровой экран ---------- */
+:root[data-design="seabreeze"] .icon-btn {
+  background: radial-gradient(circle at 34% 26%, #ffffff, #e9f4f8 76%);
+  color: var(--sb-navy);
+  border: 1.5px solid var(--sb-navy);
+  box-shadow: 0 4px 0 #9fc6d8, 0 8px 14px rgba(30, 90, 130, 0.18);
+}
+
+:root[data-design="seabreeze"] .icon-btn:active {
+  transform: translateY(2px);
+}
+
+:root[data-design="seabreeze"] .level-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--sb-navy);
+  text-shadow: 0 1.5px 0 #ffffff;
+}
+
+:root[data-design="seabreeze"] .level-sub {
+  font-family: var(--serif);
+  color: #3f6884;
+  letter-spacing: 0.4px;
+}
+
+:root[data-design="seabreeze"] .timer {
+  height: 36px;
+  border-radius: 19px;
+  background: linear-gradient(180deg, #ffffff, #e9f4f8);
+  color: var(--sb-azure-deep);
+  font-family: Consolas, "Lucida Console", monospace;
+  font-weight: 700;
+  border: 1.5px solid var(--sb-navy);
+  box-shadow: 0 4px 0 #9fc6d8, 0 8px 14px rgba(30, 90, 130, 0.18);
+}
+
+:root[data-design="seabreeze"] .board-card {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f8f8 100%);
+  border: 2px solid #ffffff;
+  border-radius: 30px;
+  box-shadow: 0 8px 0 rgba(30, 100, 136, 0.16), 0 20px 34px rgba(30, 90, 130, 0.2), inset 0 0 0 1px rgba(30, 58, 102, 0.06);
+}
+
+:root[data-design="seabreeze"] .board-wrap {
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 10px 10px, rgba(31, 143, 191, 0.14) 0 2px, rgba(31, 143, 191, 0) 2.6px) 0 0 / 22px 22px,
+    linear-gradient(160deg, #dff3fb 0%, #eef7f6 50%, #f8f0de 100%);
+  box-shadow: inset 0 3px 8px rgba(30, 100, 136, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+/* Клетки: морские стекляшки */
+:root[data-design="seabreeze"] .cell {
+  --nc: var(--c);
+  border-radius: 30%;
+  background:
+    radial-gradient(120% 95% at 28% 18%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(156deg, color-mix(in srgb, var(--nc), #ffffff 26%) 0%, var(--nc) 48%, color-mix(in srgb, var(--nc), #10345c 30%) 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -6px 0 color-mix(in srgb, var(--nc), #10345c 24%),
+    inset 0 -10px 14px color-mix(in srgb, var(--nc), #10345c 18%),
+    0 4px 0 color-mix(in srgb, var(--nc), #1e3a66 46%),
+    0 9px 14px rgba(30, 80, 110, 0.24);
+}
+
+:root[data-design="seabreeze"] .cell[data-color="y"] { --nc: #f8c650; }
+:root[data-design="seabreeze"] .cell[data-color="r"] { --nc: #f0705f; }
+:root[data-design="seabreeze"] .cell[data-color="t"] { --nc: #2bb3bf; }
+:root[data-design="seabreeze"] .cell[data-color="b"] { --nc: #2f66b0; }
+
+:root[data-design="seabreeze"] .cell::before {
+  left: 13%;
+  top: 10%;
+  width: 44%;
+  height: 15%;
+  border-radius: 999px;
+  transform: rotate(-12deg);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.14));
+}
+
+:root[data-design="seabreeze"] .cell::after {
+  right: 14%;
+  bottom: 15%;
+  width: 14%;
+  height: 14%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.28) 58%, rgba(255, 255, 255, 0.06) 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.6);
+}
+
+/* Линия разреза: бирюзовый шнур с солнечной искрой */
+:root[data-design="seabreeze"] .cut-layer[data-style="ribbon"] .seg-line.lay-halo {
+  stroke: #ffffff;
+}
+
+:root[data-design="seabreeze"] .cut-layer[data-style="ribbon"] .seg-line.lay-core {
+  stroke: #1f8fbf;
+}
+
+:root[data-design="seabreeze"] .cut-layer[data-style="ribbon"] .seg-line.lay-flow {
+  stroke: #ffe08a;
+}
+
+:root[data-design="seabreeze"] .cut-layer[data-style="ribbon"] .tip-body {
+  fill: #f8c650;
+  stroke: #1e3a66;
+}
+
+:root[data-design="seabreeze"] .cut-layer[data-style="ribbon"] .tip-core {
+  fill: #1e3a66;
+}
+
+:root[data-design="seabreeze"] .cut-layer[data-style="ribbon"] .tip-pulse {
+  fill: rgba(31, 143, 191, 0.26);
+}
+
+:root[data-design="seabreeze"] .notch-start {
+  fill: #ffffff;
+  stroke: #1e3a66;
+}
+
+:root[data-design="seabreeze"] .notch-start-dot {
+  fill: #1e3a66;
+}
+
+:root[data-design="seabreeze"] .notch-end {
+  fill: rgba(255, 255, 255, 0.72);
+  stroke: #1f8fbf;
+}
+
+:root[data-design="seabreeze"] .notch-end-dot {
+  fill: #1f8fbf;
+}
+
+:root[data-design="seabreeze"] #lineHalo {
+  stroke: #ffffff;
+}
+
+:root[data-design="seabreeze"] #lineMain {
+  stroke: #1f8fbf;
+}
+
+:root[data-design="seabreeze"] .status {
+  color: #3f6884;
+  font-weight: 700;
+}
+
+:root[data-design="seabreeze"] .status.success {
+  color: #157f7c;
+}
+
+:root[data-design="seabreeze"] .status.error {
+  color: #c2473a;
+}
+
+:root[data-design="seabreeze"] .status.hint {
+  color: #b26a12;
+}
+
+/* Панель цветов */
+:root[data-design="seabreeze"] .color-panel.panel-set {
+  padding: 8px 14px 12px;
+}
+
+:root[data-design="seabreeze"] .set-tile {
+  --sc: #2bb3bf;
+  border-radius: 24px;
+  background:
+    radial-gradient(110% 90% at 28% 16%, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0) 50%),
+    linear-gradient(156deg, color-mix(in srgb, var(--sc), #ffffff 28%) 0%, var(--sc) 48%, color-mix(in srgb, var(--sc), #10345c 30%) 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.64),
+    inset 0 -7px 0 color-mix(in srgb, var(--sc), #10345c 24%),
+    inset 0 -12px 14px color-mix(in srgb, var(--sc), #10345c 18%),
+    0 4px 0 color-mix(in srgb, var(--sc), #1e3a66 46%),
+    0 9px 14px rgba(30, 80, 110, 0.24);
+}
+
+:root[data-design="seabreeze"] .set-tile::before {
+  left: 12%;
+  top: 9%;
+  width: 44%;
+  height: 13%;
+  transform: rotate(-11deg);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.12));
+}
+
+:root[data-design="seabreeze"] .set-tile::after {
+  right: 13%;
+  bottom: 13%;
+  width: 10%;
+  height: 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.28) 58%, rgba(255, 255, 255, 0.06) 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.6);
+}
+
+:root[data-design="seabreeze"] .set-tile.c-y { --sc: #f8c650; }
+:root[data-design="seabreeze"] .set-tile.c-r { --sc: #f0705f; }
+:root[data-design="seabreeze"] .set-tile.c-t { --sc: #2bb3bf; }
+:root[data-design="seabreeze"] .set-tile.c-b { --sc: #2f66b0; }
+
+:root[data-design="seabreeze"] .set-tile b {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 30px;
+  color: #ffffff;
+  text-shadow: 0 2px 0 rgba(16, 52, 92, 0.45);
+}
+
+:root[data-design="seabreeze"] .set-tile.c-y b {
+  color: #1e3a66;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+:root[data-design="seabreeze"] .set-tile.mismatch {
+  outline: 3px solid #d8564c;
+  outline-offset: 2px;
+}
+
+/* Нижние кнопки */
+:root[data-design="seabreeze"] .ctrl-btn {
+  border-radius: 18px;
+  background: linear-gradient(180deg, #45c2e0 0%, #2496c6 46%, #1a7fb2 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 5px 0 var(--sb-azure-deep), 0 10px 16px rgba(24, 90, 130, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 10.5px;
+}
+
+:root[data-design="seabreeze"] .ctrl-btn svg {
+  color: #ffffff;
+}
+
+:root[data-design="seabreeze"] .ctrl-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--sb-azure-deep), 0 5px 10px rgba(24, 90, 130, 0.26), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+}
+
+:root[data-design="seabreeze"] .btn-hint-small {
+  border-radius: 18px;
+  color: var(--sb-navy);
+  background: linear-gradient(180deg, #fff0be 0%, #ffd76a 48%, #f5b63a 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 5px 0 #b97a1e, 0 10px 18px rgba(24, 90, 130, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.65);
+}
+
+:root[data-design="seabreeze"] .btn-hint-small:active:not(:disabled) {
+  box-shadow: 0 2px 0 #b97a1e, 0 5px 10px rgba(24, 90, 130, 0.26);
+}
+
+:root[data-design="seabreeze"] .hint-ico {
+  background: radial-gradient(circle at 35% 28%, #ffffff, #f3f9fb 72%, #d7ebf2);
+  box-shadow: 0 0 0 2px rgba(185, 122, 30, 0.35), inset 0 2px 3px rgba(128, 72, 17, 0.12);
+}
+
+/* ---------- Модалки: белёные карточки ---------- */
+:root[data-design="seabreeze"] .overlay {
+  background:
+    radial-gradient(60% 46% at 50% 42%, rgba(40, 130, 170, 0.36), rgba(40, 130, 170, 0) 72%),
+    rgba(14, 40, 64, 0.62);
+}
+
+:root[data-design="seabreeze"] .modal {
+  background: linear-gradient(180deg, #ffffff 0%, #f2f8f9 62%, #f7efdd 100%);
+  border: 2px solid #ffffff;
+  border-radius: 32px;
+  box-shadow: 0 8px 0 #cfe3ea, 0 26px 56px rgba(14, 50, 80, 0.4), inset 0 0 0 1px rgba(30, 58, 102, 0.06);
+}
+
+:root[data-design="seabreeze"] .modal-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--sb-navy);
+}
+
+:root[data-design="seabreeze"] .modal-sub,
+:root[data-design="seabreeze"] .result-rule {
+  color: #4f718c;
+}
+
+:root[data-design="seabreeze"] .result-badge {
+  background: radial-gradient(circle at 34% 28%, #45c2e0 0%, #2496c6 52%, #1878ac 100%);
+  color: #ffffff;
+  box-shadow: 0 5px 0 var(--sb-azure-deep), 0 12px 22px rgba(24, 90, 130, 0.32), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+:root[data-design="seabreeze"] .star {
+  color: #e2e9ea;
+}
+
+:root[data-design="seabreeze"] .star.on {
+  color: #f6b83c;
+  filter: none;
+}
+
+:root[data-design="seabreeze"] .rstat {
+  background: linear-gradient(180deg, #eaf5f8, #dceef3);
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 2px 4px rgba(30, 90, 130, 0.1);
+}
+
+:root[data-design="seabreeze"] .rstat b {
+  color: var(--sb-azure-deep);
+  font-family: var(--serif);
+}
+
+:root[data-design="seabreeze"] .rstat span {
+  color: #4f718c;
+}
+
+:root[data-design="seabreeze"] .link-btn {
+  color: var(--sb-coral-deep);
+}
+
+:root[data-design="seabreeze"] .dot-sep {
+  color: #9fb8c6;
+}
+
+:root[data-design="seabreeze"] .levels-modal .icon-btn {
+  background: linear-gradient(180deg, #45c2e0, #1a7fb2);
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 3px 0 var(--sb-azure-deep), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+:root[data-design="seabreeze"] .level-btn {
+  background: linear-gradient(180deg, #ffffff, #e9f4f8);
+  border: 1.5px solid rgba(30, 90, 130, 0.16);
+  border-radius: 16px;
+  box-shadow: 0 3px 0 #c9e0e8, inset 0 1px 0 #ffffff;
+  color: var(--sb-navy);
+}
+
+:root[data-design="seabreeze"] .level-btn.completed {
+  background: linear-gradient(180deg, #d9f2f4, #b8e4ea);
+  border-color: #8fd2db;
+  color: #14606e;
+}
+
+:root[data-design="seabreeze"] .level-btn.completed .lvl-sub {
+  color: #2f7f8c;
+}
+
+:root[data-design="seabreeze"] .level-btn.current {
+  border: 2px solid var(--sb-coral);
+  background: linear-gradient(180deg, #ffffff, #fff1e8);
+  box-shadow: 0 0 0 4px rgba(239, 111, 97, 0.16), 0 3px 0 #f0c4b8;
+}
+
+:root[data-design="seabreeze"] .level-btn.locked {
+  color: #a9bcc6;
+  background: rgba(232, 243, 246, 0.7);
+  border: 1.5px dashed #c2d8e0;
+  box-shadow: none;
+}
+
+:root[data-design="seabreeze"] .lvl-sub {
+  color: #6f8ea6;
+}
+
+:root[data-design="seabreeze"] .lvl-stars {
+  color: #e89a2e;
+}
+
+/* Витрина «Стили и линии» */
+:root[data-design="seabreeze"] .collection-tab {
+  background: linear-gradient(180deg, #ffffff, #e9f4f8);
+  border: 1.5px solid rgba(30, 90, 130, 0.16);
+  color: #35577c;
+}
+
+:root[data-design="seabreeze"] .collection-tab.active {
+  background: linear-gradient(180deg, #45c2e0, #1f8fbf);
+  border: 1.5px solid #ffffff;
+  color: #ffffff;
+  box-shadow: 0 3px 0 var(--sb-azure-deep);
+}
+
+:root[data-design="seabreeze"] .collection-item {
+  background: linear-gradient(180deg, #ffffff, #e9f4f8);
+  border: 1.5px solid rgba(30, 90, 130, 0.16);
+  box-shadow: 0 3px 0 #c9e0e8, inset 0 1px 0 #ffffff;
+}
+
+:root[data-design="seabreeze"] .collection-item.active {
+  background: linear-gradient(180deg, #ffffff, #fff1e8);
+  border: 2px solid var(--sb-coral);
+  box-shadow: 0 0 0 3px rgba(239, 111, 97, 0.16), 0 3px 0 #f0c4b8;
+}
+
+:root[data-design="seabreeze"] .collection-item-copy b {
+  color: var(--sb-navy);
+  font-family: var(--serif);
+}
+
+:root[data-design="seabreeze"] .collection-item-copy small {
+  color: #4f718c;
+}
+
+:root[data-design="seabreeze"] .collection-swatch {
+  box-shadow: 0 2px 0 rgba(30, 90, 130, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+:root[data-design="seabreeze"] .collection-item .item-check {
+  background: var(--sb-coral);
+  color: #ffffff;
+}
+
+:root[data-design="seabreeze"] .collection-item.locked .item-check {
+  background: transparent;
+  color: #9fb8c6;
+}
+
+/* Тост */
+:root[data-design="seabreeze"] .toast {
+  background: linear-gradient(180deg, #2a4f80, #1e3a66);
+  color: #f4fbff;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 18px;
+  box-shadow: 0 5px 0 #122848, 0 10px 24px rgba(14, 40, 64, 0.4);
+}
+
+:root[data-design="seabreeze"] .toast.error {
+  background: linear-gradient(180deg, #e0675a, #c24a3e);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 5px 0 #8f2f26, 0 10px 24px rgba(14, 40, 64, 0.4);
+}
+
+:root[data-design="seabreeze"] .toast.success {
+  background: linear-gradient(180deg, #2bb3bf, #1a8794);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 5px 0 #10606c, 0 10px 24px rgba(14, 40, 64, 0.4);
+}
+
+/* Карточки идей */
+:root[data-design="seabreeze"] .idea-card {
+  background: linear-gradient(180deg, #f0f7f9, #e2f0f4);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 2px rgba(30, 90, 130, 0.08);
+}
+
+:root[data-design="seabreeze"] .idea-card.top {
+  background: linear-gradient(180deg, #fff6e0, #ffe9c2);
+  border-color: #f3c27a;
+}
+
+:root[data-design="seabreeze"] .idea-card b,
+:root[data-design="seabreeze"] .ideas-section h3 {
+  color: var(--sb-navy);
+}
+
+:root[data-design="seabreeze"] .idea-card p,
+:root[data-design="seabreeze"] .ideas-section h3 span {
+  color: #4f718c;
+}
+
+/* ==========================================================================
+   Витрина «Стили и линии» и награда за уровень (src/collection.css)
+   ========================================================================== */
+:root[data-design="seabreeze"] .collection-tabs {
+  background: #e3f1f5;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px #d3e6ec, inset 0 2px 4px rgba(30, 90, 130, 0.14);
+}
+:root[data-design="seabreeze"] .ctab { color: #4f718c; border-radius: 12px; font-family: var(--serif); }
+:root[data-design="seabreeze"] .ctab span { color: #7c9cb0; opacity: 1; }
+:root[data-design="seabreeze"] .ctab.active {
+  background: linear-gradient(180deg, #ffffff, #e6f5fb);
+  color: var(--sb-navy);
+  box-shadow: 0 2px 0 #c9e0e8, inset 0 0 0 1.5px rgba(31, 143, 191, 0.5);
+}
+:root[data-design="seabreeze"] .collection-note { color: #4f718c; }
+:root[data-design="seabreeze"] .collect-item {
+  background: linear-gradient(180deg, #ffffff, #eaf5f9);
+  border-color: #d3e6ec;
+  color: var(--sb-navy);
+  box-shadow: 0 2px 0 #c9e0e8;
+}
+:root[data-design="seabreeze"] .collect-item.selected {
+  border-color: var(--sb-azure);
+  background: linear-gradient(180deg, #ffffff, #e2f4fb);
+  box-shadow: 0 0 0 2px rgba(31, 143, 191, 0.18), 0 2px 0 #a9d3e2;
+}
+:root[data-design="seabreeze"] .collect-item.locked { background: linear-gradient(180deg, #eef5f7, #e1edf1); color: #8fa9b8; box-shadow: 0 2px 0 #c9dde4; }
+:root[data-design="seabreeze"] .collect-preview {
+  background: #d7ebf2;
+  box-shadow: inset 0 0 0 1px #ffffff, 0 2px 0 #bcd8e2;
+}
+:root[data-design="seabreeze"] .collect-lock { background: rgba(20, 60, 90, 0.46); color: #ffffff; }
+:root[data-design="seabreeze"] .collect-info b { color: var(--sb-navy); font-family: var(--serif); }
+:root[data-design="seabreeze"] .collect-info small { color: #4f718c; }
+:root[data-design="seabreeze"] .collect-item.locked .collect-info b { color: #7d99aa; }
+:root[data-design="seabreeze"] .collect-item.locked .collect-info small { color: var(--sb-coral-deep); }
+:root[data-design="seabreeze"] .collect-check { background: var(--sb-coral); color: #ffffff; }
+:root[data-design="seabreeze"] .unlock-reward {
+  background: linear-gradient(135deg, #fff4d6, #ffe8b0);
+  border-color: #f2b65a;
+  box-shadow: 0 3px 0 #e8c98c;
+}
+:root[data-design="seabreeze"] .unlock-reward-ico { background: radial-gradient(circle at 34% 28%, #ff9a8c, #ef6f61 62%, #d14f42); color: #ffffff; }
+:root[data-design="seabreeze"] .unlock-reward-copy small { color: #b26a12; }
+:root[data-design="seabreeze"] .unlock-reward-copy b { color: var(--sb-navy); font-family: var(--serif); }

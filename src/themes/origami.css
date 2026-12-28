@@ -1,0 +1,844 @@
+﻿/* ============================================================================
+   Тема «origami» — Бумажное оригами
+   Тёплая васи, диагональные сгибы, мягкие тени от бумаги, индиго и киноварь.
+   Кубики — сложенные бумажные квадратики с бликом на сгибе. Без blur и blend.
+   Все правила скоуплены под :root[data-design="origami"].
+   ========================================================================== */
+
+:root[data-design="origami"] {
+  --serif: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
+  --ink: #2e3a4e;
+  --ink-2: #4a5a70;
+  --muted: #8a93a0;
+  --or-washi: #f9f4e8;
+  --or-washi-2: #f1e9d8;
+  --or-washi-3: #e8ddc7;
+  --or-line: #e2d6be;
+  --or-line-2: #d3c5aa;
+  --or-ink: #2e3a4e;
+  --or-ink-soft: #63718a;
+  --or-indigo: #3f5a8f;
+  --or-indigo-deep: #2c4270;
+  --or-vermilion: #d9533f;
+  --or-vermilion-deep: #b03c2c;
+  --or-matcha: #6fa287;
+  --or-gold: #e8b95a;
+}
+
+:root[data-design="origami"] body {
+  background: #d9cfba;
+}
+
+/* ---------- Фон: лист васи с волокнами и сложенными углами ---------- */
+:root[data-design="origami"] .phone.home,
+:root[data-design="origami"] .phone.game {
+  background:
+    repeating-linear-gradient(8deg, rgba(120, 100, 70, 0.05) 0 1px, rgba(120, 100, 70, 0) 1px 9px),
+    repeating-linear-gradient(98deg, rgba(120, 100, 70, 0.04) 0 1px, rgba(120, 100, 70, 0) 1px 14px),
+    radial-gradient(70% 34% at 12% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(60% 36% at 92% 100%, rgba(111, 162, 135, 0.16), rgba(111, 162, 135, 0) 72%),
+    linear-gradient(165deg, #faf5ea 0%, #f1e9d8 56%, #e9dfca 100%);
+}
+
+:root[data-design="origami"] .phone::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: auto;
+  top: -74px;
+  right: -78px;
+  width: 208px;
+  height: 208px;
+  pointer-events: none;
+  background: linear-gradient(135deg, #fffdf8 0 49.6%, #e7dcc5 49.6% 100%);
+  transform: rotate(18deg);
+  box-shadow: -6px 8px 18px rgba(70, 60, 40, 0.14);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+:root[data-design="origami"] .phone::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: -64px;
+  bottom: 96px;
+  width: 168px;
+  height: 168px;
+  pointer-events: none;
+  background: linear-gradient(45deg, #3f5a8f 0 49.6%, #2c4270 49.6% 100%);
+  transform: rotate(-14deg);
+  opacity: 0.14;
+  box-shadow: 6px 8px 16px rgba(46, 58, 78, 0.18);
+}
+
+/* ---------- Главный экран ---------- */
+:root[data-design="origami"] .brand-badge {
+  border-radius: 12px;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'><rect width='44' height='44' rx='10' fill='%23fffdf8'/><path d='M0 0h44L0 44z' fill='%23efe5cf'/><circle cx='22' cy='23' r='10.5' fill='%233f98a4'/><path d='M22 12.5a10.5 10.5 0 010 21z' fill='%23ee6b5c'/><path d='M22 10.5v25' stroke='%23fffdf8' stroke-width='3.4' stroke-linecap='round'/><rect x='12' y='30' width='20' height='2.6' rx='1.3' fill='%233f5a8f' opacity='.7'/></svg>") center / 40px 40px no-repeat,
+    linear-gradient(135deg, #fffdf8 0 49.6%, #e5d9c1 49.6% 100%);
+  border: 1px solid var(--or-line-2);
+  box-shadow: 2px 3px 0 rgba(46, 58, 78, 0.14), 0 8px 14px rgba(46, 58, 78, 0.12);
+}
+
+:root[data-design="origami"] .brand-badge svg {
+  opacity: 0;
+}
+
+:root[data-design="origami"] .brand-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 3.4px;
+  color: var(--or-ink);
+}
+
+:root[data-design="origami"] .brand-sub {
+  font-family: var(--serif);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: var(--or-ink-soft);
+}
+
+:root[data-design="origami"] .pill-btn {
+  height: 38px;
+  border-radius: 10px;
+  border: 1.5px solid var(--or-indigo);
+  background: linear-gradient(180deg, #fffdf8 0%, #f0e7d3 100%);
+  color: var(--or-indigo-deep);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 3px 3px 0 rgba(63, 90, 143, 0.22), 0 6px 12px rgba(46, 58, 78, 0.1);
+}
+
+:root[data-design="origami"] .pill-btn svg {
+  color: var(--or-vermilion);
+}
+
+:root[data-design="origami"] .pill-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 rgba(63, 90, 143, 0.22);
+}
+
+:root[data-design="origami"] .hero-art {
+  position: relative;
+  padding: 10px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fffdf8 0 49.6%, #ece2cc 49.6% 100%);
+  border: 1px solid var(--or-line);
+  box-shadow: 4px 5px 0 rgba(46, 58, 78, 0.1), 0 14px 24px rgba(46, 58, 78, 0.1);
+}
+
+:root[data-design="origami"] .hero-art svg {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-design="origami"] .hero-art svg > circle:nth-of-type(1) {
+  fill: rgba(255, 253, 248, 0);
+}
+
+:root[data-design="origami"] .hero-art svg > circle:nth-of-type(2) {
+  stroke: rgba(63, 90, 143, 0.3);
+  stroke-dasharray: 2 7;
+}
+
+:root[data-design="origami"] .home-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 31px;
+  letter-spacing: 7px;
+  text-transform: uppercase;
+  color: var(--or-ink);
+  margin-top: 4px;
+  padding-left: 7px;
+}
+
+:root[data-design="origami"] .home-tagline {
+  color: #5b6a80;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 14.5px;
+}
+
+/* Кнопки-«сложенные листы» */
+:root[data-design="origami"] .btn-primary {
+  color: #fffaf0;
+  background: linear-gradient(180deg, #4c6aa3 0%, #3f5a8f 46%, #334b7c 100%);
+  border: 1px solid #263c66;
+  box-shadow: 0 4px 0 #22355c, 0 12px 20px rgba(46, 58, 78, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+:root[data-design="origami"] .btn-primary:active {
+  box-shadow: 0 1px 0 #22355c, 0 5px 10px rgba(46, 58, 78, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+:root[data-design="origami"] .btn-play {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+:root[data-design="origami"] .btn-play::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(225deg, #f4ecdb 0 49%, #22355c 49% 52%, #5a78b0 52% 100%);
+  border-bottom-left-radius: 8px;
+  pointer-events: none;
+}
+
+:root[data-design="origami"] .play-ico {
+  background: linear-gradient(135deg, #fffdf8 0 49.6%, #ece2cc 49.6% 100%);
+  color: var(--or-indigo-deep);
+  box-shadow: 2px 3px 0 rgba(20, 30, 60, 0.28);
+}
+
+:root[data-design="origami"] .play-copy small {
+  opacity: 0.82;
+}
+
+:root[data-design="origami"] .btn-soft {
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fffdf8 0%, #f2ead8 100%);
+  color: var(--or-ink);
+  border: 1px solid var(--or-line-2);
+  font-family: var(--serif);
+  font-weight: 700;
+  box-shadow: 0 4px 0 #d3c5aa, 0 10px 16px rgba(46, 58, 78, 0.1);
+}
+
+:root[data-design="origami"] .btn-soft:active {
+  box-shadow: 0 1px 0 #d3c5aa, 0 4px 8px rgba(46, 58, 78, 0.1);
+}
+
+/* Прогресс и коллекция: бумажные карточки */
+:root[data-design="origami"] .home-progress {
+  background: linear-gradient(180deg, #fffdf8 0%, #f3ebd9 100%);
+  border: 1px solid var(--or-line);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 #e0d4bc, 0 12px 22px rgba(46, 58, 78, 0.1);
+}
+
+:root[data-design="origami"] .hp-row {
+  color: #6c7a8e;
+  font-family: var(--serif);
+  font-weight: 600;
+}
+
+:root[data-design="origami"] .hp-row b {
+  color: var(--or-indigo-deep);
+  font-weight: 700;
+}
+
+:root[data-design="origami"] .bar {
+  background: #ece3d0;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 2px rgba(70, 60, 40, 0.18);
+}
+
+:root[data-design="origami"] .bar > i {
+  background: linear-gradient(90deg, #3f5a8f 0%, #5b7ab0 55%, #6fa287 100%);
+  border-radius: 3px;
+}
+
+:root[data-design="origami"] .home-collection-row {
+  margin-top: 10px;
+}
+
+:root[data-design="origami"] .lab-card,
+:root[data-design="origami"] .collection-card {
+  position: relative;
+  background: linear-gradient(135deg, #fffdf8 0 66%, #f2ead8 66% 100%);
+  border: 1px solid var(--or-line);
+  border-radius: 16px;
+  color: var(--or-ink);
+  box-shadow: 0 4px 0 #e0d4bc, 0 12px 22px rgba(46, 58, 78, 0.1);
+}
+
+:root[data-design="origami"] .collection-icon,
+:root[data-design="origami"] .lab-title::before {
+  background: linear-gradient(135deg, #e56a55 0 49.6%, #cf4b38 49.6% 100%);
+  color: #fffaf0;
+  border-radius: 10px;
+  box-shadow: 2px 2px 0 rgba(150, 50, 34, 0.32);
+}
+
+:root[data-design="origami"] .collection-copy b {
+  color: var(--or-ink);
+  font-family: var(--serif);
+  font-size: 15.5px;
+  letter-spacing: 0.2px;
+}
+
+:root[data-design="origami"] .collection-copy small {
+  color: #6c7a8e;
+}
+
+:root[data-design="origami"] .collection-copy .collection-next {
+  color: var(--or-vermilion-deep);
+}
+
+:root[data-design="origami"] .collection-arrow {
+  color: var(--or-indigo);
+}
+
+:root[data-design="origami"] .sound-toggle,
+:root[data-design="origami"] .collection-sound {
+  background: linear-gradient(135deg, #fffdf8 0 62%, #f0e7d3 62% 100%);
+  color: var(--or-indigo);
+  border: 1px solid var(--or-line-2);
+  border-radius: 12px;
+  box-shadow: 0 4px 0 #d3c5aa, 0 8px 14px rgba(46, 58, 78, 0.1);
+}
+
+:root[data-design="origami"] .sound-toggle:not(.on) {
+  background: #ede4d1;
+  color: #a59a86;
+}
+
+:root[data-design="origami"] .lab-title,
+:root[data-design="origami"] .pick-label {
+  color: #6c7a8e;
+}
+
+:root[data-design="origami"] .lab-title small {
+  color: #9a9384;
+}
+
+:root[data-design="origami"] .pick-opt {
+  background: linear-gradient(180deg, #fffdf8, #efe6d3);
+  border: 1px solid var(--or-line-2);
+  color: #4a5a70;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+:root[data-design="origami"] .pick-opt.active {
+  background: linear-gradient(180deg, #fffdf8, #e9eef7);
+  border: 1.5px solid var(--or-indigo);
+  color: var(--or-indigo-deep);
+  box-shadow: 0 0 0 3px rgba(63, 90, 143, 0.14);
+}
+
+:root[data-design="origami"] .home-foot {
+  color: rgba(70, 84, 104, 0.55);
+  letter-spacing: 1px;
+}
+
+:root[data-design="origami"] .foot-ideas {
+  color: var(--or-vermilion-deep);
+}
+
+/* ---------- Игровой экран ---------- */
+:root[data-design="origami"] .icon-btn {
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fffdf8 0 49.6%, #eee4cf 49.6% 100%);
+  color: var(--or-indigo-deep);
+  border: 1px solid var(--or-line-2);
+  box-shadow: 2px 3px 0 #d3c5aa, 0 8px 14px rgba(46, 58, 78, 0.12);
+}
+
+:root[data-design="origami"] .icon-btn:active {
+  transform: translate(1px, 2px);
+}
+
+:root[data-design="origami"] .level-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.8px;
+  color: var(--or-ink);
+}
+
+:root[data-design="origami"] .level-sub {
+  font-family: var(--serif);
+  color: #7a8798;
+  letter-spacing: 0.5px;
+}
+
+:root[data-design="origami"] .timer {
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fffdf8, #f0e7d3);
+  color: var(--or-indigo-deep);
+  font-family: Consolas, "Lucida Console", monospace;
+  font-weight: 700;
+  border: 1px solid var(--or-line-2);
+  box-shadow: 2px 3px 0 #d3c5aa, 0 8px 14px rgba(46, 58, 78, 0.12);
+}
+
+:root[data-design="origami"] .board-card {
+  position: relative;
+  background: linear-gradient(160deg, #fffdf9 0%, #f6efe0 100%);
+  border: 1px solid var(--or-line);
+  border-radius: 26px;
+  box-shadow: 0 5px 0 #e2d6be, 0 16px 30px rgba(46, 58, 78, 0.14);
+}
+
+:root[data-design="origami"] .board-wrap {
+  border-radius: 18px;
+  background:
+    linear-gradient(45deg, rgba(120, 100, 70, 0.07) 0 49.6%, rgba(120, 100, 70, 0) 49.6%) 0 0 / 32px 32px,
+    linear-gradient(-45deg, rgba(120, 100, 70, 0.07) 0 49.6%, rgba(120, 100, 70, 0) 49.6%) 16px 16px / 32px 32px,
+    linear-gradient(160deg, #f4ecdc 0%, #efe5d0 100%);
+  box-shadow: inset 0 2px 6px rgba(100, 84, 56, 0.16), inset 0 0 0 1px rgba(211, 197, 170, 0.7);
+}
+
+/* Клетки: сложенные бумажные квадратики */
+:root[data-design="origami"] .cell {
+  --nc: var(--c);
+  border-radius: 16%;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--nc), #ffffff 34%) 0 49.6%, color-mix(in srgb, var(--nc), #1c2430 7%) 49.6% 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 3px 0 color-mix(in srgb, var(--nc), #1c2430 30%),
+    0 6px 10px rgba(46, 58, 78, 0.2);
+}
+
+:root[data-design="origami"] .cell[data-color="y"] { --nc: #f0c05a; }
+:root[data-design="origami"] .cell[data-color="r"] { --nc: #e2604a; }
+:root[data-design="origami"] .cell[data-color="t"] { --nc: #5fa894; }
+:root[data-design="origami"] .cell[data-color="b"] { --nc: #5168a8; }
+
+:root[data-design="origami"] .cell::before {
+  left: 50%;
+  top: 50%;
+  width: 138%;
+  height: 1.5px;
+  border-radius: 0;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 22% 78%, rgba(255, 255, 255, 0) 100%);
+}
+
+:root[data-design="origami"] .cell::after {
+  right: 0;
+  bottom: 0;
+  width: 32%;
+  height: 32%;
+  border-radius: 0 0 16% 0;
+  background: linear-gradient(315deg, rgba(28, 36, 48, 0.16) 0 49.5%, rgba(28, 36, 48, 0) 49.5%);
+}
+
+/* Линия разреза: индиговая нить с киноварной искрой */
+:root[data-design="origami"] .cut-layer[data-style="ribbon"] .seg-line.lay-halo {
+  stroke: #f9f4e8;
+}
+
+:root[data-design="origami"] .cut-layer[data-style="ribbon"] .seg-line.lay-core {
+  stroke: #3f5a8f;
+}
+
+:root[data-design="origami"] .cut-layer[data-style="ribbon"] .seg-line.lay-flow {
+  stroke: #e8b95a;
+}
+
+:root[data-design="origami"] .cut-layer[data-style="ribbon"] .tip-body {
+  fill: #d9533f;
+  stroke: #f9f4e8;
+}
+
+:root[data-design="origami"] .cut-layer[data-style="ribbon"] .tip-core {
+  fill: #f9f4e8;
+}
+
+:root[data-design="origami"] .cut-layer[data-style="ribbon"] .tip-pulse {
+  fill: rgba(217, 83, 63, 0.24);
+}
+
+:root[data-design="origami"] .notch-start {
+  fill: #f9f4e8;
+  stroke: #3f5a8f;
+}
+
+:root[data-design="origami"] .notch-start-dot {
+  fill: #3f5a8f;
+}
+
+:root[data-design="origami"] .notch-end {
+  fill: rgba(249, 244, 232, 0.72);
+  stroke: #d9533f;
+}
+
+:root[data-design="origami"] .notch-end-dot {
+  fill: #d9533f;
+}
+
+:root[data-design="origami"] #lineHalo {
+  stroke: #f9f4e8;
+}
+
+:root[data-design="origami"] #lineMain {
+  stroke: #3f5a8f;
+}
+
+:root[data-design="origami"] .status {
+  color: #66758a;
+  font-family: var(--serif);
+  font-size: 13.5px;
+}
+
+:root[data-design="origami"] .status.success {
+  color: #2f7c6a;
+}
+
+:root[data-design="origami"] .status.error {
+  color: #c2473a;
+}
+
+:root[data-design="origami"] .status.hint {
+  color: #b4661a;
+}
+
+/* Панель цветов: бумажные плитки */
+:root[data-design="origami"] .color-panel.panel-set {
+  padding: 8px 14px 12px;
+}
+
+:root[data-design="origami"] .set-tile {
+  --sc: #3f5a8f;
+  border-radius: 16px;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--sc), #ffffff 34%) 0 49.6%, color-mix(in srgb, var(--sc), #1c2430 8%) 49.6% 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 4px 0 color-mix(in srgb, var(--sc), #1c2430 32%),
+    0 9px 14px rgba(46, 58, 78, 0.2);
+}
+
+:root[data-design="origami"] .set-tile::before {
+  left: 50%;
+  top: 50%;
+  width: 138%;
+  height: 1.5px;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 22% 78%, rgba(255, 255, 255, 0) 100%);
+}
+
+:root[data-design="origami"] .set-tile::after {
+  right: 0;
+  bottom: 0;
+  width: 16%;
+  height: 16%;
+  border-radius: 0 0 16px 0;
+  background: linear-gradient(315deg, rgba(28, 36, 48, 0.18) 0 49.5%, rgba(28, 36, 48, 0) 49.5%);
+}
+
+:root[data-design="origami"] .set-tile.c-y { --sc: #f0c05a; }
+:root[data-design="origami"] .set-tile.c-r { --sc: #e2604a; }
+:root[data-design="origami"] .set-tile.c-t { --sc: #5fa894; }
+:root[data-design="origami"] .set-tile.c-b { --sc: #5168a8; }
+
+:root[data-design="origami"] .set-tile b {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 30px;
+  color: #fffaf0;
+  text-shadow: 0 1.5px 0 rgba(30, 24, 16, 0.3);
+}
+
+:root[data-design="origami"] .set-tile.c-y b {
+  color: #3a2a0c;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+:root[data-design="origami"] .set-tile.mismatch {
+  outline: 3px solid #d9533f;
+  outline-offset: 2px;
+}
+
+/* Нижние кнопки */
+:root[data-design="origami"] .ctrl-btn {
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fffdf8, #f0e7d3);
+  color: #3c4c62;
+  border: 1px solid var(--or-line-2);
+  box-shadow: 0 4px 0 #d3c5aa, 0 8px 14px rgba(46, 58, 78, 0.12);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 11px;
+}
+
+:root[data-design="origami"] .ctrl-btn svg {
+  color: var(--or-indigo);
+}
+
+:root[data-design="origami"] .ctrl-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #d3c5aa, 0 4px 8px rgba(46, 58, 78, 0.12);
+}
+
+:root[data-design="origami"] .btn-hint-small {
+  border-radius: 14px;
+  color: #fffaf0;
+  background: linear-gradient(180deg, #e66853 0%, #d9533f 46%, #c4452f 100%);
+  border: 1px solid #9c3626;
+  box-shadow: 0 4px 0 #9c3626, 0 10px 16px rgba(46, 58, 78, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+:root[data-design="origami"] .btn-hint-small:active:not(:disabled) {
+  box-shadow: 0 1px 0 #9c3626, 0 5px 10px rgba(46, 58, 78, 0.2);
+}
+
+:root[data-design="origami"] .hint-ico {
+  background: linear-gradient(135deg, #fffdf8 0 49.6%, #efe5cf 49.6% 100%);
+  box-shadow: 2px 2px 0 rgba(120, 40, 24, 0.35);
+}
+
+/* ---------- Модалки: белые листы бумаги ---------- */
+:root[data-design="origami"] .overlay {
+  background: rgba(40, 44, 56, 0.5);
+}
+
+:root[data-design="origami"] .modal {
+  background: linear-gradient(160deg, #fffdf9 0%, #f4ecdc 100%);
+  border: 1px solid var(--or-line);
+  border-radius: 26px;
+  box-shadow: 0 6px 0 #d9ccb2, 0 26px 54px rgba(30, 36, 50, 0.32);
+}
+
+:root[data-design="origami"] .modal-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--or-ink);
+  letter-spacing: 0.6px;
+}
+
+:root[data-design="origami"] .modal-sub,
+:root[data-design="origami"] .result-rule {
+  color: #7a8798;
+  font-family: var(--serif);
+}
+
+:root[data-design="origami"] .result-badge {
+  border-radius: 18px;
+  background: linear-gradient(135deg, #e66853 0 49.6%, #cf4b38 49.6% 100%);
+  color: #fffaf0;
+  box-shadow: 3px 4px 0 #9c3626, 0 12px 20px rgba(46, 58, 78, 0.2);
+}
+
+:root[data-design="origami"] .star {
+  color: #e4dac6;
+}
+
+:root[data-design="origami"] .star.on {
+  color: #e8b24c;
+  filter: none;
+}
+
+:root[data-design="origami"] .rstat {
+  background: linear-gradient(180deg, #f4ecdc, #ece2cd);
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgba(211, 197, 170, 0.7), 0 2px 0 #d9ccb2;
+}
+
+:root[data-design="origami"] .rstat b {
+  color: var(--or-indigo-deep);
+  font-family: var(--serif);
+}
+
+:root[data-design="origami"] .rstat span {
+  color: #7a8798;
+}
+
+:root[data-design="origami"] .link-btn {
+  color: var(--or-vermilion-deep);
+}
+
+:root[data-design="origami"] .dot-sep {
+  color: #c4b79e;
+}
+
+:root[data-design="origami"] .levels-modal .icon-btn {
+  background: linear-gradient(135deg, #fffdf8 0 49.6%, #eee4cf 49.6% 100%);
+  color: var(--or-indigo-deep);
+  border: 1px solid var(--or-line-2);
+  box-shadow: 2px 2px 0 #d3c5aa;
+}
+
+:root[data-design="origami"] .level-btn {
+  background: linear-gradient(135deg, #fffdf8 0 49.6%, #f1e8d5 49.6% 100%);
+  border: 1px solid var(--or-line-2);
+  border-radius: 12px;
+  box-shadow: 0 3px 0 #d9ccb2;
+  color: var(--or-ink);
+}
+
+:root[data-design="origami"] .level-btn.completed {
+  background: linear-gradient(135deg, #eef5ef 0 49.6%, #dfece3 49.6% 100%);
+  border-color: #a9c9b6;
+  color: #2f6a58;
+}
+
+:root[data-design="origami"] .level-btn.completed .lvl-sub {
+  color: #4f8a77;
+}
+
+:root[data-design="origami"] .level-btn.current {
+  border: 2px solid var(--or-vermilion);
+  background: linear-gradient(180deg, #fffdf8, #fbeee6);
+  box-shadow: 0 0 0 4px rgba(217, 83, 63, 0.14), 0 3px 0 #d9b6a8;
+}
+
+:root[data-design="origami"] .level-btn.locked {
+  color: #b5ab98;
+  background: rgba(238, 230, 213, 0.6);
+  border: 1px dashed #cfc2a9;
+  box-shadow: none;
+}
+
+:root[data-design="origami"] .lvl-sub {
+  color: #8a93a0;
+}
+
+:root[data-design="origami"] .lvl-stars {
+  color: #d99a2e;
+}
+
+/* Витрина «Стили и линии» */
+:root[data-design="origami"] .collection-tab {
+  background: linear-gradient(180deg, #fffdf8, #efe6d3);
+  border: 1px solid var(--or-line-2);
+  color: #5d6c82;
+  border-radius: 10px;
+}
+
+:root[data-design="origami"] .collection-tab.active {
+  background: linear-gradient(180deg, #fffdf8, #e9eef7);
+  border: 1.5px solid var(--or-indigo);
+  color: var(--or-indigo-deep);
+  box-shadow: 0 0 0 3px rgba(63, 90, 143, 0.14);
+}
+
+:root[data-design="origami"] .collection-item {
+  background: linear-gradient(135deg, #fffdf8 0 49.6%, #f1e8d5 49.6% 100%);
+  border: 1px solid var(--or-line-2);
+  border-radius: 14px;
+  box-shadow: 0 3px 0 #d9ccb2;
+}
+
+:root[data-design="origami"] .collection-item.active {
+  background: linear-gradient(180deg, #fffdf8, #e9eef7);
+  border: 2px solid var(--or-indigo);
+  box-shadow: 0 0 0 3px rgba(63, 90, 143, 0.14);
+}
+
+:root[data-design="origami"] .collection-item-copy b {
+  color: var(--or-ink);
+  font-family: var(--serif);
+}
+
+:root[data-design="origami"] .collection-item-copy small {
+  color: #7a8798;
+}
+
+:root[data-design="origami"] .collection-swatch {
+  border-radius: 10px;
+  box-shadow: 2px 2px 0 rgba(46, 58, 78, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+:root[data-design="origami"] .collection-item .item-check {
+  background: var(--or-indigo);
+  color: #fffaf0;
+}
+
+:root[data-design="origami"] .collection-item.locked .item-check {
+  background: transparent;
+  color: #b0a590;
+}
+
+/* Тост */
+:root[data-design="origami"] .toast {
+  background: linear-gradient(180deg, #3a4c66, #2e3a4e);
+  color: #fbf6ea;
+  border-radius: 12px;
+  font-family: var(--serif);
+  box-shadow: 0 5px 0 #1f2838, 0 10px 24px rgba(30, 36, 50, 0.35);
+}
+
+:root[data-design="origami"] .toast.error {
+  background: linear-gradient(180deg, #c9503c, #a83a2a);
+  box-shadow: 0 5px 0 #7c2a1e, 0 10px 24px rgba(30, 36, 50, 0.35);
+}
+
+:root[data-design="origami"] .toast.success {
+  background: linear-gradient(180deg, #4f8f7a, #3a7562);
+  box-shadow: 0 5px 0 #2a584a, 0 10px 24px rgba(30, 36, 50, 0.35);
+}
+
+/* Карточки идей */
+:root[data-design="origami"] .idea-card {
+  background: linear-gradient(180deg, #f4ecdc, #ece2cd);
+  border: 1px solid var(--or-line-2);
+  box-shadow: none;
+}
+
+:root[data-design="origami"] .idea-card.top {
+  background: linear-gradient(180deg, #fdf1e4, #f8e2d2);
+  border-color: #e2a898;
+}
+
+:root[data-design="origami"] .idea-card b,
+:root[data-design="origami"] .ideas-section h3 {
+  color: var(--or-ink);
+}
+
+:root[data-design="origami"] .idea-card p,
+:root[data-design="origami"] .ideas-section h3 span {
+  color: #6c7a8e;
+}
+
+/* ==========================================================================
+   Витрина «Стили и линии» и награда за уровень (src/collection.css)
+   ========================================================================== */
+:root[data-design="origami"] .collection-tabs {
+  background: #ece2cd;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgba(211, 197, 170, 0.9), inset 0 2px 4px rgba(100, 84, 56, 0.12);
+}
+:root[data-design="origami"] .ctab { color: #5d6c82; border-radius: 9px; }
+:root[data-design="origami"] .ctab span { color: #8a93a0; opacity: 1; }
+:root[data-design="origami"] .ctab.active {
+  background: linear-gradient(180deg, #fffdf8, #e9eef7);
+  color: var(--or-indigo-deep);
+  box-shadow: 0 2px 0 #d3c5aa, inset 0 0 0 1.5px var(--or-indigo);
+}
+:root[data-design="origami"] .collection-note { color: #7a8798; }
+:root[data-design="origami"] .collect-item {
+  background: linear-gradient(135deg, #fffdf8 0 66%, #f1e8d5 66% 100%);
+  border-color: #d3c5aa;
+  color: var(--or-ink);
+  box-shadow: 0 3px 0 #d9ccb2;
+}
+:root[data-design="origami"] .collect-item.selected {
+  border-color: var(--or-indigo);
+  background: linear-gradient(180deg, #fffdf8, #e9eef7);
+  box-shadow: 0 0 0 2px rgba(63, 90, 143, 0.2), 0 3px 0 #b9c3da;
+}
+:root[data-design="origami"] .collect-item.locked { background: #ece2cd; color: #a59a86; box-shadow: 0 3px 0 #d9ccb2; }
+:root[data-design="origami"] .collect-preview {
+  background: #e9dfca;
+  box-shadow: inset 0 0 0 1.5px #d3c5aa, 0 2px 0 rgba(46, 58, 78, 0.16);
+}
+:root[data-design="origami"] .collect-lock { background: rgba(46, 58, 78, 0.42); color: #fffaf0; }
+:root[data-design="origami"] .collect-info b { color: var(--or-ink); }
+:root[data-design="origami"] .collect-info small { color: #7a8798; }
+:root[data-design="origami"] .collect-item.locked .collect-info b { color: #8f8574; }
+:root[data-design="origami"] .collect-item.locked .collect-info small { color: #b0463a; }
+:root[data-design="origami"] .collect-check { background: var(--or-indigo); color: #fffaf0; box-shadow: 0 2px 0 rgba(34, 52, 92, 0.4); }
+:root[data-design="origami"] .unlock-reward {
+  background: linear-gradient(135deg, #fdf1e4, #f8e2d2);
+  border-color: #e2a898;
+  box-shadow: 3px 3px 0 rgba(46, 58, 78, 0.1);
+}
+:root[data-design="origami"] .unlock-reward-ico { background: linear-gradient(135deg, #e66853 0 49.6%, #cf4b38 49.6% 100%); color: #fffaf0; }
+:root[data-design="origami"] .unlock-reward-copy small { color: #b0463a; }
+:root[data-design="origami"] .unlock-reward-copy b { color: var(--or-ink); }

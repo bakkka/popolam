@@ -1,5 +1,6 @@
 import type { Progress } from './types';
 import type { DesignStyleId, LineStyleId } from './settings';
+import { plural } from './board';
 
 export type UnlockRule =
   | { type: 'default' }
@@ -19,6 +20,16 @@ export const STYLE_UNLOCKS: Record<DesignStyleId, UnlockRule> = {
   toy: { type: 'level', level: 35 },
   sumi: { type: 'noHintLevels', count: 5 },
   graffiti: { type: 'stars', count: 24 },
+  cosmos: { type: 'level', level: 45 },
+  steam: { type: 'level', level: 55 },
+  origami: { type: 'noHintLevels', count: 12 },
+  winter: { type: 'level', level: 70 },
+  artdeco: { type: 'stars', count: 90 },
+  arcade: { type: 'level', level: 85 },
+  neon: { type: 'level', level: 100 },
+  seabreeze: { type: 'noHintLevels', count: 15 },
+  collage: { type: 'level', level: 125 },
+  confection: { type: 'level', level: 150 },
 };
 
 export const LINE_UNLOCKS: Record<LineStyleId, UnlockRule> = {
@@ -33,6 +44,16 @@ export const LINE_UNLOCKS: Record<LineStyleId, UnlockRule> = {
   snake: { type: 'level', level: 28 },
   train: { type: 'level', level: 33 },
   water: { type: 'level', level: 40 },
+  laser: { type: 'level', level: 45 },
+  rainbow: { type: 'level', level: 52 },
+  aurora: { type: 'level', level: 60 },
+  vine: { type: 'level', level: 68 },
+  soap: { type: 'level', level: 76 },
+  crystal: { type: 'level', level: 84 },
+  candy: { type: 'level', level: 92 },
+  piano: { type: 'level', level: 102 },
+  metro: { type: 'level', level: 114 },
+  circuit: { type: 'level', level: 128 },
 };
 
 export interface UnlockStats {
@@ -83,7 +104,7 @@ export function describeUnlock(rule: UnlockRule, stats: UnlockStats): string {
     case 'noHintLevels':
       return `Пройди ${rule.count} уровней без подсказок · ${Math.min(stats.noHintCount, rule.count)}/${rule.count}`;
     case 'stars':
-      return `Собери ${rule.count} звезды · ${Math.min(stats.totalStars, rule.count)}/${rule.count}`;
+      return `Собери ${rule.count} ${plural(rule.count, ['звезда', 'звезды', 'звёзд'])} · ${Math.min(stats.totalStars, rule.count)}/${rule.count}`;
   }
   return '';
 }

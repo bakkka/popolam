@@ -1,0 +1,819 @@
+﻿/* ============================================================================
+   Тема «cosmos» — Космическая одиссея
+   Глубокий космос: туманности, звёздное поле, планеты-кубики, бортовой HUD.
+   Только градиенты, box-shadow и data-URI SVG; без backdrop-filter/blur/blend.
+   Все правила скоуплены под :root[data-design="cosmos"].
+   ========================================================================== */
+
+:root[data-design="cosmos"] {
+  --serif: Bahnschrift, "Segoe UI", "Trebuchet MS", sans-serif;
+  --ink: #eef3ff;
+  --ink-2: #c3cdf5;
+  --muted: #8e9bd0;
+  --cos-void: #050820;
+  --cos-deep: #0a1038;
+  --cos-panel: #121a4c;
+  --cos-panel-2: #0c123c;
+  --cos-edge: rgba(118, 158, 255, 0.4);
+  --cos-cyan: #4fe3ff;
+  --cos-magenta: #ff5d8f;
+  --cos-gold: #ffd166;
+  --cos-violet: #8a6bff;
+  --cos-mint: #46e6c0;
+  --cos-text: #eef3ff;
+  --cos-dim: #9aa7dc;
+  --cos-mono: Consolas, "Lucida Console", monospace;
+  --cos-stars: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='%23e6eeff'><circle cx='14' cy='22' r='1'/><circle cx='52' cy='8' r='1.4' opacity='.9'/><circle cx='96' cy='34' r='.9' opacity='.6'/><circle cx='140' cy='16' r='1.2' opacity='.8'/><circle cx='168' cy='58' r='.8' opacity='.6'/><circle cx='30' cy='72' r='1' opacity='.7'/><circle cx='78' cy='86' r='1.5' opacity='.9'/><circle cx='120' cy='70' r='.9' opacity='.6'/><circle cx='160' cy='108' r='1.1' opacity='.8'/><circle cx='20' cy='128' r='.9' opacity='.6'/><circle cx='62' cy='146' r='1.2' opacity='.8'/><circle cx='104' cy='122' r='.8' opacity='.6'/><circle cx='146' cy='156' r='1.3' opacity='.9'/><circle cx='88' cy='170' r='.9' opacity='.6'/><circle cx='38' cy='100' r='.7' opacity='.5'/></g></svg>");
+}
+
+:root[data-design="cosmos"] body {
+  background: #03051a;
+}
+
+/* ---------- Фон: туманности и звёзды ---------- */
+:root[data-design="cosmos"] .phone.home,
+:root[data-design="cosmos"] .phone.game {
+  background:
+    radial-gradient(62% 34% at 84% 2%, rgba(138, 107, 255, 0.42), rgba(138, 107, 255, 0) 72%),
+    radial-gradient(56% 34% at 6% 20%, rgba(255, 93, 143, 0.22), rgba(255, 93, 143, 0) 72%),
+    radial-gradient(70% 38% at 50% 102%, rgba(44, 120, 255, 0.34), rgba(44, 120, 255, 0) 72%),
+    linear-gradient(170deg, #0b1240 0%, #070b2c 52%, #050820 100%);
+}
+
+:root[data-design="cosmos"] .phone::before {
+  inset: 0;
+  background:
+    var(--cos-stars) 0 0 / 180px 180px,
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><g fill='%23bfe9ff'><path d='M40 22l1.6 5.4L47 29l-5.4 1.6L40 36l-1.6-5.4L33 29l5.4-1.6z'/><path d='M190 120l1.2 4L195 125l-3.8 1.2L190 130l-1.2-3.8L185 125l3.8-1z' opacity='.8'/><path d='M110 200l1 3.4 3.4 1-3.4 1-1 3.4-1-3.4-3.4-1 3.4-1z' opacity='.7'/></g></svg>") 0 0 / 240px 240px;
+  -webkit-mask-image: none;
+  mask-image: none;
+  opacity: 0.85;
+}
+
+:root[data-design="cosmos"] .phone::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: -120px;
+  bottom: -150px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 62% 30%, rgba(255, 209, 102, 0.4) 0%, rgba(255, 140, 90, 0.2) 30%, rgba(90, 50, 160, 0.22) 54%, rgba(8, 10, 40, 0) 71%);
+}
+
+/* ---------- Главный экран ---------- */
+:root[data-design="cosmos"] .brand-badge {
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'><circle cx='22' cy='22' r='20' fill='%230c123c'/><ellipse cx='22' cy='22' rx='18' ry='6.5' fill='none' stroke='%234fe3ff' stroke-width='2' transform='rotate(-24 22 22)'/><circle cx='22' cy='22' r='8.5' fill='%23ffd166'/><path d='M13.5 22a8.5 8.5 0 0117 0z' fill='%23ff8f5a' opacity='.65'/><circle cx='34' cy='9' r='1.6' fill='%23fff'/><circle cx='9' cy='33' r='1.1' fill='%23fff' opacity='.8'/></svg>") center / 38px 38px no-repeat,
+    radial-gradient(circle at 30% 22%, #2a2380, #0b1038 72%);
+  border: 1px solid rgba(118, 190, 255, 0.45);
+  box-shadow: 0 0 16px rgba(79, 227, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+:root[data-design="cosmos"] .brand-badge svg {
+  opacity: 0;
+}
+
+:root[data-design="cosmos"] .brand-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: 2.6px;
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(79, 227, 255, 0.55);
+}
+
+:root[data-design="cosmos"] .brand-sub {
+  font-family: var(--cos-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--cos-dim);
+}
+
+:root[data-design="cosmos"] .pill-btn {
+  height: 38px;
+  border-radius: 19px;
+  border: 1px solid rgba(118, 190, 255, 0.5);
+  background: linear-gradient(180deg, rgba(28, 38, 106, 0.95), rgba(14, 20, 66, 0.95));
+  color: #d9f4ff;
+  font-family: var(--serif);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  box-shadow: 0 0 14px rgba(79, 227, 255, 0.2), inset 0 1px 0 rgba(190, 230, 255, 0.3), 0 5px 0 #050822;
+}
+
+:root[data-design="cosmos"] .pill-btn svg {
+  color: var(--cos-cyan);
+}
+
+:root[data-design="cosmos"] .pill-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 10px rgba(79, 227, 255, 0.2), inset 0 1px 0 rgba(190, 230, 255, 0.25), 0 2px 0 #050822;
+}
+
+:root[data-design="cosmos"] .hero-art {
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 46%, rgba(138, 107, 255, 0.34) 0%, rgba(79, 227, 255, 0.1) 46%, rgba(10, 15, 56, 0) 70%);
+}
+
+:root[data-design="cosmos"] .hero-art svg > circle:nth-of-type(1) {
+  fill: rgba(79, 227, 255, 0.07);
+}
+
+:root[data-design="cosmos"] .hero-art svg > circle:nth-of-type(2) {
+  stroke: rgba(79, 227, 255, 0.42);
+}
+
+:root[data-design="cosmos"] .home-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 33px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 0 16px rgba(79, 227, 255, 0.55), 0 3px 0 rgba(60, 30, 140, 0.9);
+  margin-top: 4px;
+}
+
+:root[data-design="cosmos"] .home-tagline {
+  color: #b9c6f2;
+  font-weight: 600;
+}
+
+/* Кнопки */
+:root[data-design="cosmos"] .btn-primary {
+  color: #05102e;
+  background: linear-gradient(180deg, #8ff3ff 0%, #4fe3ff 46%, #38b6ff 100%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 6px 0 #2a56c8, 0 14px 22px rgba(0, 4, 26, 0.6), 0 0 22px rgba(79, 227, 255, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.6);
+}
+
+:root[data-design="cosmos"] .btn-primary:active {
+  box-shadow: 0 3px 0 #2a56c8, 0 6px 12px rgba(0, 4, 26, 0.55), 0 0 14px rgba(79, 227, 255, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+}
+
+:root[data-design="cosmos"] .btn-play {
+  border-radius: 26px;
+}
+
+:root[data-design="cosmos"] .play-ico {
+  background: linear-gradient(180deg, #1b2566, #0c123c);
+  color: #7fe9ff;
+  box-shadow: 0 0 0 1.5px rgba(79, 227, 255, 0.7), 0 0 12px rgba(79, 227, 255, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.18);
+}
+
+:root[data-design="cosmos"] .play-copy small {
+  opacity: 0.82;
+}
+
+:root[data-design="cosmos"] .btn-soft {
+  height: 48px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(30, 40, 110, 0.95), rgba(14, 20, 66, 0.95));
+  color: #d9e6ff;
+  border: 1px solid rgba(118, 158, 255, 0.45);
+  box-shadow: 0 4px 0 #050822, 0 10px 16px rgba(0, 4, 26, 0.5), inset 0 1px 0 rgba(190, 220, 255, 0.25);
+}
+
+:root[data-design="cosmos"] .btn-soft:active {
+  box-shadow: 0 1px 0 #050822, 0 4px 8px rgba(0, 4, 26, 0.5);
+}
+
+/* Прогресс и коллекция */
+:root[data-design="cosmos"] .home-progress {
+  background: linear-gradient(180deg, rgba(24, 33, 92, 0.92), rgba(12, 18, 58, 0.92));
+  border: 1px solid var(--cos-edge);
+  border-radius: 22px;
+  box-shadow: 0 10px 22px rgba(0, 4, 26, 0.5), inset 0 1px 0 rgba(170, 210, 255, 0.22);
+}
+
+:root[data-design="cosmos"] .hp-row {
+  color: #a7b4e6;
+  font-family: var(--serif);
+  letter-spacing: 0.4px;
+}
+
+:root[data-design="cosmos"] .hp-row b {
+  color: var(--cos-cyan);
+  font-family: var(--cos-mono);
+  font-size: 14px;
+  text-shadow: 0 0 10px rgba(79, 227, 255, 0.5);
+}
+
+:root[data-design="cosmos"] .bar {
+  background: #070b2c;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(118, 158, 255, 0.25);
+  border-radius: 6px;
+}
+
+:root[data-design="cosmos"] .bar > i {
+  background: linear-gradient(90deg, #4fe3ff, #8a6bff 58%, #ff5d8f);
+  box-shadow: 0 0 10px rgba(79, 227, 255, 0.55);
+  border-radius: 6px;
+}
+
+:root[data-design="cosmos"] .home-collection-row {
+  margin-top: 10px;
+}
+
+:root[data-design="cosmos"] .lab-card,
+:root[data-design="cosmos"] .collection-card {
+  background: linear-gradient(180deg, rgba(22, 31, 90, 0.95), rgba(11, 16, 54, 0.95));
+  border: 1px solid var(--cos-edge);
+  border-radius: 22px;
+  color: var(--cos-text);
+  box-shadow: 0 10px 22px rgba(0, 4, 26, 0.5), inset 0 1px 0 rgba(170, 210, 255, 0.22);
+}
+
+:root[data-design="cosmos"] .collection-icon,
+:root[data-design="cosmos"] .lab-title::before {
+  background: linear-gradient(160deg, #8a6bff, #ff5d8f);
+  color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 0 12px rgba(138, 107, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+:root[data-design="cosmos"] .collection-copy b {
+  color: #ffffff;
+  letter-spacing: 0.3px;
+}
+
+:root[data-design="cosmos"] .collection-copy small {
+  color: #9fb0e8;
+}
+
+:root[data-design="cosmos"] .collection-copy .collection-next {
+  color: var(--cos-gold);
+}
+
+:root[data-design="cosmos"] .collection-arrow {
+  color: var(--cos-cyan);
+  text-shadow: 0 0 8px rgba(79, 227, 255, 0.6);
+}
+
+:root[data-design="cosmos"] .sound-toggle,
+:root[data-design="cosmos"] .collection-sound {
+  background: linear-gradient(180deg, #1a245f, #0e1544);
+  color: #7fe9ff;
+  border: 1px solid rgba(118, 190, 255, 0.45);
+  box-shadow: 0 4px 0 #050822, inset 0 1px 0 rgba(190, 230, 255, 0.25);
+}
+
+:root[data-design="cosmos"] .sound-toggle:not(.on) {
+  background: #0a0f34;
+  color: #5d6aa8;
+}
+
+:root[data-design="cosmos"] .lab-title,
+:root[data-design="cosmos"] .pick-label {
+  color: #a7b4e6;
+}
+
+:root[data-design="cosmos"] .lab-title small {
+  color: #7d8bc4;
+}
+
+:root[data-design="cosmos"] .pick-opt {
+  background: #0e1544;
+  border: 1px solid rgba(118, 158, 255, 0.3);
+  color: #a9b8ee;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-design="cosmos"] .pick-opt.active {
+  background: linear-gradient(180deg, #24307a, #18215c);
+  border: 1.5px solid var(--cos-cyan);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(79, 227, 255, 0.28);
+}
+
+:root[data-design="cosmos"] .home-foot {
+  color: rgba(170, 190, 245, 0.55);
+  letter-spacing: 1.2px;
+}
+
+:root[data-design="cosmos"] .foot-ideas {
+  color: var(--cos-gold);
+}
+
+/* ---------- Игровой экран ---------- */
+:root[data-design="cosmos"] .icon-btn {
+  background: linear-gradient(180deg, #1a245f, #0e1544);
+  color: #bfe9ff;
+  border: 1px solid rgba(118, 190, 255, 0.45);
+  box-shadow: 0 4px 0 #050822, 0 8px 14px rgba(0, 4, 26, 0.5), inset 0 1px 0 rgba(190, 230, 255, 0.25);
+}
+
+:root[data-design="cosmos"] .icon-btn:active {
+  transform: translateY(2px);
+}
+
+:root[data-design="cosmos"] .level-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(79, 227, 255, 0.5);
+}
+
+:root[data-design="cosmos"] .level-sub {
+  font-family: var(--cos-mono);
+  color: #8fa0dc;
+  letter-spacing: 0.6px;
+}
+
+:root[data-design="cosmos"] .timer {
+  height: 36px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #1a245f, #0e1544);
+  color: #7fe9ff;
+  font-family: var(--cos-mono);
+  font-weight: 700;
+  border: 1px solid rgba(118, 190, 255, 0.5);
+  box-shadow: 0 4px 0 #050822, 0 0 12px rgba(79, 227, 255, 0.2), inset 0 1px 0 rgba(190, 230, 255, 0.25);
+}
+
+:root[data-design="cosmos"] .board-card {
+  position: relative;
+  background:
+    var(--cos-stars) 0 0 / 180px 180px,
+    radial-gradient(90% 70% at 84% 0%, rgba(138, 107, 255, 0.34), rgba(138, 107, 255, 0) 72%),
+    radial-gradient(80% 70% at 0% 100%, rgba(44, 120, 255, 0.26), rgba(44, 120, 255, 0) 72%),
+    linear-gradient(180deg, #131b52 0%, #0a0f34 100%);
+  border: 1.5px solid rgba(118, 158, 255, 0.5);
+  border-radius: 28px;
+  box-shadow: 0 18px 34px rgba(0, 3, 20, 0.65), 0 0 0 1px rgba(79, 227, 255, 0.12), inset 0 1px 0 rgba(180, 215, 255, 0.28);
+}
+
+:root[data-design="cosmos"] .board-wrap {
+  border-radius: 22px;
+  background:
+    radial-gradient(80% 70% at 50% 40%, rgba(79, 227, 255, 0.08), rgba(79, 227, 255, 0) 70%),
+    linear-gradient(160deg, rgba(5, 8, 30, 0.72), rgba(10, 16, 54, 0.72));
+  box-shadow: inset 0 4px 12px rgba(0, 2, 16, 0.7), inset 0 0 0 1.5px rgba(118, 158, 255, 0.3);
+}
+
+/* Клетки-планеты */
+:root[data-design="cosmos"] .cell {
+  border-radius: 27%;
+  background:
+    radial-gradient(120% 100% at 30% 20%, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0) 50%),
+    linear-gradient(155deg, color-mix(in srgb, var(--c), #ffffff 24%) 0%, var(--c) 46%, color-mix(in srgb, var(--c), #050818 60%) 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -6px 10px rgba(4, 8, 30, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 4px 0 color-mix(in srgb, var(--c), #050818 64%),
+    0 10px 16px rgba(2, 4, 18, 0.55),
+    0 0 16px color-mix(in srgb, var(--c), transparent 56%);
+}
+
+:root[data-design="cosmos"] .cell::before {
+  left: 13%;
+  top: 12%;
+  width: 24%;
+  height: 24%;
+  border-radius: 0;
+  transform: none;
+  background: #ffffff;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  opacity: 0.92;
+}
+
+:root[data-design="cosmos"] .cell::after {
+  right: 14%;
+  bottom: 14%;
+  width: 11%;
+  height: 11%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.12) 72%);
+}
+
+/* Линия разреза: ионный луч */
+:root[data-design="cosmos"] .cut-layer[data-style="ribbon"] .seg-line.lay-halo {
+  stroke: #1a0c4a;
+}
+
+:root[data-design="cosmos"] .cut-layer[data-style="ribbon"] .seg-line.lay-core {
+  stroke: #4fe3ff;
+}
+
+:root[data-design="cosmos"] .cut-layer[data-style="ribbon"] .seg-line.lay-flow {
+  stroke: #ffffff;
+}
+
+:root[data-design="cosmos"] .cut-layer[data-style="ribbon"] .tip-body {
+  fill: #4fe3ff;
+  stroke: #0a0f34;
+}
+
+:root[data-design="cosmos"] .cut-layer[data-style="ribbon"] .tip-core {
+  fill: #ffffff;
+}
+
+:root[data-design="cosmos"] .cut-layer[data-style="ribbon"] .tip-pulse {
+  fill: rgba(79, 227, 255, 0.3);
+}
+
+:root[data-design="cosmos"] .notch-start {
+  fill: #0a0f34;
+  stroke: #4fe3ff;
+}
+
+:root[data-design="cosmos"] .notch-start-dot {
+  fill: #4fe3ff;
+}
+
+:root[data-design="cosmos"] .notch-end {
+  fill: rgba(12, 18, 60, 0.7);
+  stroke: #8ff3ff;
+}
+
+:root[data-design="cosmos"] .notch-end-dot {
+  fill: #8ff3ff;
+}
+
+:root[data-design="cosmos"] #lineHalo {
+  stroke: #1a0c4a;
+}
+
+:root[data-design="cosmos"] #lineMain {
+  stroke: #4fe3ff;
+}
+
+:root[data-design="cosmos"] .status {
+  color: #a9b8ee;
+  letter-spacing: 0.2px;
+}
+
+:root[data-design="cosmos"] .status.success {
+  color: var(--cos-mint);
+}
+
+:root[data-design="cosmos"] .status.error {
+  color: #ff8aa6;
+}
+
+:root[data-design="cosmos"] .status.hint {
+  color: var(--cos-gold);
+}
+
+/* Панель цветов */
+:root[data-design="cosmos"] .color-panel.panel-set {
+  padding: 8px 14px 12px;
+}
+
+:root[data-design="cosmos"] .set-tile {
+  --sc: #4fe3ff;
+  border-radius: 20px;
+  background:
+    radial-gradient(110% 90% at 28% 16%, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0) 52%),
+    linear-gradient(155deg, color-mix(in srgb, var(--sc), #ffffff 26%) 0%, var(--sc) 46%, color-mix(in srgb, var(--sc), #050818 58%) 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    inset 0 -6px 10px rgba(4, 8, 30, 0.4),
+    0 4px 0 color-mix(in srgb, var(--sc), #050818 64%),
+    0 8px 14px rgba(0, 3, 20, 0.55),
+    0 0 16px color-mix(in srgb, var(--sc), transparent 58%);
+}
+
+:root[data-design="cosmos"] .set-tile::before {
+  left: 13%;
+  top: 11%;
+  width: 22%;
+  height: 22%;
+  border-radius: 0;
+  transform: none;
+  background: #ffffff;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  opacity: 0.9;
+}
+
+:root[data-design="cosmos"] .set-tile::after {
+  right: 13%;
+  bottom: 12%;
+  width: 8%;
+  height: 8%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+:root[data-design="cosmos"] .set-tile.c-y { --sc: #ffd166; }
+:root[data-design="cosmos"] .set-tile.c-r { --sc: #ff5d8f; }
+:root[data-design="cosmos"] .set-tile.c-t { --sc: #2fd4c4; }
+:root[data-design="cosmos"] .set-tile.c-b { --sc: #7c6bff; }
+
+:root[data-design="cosmos"] .set-tile b {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 29px;
+  color: #ffffff;
+  text-shadow: 0 2px 0 rgba(5, 8, 32, 0.55), 0 0 10px rgba(255, 255, 255, 0.35);
+}
+
+:root[data-design="cosmos"] .set-tile.c-y b,
+:root[data-design="cosmos"] .set-tile.c-t b {
+  color: #061030;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+:root[data-design="cosmos"] .set-tile.mismatch {
+  outline: 3px solid #ff5d8f;
+  outline-offset: 2px;
+}
+
+/* Нижние кнопки */
+:root[data-design="cosmos"] .ctrl-btn {
+  border-radius: 18px;
+  background: linear-gradient(180deg, #1b2564, #0f1648);
+  color: #bfe9ff;
+  border: 1px solid rgba(118, 190, 255, 0.45);
+  box-shadow: 0 4px 0 #050822, 0 8px 14px rgba(0, 4, 26, 0.5), inset 0 1px 0 rgba(190, 230, 255, 0.25);
+}
+
+:root[data-design="cosmos"] .ctrl-btn svg {
+  color: var(--cos-cyan);
+}
+
+:root[data-design="cosmos"] .ctrl-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #050822, 0 4px 8px rgba(0, 4, 26, 0.5);
+}
+
+:root[data-design="cosmos"] .btn-hint-small {
+  border-radius: 18px;
+  color: #1c0f38;
+  background: linear-gradient(180deg, #ffe28a 0%, #ffc24a 52%, #ff9a5c 100%);
+  border: 1px solid rgba(255, 238, 196, 0.75);
+  box-shadow: 0 5px 0 #9c4368, 0 10px 18px rgba(0, 4, 26, 0.55), 0 0 18px rgba(255, 170, 90, 0.25), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+}
+
+:root[data-design="cosmos"] .btn-hint-small:active:not(:disabled) {
+  box-shadow: 0 2px 0 #9c4368, 0 5px 10px rgba(0, 4, 26, 0.5);
+}
+
+:root[data-design="cosmos"] .hint-ico {
+  background: radial-gradient(circle at 35% 28%, #ffffff, #ffe9c4 70%, #f6c987);
+  box-shadow: inset 0 2px 3px rgba(128, 72, 17, 0.16), 0 0 10px rgba(255, 255, 255, 0.35);
+}
+
+/* ---------- Модалки ---------- */
+:root[data-design="cosmos"] .overlay {
+  background:
+    radial-gradient(60% 46% at 50% 42%, rgba(70, 40, 150, 0.5), rgba(70, 40, 150, 0) 72%),
+    rgba(3, 5, 22, 0.82);
+}
+
+:root[data-design="cosmos"] .modal {
+  background:
+    var(--cos-stars) 0 0 / 180px 180px,
+    radial-gradient(90% 50% at 84% 0%, rgba(138, 107, 255, 0.36), rgba(138, 107, 255, 0) 72%),
+    linear-gradient(180deg, #141c54 0%, #0a0f38 100%);
+  border: 1.5px solid rgba(118, 158, 255, 0.5);
+  border-radius: 32px;
+  box-shadow: 0 26px 60px rgba(0, 2, 14, 0.75), inset 0 1px 0 rgba(180, 215, 255, 0.28);
+}
+
+:root[data-design="cosmos"] .modal-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2.4px;
+  color: #ffffff;
+  text-shadow: 0 0 16px rgba(79, 227, 255, 0.5);
+}
+
+:root[data-design="cosmos"] .modal-sub,
+:root[data-design="cosmos"] .result-rule {
+  color: #9fb0e8;
+}
+
+:root[data-design="cosmos"] .result-badge {
+  background: radial-gradient(circle at 34% 28%, #8ff3ff, #4fe3ff 44%, #5f6bff 100%);
+  color: #061030;
+  box-shadow: 0 5px 0 #2a3ac8, 0 12px 22px rgba(0, 4, 26, 0.6), 0 0 22px rgba(79, 227, 255, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+}
+
+:root[data-design="cosmos"] .star {
+  color: rgba(130, 150, 230, 0.28);
+}
+
+:root[data-design="cosmos"] .star.on {
+  color: var(--cos-gold);
+  filter: none;
+}
+
+:root[data-design="cosmos"] .rstat {
+  background: rgba(7, 11, 42, 0.8);
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px rgba(118, 158, 255, 0.28), inset 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-design="cosmos"] .rstat b {
+  color: var(--cos-cyan);
+  font-family: var(--cos-mono);
+  text-shadow: 0 0 10px rgba(79, 227, 255, 0.45);
+}
+
+:root[data-design="cosmos"] .rstat span {
+  color: #93a2dc;
+}
+
+:root[data-design="cosmos"] .link-btn {
+  color: #7fe9ff;
+}
+
+:root[data-design="cosmos"] .dot-sep {
+  color: #5f70b0;
+}
+
+:root[data-design="cosmos"] .levels-modal .icon-btn {
+  background: linear-gradient(180deg, #22307c, #131b54);
+  color: #bfe9ff;
+  border: 1px solid rgba(118, 190, 255, 0.45);
+  box-shadow: inset 0 1px 0 rgba(190, 230, 255, 0.25);
+}
+
+:root[data-design="cosmos"] .level-btn {
+  background: linear-gradient(180deg, #121a50, #0b1139);
+  border: 1px solid rgba(118, 158, 255, 0.3);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+  color: #dfe8ff;
+}
+
+:root[data-design="cosmos"] .level-btn.completed {
+  background: linear-gradient(180deg, #10405a, #0c2c48);
+  border-color: rgba(79, 227, 255, 0.5);
+  color: #9ff4ff;
+}
+
+:root[data-design="cosmos"] .level-btn.current {
+  border: 2px solid var(--cos-gold);
+  background: linear-gradient(180deg, #2a2670, #191a56);
+  box-shadow: 0 0 0 4px rgba(255, 209, 102, 0.16), 0 0 16px rgba(255, 209, 102, 0.3);
+  color: #ffffff;
+}
+
+:root[data-design="cosmos"] .level-btn.current .lvl-sub {
+  color: #ffe2a0;
+}
+
+:root[data-design="cosmos"] .level-btn.locked {
+  color: #55639e;
+  background: rgba(9, 13, 44, 0.6);
+  border: 1px dashed rgba(118, 158, 255, 0.28);
+  box-shadow: none;
+}
+
+:root[data-design="cosmos"] .lvl-sub {
+  color: #8f9ed8;
+}
+
+:root[data-design="cosmos"] .lvl-stars {
+  color: var(--cos-gold);
+}
+
+/* Витрина «Стили и линии» */
+:root[data-design="cosmos"] .collection-tab {
+  background: #0e1544;
+  border: 1px solid rgba(118, 158, 255, 0.3);
+  color: #a9b8ee;
+}
+
+:root[data-design="cosmos"] .collection-tab.active {
+  background: linear-gradient(180deg, #22307c, #141c56);
+  border: 1.5px solid var(--cos-cyan);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(79, 227, 255, 0.28);
+}
+
+:root[data-design="cosmos"] .collection-item {
+  background: linear-gradient(180deg, #121a50, #0b1139);
+  border: 1px solid rgba(118, 158, 255, 0.3);
+  box-shadow: none;
+}
+
+:root[data-design="cosmos"] .collection-item.active {
+  background: linear-gradient(180deg, #243080, #151d5c);
+  border: 2px solid var(--cos-gold);
+  box-shadow: 0 0 14px rgba(255, 209, 102, 0.28);
+}
+
+:root[data-design="cosmos"] .collection-item-copy b {
+  color: #eef3ff;
+}
+
+:root[data-design="cosmos"] .collection-item-copy small {
+  color: #93a2dc;
+}
+
+:root[data-design="cosmos"] .collection-swatch {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 2px 0 rgba(0, 4, 20, 0.6);
+}
+
+:root[data-design="cosmos"] .collection-item .item-check {
+  background: var(--cos-gold);
+  color: #10184a;
+}
+
+:root[data-design="cosmos"] .collection-item.locked .item-check {
+  background: transparent;
+  color: #6d7bb8;
+}
+
+/* Тост */
+:root[data-design="cosmos"] .toast {
+  background: linear-gradient(180deg, #1c2668, #10174c);
+  color: #eaf3ff;
+  border: 1px solid rgba(118, 190, 255, 0.5);
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(0, 3, 18, 0.6), 0 0 14px rgba(79, 227, 255, 0.2);
+}
+
+:root[data-design="cosmos"] .toast.error {
+  background: linear-gradient(180deg, #5a1c44, #3a1234);
+  border-color: rgba(255, 93, 143, 0.6);
+}
+
+:root[data-design="cosmos"] .toast.success {
+  background: linear-gradient(180deg, #0f4a56, #0b3148);
+  border-color: rgba(70, 230, 192, 0.6);
+}
+
+/* Карточки идей (если модалка идей используется) */
+:root[data-design="cosmos"] .idea-card {
+  background: rgba(9, 14, 46, 0.8);
+  border: 1px solid rgba(118, 158, 255, 0.25);
+  box-shadow: none;
+}
+
+:root[data-design="cosmos"] .idea-card.top {
+  background: linear-gradient(180deg, #2a2670, #1a1a56);
+  border-color: rgba(255, 209, 102, 0.5);
+}
+
+:root[data-design="cosmos"] .idea-card b,
+:root[data-design="cosmos"] .ideas-section h3 {
+  color: #eef3ff;
+}
+
+:root[data-design="cosmos"] .idea-card p,
+:root[data-design="cosmos"] .ideas-section h3 span {
+  color: #9fb0e8;
+}
+
+/* ==========================================================================
+   Витрина «Стили и линии» и награда за уровень (src/collection.css)
+   ========================================================================== */
+:root[data-design="cosmos"] .collection-tabs {
+  background: rgba(7, 11, 42, 0.85);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(118, 158, 255, 0.32), inset 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+:root[data-design="cosmos"] .ctab { color: #9fb0e8; border-radius: 10px; }
+:root[data-design="cosmos"] .ctab span { color: #7d8bc4; opacity: 1; }
+:root[data-design="cosmos"] .ctab.active {
+  background: linear-gradient(180deg, #22307c, #141c56);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(79, 227, 255, 0.24), inset 0 0 0 1px rgba(79, 227, 255, 0.5);
+}
+:root[data-design="cosmos"] .collection-note { color: #93a2dc; }
+:root[data-design="cosmos"] .collect-item {
+  background: linear-gradient(180deg, #121a50, #0b1139);
+  border-color: rgba(118, 158, 255, 0.32);
+  color: #eef3ff;
+}
+:root[data-design="cosmos"] .collect-item.selected {
+  border-color: var(--cos-gold);
+  background: linear-gradient(180deg, #243080, #151d5c);
+  box-shadow: 0 0 0 2px rgba(255, 209, 102, 0.2), 0 0 14px rgba(255, 209, 102, 0.22);
+}
+:root[data-design="cosmos"] .collect-item.locked { background: rgba(9, 13, 44, 0.72); color: #6d7bb8; }
+:root[data-design="cosmos"] .collect-preview {
+  background: #0a0f34;
+  box-shadow: inset 0 0 0 1px rgba(118, 158, 255, 0.38), 0 3px 8px rgba(0, 4, 20, 0.5);
+}
+:root[data-design="cosmos"] .collect-lock { background: rgba(6, 9, 32, 0.64); color: var(--cos-gold); }
+:root[data-design="cosmos"] .collect-info b { color: #ffffff; }
+:root[data-design="cosmos"] .collect-info small { color: #93a2dc; }
+:root[data-design="cosmos"] .collect-item.locked .collect-info b { color: #9aa8e0; }
+:root[data-design="cosmos"] .collect-item.locked .collect-info small { color: var(--cos-gold); }
+:root[data-design="cosmos"] .collect-check { background: var(--cos-gold); color: #10184a; box-shadow: 0 2px 4px rgba(0, 4, 20, 0.5); }
+:root[data-design="cosmos"] .unlock-reward {
+  background: linear-gradient(135deg, #2a2670, #1a1a56);
+  border-color: rgba(255, 209, 102, 0.6);
+  box-shadow: 0 0 14px rgba(255, 209, 102, 0.18);
+}
+:root[data-design="cosmos"] .unlock-reward-ico { background: radial-gradient(circle at 34% 28%, #fff3cf, #ffd166 60%, #e9a23c); color: #1c1548; }
+:root[data-design="cosmos"] .unlock-reward-copy small { color: var(--cos-gold); }
+:root[data-design="cosmos"] .unlock-reward-copy b { color: #ffffff; }

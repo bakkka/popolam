@@ -1,0 +1,929 @@
+﻿/* ============================================================================
+   Тема «collage» — Бумажный коллаж
+   Скрапбук-дневник: крафт, вырезки из белой бумаги, васи-скотч в горошек и
+   полоску, наклейки-кубики с белой кромкой, штампы и рукописные пометки.
+   Все правила скоуплены под :root[data-design="collage"].
+   ========================================================================== */
+
+:root[data-design="collage"] {
+  --serif: Georgia, "Times New Roman", serif;
+  --col-script: "Segoe Print", "Comic Sans MS", "Bradley Hand", cursive;
+  --col-label: Bahnschrift, "Segoe UI", "Trebuchet MS", sans-serif;
+  --ink: #2f2a26;
+  --ink-2: #51473e;
+  --muted: #8a7b68;
+  --col-kraft: #d9bf95;
+  --col-kraft-deep: #c2a273;
+  --col-paper: #fbf6ea;
+  --col-paper-2: #f3ead7;
+  --col-ink: #2f2a26;
+  --col-navy: #23324d;
+  --col-red: #d9483b;
+  --col-red-deep: #b1352a;
+  --col-teal: #2f8f8a;
+  --col-teal-deep: #1f6d69;
+  --col-mustard: #e3a72f;
+  --col-mustard-deep: #b47c16;
+  --col-blue: #3f62a8;
+  --col-text: #2f2a26;
+  --col-dim: #6a5c4c;
+  --col-tape-teal: repeating-linear-gradient(45deg, rgba(47, 143, 138, 0.9) 0 6px, rgba(47, 143, 138, 0.55) 6px 12px);
+  --col-tape-mustard: repeating-linear-gradient(45deg, rgba(227, 167, 47, 0.92) 0 6px, rgba(227, 167, 47, 0.58) 6px 12px);
+}
+
+:root[data-design="collage"] body {
+  background: #b99c70;
+}
+
+/* ---------- Фон: крафт, тетрадный лист и васи-скотч ---------- */
+:root[data-design="collage"] .phone.home,
+:root[data-design="collage"] .phone.game {
+  background:
+    repeating-linear-gradient(45deg, rgba(112, 78, 40, 0.06) 0 1px, rgba(112, 78, 40, 0) 1px 7px),
+    repeating-linear-gradient(-45deg, rgba(112, 78, 40, 0.045) 0 1px, rgba(112, 78, 40, 0) 1px 11px),
+    radial-gradient(66% 32% at 12% 0%, rgba(255, 248, 228, 0.55), rgba(255, 248, 228, 0) 70%),
+    radial-gradient(60% 36% at 92% 100%, rgba(120, 82, 44, 0.28), rgba(120, 82, 44, 0) 72%),
+    linear-gradient(165deg, #e6d1ab 0%, #d7bc91 55%, #c8aa7c 100%);
+}
+
+:root[data-design="collage"] .phone::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: auto;
+  top: -66px;
+  right: -72px;
+  width: 208px;
+  height: 208px;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(217, 72, 59, 0) 0 24px, rgba(217, 72, 59, 0.4) 24px 25px, rgba(217, 72, 59, 0) 25px),
+    repeating-linear-gradient(0deg, rgba(63, 98, 168, 0) 0 16px, rgba(63, 98, 168, 0.2) 16px 17px),
+    #fbf6ea;
+  transform: rotate(9deg);
+  box-shadow: -4px 6px 0 rgba(47, 42, 38, 0.16), 0 14px 22px rgba(47, 42, 38, 0.2);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+:root[data-design="collage"] .phone::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 20px;
+  bottom: 76px;
+  width: 112px;
+  height: 26px;
+  pointer-events: none;
+  background: var(--col-tape-teal);
+  transform: rotate(-7deg);
+  box-shadow: 0 2px 4px rgba(47, 42, 38, 0.2);
+  opacity: 0.7;
+}
+
+/* ---------- Главный экран ---------- */
+:root[data-design="collage"] .brand-badge {
+  border-radius: 8px;
+  background: radial-gradient(circle at 34% 26%, #fffdf8, #f3ead8 78%);
+  border: 2px dashed rgba(47, 42, 38, 0.36);
+  box-shadow: 3px 3px 0 rgba(47, 42, 38, 0.22), 0 6px 10px rgba(47, 42, 38, 0.14);
+}
+
+:root[data-design="collage"] .brand-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: 2.6px;
+  color: var(--col-navy);
+  text-shadow: 1.5px 1.5px 0 rgba(255, 250, 238, 0.8);
+}
+
+:root[data-design="collage"] .brand-sub {
+  font-family: var(--col-script);
+  font-size: 10px;
+  font-weight: 700;
+  color: #5a4a3a;
+}
+
+:root[data-design="collage"] .pill-btn {
+  height: 38px;
+  border-radius: 12px;
+  border: 2px dashed rgba(35, 50, 77, 0.4);
+  background: linear-gradient(180deg, #fffdf8 0%, #f1e7d3 100%);
+  color: var(--col-navy);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 3px 3px 0 rgba(35, 50, 77, 0.22), 0 8px 12px rgba(47, 42, 38, 0.16);
+}
+
+:root[data-design="collage"] .pill-btn svg {
+  color: var(--col-red);
+}
+
+:root[data-design="collage"] .pill-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 rgba(35, 50, 77, 0.22);
+}
+
+:root[data-design="collage"] .hero-art {
+  position: relative;
+  padding: 12px 12px 16px;
+  border-radius: 6px;
+  background: #fffdf8;
+  border: 1px solid rgba(47, 42, 38, 0.14);
+  box-shadow: 4px 5px 0 rgba(47, 42, 38, 0.2), 0 14px 22px rgba(47, 42, 38, 0.2);
+}
+
+:root[data-design="collage"] .hero-art::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 78px;
+  height: 22px;
+  margin-left: -39px;
+  background: var(--col-tape-mustard);
+  transform: rotate(-3deg);
+  box-shadow: 0 1px 2px rgba(47, 42, 38, 0.22);
+  pointer-events: none;
+  z-index: 2;
+}
+
+:root[data-design="collage"] .hero-art svg {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-design="collage"] .hero-art svg > circle:nth-of-type(1) {
+  fill: rgba(243, 234, 215, 0.7);
+}
+
+:root[data-design="collage"] .hero-art svg > circle:nth-of-type(2) {
+  stroke: rgba(63, 98, 168, 0.35);
+}
+
+:root[data-design="collage"] .home-title {
+  display: inline-block;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 38px;
+  color: var(--col-navy);
+  letter-spacing: 0.3px;
+  padding: 0 8px;
+  margin-top: 8px;
+  background: linear-gradient(180deg, rgba(227, 167, 47, 0) 56%, rgba(227, 167, 47, 0.62) 56% 93%, rgba(227, 167, 47, 0) 93%);
+  text-shadow: 1.5px 1.5px 0 rgba(255, 250, 238, 0.7);
+}
+
+:root[data-design="collage"] .home-tagline {
+  font-family: var(--col-script);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #4a3e33;
+}
+
+/* Кнопки-вырезки */
+:root[data-design="collage"] .btn-primary {
+  color: #fffaf0;
+  background: linear-gradient(180deg, #ea6452 0%, #d6493c 52%, #c23b30 100%);
+  border: 2px solid var(--col-paper);
+  box-shadow: 0 5px 0 var(--col-red-deep), 0 12px 18px rgba(60, 30, 20, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+:root[data-design="collage"] .btn-primary:active {
+  box-shadow: 0 2px 0 var(--col-red-deep), 0 5px 10px rgba(60, 30, 20, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+:root[data-design="collage"] .btn-play {
+  border-radius: 18px;
+}
+
+:root[data-design="collage"] .play-ico {
+  background: radial-gradient(circle at 34% 26%, #fffdf8, #f1e7d3 78%);
+  color: var(--col-red);
+  box-shadow: 0 0 0 2px rgba(60, 24, 16, 0.28), inset 0 2px 0 #ffffff;
+}
+
+:root[data-design="collage"] .btn-soft {
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fffdf8 0%, #f1e7d3 100%);
+  color: var(--col-navy);
+  border: 2px dashed rgba(35, 50, 77, 0.36);
+  font-family: var(--serif);
+  font-weight: 700;
+  box-shadow: 3px 4px 0 rgba(35, 50, 77, 0.2), 0 10px 16px rgba(47, 42, 38, 0.16);
+}
+
+:root[data-design="collage"] .btn-soft:active {
+  box-shadow: 1px 2px 0 rgba(35, 50, 77, 0.2), 0 4px 8px rgba(47, 42, 38, 0.16);
+}
+
+/* Прогресс и коллекция: записки на крафте */
+:root[data-design="collage"] .home-progress {
+  position: relative;
+  background:
+    repeating-linear-gradient(0deg, rgba(63, 98, 168, 0) 0 23px, rgba(63, 98, 168, 0.12) 23px 24px),
+    linear-gradient(180deg, #fffdf8 0%, #f4ecda 100%);
+  border: 1px solid rgba(47, 42, 38, 0.14);
+  border-radius: 10px;
+  box-shadow: 3px 5px 0 rgba(47, 42, 38, 0.18), 0 12px 20px rgba(47, 42, 38, 0.18);
+}
+
+:root[data-design="collage"] .home-progress::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 26px;
+  width: 68px;
+  height: 19px;
+  background: var(--col-tape-teal);
+  transform: rotate(-4deg);
+  box-shadow: 0 1px 2px rgba(47, 42, 38, 0.22);
+  pointer-events: none;
+}
+
+:root[data-design="collage"] .hp-row {
+  color: #5a4c3e;
+  font-family: var(--col-label);
+  letter-spacing: 0.2px;
+}
+
+:root[data-design="collage"] .hp-row b {
+  color: var(--col-red-deep);
+  font-family: var(--serif);
+  font-size: 15px;
+}
+
+:root[data-design="collage"] .bar {
+  background: #e9dfca;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 2px rgba(80, 60, 30, 0.22);
+}
+
+:root[data-design="collage"] .bar > i {
+  background: repeating-linear-gradient(45deg, #d9483b 0 6px, #e25a4d 6px 12px);
+  border-radius: 3px;
+}
+
+:root[data-design="collage"] .home-collection-row {
+  margin-top: 12px;
+}
+
+:root[data-design="collage"] .lab-card,
+:root[data-design="collage"] .collection-card {
+  position: relative;
+  background: linear-gradient(180deg, #fffdf8 0%, #f3ead8 100%);
+  border: 1px solid rgba(47, 42, 38, 0.14);
+  border-radius: 12px;
+  color: var(--col-text);
+  box-shadow: 3px 5px 0 rgba(47, 42, 38, 0.18), 0 12px 20px rgba(47, 42, 38, 0.18);
+}
+
+:root[data-design="collage"] .collection-icon,
+:root[data-design="collage"] .lab-title::before {
+  background: linear-gradient(180deg, #f3bd4e, #e3a72f 58%, #cf9220);
+  color: #3a2a0c;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.4), 0 2px 0 var(--col-mustard-deep);
+}
+
+:root[data-design="collage"] .collection-copy b {
+  color: var(--col-navy);
+  font-family: var(--serif);
+  font-size: 15.5px;
+}
+
+:root[data-design="collage"] .collection-copy small {
+  color: #5a4c3e;
+}
+
+:root[data-design="collage"] .collection-copy .collection-next {
+  color: var(--col-red-deep);
+  font-family: var(--col-script);
+  font-weight: 700;
+  font-size: 10px;
+}
+
+:root[data-design="collage"] .collection-arrow {
+  color: var(--col-red);
+}
+
+:root[data-design="collage"] .sound-toggle,
+:root[data-design="collage"] .collection-sound {
+  background: linear-gradient(180deg, #fffdf8, #f1e7d3);
+  color: var(--col-teal-deep);
+  border: 2px dashed rgba(35, 50, 77, 0.34);
+  border-radius: 12px;
+  box-shadow: 3px 4px 0 rgba(35, 50, 77, 0.2), 0 8px 12px rgba(47, 42, 38, 0.16);
+}
+
+:root[data-design="collage"] .sound-toggle:not(.on) {
+  background: #eadfc8;
+  color: #9c8c76;
+  border-color: rgba(47, 42, 38, 0.24);
+}
+
+:root[data-design="collage"] .lab-title,
+:root[data-design="collage"] .pick-label {
+  color: #5a4c3e;
+}
+
+:root[data-design="collage"] .lab-title small {
+  color: #8f7f6a;
+}
+
+:root[data-design="collage"] .pick-opt {
+  background: linear-gradient(180deg, #fffdf8, #efe4cf);
+  border: 1.5px dashed rgba(35, 50, 77, 0.32);
+  color: #4a3e33;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+:root[data-design="collage"] .pick-opt.active {
+  background: linear-gradient(180deg, #fff6df, #ffe9bf);
+  border: 1.5px solid var(--col-mustard-deep);
+  color: #7a4a08;
+  box-shadow: 0 0 0 3px rgba(227, 167, 47, 0.2);
+}
+
+:root[data-design="collage"] .home-foot {
+  color: rgba(60, 44, 28, 0.62);
+  font-family: var(--col-script);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+:root[data-design="collage"] .foot-ideas {
+  color: var(--col-red-deep);
+}
+
+/* ---------- Игровой экран ---------- */
+:root[data-design="collage"] .icon-btn {
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fffdf8, #f1e7d3);
+  color: var(--col-navy);
+  border: 2px dashed rgba(35, 50, 77, 0.36);
+  box-shadow: 3px 3px 0 rgba(35, 50, 77, 0.2), 0 8px 12px rgba(47, 42, 38, 0.16);
+}
+
+:root[data-design="collage"] .icon-btn:active {
+  transform: translate(1px, 2px);
+}
+
+:root[data-design="collage"] .level-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--col-navy);
+  text-shadow: 1.5px 1.5px 0 rgba(255, 250, 238, 0.7);
+}
+
+:root[data-design="collage"] .level-sub {
+  font-family: var(--col-script);
+  font-weight: 700;
+  font-size: 10.5px;
+  color: #51443a;
+  letter-spacing: 0;
+}
+
+:root[data-design="collage"] .timer {
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fffdf8, #f1e7d3);
+  color: var(--col-navy);
+  font-family: Consolas, "Lucida Console", monospace;
+  font-weight: 700;
+  border: 2px dashed rgba(35, 50, 77, 0.36);
+  box-shadow: 3px 3px 0 rgba(35, 50, 77, 0.2), 0 8px 12px rgba(47, 42, 38, 0.16);
+}
+
+:root[data-design="collage"] .board-card {
+  position: relative;
+  background: linear-gradient(180deg, #fffdf8 0%, #f6eedd 100%);
+  border: 1px solid rgba(47, 42, 38, 0.16);
+  border-radius: 20px;
+  box-shadow: 4px 6px 0 rgba(47, 42, 38, 0.2), 0 18px 30px rgba(47, 42, 38, 0.24);
+  overflow: visible;
+}
+
+:root[data-design="collage"] .board-card::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -12px;
+  left: 22px;
+  width: 92px;
+  height: 24px;
+  background: var(--col-tape-teal);
+  transform: rotate(-5deg);
+  box-shadow: 0 2px 3px rgba(47, 42, 38, 0.22);
+  pointer-events: none;
+}
+
+:root[data-design="collage"] .board-card::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -12px;
+  right: 20px;
+  width: 92px;
+  height: 24px;
+  background: var(--col-tape-mustard);
+  transform: rotate(4deg);
+  box-shadow: 0 2px 3px rgba(47, 42, 38, 0.22);
+  pointer-events: none;
+}
+
+:root[data-design="collage"] .board-wrap {
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 6px 6px, rgba(112, 78, 40, 0.18) 0 1.4px, rgba(112, 78, 40, 0) 2px) 0 0 / 12px 12px,
+    linear-gradient(160deg, #ecd9b6 0%, #e3cca4 100%);
+  box-shadow: inset 0 2px 6px rgba(90, 60, 30, 0.24), inset 0 0 0 1.5px rgba(255, 250, 238, 0.55);
+}
+
+/* Клетки: бумажные наклейки */
+:root[data-design="collage"] .cell {
+  --nc: var(--c);
+  border-radius: 16%;
+  background:
+    radial-gradient(110% 90% at 28% 18%, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 50%),
+    linear-gradient(160deg, color-mix(in srgb, var(--nc), #ffffff 24%) 0%, var(--nc) 56%, color-mix(in srgb, var(--nc), #2a2018 16%) 100%);
+  box-shadow:
+    0 0 0 2.5px #fbf6ea,
+    0 4px 0 2.5px rgba(47, 42, 38, 0.22),
+    0 10px 12px 2px rgba(47, 42, 38, 0.24);
+  overflow: visible;
+}
+
+:root[data-design="collage"] .cell[data-color="y"] { --nc: #f0b545; }
+:root[data-design="collage"] .cell[data-color="r"] { --nc: #e8564a; }
+:root[data-design="collage"] .cell[data-color="t"] { --nc: #2f9e98; }
+:root[data-design="collage"] .cell[data-color="b"] { --nc: #4166b4; }
+
+:root[data-design="collage"] .cell::before {
+  left: 14%;
+  top: 12%;
+  width: 38%;
+  height: 12%;
+  border-radius: 999px;
+  transform: rotate(-10deg);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.1));
+}
+
+:root[data-design="collage"] .cell::after {
+  right: 16%;
+  bottom: 16%;
+  width: 15%;
+  height: 15%;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: inset 0 0 0 2.5px rgba(251, 246, 234, 0.9);
+}
+
+/* Линия разреза: красная нитка */
+:root[data-design="collage"] .cut-layer[data-style="ribbon"] .seg-line.lay-halo {
+  stroke: #fbf6ea;
+}
+
+:root[data-design="collage"] .cut-layer[data-style="ribbon"] .seg-line.lay-core {
+  stroke: #d9483b;
+}
+
+:root[data-design="collage"] .cut-layer[data-style="ribbon"] .seg-line.lay-flow {
+  stroke: #ffe08a;
+}
+
+:root[data-design="collage"] .cut-layer[data-style="ribbon"] .tip-body {
+  fill: #23324d;
+  stroke: #fbf6ea;
+}
+
+:root[data-design="collage"] .cut-layer[data-style="ribbon"] .tip-core {
+  fill: #fbf6ea;
+}
+
+:root[data-design="collage"] .cut-layer[data-style="ribbon"] .tip-pulse {
+  fill: rgba(217, 72, 59, 0.26);
+}
+
+:root[data-design="collage"] .notch-start {
+  fill: #fbf6ea;
+  stroke: #23324d;
+}
+
+:root[data-design="collage"] .notch-start-dot {
+  fill: #23324d;
+}
+
+:root[data-design="collage"] .notch-end {
+  fill: rgba(251, 246, 234, 0.74);
+  stroke: #d9483b;
+}
+
+:root[data-design="collage"] .notch-end-dot {
+  fill: #d9483b;
+}
+
+:root[data-design="collage"] #lineHalo {
+  stroke: #fbf6ea;
+}
+
+:root[data-design="collage"] #lineMain {
+  stroke: #d9483b;
+}
+
+:root[data-design="collage"] .status {
+  color: #4a3e33;
+  font-family: var(--col-script);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+:root[data-design="collage"] .status.success {
+  color: #1f6d69;
+}
+
+:root[data-design="collage"] .status.error {
+  color: #b1352a;
+}
+
+:root[data-design="collage"] .status.hint {
+  color: #8a5a08;
+}
+
+/* Панель цветов: наклейки с васи-скотчем */
+:root[data-design="collage"] .color-panel.panel-set {
+  padding: 10px 14px 14px;
+}
+
+:root[data-design="collage"] .set-tile {
+  --sc: #e3a72f;
+  overflow: visible;
+  border-radius: 14px;
+  background:
+    radial-gradient(110% 90% at 28% 18%, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0) 50%),
+    linear-gradient(160deg, color-mix(in srgb, var(--sc), #ffffff 24%) 0%, var(--sc) 56%, color-mix(in srgb, var(--sc), #2a2018 16%) 100%);
+  box-shadow:
+    0 0 0 3px #fbf6ea,
+    0 5px 0 3px rgba(47, 42, 38, 0.22),
+    0 12px 14px 3px rgba(47, 42, 38, 0.24);
+}
+
+:root[data-design="collage"] .set-tile::before {
+  left: 27%;
+  top: -5px;
+  width: 46%;
+  height: 16px;
+  border-radius: 2px;
+  transform: rotate(-4deg);
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0 3px, rgba(255, 255, 255, 0.48) 3px 6px);
+  box-shadow: 0 1px 1px rgba(47, 42, 38, 0.2);
+}
+
+:root[data-design="collage"] .set-tile::after {
+  right: 13%;
+  bottom: 13%;
+  width: 11%;
+  height: 11%;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: inset 0 0 0 2.5px rgba(251, 246, 234, 0.9);
+}
+
+:root[data-design="collage"] .set-tile.c-y { --sc: #f0b545; }
+:root[data-design="collage"] .set-tile.c-r { --sc: #e8564a; }
+:root[data-design="collage"] .set-tile.c-t { --sc: #2f9e98; }
+:root[data-design="collage"] .set-tile.c-b { --sc: #4166b4; }
+
+:root[data-design="collage"] .set-tile b {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 30px;
+  color: #fffaf0;
+  text-shadow: 0 2px 0 rgba(40, 24, 14, 0.4);
+}
+
+:root[data-design="collage"] .set-tile.c-y b {
+  color: #3a2608;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+:root[data-design="collage"] .set-tile.mismatch {
+  outline: 3px solid #d9483b;
+  outline-offset: 3px;
+}
+
+/* Нижние кнопки-вырезки */
+:root[data-design="collage"] .ctrl-btn {
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fffdf8, #f1e7d3);
+  color: var(--col-navy);
+  border: 2px dashed rgba(35, 50, 77, 0.36);
+  box-shadow: 3px 4px 0 rgba(35, 50, 77, 0.2), 0 8px 12px rgba(47, 42, 38, 0.16);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 10.5px;
+}
+
+:root[data-design="collage"] .ctrl-btn svg {
+  color: var(--col-red);
+}
+
+:root[data-design="collage"] .ctrl-btn:active:not(:disabled) {
+  transform: translate(1px, 3px);
+  box-shadow: 1px 1px 0 rgba(35, 50, 77, 0.2), 0 4px 8px rgba(47, 42, 38, 0.16);
+}
+
+:root[data-design="collage"] .btn-hint-small {
+  border-radius: 12px;
+  color: #2a1c06;
+  background: linear-gradient(180deg, #f6c356 0%, #e3a72f 52%, #cf9220 100%);
+  border: 2px solid var(--col-paper);
+  box-shadow: 0 5px 0 var(--col-mustard-deep), 0 12px 18px rgba(47, 42, 38, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+:root[data-design="collage"] .btn-hint-small:active:not(:disabled) {
+  box-shadow: 0 2px 0 var(--col-mustard-deep), 0 5px 10px rgba(47, 42, 38, 0.24);
+}
+
+:root[data-design="collage"] .hint-ico {
+  background: radial-gradient(circle at 34% 26%, #fffdf8, #f1e7d3 78%);
+  box-shadow: 0 0 0 2px rgba(60, 36, 10, 0.26), inset 0 2px 3px rgba(128, 72, 17, 0.12);
+}
+
+/* ---------- Модалки: лист из блокнота ---------- */
+:root[data-design="collage"] .overlay {
+  background: rgba(36, 28, 20, 0.6);
+}
+
+:root[data-design="collage"] .modal {
+  position: relative;
+  background:
+    repeating-linear-gradient(0deg, rgba(63, 98, 168, 0) 0 25px, rgba(63, 98, 168, 0.1) 25px 26px),
+    linear-gradient(180deg, #fffdf9 0%, #f5eddc 100%);
+  border: 1px solid rgba(47, 42, 38, 0.16);
+  border-radius: 16px;
+  box-shadow: 5px 7px 0 rgba(47, 42, 38, 0.22), 0 26px 50px rgba(30, 24, 18, 0.42);
+}
+
+:root[data-design="collage"] .modal::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 104px;
+  height: 24px;
+  margin-left: -52px;
+  background: var(--col-tape-mustard);
+  transform: rotate(-3deg);
+  box-shadow: 0 2px 3px rgba(47, 42, 38, 0.22);
+  pointer-events: none;
+}
+
+:root[data-design="collage"] .modal-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--col-navy);
+}
+
+:root[data-design="collage"] .modal-sub,
+:root[data-design="collage"] .result-rule {
+  color: #5a4c3e;
+}
+
+:root[data-design="collage"] .result-badge {
+  background: radial-gradient(circle at 34% 28%, #ea6452 0%, #d9483b 56%, #b1352a 100%);
+  color: #fffaf0;
+  box-shadow: 0 0 0 3px #fbf6ea, 0 5px 0 3px var(--col-red-deep), 0 12px 20px rgba(47, 42, 38, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+}
+
+:root[data-design="collage"] .star {
+  color: #e2d6c0;
+}
+
+:root[data-design="collage"] .star.on {
+  color: #e3a12a;
+  filter: none;
+}
+
+:root[data-design="collage"] .rstat {
+  background: linear-gradient(180deg, #f1e7d3, #e7d9be);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1.5px rgba(47, 42, 38, 0.14), 0 2px 0 rgba(47, 42, 38, 0.12);
+}
+
+:root[data-design="collage"] .rstat b {
+  color: var(--col-red-deep);
+  font-family: var(--serif);
+}
+
+:root[data-design="collage"] .rstat span {
+  color: #5a4c3e;
+}
+
+:root[data-design="collage"] .link-btn {
+  color: var(--col-red-deep);
+  font-family: var(--serif);
+}
+
+:root[data-design="collage"] .dot-sep {
+  color: #b3a48c;
+}
+
+:root[data-design="collage"] .levels-modal .icon-btn {
+  background: linear-gradient(180deg, #fffdf8, #f1e7d3);
+  color: var(--col-navy);
+  border: 2px dashed rgba(35, 50, 77, 0.36);
+  box-shadow: 2px 2px 0 rgba(35, 50, 77, 0.2);
+}
+
+:root[data-design="collage"] .level-btn {
+  background: linear-gradient(180deg, #fffdf8, #f1e7d3);
+  border: 1.5px dashed rgba(35, 50, 77, 0.32);
+  border-radius: 10px;
+  box-shadow: 2px 3px 0 rgba(35, 50, 77, 0.16);
+  color: var(--col-navy);
+}
+
+:root[data-design="collage"] .level-btn.completed {
+  background: linear-gradient(180deg, #dff0ee, #c5e2df);
+  border: 1.5px solid #7dbbb6;
+  color: #1b5a56;
+  box-shadow: 2px 3px 0 rgba(31, 109, 105, 0.24);
+}
+
+:root[data-design="collage"] .level-btn.completed .lvl-sub {
+  color: #2f7f7a;
+}
+
+:root[data-design="collage"] .level-btn.current {
+  border: 2px solid var(--col-red);
+  background: linear-gradient(180deg, #fffdf8, #fff0e8);
+  box-shadow: 0 0 0 3px rgba(217, 72, 59, 0.16), 2px 3px 0 #e2b6aa;
+}
+
+:root[data-design="collage"] .level-btn.locked {
+  color: #a3947e;
+  background: rgba(238, 228, 208, 0.6);
+  border: 1.5px dashed #cdbfa5;
+  box-shadow: none;
+}
+
+:root[data-design="collage"] .lvl-sub {
+  color: #7c6c58;
+}
+
+:root[data-design="collage"] .lvl-stars {
+  color: #d98e1c;
+}
+
+/* Витрина «Стили и линии» */
+:root[data-design="collage"] .collection-tab {
+  background: linear-gradient(180deg, #fffdf8, #efe4cf);
+  border: 1.5px dashed rgba(35, 50, 77, 0.32);
+  color: #4a3e33;
+  border-radius: 10px;
+  font-family: var(--serif);
+}
+
+:root[data-design="collage"] .collection-tab.active {
+  background: linear-gradient(180deg, #fff6df, #ffe9bf);
+  border: 1.5px solid var(--col-mustard-deep);
+  color: #7a4a08;
+  box-shadow: 0 0 0 3px rgba(227, 167, 47, 0.2);
+}
+
+:root[data-design="collage"] .collection-item {
+  background: linear-gradient(180deg, #fffdf8, #f1e7d3);
+  border: 1.5px dashed rgba(35, 50, 77, 0.3);
+  border-radius: 12px;
+  box-shadow: 2px 3px 0 rgba(35, 50, 77, 0.16);
+}
+
+:root[data-design="collage"] .collection-item.active {
+  background: linear-gradient(180deg, #fffdf8, #fff0e8);
+  border: 2px solid var(--col-red);
+  box-shadow: 0 0 0 3px rgba(217, 72, 59, 0.16), 2px 3px 0 #e2b6aa;
+}
+
+:root[data-design="collage"] .collection-item-copy b {
+  color: var(--col-navy);
+  font-family: var(--serif);
+}
+
+:root[data-design="collage"] .collection-item-copy small {
+  color: #6a5c4c;
+}
+
+:root[data-design="collage"] .collection-swatch {
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px #fbf6ea, 2px 3px 0 2px rgba(47, 42, 38, 0.24);
+}
+
+:root[data-design="collage"] .collection-item .item-check {
+  background: var(--col-red);
+  color: #fffaf0;
+}
+
+:root[data-design="collage"] .collection-item.locked .item-check {
+  background: transparent;
+  color: #a3947e;
+}
+
+/* Тост */
+:root[data-design="collage"] .toast {
+  background: linear-gradient(180deg, #3a332d, #2a2521);
+  color: #fbf6ea;
+  border: 2px solid #fbf6ea;
+  border-radius: 12px;
+  font-family: var(--col-script);
+  font-weight: 700;
+  box-shadow: 3px 4px 0 rgba(47, 42, 38, 0.4), 0 10px 24px rgba(30, 24, 18, 0.4);
+}
+
+:root[data-design="collage"] .toast.error {
+  background: linear-gradient(180deg, #d24a3d, #ac3328);
+  border-color: #fbf6ea;
+}
+
+:root[data-design="collage"] .toast.success {
+  background: linear-gradient(180deg, #2f8f8a, #1f6d69);
+  border-color: #fbf6ea;
+}
+
+/* Карточки идей */
+:root[data-design="collage"] .idea-card {
+  background: linear-gradient(180deg, #fffdf8, #f1e7d3);
+  border: 1.5px dashed rgba(35, 50, 77, 0.28);
+  border-radius: 10px;
+  box-shadow: 2px 3px 0 rgba(35, 50, 77, 0.14);
+}
+
+:root[data-design="collage"] .idea-card.top {
+  background: linear-gradient(180deg, #fff6df, #ffe9bf);
+  border: 1.5px solid var(--col-mustard-deep);
+}
+
+:root[data-design="collage"] .idea-card b,
+:root[data-design="collage"] .ideas-section h3 {
+  color: var(--col-navy);
+}
+
+:root[data-design="collage"] .idea-card p,
+:root[data-design="collage"] .ideas-section h3 span {
+  color: #5a4c3e;
+}
+
+/* ==========================================================================
+   Витрина «Стили и линии» и награда за уровень (src/collection.css)
+   ========================================================================== */
+:root[data-design="collage"] .collection-tabs {
+  background: #eadfc8;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1.5px rgba(47, 42, 38, 0.16), inset 0 2px 4px rgba(80, 60, 30, 0.16);
+}
+:root[data-design="collage"] .ctab { color: #5a4c3e; border-radius: 9px; font-family: var(--serif); }
+:root[data-design="collage"] .ctab span { color: #8a7b68; opacity: 1; }
+:root[data-design="collage"] .ctab.active {
+  background: linear-gradient(180deg, #fffdf8, #ffe9bf);
+  color: #7a4a08;
+  box-shadow: 0 2px 0 #cfae6a, inset 0 0 0 1.5px var(--col-mustard-deep);
+}
+:root[data-design="collage"] .collection-note { color: #5a4c3e; font-family: var(--col-script); font-size: 10.5px; }
+:root[data-design="collage"] .collect-item {
+  background: linear-gradient(180deg, #fffdf8, #f1e7d3);
+  border: 1.5px dashed rgba(35, 50, 77, 0.34);
+  color: var(--col-navy);
+  box-shadow: 2px 3px 0 rgba(35, 50, 77, 0.16);
+}
+:root[data-design="collage"] .collect-item.selected {
+  border: 2px solid var(--col-red);
+  background: linear-gradient(180deg, #fffdf8, #fff0e8);
+  box-shadow: 0 0 0 2px rgba(217, 72, 59, 0.18), 2px 3px 0 #e2b6aa;
+}
+:root[data-design="collage"] .collect-item.locked { background: #e9dfcb; border-color: rgba(47, 42, 38, 0.22); color: #a3947e; box-shadow: 2px 3px 0 rgba(47, 42, 38, 0.12); }
+:root[data-design="collage"] .collect-preview {
+  background: #e6d8bd;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 2px #fbf6ea, 0 2px 0 rgba(47, 42, 38, 0.2);
+}
+:root[data-design="collage"] .collect-lock { background: rgba(47, 42, 38, 0.44); color: #fbf6ea; }
+:root[data-design="collage"] .collect-info b { color: var(--col-navy); font-family: var(--serif); }
+:root[data-design="collage"] .collect-info small { color: #6a5c4c; }
+:root[data-design="collage"] .collect-item.locked .collect-info b { color: #8a7b68; }
+:root[data-design="collage"] .collect-item.locked .collect-info small { color: var(--col-red-deep); font-family: var(--col-script); }
+:root[data-design="collage"] .collect-check { background: var(--col-red); color: #fffaf0; box-shadow: 0 2px 0 #8e2a22; }
+:root[data-design="collage"] .unlock-reward {
+  background: linear-gradient(135deg, #fff6df, #ffe9bf);
+  border: 1.5px dashed var(--col-mustard-deep);
+  box-shadow: 2px 3px 0 rgba(47, 42, 38, 0.16);
+}
+:root[data-design="collage"] .unlock-reward-ico { background: linear-gradient(180deg, #f3bd4e, #e3a72f 58%, #cf9220); color: #3a2608; }
+:root[data-design="collage"] .unlock-reward-copy small { color: var(--col-red-deep); }
+:root[data-design="collage"] .unlock-reward-copy b { color: var(--col-navy); font-family: var(--serif); }

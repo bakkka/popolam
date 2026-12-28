@@ -1,0 +1,846 @@
+﻿/* ============================================================================
+   Тема «confection» — Конфетная лавка
+   Карамельная витрина: кремово-розовые полосатые обои, полосатый козырёк,
+   глазурь на кнопках, желейные кубики с сахарными крупинками и вафельная
+   рамка. Только градиенты, тени и data-URI SVG.
+   Все правила скоуплены под :root[data-design="confection"].
+   ========================================================================== */
+
+:root[data-design="confection"] {
+  --serif: "Trebuchet MS", "Segoe UI", sans-serif;
+  --cf-display: Georgia, "Times New Roman", serif;
+  --ink: #5b3a4a;
+  --ink-2: #7a5064;
+  --muted: #a58394;
+  --cf-cream: #fff6ee;
+  --cf-white: #ffffff;
+  --cf-pink: #ffd9e6;
+  --cf-pink-2: #ffc4d8;
+  --cf-strawberry: #ff6f91;
+  --cf-raspberry: #e84a7a;
+  --cf-raspberry-deep: #c23664;
+  --cf-mint: #4fd1c5;
+  --cf-mint-deep: #2a9d93;
+  --cf-lemon: #ffd166;
+  --cf-lemon-deep: #c58a1e;
+  --cf-sky: #8fb8ff;
+  --cf-cocoa: #5b3a4a;
+  --cf-dim: #8f687a;
+  --cf-text: #5b3a4a;
+}
+
+:root[data-design="confection"] body {
+  background: #ffe1ea;
+}
+
+/* ---------- Фон: полосатые обои, козырёк и горошек ---------- */
+:root[data-design="confection"] .phone.home,
+:root[data-design="confection"] .phone.game {
+  background:
+    radial-gradient(60% 30% at 10% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(50% 30% at 94% 98%, rgba(143, 230, 220, 0.5), rgba(143, 230, 220, 0) 72%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0 20px, rgba(255, 255, 255, 0) 20px 40px),
+    linear-gradient(170deg, #fff1f6 0%, #ffe5ee 48%, #fff0e4 100%);
+}
+
+:root[data-design="confection"] .phone::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto 0;
+  height: 22px;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, #ff8fae 0 7px, rgba(255, 143, 174, 0) 7px),
+    radial-gradient(circle at 11px 7px, #ff8fae 0 9.5px, rgba(255, 143, 174, 0) 10px) 0 0 / 22px 22px repeat-x;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+:root[data-design="confection"] .phone::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: -26px;
+  bottom: 34px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 12px 12px, rgba(255, 143, 174, 0.4) 0 6px, rgba(255, 143, 174, 0) 6.6px) 0 0 / 28px 28px;
+  -webkit-mask-image: radial-gradient(circle, #000 0 60%, rgba(0, 0, 0, 0) 70%);
+  mask-image: radial-gradient(circle, #000 0 60%, rgba(0, 0, 0, 0) 70%);
+}
+
+/* ---------- Главный экран ---------- */
+:root[data-design="confection"] .brand-badge {
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 26%, #ffffff 0%, #ffe4ee 70%, #ffc6da 100%);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 4px 0 #f4a9c0, 0 9px 14px rgba(200, 90, 130, 0.25), inset 0 2px 0 #ffffff;
+}
+
+:root[data-design="confection"] .brand-name {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 21px;
+  letter-spacing: 2.6px;
+  color: var(--cf-raspberry);
+  text-shadow: 0 2px 0 #ffffff;
+}
+
+:root[data-design="confection"] .brand-sub {
+  font-family: var(--serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #9a6279;
+}
+
+:root[data-design="confection"] .pill-btn {
+  height: 38px;
+  border-radius: 19px;
+  border: 2px solid #ffffff;
+  background: linear-gradient(180deg, #ffffff 0%, #ffe4ee 100%);
+  color: var(--cf-raspberry-deep);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 4px 0 #f4a9c0, 0 8px 14px rgba(200, 90, 130, 0.22);
+}
+
+:root[data-design="confection"] .pill-btn svg {
+  color: var(--cf-mint-deep);
+}
+
+:root[data-design="confection"] .pill-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #f4a9c0, 0 4px 8px rgba(200, 90, 130, 0.22);
+}
+
+:root[data-design="confection"] .hero-art {
+  position: relative;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 217, 230, 0.75) 44%, rgba(255, 217, 230, 0) 70%);
+}
+
+:root[data-design="confection"] .hero-art svg > circle:nth-of-type(1) {
+  fill: rgba(255, 255, 255, 0.72);
+}
+
+:root[data-design="confection"] .hero-art svg > circle:nth-of-type(2) {
+  stroke: rgba(232, 74, 122, 0.38);
+}
+
+:root[data-design="confection"] .home-title {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 38px;
+  letter-spacing: 0.4px;
+  color: var(--cf-raspberry);
+  text-shadow: 0 2px 0 #ffffff, 0 4px 0 rgba(232, 74, 122, 0.22);
+}
+
+:root[data-design="confection"] .home-tagline {
+  color: #86566a;
+  font-weight: 600;
+}
+
+/* Кнопки: глазурь и мята */
+:root[data-design="confection"] .btn-primary {
+  color: #ffffff;
+  background: linear-gradient(180deg, #f86e92 0%, #ee4e7c 48%, #dc3a6c 100%);
+  border: 2px solid #ffffff;
+  box-shadow: 0 6px 0 var(--cf-raspberry-deep), 0 14px 22px rgba(200, 60, 100, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  text-shadow: 0 1px 0 rgba(150, 36, 78, 0.45);
+}
+
+:root[data-design="confection"] .btn-primary:active {
+  box-shadow: 0 3px 0 var(--cf-raspberry-deep), 0 6px 12px rgba(200, 60, 100, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+:root[data-design="confection"] .btn-play {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+}
+
+:root[data-design="confection"] .btn-play::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 11px;
+  pointer-events: none;
+  background: radial-gradient(circle at 9px 0, #ffffff 0 8.6px, rgba(255, 255, 255, 0) 9.2px) 0 0 / 18px 11px repeat-x;
+  opacity: 0.94;
+}
+
+:root[data-design="confection"] .play-ico {
+  background: radial-gradient(circle at 34% 26%, #ffffff, #ffe8f0 76%);
+  color: var(--cf-raspberry);
+  box-shadow: 0 0 0 2px rgba(150, 36, 78, 0.22), inset 0 2px 0 #ffffff;
+}
+
+:root[data-design="confection"] .play-copy small {
+  opacity: 0.9;
+}
+
+:root[data-design="confection"] .btn-soft {
+  height: 48px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #a4f2e9 0%, #5fd8cc 50%, #43c4b8 100%);
+  color: #0d4a46;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  font-family: var(--serif);
+  font-weight: 700;
+  box-shadow: 0 5px 0 var(--cf-mint-deep), 0 10px 16px rgba(30, 120, 110, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+}
+
+:root[data-design="confection"] .btn-soft:active {
+  box-shadow: 0 2px 0 var(--cf-mint-deep), 0 4px 8px rgba(30, 120, 110, 0.22);
+}
+
+/* Прогресс и коллекция: белые коробочки с розовой обводкой */
+:root[data-design="confection"] .home-progress {
+  background: linear-gradient(180deg, #ffffff 0%, #fff4f8 100%);
+  border: 2px solid #ffffff;
+  border-radius: 22px;
+  box-shadow: 0 5px 0 var(--cf-pink-2), 0 14px 24px rgba(200, 90, 130, 0.2), inset 0 0 0 2px rgba(255, 143, 174, 0.2);
+}
+
+:root[data-design="confection"] .hp-row {
+  color: #8a5a6c;
+  font-family: var(--serif);
+}
+
+:root[data-design="confection"] .hp-row b {
+  color: var(--cf-raspberry-deep);
+  font-family: var(--cf-display);
+  font-size: 15px;
+}
+
+:root[data-design="confection"] .bar {
+  background: #ffe1eb;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 2px rgba(190, 80, 120, 0.26);
+}
+
+:root[data-design="confection"] .bar > i {
+  background: repeating-linear-gradient(45deg, #ff6f91 0 7px, #ffa9c0 7px 14px);
+  border-radius: 5px;
+}
+
+:root[data-design="confection"] .home-collection-row {
+  margin-top: 12px;
+}
+
+:root[data-design="confection"] .lab-card,
+:root[data-design="confection"] .collection-card {
+  background: linear-gradient(180deg, #ffffff 0%, #fff4f8 100%);
+  border: 2px solid #ffffff;
+  border-radius: 22px;
+  color: var(--cf-text);
+  box-shadow: 0 5px 0 var(--cf-pink-2), 0 14px 24px rgba(200, 90, 130, 0.2), inset 0 0 0 2px rgba(255, 143, 174, 0.2);
+}
+
+:root[data-design="confection"] .collection-icon,
+:root[data-design="confection"] .lab-title::before {
+  background: radial-gradient(circle at 34% 28%, #fff3c4, var(--cf-lemon) 58%, #f5b53e 100%);
+  color: #7a4a08;
+  border-radius: 50%;
+  box-shadow: 0 3px 0 var(--cf-lemon-deep), inset 0 2px 0 rgba(255, 255, 255, 0.6);
+}
+
+:root[data-design="confection"] .collection-copy b {
+  color: var(--cf-cocoa);
+  font-family: var(--serif);
+  font-size: 15.5px;
+  font-weight: 900;
+}
+
+:root[data-design="confection"] .collection-copy small {
+  color: #8a5a6c;
+}
+
+:root[data-design="confection"] .collection-copy .collection-next {
+  color: var(--cf-raspberry-deep);
+}
+
+:root[data-design="confection"] .collection-arrow {
+  color: var(--cf-strawberry);
+}
+
+:root[data-design="confection"] .sound-toggle,
+:root[data-design="confection"] .collection-sound {
+  background: linear-gradient(180deg, #ffffff, #ffe9f1);
+  color: var(--cf-raspberry);
+  border: 2px solid #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 5px 0 var(--cf-pink-2), 0 8px 14px rgba(200, 90, 130, 0.2);
+}
+
+:root[data-design="confection"] .sound-toggle:not(.on) {
+  background: linear-gradient(180deg, #ffe9f1, #ffd6e4);
+  color: #c794a9;
+}
+
+:root[data-design="confection"] .lab-title,
+:root[data-design="confection"] .pick-label {
+  color: #8a5a6c;
+}
+
+:root[data-design="confection"] .lab-title small {
+  color: #b08a9b;
+}
+
+:root[data-design="confection"] .pick-opt {
+  background: linear-gradient(180deg, #ffffff, #ffe9f1);
+  border: 1.5px solid #ffc4d8;
+  color: #8a5068;
+  box-shadow: inset 0 1px 2px rgba(190, 80, 120, 0.12);
+}
+
+:root[data-design="confection"] .pick-opt.active {
+  background: linear-gradient(180deg, #fff6de, #ffe9b8);
+  border: 1.5px solid var(--cf-lemon-deep);
+  color: #7a4a08;
+  box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.32);
+}
+
+:root[data-design="confection"] .home-foot {
+  color: rgba(122, 70, 92, 0.66);
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+:root[data-design="confection"] .foot-ideas {
+  color: var(--cf-raspberry-deep);
+}
+
+/* ---------- Игровой экран ---------- */
+:root[data-design="confection"] .icon-btn {
+  background: radial-gradient(circle at 34% 26%, #ffffff, #ffe6ef 78%);
+  color: var(--cf-raspberry);
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 0 var(--cf-pink-2), 0 8px 14px rgba(200, 90, 130, 0.2), inset 0 0 0 1.5px rgba(255, 143, 174, 0.35);
+}
+
+:root[data-design="confection"] .icon-btn:active {
+  transform: translateY(2px);
+}
+
+:root[data-design="confection"] .level-name {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 19px;
+  color: var(--cf-cocoa);
+  text-shadow: 0 1.5px 0 #ffffff;
+}
+
+:root[data-design="confection"] .level-sub {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: #9a6279;
+  letter-spacing: 0.3px;
+}
+
+:root[data-design="confection"] .timer {
+  height: 36px;
+  border-radius: 19px;
+  background: linear-gradient(180deg, #ffffff, #ffe9f1);
+  color: var(--cf-raspberry-deep);
+  font-family: Consolas, "Lucida Console", monospace;
+  font-weight: 700;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 0 var(--cf-pink-2), 0 8px 14px rgba(200, 90, 130, 0.2), inset 0 0 0 1.5px rgba(255, 143, 174, 0.35);
+}
+
+:root[data-design="confection"] .board-card {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, #fff2f7 100%);
+  border: 2.5px solid #ffffff;
+  border-radius: 32px;
+  box-shadow: 0 7px 0 var(--cf-pink-2), 0 18px 32px rgba(200, 90, 130, 0.24), inset 0 0 0 2px rgba(255, 143, 174, 0.3);
+}
+
+:root[data-design="confection"] .board-wrap {
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 12px 12px, rgba(255, 143, 174, 0.26) 0 3px, rgba(255, 143, 174, 0) 3.6px) 0 0 / 24px 24px,
+    linear-gradient(160deg, #fff4f8 0%, #ffe7f0 100%);
+  box-shadow: inset 0 3px 8px rgba(220, 120, 150, 0.2), inset 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+}
+
+/* Клетки: желейные конфеты */
+:root[data-design="confection"] .cell {
+  --nc: var(--c);
+  border-radius: 28%;
+  background:
+    radial-gradient(120% 95% at 28% 16%, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(156deg, color-mix(in srgb, var(--nc), #ffffff 34%) 0%, var(--nc) 50%, color-mix(in srgb, var(--nc), #8a2a4a 22%) 100%);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -7px 0 color-mix(in srgb, var(--nc), #8a2a4a 22%),
+    inset 0 -12px 14px color-mix(in srgb, var(--nc), #8a2a4a 14%),
+    0 4px 0 color-mix(in srgb, var(--nc), #8a2a4a 38%),
+    0 9px 14px rgba(160, 80, 110, 0.26);
+}
+
+:root[data-design="confection"] .cell[data-color="y"] { --nc: #ffd166; }
+:root[data-design="confection"] .cell[data-color="r"] { --nc: #ff6f91; }
+:root[data-design="confection"] .cell[data-color="t"] { --nc: #4fd1c5; }
+:root[data-design="confection"] .cell[data-color="b"] { --nc: #8fb8ff; }
+
+:root[data-design="confection"] .cell::before {
+  left: 12%;
+  top: 9%;
+  width: 46%;
+  height: 17%;
+  border-radius: 999px;
+  transform: rotate(-10deg);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.16));
+}
+
+:root[data-design="confection"] .cell::after {
+  right: 17%;
+  bottom: 17%;
+  width: 10%;
+  height: 10%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: -7px 1px 0 -1px rgba(255, 255, 255, 0.75), 3px 6px 0 -1.5px rgba(255, 255, 255, 0.65);
+}
+
+/* Линия разреза: клубничная карамель */
+:root[data-design="confection"] .cut-layer[data-style="ribbon"] .seg-line.lay-halo {
+  stroke: #ffffff;
+}
+
+:root[data-design="confection"] .cut-layer[data-style="ribbon"] .seg-line.lay-core {
+  stroke: #ff6f91;
+}
+
+:root[data-design="confection"] .cut-layer[data-style="ribbon"] .seg-line.lay-flow {
+  stroke: #ffe08a;
+}
+
+:root[data-design="confection"] .cut-layer[data-style="ribbon"] .tip-body {
+  fill: #ffd166;
+  stroke: #ffffff;
+}
+
+:root[data-design="confection"] .cut-layer[data-style="ribbon"] .tip-core {
+  fill: #c23664;
+}
+
+:root[data-design="confection"] .cut-layer[data-style="ribbon"] .tip-pulse {
+  fill: rgba(255, 111, 145, 0.28);
+}
+
+:root[data-design="confection"] .notch-start {
+  fill: #ffffff;
+  stroke: #e84a7a;
+}
+
+:root[data-design="confection"] .notch-start-dot {
+  fill: #e84a7a;
+}
+
+:root[data-design="confection"] .notch-end {
+  fill: rgba(255, 255, 255, 0.74);
+  stroke: #e84a7a;
+}
+
+:root[data-design="confection"] .notch-end-dot {
+  fill: #e84a7a;
+}
+
+:root[data-design="confection"] #lineHalo {
+  stroke: #ffffff;
+}
+
+:root[data-design="confection"] #lineMain {
+  stroke: #ff6f91;
+}
+
+:root[data-design="confection"] .status {
+  color: #80566a;
+  font-weight: 700;
+}
+
+:root[data-design="confection"] .status.success {
+  color: #1f8a80;
+}
+
+:root[data-design="confection"] .status.error {
+  color: #c23664;
+}
+
+:root[data-design="confection"] .status.hint {
+  color: #a86a12;
+}
+
+/* Панель цветов: конфетки */
+:root[data-design="confection"] .color-panel.panel-set {
+  padding: 8px 14px 12px;
+}
+
+:root[data-design="confection"] .set-tile {
+  --sc: #ffd166;
+  border-radius: 22px;
+  background:
+    radial-gradient(110% 90% at 28% 16%, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0) 50%),
+    linear-gradient(156deg, color-mix(in srgb, var(--sc), #ffffff 34%) 0%, var(--sc) 50%, color-mix(in srgb, var(--sc), #8a2a4a 22%) 100%);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.64),
+    inset 0 -7px 0 color-mix(in srgb, var(--sc), #8a2a4a 22%),
+    inset 0 -12px 14px color-mix(in srgb, var(--sc), #8a2a4a 14%),
+    0 4px 0 color-mix(in srgb, var(--sc), #8a2a4a 38%),
+    0 9px 14px rgba(160, 80, 110, 0.26);
+}
+
+:root[data-design="confection"] .set-tile::before {
+  left: 12%;
+  top: 9%;
+  width: 46%;
+  height: 15%;
+  transform: rotate(-10deg);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.16));
+}
+
+:root[data-design="confection"] .set-tile::after {
+  right: 14%;
+  bottom: 14%;
+  width: 8%;
+  height: 8%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: -8px 1px 0 -1px rgba(255, 255, 255, 0.75), 3px 7px 0 -2px rgba(255, 255, 255, 0.65);
+}
+
+:root[data-design="confection"] .set-tile.c-y { --sc: #ffd166; }
+:root[data-design="confection"] .set-tile.c-r { --sc: #ff6f91; }
+:root[data-design="confection"] .set-tile.c-t { --sc: #4fd1c5; }
+:root[data-design="confection"] .set-tile.c-b { --sc: #8fb8ff; }
+
+:root[data-design="confection"] .set-tile b {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 30px;
+  color: #ffffff;
+  text-shadow: 0 2px 0 rgba(140, 40, 80, 0.35);
+}
+
+:root[data-design="confection"] .set-tile.c-y b {
+  color: #7a3f08;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+:root[data-design="confection"] .set-tile.c-t b {
+  color: #0b4a46;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+:root[data-design="confection"] .set-tile.mismatch {
+  outline: 3px solid #c23664;
+  outline-offset: 2px;
+}
+
+/* Нижние кнопки */
+:root[data-design="confection"] .ctrl-btn {
+  border-radius: 18px;
+  background: linear-gradient(180deg, #ffffff, #ffe9f1);
+  color: #7a4a5e;
+  border: 2px solid #ffffff;
+  box-shadow: 0 5px 0 var(--cf-pink-2), 0 10px 16px rgba(200, 90, 130, 0.2), inset 0 0 0 1.5px rgba(255, 143, 174, 0.3);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 10.5px;
+}
+
+:root[data-design="confection"] .ctrl-btn svg {
+  color: var(--cf-raspberry);
+}
+
+:root[data-design="confection"] .ctrl-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--cf-pink-2), 0 5px 10px rgba(200, 90, 130, 0.2);
+}
+
+:root[data-design="confection"] .btn-hint-small {
+  border-radius: 18px;
+  color: #5a3208;
+  background: linear-gradient(180deg, #ffe98f 0%, #ffd166 48%, #f7b93e 100%);
+  border: 2px solid #ffffff;
+  box-shadow: 0 5px 0 var(--cf-lemon-deep), 0 10px 18px rgba(200, 90, 130, 0.24), inset 0 2px 0 rgba(255, 255, 255, 0.6);
+}
+
+:root[data-design="confection"] .btn-hint-small:active:not(:disabled) {
+  box-shadow: 0 2px 0 var(--cf-lemon-deep), 0 5px 10px rgba(200, 90, 130, 0.22);
+}
+
+:root[data-design="confection"] .hint-ico {
+  background: radial-gradient(circle at 35% 28%, #ffffff, #fff3f7 72%, #ffe0eb);
+  box-shadow: 0 0 0 2px rgba(197, 138, 30, 0.4), inset 0 2px 3px rgba(128, 72, 17, 0.1);
+}
+
+/* ---------- Модалки: белая коробка с конфетами ---------- */
+:root[data-design="confection"] .overlay {
+  background:
+    radial-gradient(60% 46% at 50% 42%, rgba(255, 111, 145, 0.3), rgba(255, 111, 145, 0) 72%),
+    rgba(96, 40, 64, 0.5);
+}
+
+:root[data-design="confection"] .modal {
+  background:
+    radial-gradient(circle at 16px 16px, rgba(255, 143, 174, 0.24) 0 3px, rgba(255, 143, 174, 0) 3.6px) 0 0 / 24px 24px,
+    linear-gradient(180deg, #ffffff 0%, #fff1f6 100%);
+  border: 2.5px solid #ffffff;
+  border-radius: 34px;
+  box-shadow: 0 8px 0 var(--cf-pink-2), 0 26px 54px rgba(150, 60, 96, 0.38), inset 0 0 0 2px rgba(255, 143, 174, 0.24);
+}
+
+:root[data-design="confection"] .modal-title {
+  font-family: var(--serif);
+  font-weight: 900;
+  color: var(--cf-raspberry);
+  text-shadow: 0 2px 0 #ffffff, 0 4px 0 rgba(232, 74, 122, 0.18);
+}
+
+:root[data-design="confection"] .modal-sub,
+:root[data-design="confection"] .result-rule {
+  color: #8a5a6c;
+}
+
+:root[data-design="confection"] .result-badge {
+  background: radial-gradient(circle at 34% 28%, #a4f2e9 0%, #4fd1c5 54%, #2fa79c 100%);
+  color: #ffffff;
+  box-shadow: 0 0 0 3px #ffffff, 0 5px 0 3px var(--cf-mint-deep), 0 12px 20px rgba(150, 60, 96, 0.26), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+  text-shadow: 0 1px 0 rgba(16, 90, 84, 0.45);
+}
+
+:root[data-design="confection"] .star {
+  color: #ffe0ea;
+}
+
+:root[data-design="confection"] .star.on {
+  color: #ffbe3b;
+  filter: none;
+}
+
+:root[data-design="confection"] .rstat {
+  background: linear-gradient(180deg, #fff0f5, #ffe3ee);
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 2px #ffffff, 0 2px 0 #ffc4d8;
+}
+
+:root[data-design="confection"] .rstat b {
+  color: var(--cf-raspberry-deep);
+  font-family: var(--cf-display);
+}
+
+:root[data-design="confection"] .rstat span {
+  color: #8a5a6c;
+}
+
+:root[data-design="confection"] .link-btn {
+  color: var(--cf-raspberry-deep);
+}
+
+:root[data-design="confection"] .dot-sep {
+  color: #e2b5c6;
+}
+
+:root[data-design="confection"] .levels-modal .icon-btn {
+  background: radial-gradient(circle at 34% 26%, #ff8fab, #e84a7a 74%);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 3px 0 var(--cf-raspberry-deep);
+}
+
+:root[data-design="confection"] .level-btn {
+  background: linear-gradient(180deg, #ffffff, #fff0f5);
+  border: 2px solid #ffd9e6;
+  border-radius: 16px;
+  box-shadow: 0 3px 0 #ffc4d8, inset 0 1px 0 #ffffff;
+  color: var(--cf-cocoa);
+}
+
+:root[data-design="confection"] .level-btn.completed {
+  background: linear-gradient(180deg, #e2faf6, #c2f0e9);
+  border-color: #8fe0d6;
+  box-shadow: 0 3px 0 #7fcfc5, inset 0 1px 0 #ffffff;
+  color: #14615a;
+}
+
+:root[data-design="confection"] .level-btn.completed .lvl-sub {
+  color: #2a8a80;
+}
+
+:root[data-design="confection"] .level-btn.current {
+  border: 2px solid var(--cf-raspberry);
+  background: linear-gradient(180deg, #fffdf2, #fff1c9);
+  box-shadow: 0 0 0 4px rgba(255, 209, 102, 0.4), 0 3px 0 #f0c56a;
+}
+
+:root[data-design="confection"] .level-btn.locked {
+  color: #d0a8b8;
+  background: rgba(255, 238, 244, 0.7);
+  border: 2px dashed #f4c6d6;
+  box-shadow: none;
+}
+
+:root[data-design="confection"] .lvl-sub {
+  color: #a58394;
+}
+
+:root[data-design="confection"] .lvl-stars {
+  color: #f5a41e;
+}
+
+/* Витрина «Стили и линии» */
+:root[data-design="confection"] .collection-tab {
+  background: linear-gradient(180deg, #ffffff, #ffe9f1);
+  border: 2px solid #ffd9e6;
+  color: #8a5068;
+  border-radius: 14px;
+  font-family: var(--serif);
+}
+
+:root[data-design="confection"] .collection-tab.active {
+  background: linear-gradient(180deg, #ff8fab, #e84a7a);
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  box-shadow: 0 3px 0 var(--cf-raspberry-deep);
+}
+
+:root[data-design="confection"] .collection-item {
+  background: linear-gradient(180deg, #ffffff, #fff0f5);
+  border: 2px solid #ffd9e6;
+  box-shadow: 0 3px 0 #ffc4d8, inset 0 1px 0 #ffffff;
+}
+
+:root[data-design="confection"] .collection-item.active {
+  background: linear-gradient(180deg, #fffdf2, #fff1c9);
+  border: 2px solid var(--cf-raspberry);
+  box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.4), 0 3px 0 #f0c56a;
+}
+
+:root[data-design="confection"] .collection-item-copy b {
+  color: var(--cf-cocoa);
+  font-family: var(--serif);
+  font-weight: 900;
+}
+
+:root[data-design="confection"] .collection-item-copy small {
+  color: #8a5a6c;
+}
+
+:root[data-design="confection"] .collection-swatch {
+  box-shadow: 0 2px 0 rgba(194, 54, 100, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+}
+
+:root[data-design="confection"] .collection-item .item-check {
+  background: var(--cf-raspberry);
+  color: #ffffff;
+}
+
+:root[data-design="confection"] .collection-item.locked .item-check {
+  background: transparent;
+  color: #c79fb0;
+}
+
+/* Тост */
+:root[data-design="confection"] .toast {
+  background: linear-gradient(180deg, #ff7f9d, #d94372);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 18px;
+  font-family: var(--serif);
+  font-weight: 700;
+  box-shadow: 0 5px 0 var(--cf-raspberry-deep), 0 10px 24px rgba(150, 50, 86, 0.36);
+}
+
+:root[data-design="confection"] .toast.error {
+  background: linear-gradient(180deg, #e2564e, #bf3a36);
+  box-shadow: 0 5px 0 #8f2622, 0 10px 24px rgba(150, 50, 86, 0.36);
+}
+
+:root[data-design="confection"] .toast.success {
+  background: linear-gradient(180deg, #5fd8cc, #2fa79c);
+  box-shadow: 0 5px 0 #1d7a72, 0 10px 24px rgba(150, 50, 86, 0.36);
+}
+
+/* Карточки идей */
+:root[data-design="confection"] .idea-card {
+  background: linear-gradient(180deg, #fff0f5, #ffe3ee);
+  border: 1.5px solid #ffffff;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 143, 174, 0.22);
+}
+
+:root[data-design="confection"] .idea-card.top {
+  background: linear-gradient(180deg, #fff9e4, #ffefc0);
+  border-color: #ffffff;
+  box-shadow: inset 0 0 0 1.5px rgba(245, 190, 70, 0.45);
+}
+
+:root[data-design="confection"] .idea-card b,
+:root[data-design="confection"] .ideas-section h3 {
+  color: var(--cf-cocoa);
+}
+
+:root[data-design="confection"] .idea-card p,
+:root[data-design="confection"] .ideas-section h3 span {
+  color: #8a5a6c;
+}
+
+/* ==========================================================================
+   Витрина «Стили и линии» и награда за уровень (src/collection.css)
+   ========================================================================== */
+:root[data-design="confection"] .collection-tabs {
+  background: #ffe1eb;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 2px #ffffff, inset 0 2px 4px rgba(190, 80, 120, 0.18);
+}
+:root[data-design="confection"] .ctab { color: #9a6279; border-radius: 14px; font-family: var(--serif); }
+:root[data-design="confection"] .ctab span { color: #b58a9c; opacity: 1; }
+:root[data-design="confection"] .ctab.active {
+  background: linear-gradient(180deg, #ff8fab, #e84a7a);
+  color: #ffffff;
+  box-shadow: 0 2px 0 var(--cf-raspberry-deep), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+:root[data-design="confection"] .ctab.active span { color: #ffe0ea; }
+:root[data-design="confection"] .collection-note { color: #8a5a6c; }
+:root[data-design="confection"] .collect-item {
+  background: linear-gradient(180deg, #ffffff, #fff0f5);
+  border: 2px solid #ffd9e6;
+  color: var(--cf-cocoa);
+  box-shadow: 0 3px 0 #ffc4d8, inset 0 1px 0 #ffffff;
+}
+:root[data-design="confection"] .collect-item.selected {
+  border: 2px solid var(--cf-raspberry);
+  background: linear-gradient(180deg, #fffdf2, #fff1c9);
+  box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.45), 0 3px 0 #f0c56a;
+}
+:root[data-design="confection"] .collect-item.locked { background: linear-gradient(180deg, #fff3f7, #ffe6ef); color: #c0a0b0; box-shadow: 0 3px 0 #ffd9e6; }
+:root[data-design="confection"] .collect-preview {
+  background: #ffe1eb;
+  box-shadow: inset 0 0 0 2px #ffffff, 0 2px 0 #ffc4d8;
+}
+:root[data-design="confection"] .collect-lock { background: rgba(140, 60, 90, 0.42); color: #ffffff; }
+:root[data-design="confection"] .collect-info b { color: var(--cf-cocoa); font-family: var(--serif); font-weight: 900; }
+:root[data-design="confection"] .collect-info small { color: #8a5a6c; }
+:root[data-design="confection"] .collect-item.locked .collect-info b { color: #a58394; }
+:root[data-design="confection"] .collect-item.locked .collect-info small { color: var(--cf-raspberry-deep); }
+:root[data-design="confection"] .collect-check { background: var(--cf-raspberry); color: #ffffff; box-shadow: 0 2px 0 var(--cf-raspberry-deep); }
+:root[data-design="confection"] .unlock-reward {
+  background: linear-gradient(135deg, #fff9e4, #ffefc0);
+  border: 2px solid #ffd166;
+  box-shadow: 0 3px 0 #f0c56a;
+}
+:root[data-design="confection"] .unlock-reward-ico { background: radial-gradient(circle at 34% 28%, #a4f2e9, #4fd1c5 58%, #2fa79c); color: #ffffff; }
+:root[data-design="confection"] .unlock-reward-copy small { color: #b06a12; }
+:root[data-design="confection"] .unlock-reward-copy b { color: var(--cf-cocoa); font-family: var(--serif); }

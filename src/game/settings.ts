@@ -1,3 +1,5 @@
+import { NEW_LINE_STYLE_IDS, NEW_LINE_STYLE_META, type NewLineStyleId } from './new-lines';
+
 export type DesignStyleId =
   | 'classic'
   | 'clay'
@@ -9,7 +11,17 @@ export type DesignStyleId =
   | 'aquarium'
   | 'blueprint'
   | 'toy'
-  | 'graffiti';
+  | 'graffiti'
+  | 'cosmos'
+  | 'steam'
+  | 'origami'
+  | 'winter'
+  | 'artdeco'
+  | 'arcade'
+  | 'neon'
+  | 'seabreeze'
+  | 'collage'
+  | 'confection';
 export type LineStyleId =
   | 'classic'
   | 'ribbon'
@@ -21,7 +33,8 @@ export type LineStyleId =
   | 'snake'
   | 'train'
   | 'water'
-  | 'glow';
+  | 'glow'
+  | NewLineStyleId;
 export type PanelStyleId = 'set';
 
 export interface DesignStyleInfo {
@@ -43,6 +56,16 @@ export const DESIGN_STYLES: DesignStyleInfo[] = [
   { id: 'blueprint', name: 'Чертёж', short: 'Чертёж', sw: 'linear-gradient(135deg,#135180,#6bf2dd 60%,#ffd45c)' },
   { id: 'toy', name: 'Деревянная игрушка', short: 'Игрушка', sw: 'linear-gradient(135deg,#eec793,#f8cb5e 50%,#72c2b0)' },
   { id: 'graffiti', name: 'Уличное граффити', short: 'Граффити', sw: 'linear-gradient(135deg,#e8f74a 0 25%,#ff539c 25% 50%,#4be9dc 50% 75%,#a07bff 75%)' },
+  { id: 'cosmos', name: 'Космическая одиссея', short: 'Космос', sw: 'linear-gradient(135deg,#1b1464 0%,#7b3cff 34%,#ff5d8f 62%,#39d9c8 100%)' },
+  { id: 'steam', name: 'Паровая мастерская', short: 'Пар', sw: 'linear-gradient(135deg,#2a1810 0%,#c98b33 52%,#3f9c8f 100%)' },
+  { id: 'origami', name: 'Бумажное оригами', short: 'Оригами', sw: 'linear-gradient(135deg,#f9f4e8 0 30%,#e2604a 30% 55%,#5168a8 55% 80%,#5fa894 80%)' },
+  { id: 'winter', name: 'Зимняя сказка', short: 'Зима', sw: 'linear-gradient(135deg,#0d2347 0%,#2a5a94 36%,#8fd8f0 68%,#ffd27a 100%)' },
+  { id: 'artdeco', name: 'Ар-деко', short: 'Ар-деко', sw: 'linear-gradient(135deg,#141210 0 30%,#d4a548 30% 62%,#1f6f5c 62% 82%,#a8324a 82%)' },
+  { id: 'arcade', name: 'Пиксельная аркада', short: 'Аркада', sw: 'linear-gradient(135deg,#0b0f2e 0 22%,#ff5a5f 22% 40%,#ffd93d 40% 58%,#2ee6a6 58% 76%,#4d8dff 76%)' },
+  { id: 'neon', name: 'Ночной неон', short: 'Неон', sw: 'linear-gradient(135deg,#0a061c 0%,#ff3cac 38%,#8a5cff 62%,#00f0ff 100%)' },
+  { id: 'seabreeze', name: 'Морской бриз', short: 'Бриз', sw: 'linear-gradient(135deg,#fbf8f0 0 28%,#39b6d6 28% 54%,#1e3a66 54% 76%,#f8c650 76%)' },
+  { id: 'collage', name: 'Бумажный коллаж', short: 'Коллаж', sw: 'linear-gradient(135deg,#d9bf95 0 30%,#d9483b 30% 54%,#2f8f8a 54% 76%,#e3a72f 76%)' },
+  { id: 'confection', name: 'Конфетная лавка', short: 'Конфетная', sw: 'linear-gradient(135deg,#ffe3ee 0 26%,#ff6f91 26% 52%,#ffd166 52% 72%,#4fd1c5 72%)' },
 ];
 
 export interface LineStyleInfo {
@@ -64,6 +87,11 @@ export const LINE_STYLES: LineStyleInfo[] = [
   { id: 'train', name: 'Паровозик', short: 'Паровозик', hint: 'Игрушечная железная дорога: шпалы, рельсы и паровозик впереди' },
   { id: 'water', name: 'Ручей', short: 'Ручей', hint: 'Струя воды с бликами, пузырьками и каплей-ручкой' },
   { id: 'glow', name: 'Свет', short: 'Свет', hint: 'Тёплое свечение, как внутри плитки: золотая нить, искры и мягкий ореол' },
+  // вторая волна (new-lines.ts)
+  ...NEW_LINE_STYLE_IDS.map((id) => {
+    const m = NEW_LINE_STYLE_META[id];
+    return { id, name: m.name, short: m.short, hint: m.hint };
+  }),
 ];
 
 export interface PanelStyleInfo {

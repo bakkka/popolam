@@ -9,7 +9,18 @@ import './themes/aquarium.css';
 import './themes/blueprint.css';
 import './themes/toy.css';
 import './themes/graffiti.css';
+import './themes/cosmos.css';
+import './themes/steam.css';
+import './themes/origami.css';
+import './themes/winter.css';
+import './themes/artdeco.css';
+import './themes/arcade.css';
+import './themes/neon.css';
+import './themes/seabreeze.css';
+import './themes/collage.css';
+import './themes/confection.css';
 import './collection.css';
+import './new-lines.css';
 import levelsJson from './data/levels.json';
 import type { ColorKey, CutValidation, Level, LevelsFile, Point, Progress } from './game/types';
 import { colorInfo } from './game/colors';
@@ -35,6 +46,7 @@ import {
 } from './game/settings';
 import { sound } from './game/audio';
 import { clearExtraLine, isExtraLineStyle, renderExtraLine } from './game/lines-extra';
+import { clearNewLine, isNewLineStyle, renderNewLine } from './game/new-lines';
 import {
   LINE_UNLOCKS,
   STYLE_UNLOCKS,
@@ -63,6 +75,16 @@ const HERO_PALETTES: Record<DesignStyleId, Record<ColorKey, string>> = {
   blueprint: { Y: '#ffd45c', R: '#ff887a', T: '#6bf2dd', B: '#9ab6ff' },
   toy: { Y: '#f8cb5e', R: '#f0826a', T: '#72c2b0', B: '#85a8e6' },
   graffiti: { Y: '#e8f74a', R: '#ff539c', T: '#4be9dc', B: '#a07bff' },
+  cosmos: { Y: '#ffd166', R: '#ff5d8f', T: '#39d9c8', B: '#8b7bff' },
+  steam: { Y: '#e9a93a', R: '#c8563a', T: '#2f9a8d', B: '#3f6aa6' },
+  origami: { Y: '#f0c05a', R: '#e2604a', T: '#5fa894', B: '#5168a8' },
+  winter: { Y: '#ffd166', R: '#e2546b', T: '#4fc6d6', B: '#6c8fe0' },
+  artdeco: { Y: '#d9a441', R: '#b03552', T: '#1f8069', B: '#2f5596' },
+  arcade: { Y: '#ffd93d', R: '#ff5a5f', T: '#2ee6a6', B: '#4d8dff' },
+  neon: { Y: '#d4ff3a', R: '#ff3cac', T: '#00e5ff', B: '#9a6bff' },
+  seabreeze: { Y: '#f8c650', R: '#f0705f', T: '#2bb3bf', B: '#2f66b0' },
+  collage: { Y: '#f0b545', R: '#e8564a', T: '#2f9e98', B: '#4166b4' },
+  confection: { Y: '#ffd166', R: '#ff6f91', T: '#4fd1c5', B: '#8fb8ff' },
 };
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -364,6 +386,16 @@ const LINE_HALF_WIDTH: Record<LineStyleId, number> = {
   train: 0.25,
   water: 0.195,
   glow: 0.18,
+  laser: 0.15,
+  rainbow: 0.12,
+  aurora: 0.15,
+  vine: 0.17,
+  soap: 0.16,
+  crystal: 0.14,
+  candy: 0.13,
+  piano: 0.13,
+  metro: 0.12,
+  circuit: 0.12,
 };
 let statusEl: HTMLElement;
 let timerEl: HTMLElement;
@@ -914,6 +946,7 @@ function renderLine(): void {
     if (lineGroup) lineGroup.style.display = 'none';
     segmentsLayer.style.display = 'none';
     tipHandle.style.display = 'none';
+    clearNewLine(svgEl);
     svgEl.classList.toggle('invalid', invalidPath && !solved);
     svgEl.classList.toggle('success', solved);
     renderExtraLine(svgEl, style, currentPath, {
@@ -925,7 +958,24 @@ function renderLine(): void {
     updateControls();
     return;
   }
+  if (isNewLineStyle(style)) {
+    if (lineGroup) lineGroup.style.display = 'none';
+    segmentsLayer.style.display = 'none';
+    tipHandle.style.display = 'none';
+    clearExtraLine(svgEl);
+    svgEl.classList.toggle('invalid', invalidPath && !solved);
+    svgEl.classList.toggle('success', solved);
+    renderNewLine(svgEl, style, currentPath, {
+      solved,
+      invalid: invalidPath && !solved,
+      drawing,
+    });
+    updateLiveSplit();
+    updateControls();
+    return;
+  }
   clearExtraLine(svgEl);
+  clearNewLine(svgEl);
   if (lineGroup) lineGroup.style.display = isClassic && hasLine ? 'inline' : 'none';
   segmentsLayer.style.display = isClassic ? 'none' : 'inline';
 

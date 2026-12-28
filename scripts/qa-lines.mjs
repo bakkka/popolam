@@ -15,7 +15,29 @@ const browser = await chromium.launch({
   headless: true,
 });
 
-for (const style of ['classic', 'ribbon', 'thread', 'dashed', 'bolt', 'chain', 'chalk', 'snake', 'train', 'water', 'glow']) {
+for (const style of [
+  'classic',
+  'ribbon',
+  'thread',
+  'dashed',
+  'bolt',
+  'chain',
+  'chalk',
+  'snake',
+  'train',
+  'water',
+  'glow',
+  'laser',
+  'rainbow',
+  'aurora',
+  'vine',
+  'soap',
+  'crystal',
+  'candy',
+  'piano',
+  'metro',
+  'circuit',
+]) {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,

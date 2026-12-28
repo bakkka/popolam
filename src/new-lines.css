@@ -1,0 +1,815 @@
+/* ============================================================================
+ * «Пополам» — 10 новых стилей линии разреза (вторая волна):
+ *   laser, rainbow, aurora, vine, soap, crystal, candy, piano, metro, circuit.
+ *
+ * Всё скоупнуто через .cut-layer[data-new-line="<стиль>"] .new-line-layer —
+ * не влияет на встроенные стили (classic/ribbon/thread/dashed), на старые
+ * extra-стили (data-extra) и на .markers.
+ *
+ * Производительность:
+ *  * НИ ОДНОГО SVG-фильтра и ни одного CSS filter: свечение, тени и «стекло»
+ *    собраны слоями полупрозрачных обводок, градиентами и CSS-переменными;
+ *  * анимируются только transform / opacity / stroke-dashoffset;
+ *  * бесконечные анимации висят только на постоянных узлах (не пересоздаются
+ *    при шаге пути), поэтому при рисовании ничего не перезапускается;
+ *  * состояние invalid меняет палитру через CSS-переменные (--nl-<стиль>-*),
+ *    не перерисовывая геометрию.
+ * ========================================================================== */
+
+.new-line-layer,
+.new-line-layer * {
+  pointer-events: none;
+}
+
+/* Пока активен новый стиль (data-new-line выставлен модулем), встроенная линия,
+ * сегментные стили и встроенная ручка скрыты, даже если код попытается вернуть им display. */
+.cut-layer[data-new-line] .line-group,
+.cut-layer[data-new-line] #segmentsLayer,
+.cut-layer[data-new-line] #tipHandle {
+  display: none !important;
+}
+
+/* ============================================================================
+ *  Общие анимации и правила состояний
+ * ========================================================================== */
+
+@keyframes nlShake {
+  0% { transform: translate(0, 0); opacity: 1; }
+  50% { transform: translate(0.012px, -0.008px); opacity: 0.72; }
+  100% { transform: translate(-0.01px, 0.008px); opacity: 0.95; }
+}
+
+@keyframes nlFlicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+@keyframes nlTwinkle {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.5); opacity: 0.35; }
+}
+
+@keyframes nlBreath {
+  0%, 100% { transform: scale(0.93); opacity: 0.5; }
+  50% { transform: scale(1.07); opacity: 0.78; }
+}
+
+@keyframes nlPulse {
+  0% { transform: scale(0.82); opacity: 0.8; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+@keyframes nlPopOut {
+  0% { transform: scale(1); opacity: 1; }
+  45% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+@keyframes nlGeomWin {
+  0% { opacity: 1; transform: scale(1); }
+  30% { opacity: 1; transform: scale(1.02); }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+
+@keyframes nlHandleWin {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  38% { transform: scale(1.28) rotate(10deg); opacity: 1; }
+  100% { transform: scale(0) rotate(40deg); opacity: 0; }
+}
+
+@keyframes nlBurst {
+  0% { transform: translate(0, 0) scale(0.3) rotate(0deg); opacity: 0; }
+  22% { opacity: 1; }
+  70% { opacity: 0.95; }
+  100% {
+    transform: translate(calc(var(--dx, 0) * 1px), calc(var(--dy, 0) * 1px)) scale(1) rotate(calc(var(--rr, 0) * 1deg));
+    opacity: 0;
+  }
+}
+
+@keyframes nlFlyOut {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  35% { opacity: 1; }
+  100% {
+    transform: translate(calc(var(--rx, 0) * 1px), calc(var(--ry, 0) * 1px)) rotate(calc(var(--rr, 0) * 1deg));
+    opacity: 0;
+  }
+}
+
+/* --- normal: конфетти-выброс спрятан --- */
+.new-line-layer .nl-burst { visibility: hidden; }
+.new-line-layer .nl-bp { opacity: 0; }
+
+/* --- invalid: геометрия и ручка дрожат (у стилей ниже — свои уточнения) --- */
+.cut-layer.invalid[data-new-line] .new-line-layer .nl-geom {
+  animation: nlShake 0.22s steps(2, end) infinite;
+}
+.cut-layer.invalid[data-new-line] .new-line-layer .nl-handle-art {
+  animation: nlShake 0.26s steps(2, end) infinite !important;
+}
+
+/* --- success: линия растворяется, ручка подпрыгивает и исчезает, летят частицы --- */
+.cut-layer.success[data-new-line] .new-line-layer .nl-geom {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlGeomWin 0.72s ease-in forwards;
+}
+.cut-layer.success[data-new-line] .new-line-layer .nl-handle-art {
+  animation: nlHandleWin 0.78s cubic-bezier(0.25, 0.8, 0.3, 1) 0.04s forwards;
+}
+.cut-layer.success[data-new-line] .new-line-layer .nl-burst { visibility: visible; }
+.cut-layer.success[data-new-line] .new-line-layer .nl-bp {
+  animation: nlBurst 0.85s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 24ms);
+}
+
+/* ============================================================================
+ *  1. ЛАЗЕР — алый луч: слоистое свечение, раскалённая сердцевина, импульсы, прицел
+ * ========================================================================== */
+
+.cut-layer[data-new-line="laser"] .nl-las-flow { animation: nlLasFlow 1.15s linear infinite; }
+@keyframes nlLasFlow { to { stroke-dashoffset: -0.88; } }
+
+.cut-layer[data-new-line="laser"] .nl-las-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlLasRing 7s linear infinite;
+}
+@keyframes nlLasRing { to { transform: rotate(360deg); } }
+
+.cut-layer[data-new-line="laser"] .nl-las-ticks {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+.cut-layer[data-new-line="laser"] .nl-las-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlPulse 1.8s ease-out infinite;
+}
+
+.cut-layer[data-new-line="laser"] .nl-las-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlBreath 2.4s ease-in-out infinite;
+}
+
+.cut-layer[data-new-line="laser"] .new-line-layer.is-drawing .nl-las-flow { animation-duration: 0.5s; }
+.cut-layer[data-new-line="laser"] .new-line-layer.is-drawing .nl-las-halo { animation-duration: 1.1s; }
+
+.cut-layer.invalid[data-new-line="laser"] .new-line-layer {
+  --nl-las-h1: #a21cff;
+  --nl-las-h2: #ff2d8a;
+  --nl-las-c1: #ff9ad5;
+  --nl-las-c2: #ff2d8a;
+  --nl-las-c3: #9c1066;
+  --nl-las-orb1: #ffd0e6;
+  --nl-las-core: #ffe6f4;
+  --nl-las-flowC: #ffe0f2;
+  --nl-las-ringC: #ff2d8a;
+  --nl-las-tickC: #ffe0f0;
+  --nl-las-gem: #fff0f8;
+  --nl-las-outline: #3a0a2a;
+}
+.cut-layer.invalid[data-new-line="laser"] .nl-las-ticks { transform: rotate(45deg); }
+.cut-layer.invalid[data-new-line="laser"] .nl-las-flow { animation: nlFlicker 0.18s steps(2, end) infinite; }
+.cut-layer.invalid[data-new-line="laser"] .nl-las-ring { animation: none; opacity: 0.6; }
+.cut-layer.invalid[data-new-line="laser"] .nl-las-pulse { display: none; }
+.cut-layer.invalid[data-new-line="laser"] .nl-las-halo { animation: nlFlicker 0.3s steps(2, end) infinite; }
+
+.cut-layer.success[data-new-line="laser"] .nl-las-flow { animation: none; opacity: 0; }
+
+/* ============================================================================
+ *  2. РАДУГА — семицветная лента с белой сердцевиной, искрами и облачком-ручкой
+ * ========================================================================== */
+
+.cut-layer[data-new-line="rainbow"] .nl-rnb-shine { animation: nlRnbShine 1.9s linear infinite; }
+@keyframes nlRnbShine { to { stroke-dashoffset: -0.62; } }
+
+.cut-layer[data-new-line="rainbow"] .nl-rnb-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlTwinkle 2.2s ease-in-out infinite;
+}
+
+.cut-layer[data-new-line="rainbow"] .nl-handle-art { animation: nlRnbFloat 2.8s ease-in-out infinite; }
+@keyframes nlRnbFloat {
+  0%, 100% { transform: translate(0.022px, 0.014px); }
+  50% { transform: translate(-0.022px, -0.02px); }
+}
+
+.cut-layer[data-new-line="rainbow"] .nl-rnb-sad { display: none; }
+.cut-layer[data-new-line="rainbow"] .new-line-layer.is-drawing .nl-rnb-shine { animation-duration: 0.8s; }
+
+.cut-layer.invalid[data-new-line="rainbow"] .new-line-layer {
+  --nl-rnb-outline: #3a3a4e;
+  --nl-rnb-rim: #e6e0e6;
+  --nl-rnb-r: #b9a7b5;
+  --nl-rnb-o: #a996a6;
+  --nl-rnb-y: #b8ad9c;
+  --nl-rnb-g: #8fa39a;
+  --nl-rnb-b: #7f8fa6;
+  --nl-rnb-cloud0: #e2dde4;
+  --nl-rnb-cloud1: #c2bcc8;
+  --nl-rnb-cloudS: #3a3a4e;
+  --nl-rnb-cloudSh: #9a94a4;
+  --nl-rnb-starS: #c2bcc8;
+  --nl-rnb-sp1: #cdc6cf;
+  --nl-rnb-sp2: #bcb5bf;
+  --nl-rnb-sp3: #d4cdd6;
+}
+.cut-layer.invalid[data-new-line="rainbow"] .nl-rnb-face { display: none; }
+.cut-layer.invalid[data-new-line="rainbow"] .nl-rnb-sad { display: block; }
+.cut-layer.invalid[data-new-line="rainbow"] .nl-rnb-shine { animation: none; opacity: 0.25; }
+.cut-layer.invalid[data-new-line="rainbow"] .nl-rnb-star { animation: none; opacity: 0.3; }
+
+/* ============================================================================
+ *  3. СИЯНИЕ — волнистая лента северного сияния: изумруд → бирюза → сирень
+ * ========================================================================== */
+
+.cut-layer[data-new-line="aurora"] .nl-au-fold.f1 { animation: nlAuF1 2.4s linear infinite; }
+.cut-layer[data-new-line="aurora"] .nl-au-fold.f2 { animation: nlAuF2 3.1s linear infinite reverse; }
+@keyframes nlAuF1 { to { stroke-dashoffset: -0.72; } }
+@keyframes nlAuF2 { to { stroke-dashoffset: -0.62; } }
+
+.cut-layer[data-new-line="aurora"] .nl-au-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlTwinkle 2.6s ease-in-out infinite;
+}
+
+.cut-layer[data-new-line="aurora"] .nl-au-starwrap {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlAuStar 3s ease-in-out infinite;
+}
+@keyframes nlAuStar {
+  0%, 100% { transform: scale(0.94) rotate(-6deg); }
+  50% { transform: scale(1.07) rotate(8deg); }
+}
+
+.cut-layer[data-new-line="aurora"] .nl-au-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlTwinkle 2.2s ease-in-out infinite;
+}
+.cut-layer[data-new-line="aurora"] .nl-au-orbit.o2 { animation-delay: -1.1s; }
+
+.cut-layer[data-new-line="aurora"] .new-line-layer.is-drawing .nl-au-fold.f1 { animation-duration: 1s; }
+.cut-layer[data-new-line="aurora"] .new-line-layer.is-drawing .nl-au-fold.f2 { animation-duration: 1.4s; }
+
+.cut-layer.invalid[data-new-line="aurora"] .new-line-layer {
+  --nl-au-outline: #2a1f26;
+  --nl-au-c1: #8a7a86;
+  --nl-au-c2: #77666f;
+  --nl-au-c3: #8a6a6a;
+  --nl-au-c4: #9a6a66;
+  --nl-au-f1: #cfb2aa;
+  --nl-au-f2: #b8908a;
+  --nl-au-glow: #b0564a;
+  --nl-au-glowL: #b06a5a;
+  --nl-au-s1: #cfb2aa;
+  --nl-au-s2: #a8909a;
+  --nl-au-moon: #cfc2b0;
+  --nl-au-starA: #d2c2b8;
+  --nl-au-starB: #bfaeae;
+  --nl-au-starC: #c9b4b0;
+}
+.cut-layer.invalid[data-new-line="aurora"] .nl-au-fold { animation: none; opacity: 0.3; }
+.cut-layer.invalid[data-new-line="aurora"] .nl-au-star { animation: none; opacity: 0.22; }
+.cut-layer.invalid[data-new-line="aurora"] .nl-au-starwrap { animation: none; opacity: 0.6; }
+.cut-layer.invalid[data-new-line="aurora"] .nl-au-orbit { animation: none; opacity: 0.3; }
+
+.cut-layer.success[data-new-line="aurora"] .nl-au-star {
+  animation: nlAuStarWin 0.7s ease-in both;
+  animation-delay: calc(var(--i, 0) * 30ms);
+}
+@keyframes nlAuStarWin {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(0, -0.42px) scale(1.5); opacity: 0; }
+}
+
+/* ============================================================================
+ *  4. ЛОЗА — зелёный стебель с листочками-качелями и цветком-ручкой
+ * ========================================================================== */
+
+.cut-layer[data-new-line="vine"] .nl-vin-leaf {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: nlVinSway 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.45s);
+  stroke-linejoin: round;
+}
+@keyframes nlVinSway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+.nl-vin-leaf.l1 { fill: var(--nl-vin-l1, #5ccf63); }
+.nl-vin-leaf.l2 { fill: var(--nl-vin-l2, #3fb65a); }
+.nl-vin-leaf.l3 { fill: var(--nl-vin-l3, #8ade6f); }
+
+.cut-layer[data-new-line="vine"] .nl-vin-head {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlVinHead 3.4s ease-in-out infinite;
+}
+@keyframes nlVinHead {
+  0%, 100% { transform: rotate(-5deg) scale(1); }
+  50% { transform: rotate(5deg) scale(1.04); }
+}
+
+.cut-layer[data-new-line="vine"] .new-line-layer.is-drawing .nl-vin-leaf { animation-duration: 1.5s; }
+
+.cut-layer.invalid[data-new-line="vine"] .new-line-layer {
+  --nl-vin-outline: #3f3324;
+  --nl-vin-s1: #a89a5c;
+  --nl-vin-s2: #8a7a44;
+  --nl-vin-s3: #6b5d34;
+  --nl-vin-hi: #cfc48a;
+  --nl-vin-l1: #b7aa62;
+  --nl-vin-l2: #9c8f52;
+  --nl-vin-l3: #c7ba78;
+  --nl-vin-rib: #e4dbae;
+  --nl-vin-p1: #e6d8c2;
+  --nl-vin-p2: #c9b48e;
+  --nl-vin-p3: #a89072;
+  --nl-vin-c1: #e0d08e;
+  --nl-vin-c2: #bfa45a;
+  --nl-vin-c3: #8a7038;
+}
+.cut-layer.invalid[data-new-line="vine"] .nl-vin-leaf {
+  animation: none;
+  transform: rotate(var(--droop, 0deg));
+  transition: transform 0.3s ease;
+}
+.cut-layer.invalid[data-new-line="vine"] .nl-vin-head {
+  animation: none;
+  transform: rotate(16deg) scale(0.88) translateY(0.03px);
+  transition: transform 0.3s ease;
+}
+
+.cut-layer.success[data-new-line="vine"] .nl-vin-leaffly {
+  transform-box: fill-box;
+  animation: nlFlyOut 0.72s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 22ms);
+}
+.cut-layer.success[data-new-line="vine"] .nl-vin-leaf { animation: none; }
+
+/* ============================================================================
+ *  5. ПУЗЫРЬ — радужная мыльная плёнка, блики, парящие пузырьки, пузырь-ручка
+ * ========================================================================== */
+
+.cut-layer[data-new-line="soap"] .nl-so-rim { animation: nlSoRim 2.6s linear infinite; }
+@keyframes nlSoRim { to { stroke-dashoffset: -0.42; } }
+
+.cut-layer[data-new-line="soap"] .nl-so-iri { animation: nlSoIri 3.4s linear infinite; }
+@keyframes nlSoIri { to { stroke-dashoffset: -0.5; } }
+
+.cut-layer[data-new-line="soap"] .nl-so-bub {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlSoBob 2.8s ease-in-out infinite;
+}
+@keyframes nlSoBob {
+  0%, 100% { transform: translate(0, 0.016px) scale(1); }
+  50% { transform: translate(0.012px, -0.022px) scale(1.1); }
+}
+
+.cut-layer[data-new-line="soap"] .nl-so-bubblewrap {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlSoFloat 3s ease-in-out infinite;
+}
+@keyframes nlSoFloat {
+  0%, 100% { transform: translate(0, 0.014px) scale(1); }
+  50% { transform: translate(0, -0.02px) scale(1.035); }
+}
+
+.cut-layer[data-new-line="soap"] .nl-so-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlBreath 3s ease-in-out infinite;
+}
+
+.cut-layer[data-new-line="soap"] .new-line-layer.is-drawing .nl-so-rim { animation-duration: 1s; }
+.cut-layer[data-new-line="soap"] .new-line-layer.is-drawing .nl-so-iri { animation-duration: 1.4s; }
+
+.cut-layer.invalid[data-new-line="soap"] .new-line-layer {
+  --nl-so-outline: #3a3552;
+  --nl-so-c1: #a9a2c0;
+  --nl-so-c2: #b9a8b8;
+  --nl-so-c3: #b5ad9c;
+  --nl-so-c4: #9a93b8;
+  --nl-so-sheen: #d8d4e0;
+  --nl-so-b1: #d2cdd8;
+  --nl-so-b2: #c9bcc4;
+  --nl-so-b3: #b3aac4;
+  --nl-so-b4: #a8a2b8;
+  --nl-so-bubF: #cdc6d6;
+  --nl-so-bubS: #e2dce8;
+}
+.cut-layer.invalid[data-new-line="soap"] .nl-so-bub { animation: none; opacity: 0; transition: opacity 0.2s; }
+.cut-layer.invalid[data-new-line="soap"] .nl-so-rim,
+.cut-layer.invalid[data-new-line="soap"] .nl-so-iri { animation: none; opacity: 0.25; }
+.cut-layer.invalid[data-new-line="soap"] .nl-so-bubblewrap { animation: nlSoDeflate 0.4s ease-out forwards; }
+@keyframes nlSoDeflate {
+  0% { transform: scale(1, 1); }
+  100% { transform: scale(1.12, 0.7) translateY(0.03px); }
+}
+
+.cut-layer.success[data-new-line="soap"] .nl-so-bub { animation: nlSoBubWin 0.7s ease-out both; }
+@keyframes nlSoBubWin {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(0, -0.36px) scale(1.45); opacity: 0; }
+}
+.cut-layer.success[data-new-line="soap"] .nl-so-rim,
+.cut-layer.success[data-new-line="soap"] .nl-so-iri { animation: none; opacity: 0; }
+
+/* ============================================================================
+ *  6. КРИСТАЛЛ — гранёная ледяная нить, снежинки-искры, самоцвет-ручка
+ * ========================================================================== */
+
+.cut-layer[data-new-line="crystal"] .nl-cr-shine { animation: nlCrShine 2.2s linear infinite; }
+@keyframes nlCrShine { to { stroke-dashoffset: -0.72; } }
+
+.cut-layer[data-new-line="crystal"] .nl-cr-fd { fill: var(--nl-cr-fd, #3b8de6); }
+.cut-layer[data-new-line="crystal"] .nl-cr-fl { fill: var(--nl-cr-fl, #e8f7ff); }
+
+.cut-layer[data-new-line="crystal"] .nl-cr-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlTwinkle 2.4s ease-in-out infinite;
+}
+
+.cut-layer[data-new-line="crystal"] .nl-cr-gem {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlCrGem 3s ease-in-out infinite;
+}
+@keyframes nlCrGem {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-0.014px) rotate(4deg); }
+}
+
+.cut-layer[data-new-line="crystal"] .nl-cr-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlBreath 2.8s ease-in-out infinite;
+}
+
+.cut-layer[data-new-line="crystal"] .nl-cr-tw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlTwinkle 1.8s ease-in-out infinite;
+}
+
+.cut-layer[data-new-line="crystal"] .new-line-layer.is-drawing .nl-cr-shine { animation-duration: 0.9s; }
+
+.cut-layer.invalid[data-new-line="crystal"] .new-line-layer {
+  --nl-cr-outline: #3a2430;
+  --nl-cr-c1: #c9ccd6;
+  --nl-cr-c2: #9aa4b8;
+  --nl-cr-c3: #6f7b92;
+  --nl-cr-fd: #687286;
+  --nl-cr-fl: #c6ccd8;
+  --nl-cr-gl: #e4e6ee;
+  --nl-cr-gm: #5f6a80;
+  --nl-cr-gb: #98a1b4;
+  --nl-cr-gd: #4f596e;
+  --nl-cr-gc: #c2c9d6;
+  --nl-cr-gs: #eef0f6;
+  --nl-cr-shadow: rgba(30, 16, 24, 0.22);
+  --nl-cr-starC: #d8dbe4;
+}
+.cut-layer.invalid[data-new-line="crystal"] .nl-cr-star { animation: none; opacity: 0.22; }
+.cut-layer.invalid[data-new-line="crystal"] .nl-cr-shine { animation: none; opacity: 0.3; }
+.cut-layer.invalid[data-new-line="crystal"] .nl-cr-gem { animation: nlCrDroop 0.38s ease forwards; }
+@keyframes nlCrDroop {
+  0% { transform: rotate(0deg) scale(1); }
+  100% { transform: rotate(16deg) translateY(0.035px) scale(0.92); }
+}
+
+.cut-layer.success[data-new-line="crystal"] .nl-cr-facet {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlCrFly 0.62s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 16ms);
+}
+@keyframes nlCrFly {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  30% { opacity: 1; }
+  100% {
+    transform: translate(calc(var(--rx, 0) * 1px), calc(var(--ry, 0) * 1px)) rotate(calc(var(--rr, 0) * 1deg)) scale(0.55);
+    opacity: 0;
+  }
+}
+.cut-layer.success[data-new-line="crystal"] .nl-cr-stud {
+  animation: nlPopOut 0.46s ease-in both;
+  animation-delay: calc(var(--i, 0) * 30ms);
+}
+.cut-layer.success[data-new-line="crystal"] .nl-cr-star,
+.cut-layer.success[data-new-line="crystal"] .nl-cr-tw { animation: nlTwinkle 0.5s ease-in forwards; opacity: 0; }
+
+/* ============================================================================
+ *  7. КАРАМЕЛЬ — полосатая мятная палочка, сахарные искорки, леденец на палочке
+ * ========================================================================== */
+
+.cut-layer[data-new-line="candy"] .nl-cnd-stripes { animation: nlCndTwist 2.6s linear infinite; }
+@keyframes nlCndTwist { to { stroke-dashoffset: -0.336; } }
+
+.cut-layer[data-new-line="candy"] .nl-cnd-ball {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlCndRock 2.6s ease-in-out infinite;
+}
+@keyframes nlCndRock {
+  0%, 100% { transform: rotate(-5deg) translateY(0); }
+  50% { transform: rotate(5deg) translateY(-0.012px); }
+}
+
+.cut-layer[data-new-line="candy"] .nl-cnd-sug {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlTwinkle 2s ease-in-out infinite;
+}
+
+.cut-layer[data-new-line="candy"] .new-line-layer.is-drawing .nl-cnd-stripes { animation-duration: 1.1s; }
+
+.cut-layer.invalid[data-new-line="candy"] .new-line-layer {
+  --nl-cnd-outline: #4a3038;
+  --nl-cnd-body: #e9dccb;
+  --nl-cnd-red: #8f7277;
+  --nl-cnd-shade: #7a5f66;
+  --nl-cnd-gloss: #f7f0e6;
+  --nl-cnd-shadow: rgba(40, 26, 28, 0.22);
+}
+.cut-layer.invalid[data-new-line="candy"] .nl-cnd-stripes { animation: none; opacity: 0.8; }
+.cut-layer.invalid[data-new-line="candy"] .nl-cnd-ball { animation: nlCndDroop 0.36s ease forwards; }
+@keyframes nlCndDroop {
+  0% { transform: rotate(0deg) translate(0, 0) scale(1); }
+  100% { transform: rotate(26deg) translate(0.02px, 0.05px) scale(0.92); }
+}
+.cut-layer.invalid[data-new-line="candy"] .nl-cnd-sug { animation: none; opacity: 0.2; }
+
+.cut-layer.success[data-new-line="candy"] .nl-cnd-ball {
+  animation: nlCndWin 0.74s cubic-bezier(0.25, 0.8, 0.3, 1) forwards;
+}
+@keyframes nlCndWin {
+  0% { transform: rotate(0deg) scale(1); opacity: 1; }
+  45% { transform: rotate(200deg) scale(1.22); opacity: 1; }
+  100% { transform: rotate(430deg) scale(0); opacity: 0; }
+}
+
+/* ============================================================================
+ *  8. ПИАНИНО — клавиатура рояля: белые клавиши, чёрные группы, золотая нотка
+ * ========================================================================== */
+
+.nl-pia-sep {
+  fill: none;
+  stroke: var(--nl-pia-sep, #3b3b4a);
+  stroke-width: 0.016;
+  stroke-linecap: round;
+}
+.nl-pia-bkf {
+  fill: var(--nl-pia-black, #1a1a22);
+  stroke: var(--nl-pia-outline, #0c0c12);
+  stroke-width: 0.012;
+}
+
+.cut-layer[data-new-line="piano"] .nl-pia-note {
+  transform-box: fill-box;
+  transform-origin: 50% 70%;
+  animation: nlPiaBob 1.9s ease-in-out infinite;
+}
+@keyframes nlPiaBob {
+  0%, 100% { transform: translateY(0.008px) rotate(-4deg); }
+  50% { transform: translateY(-0.018px) rotate(4deg); }
+}
+
+.cut-layer[data-new-line="piano"] .nl-pia-tw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlTwinkle 1.7s ease-in-out infinite;
+}
+
+.cut-layer.invalid[data-new-line="piano"] .new-line-layer {
+  --nl-pia-outline: #3a1f24;
+  --nl-pia-k0: #f3dfdb;
+  --nl-pia-k1: #e3c6c1;
+  --nl-pia-k2: #f6e9e6;
+  --nl-pia-sep: #b33a3a;
+  --nl-pia-black: #3a2226;
+  --nl-pia-rimHi: #fff0ec;
+  --nl-pia-g1: #f0c9a0;
+  --nl-pia-g2: #c98a5a;
+  --nl-pia-g3: #9c6238;
+  --nl-pia-noteS: #3a1a12;
+  --nl-pia-shadow: rgba(40, 14, 16, 0.2);
+}
+.cut-layer.invalid[data-new-line="piano"] .nl-pia-note { animation: nlPiaDroop 0.36s ease forwards; }
+@keyframes nlPiaDroop {
+  0% { transform: rotate(0deg) translateY(0) scale(1); }
+  100% { transform: rotate(18deg) translateY(0.035px) scale(0.92); }
+}
+.cut-layer.invalid[data-new-line="piano"] .nl-pia-tw { animation: none; opacity: 0.25; }
+
+.cut-layer.success[data-new-line="piano"] .nl-pia-bk {
+  animation: nlPiaKey 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 14ms);
+}
+@keyframes nlPiaKey {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  35% { transform: translateY(-0.035px) scale(1.12); opacity: 1; }
+  100% { transform: translateY(-0.13px) scale(1.1); opacity: 0; }
+}
+
+/* ============================================================================
+ *  9. МЕТРО — оранжевая линия со станциями-кольцами и вагоном-ручкой
+ * ========================================================================== */
+
+.cut-layer[data-new-line="metro"] .nl-met-hi { animation: nlMetHi 1.5s linear infinite; }
+@keyframes nlMetHi { to { stroke-dashoffset: -0.56; } }
+
+.cut-layer[data-new-line="metro"] .nl-met-st {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlMetSt 2.8s ease-in-out infinite;
+}
+@keyframes nlMetSt {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.9); }
+}
+
+.cut-layer[data-new-line="metro"] .nl-met-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlMetRing 2.2s ease-out infinite;
+}
+@keyframes nlMetRing {
+  0% { transform: scale(0.8); opacity: 0.9; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.cut-layer[data-new-line="metro"] .nl-met-car {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlMetNudge 1.6s ease-in-out infinite;
+}
+@keyframes nlMetNudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(0.014px); }
+}
+
+.cut-layer[data-new-line="metro"] .nl-met-beacon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlMetBeacon 1.6s ease-in-out infinite;
+}
+@keyframes nlMetBeacon {
+  0%, 100% { opacity: 0.5; transform: scale(0.88); }
+  50% { opacity: 1; transform: scale(1.14); }
+}
+
+.cut-layer[data-new-line="metro"] .nl-met-lamp {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlTwinkle 1.6s ease-in-out infinite;
+}
+
+.cut-layer[data-new-line="metro"] .new-line-layer.is-drawing .nl-met-hi { animation-duration: 0.6s; }
+.cut-layer[data-new-line="metro"] .new-line-layer.is-drawing .nl-met-car { animation-duration: 0.7s; }
+
+.cut-layer.invalid[data-new-line="metro"] .new-line-layer {
+  --nl-met-outline: #2a2430;
+  --nl-met-c1: #b0a8a0;
+  --nl-met-c2: #8f8a8a;
+  --nl-met-c3: #77757c;
+  --nl-met-hiC: #d9d2c8;
+  --nl-met-stF: #ece6e0;
+  --nl-met-stR: #b3404a;
+  --nl-met-car0: #e6e0e0;
+  --nl-met-car1: #c2b8bc;
+  --nl-met-car2: #9c9298;
+  --nl-met-glass: #4a2a33;
+  --nl-met-lampF: #ff8a7a;
+  --nl-met-lampC: #ff6a5a;
+  --nl-met-shadow: rgba(30, 14, 20, 0.22);
+}
+.cut-layer.invalid[data-new-line="metro"] .nl-met-hi { animation: none; opacity: 0.3; }
+.cut-layer.invalid[data-new-line="metro"] .nl-met-ring { animation: none; opacity: 0.8; }
+.cut-layer.invalid[data-new-line="metro"] .nl-met-st { animation: none; }
+.cut-layer.invalid[data-new-line="metro"] .nl-met-car { animation: nlShake 0.11s linear infinite; }
+.cut-layer.invalid[data-new-line="metro"] .nl-met-beacon { animation: nlFlicker 0.3s steps(2, end) infinite; }
+.cut-layer.invalid[data-new-line="metro"] .nl-met-lamp { animation: nlFlicker 0.24s steps(2, end) infinite; }
+
+.cut-layer.success[data-new-line="metro"] .nl-met-stwrap {
+  animation: nlPopOut 0.5s ease-in both;
+  animation-delay: calc(var(--i, 0) * 26ms);
+}
+.cut-layer.success[data-new-line="metro"] .nl-met-car {
+  animation: nlMetGo 0.62s cubic-bezier(0.3, 0.7, 0.4, 1) forwards;
+}
+@keyframes nlMetGo {
+  0% { transform: translateX(0) scale(1); opacity: 1; }
+  25% { transform: translateX(0.03px) scale(1.04); opacity: 1; }
+  100% { transform: translateX(0.75px) scale(0.82); opacity: 0; }
+}
+.cut-layer.success[data-new-line="metro"] .nl-met-beacon { animation: nlFlicker 0.25s steps(2, end) infinite; }
+
+/* ============================================================================
+ *  10. МИКРОСХЕМА — золотая дорожка на зелёной плате, виа-площадки, чип-ручка
+ * ========================================================================== */
+
+.cut-layer[data-new-line="circuit"] .nl-pcb-flow { animation: nlPcbFlow 1.3s linear infinite; }
+@keyframes nlPcbFlow { to { stroke-dashoffset: -0.6; } }
+
+.cut-layer[data-new-line="circuit"] .nl-pcb-led {
+  animation: nlPcbLed 1.5s ease-in-out infinite;
+}
+@keyframes nlPcbLed {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.cut-layer[data-new-line="circuit"] .nl-pcb-ledglow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlPcbGlow 1.5s ease-in-out infinite;
+}
+@keyframes nlPcbGlow {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 0.95; transform: scale(1.15); }
+}
+
+.cut-layer[data-new-line="circuit"] .nl-pcb-chip {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlPcbChip 3s ease-in-out infinite;
+}
+@keyframes nlPcbChip {
+  0%, 100% { transform: translateY(0.01px) rotate(-1.5deg); }
+  50% { transform: translateY(-0.01px) rotate(1.5deg); }
+}
+
+.cut-layer[data-new-line="circuit"] .new-line-layer.is-drawing .nl-pcb-flow { animation-duration: 0.55s; }
+
+.cut-layer.invalid[data-new-line="circuit"] .new-line-layer {
+  --nl-pcb-outline: #3a1414;
+  --nl-pcb-shadow: rgba(30, 8, 8, 0.24);
+  --nl-pcb-g1: #ffb48a;
+  --nl-pcb-g2: #f0603a;
+  --nl-pcb-g3: #ff8a5c;
+  --nl-pcb-g4: #b83a1e;
+  --nl-pcb-goldS: #ff8a5c;
+  --nl-pcb-hiC: #ffe0c8;
+  --nl-pcb-flowC: #fff0e0;
+  --nl-pcb-via: #ff9a6a;
+  --nl-pcb-viaH: #3a1414;
+  --nl-pcb-chip0: #5a3430;
+  --nl-pcb-chip1: #2e1a18;
+  --nl-pcb-chip2: #1a0f0e;
+  --nl-pcb-led: #ff3b3b;
+}
+.cut-layer.invalid[data-new-line="circuit"] .nl-pcb-led { animation: nlFlicker 0.16s steps(2, end) infinite; }
+.cut-layer.invalid[data-new-line="circuit"] .nl-pcb-flow { animation: nlFlicker 0.2s steps(2, end) infinite; }
+.cut-layer.invalid[data-new-line="circuit"] .nl-pcb-chip { animation: nlShake 0.12s linear infinite; }
+
+.cut-layer.success[data-new-line="circuit"] .nl-pcb-chip {
+  animation: nlPcbWin 0.72s cubic-bezier(0.25, 0.8, 0.3, 1) forwards;
+}
+@keyframes nlPcbWin {
+  0% { transform: rotate(0deg) scale(1); opacity: 1; }
+  40% { transform: rotate(90deg) scale(1.22); opacity: 1; }
+  100% { transform: rotate(180deg) scale(0); opacity: 0; }
+}
+.cut-layer.success[data-new-line="circuit"] .nl-pcb-via,
+.cut-layer.success[data-new-line="circuit"] .nl-pcb-pad {
+  animation: nlPopOut 0.46s ease-in both;
+  animation-delay: calc(var(--i, 0) * 24ms);
+}
+.cut-layer.success[data-new-line="circuit"] .nl-pcb-flow { animation: none; opacity: 0; }
+.cut-layer.success[data-new-line="circuit"] .nl-pcb-ledglow { animation: nlFlicker 0.2s steps(2, end) infinite; }
+
+/* ============================================================================
+ *  Доступность: уважаем «уменьшить движение»
+ * ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cut-layer[data-new-line] .new-line-layer,
+  .cut-layer[data-new-line] .new-line-layer * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .cut-layer[data-new-line] .new-line-layer .nl-las-flow,
+  .cut-layer[data-new-line] .new-line-layer .nl-rnb-shine,
+  .cut-layer[data-new-line] .new-line-layer .nl-so-rim,
+  .cut-layer[data-new-line] .new-line-layer .nl-so-iri,
+  .cut-layer[data-new-line] .new-line-layer .nl-cr-shine,
+  .cut-layer[data-new-line] .new-line-layer .nl-cnd-stripes,
+  .cut-layer[data-new-line] .new-line-layer .nl-met-hi,
+  .cut-layer[data-new-line] .new-line-layer .nl-pcb-flow,
+  .cut-layer[data-new-line] .new-line-layer .nl-au-fold {
+    animation: none !important;
+  }
+}

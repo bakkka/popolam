@@ -1,0 +1,915 @@
+﻿/* ============================================================================
+   Тема «arcade» — Пиксельная аркада
+   8-бит: тёмно-синий автомат, сканлайны, пиксельные звёзды и силуэт города,
+   «блочные» плитки-пауэрапы с яркой окантовкой, жёлто-циановые надписи.
+   Все правила скоуплены под :root[data-design="arcade"].
+   ========================================================================== */
+
+:root[data-design="arcade"] {
+  --serif: Consolas, "Lucida Console", "Courier New", monospace;
+  --arc-label: Bahnschrift, "Arial Narrow", Arial, sans-serif;
+  --ink: #f4f7ff;
+  --ink-2: #c9d4ff;
+  --muted: #8f9be0;
+  --arc-night: #0b0f2e;
+  --arc-deep: #070b26;
+  --arc-panel: #151b4a;
+  --arc-panel-2: #101546;
+  --arc-blue: #2a3a9e;
+  --arc-cyan: #38e8ff;
+  --arc-yellow: #ffd93d;
+  --arc-orange: #f2a51e;
+  --arc-orange-deep: #a86a0a;
+  --arc-red: #ff5a5f;
+  --arc-green: #2ee6a6;
+  --arc-magenta: #ff5cc8;
+  --arc-text: #f4f7ff;
+  --arc-dim: #9fb4ff;
+}
+
+:root[data-design="arcade"] body {
+  background: #05071c;
+}
+
+/* ---------- Фон: сканлайны, пиксельные звёзды и город ---------- */
+:root[data-design="arcade"] .phone.home,
+:root[data-design="arcade"] .phone.game {
+  background:
+    repeating-linear-gradient(0deg, rgba(3, 5, 22, 0.34) 0 1px, rgba(3, 5, 22, 0) 1px 3px),
+    radial-gradient(70% 34% at 84% 2%, rgba(64, 86, 220, 0.45), rgba(64, 86, 220, 0) 70%),
+    radial-gradient(60% 32% at 8% 96%, rgba(20, 130, 160, 0.36), rgba(20, 130, 160, 0) 72%),
+    linear-gradient(180deg, #131a4c 0%, #0b0f30 52%, #080b26 100%);
+}
+
+:root[data-design="arcade"] .phone::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180' shape-rendering='crispEdges'><g fill='%23dfe8ff'><rect x='14' y='22' width='3' height='3' opacity='.8'/><rect x='54' y='10' width='3' height='3' opacity='.6'/><rect x='98' y='34' width='3' height='3' opacity='.9'/><rect x='142' y='18' width='4' height='4' opacity='.8'/><rect x='30' y='74' width='3' height='3' opacity='.6'/><rect x='78' y='88' width='4' height='4' opacity='.8'/><rect x='122' y='70' width='3' height='3' opacity='.6'/><rect x='162' y='106' width='3' height='3' opacity='.8'/><rect x='20' y='130' width='4' height='4' opacity='.7'/><rect x='64' y='150' width='3' height='3' opacity='.9'/><rect x='106' y='124' width='3' height='3' opacity='.6'/><rect x='148' y='158' width='3' height='3' opacity='.8'/></g><g fill='%2338e8ff'><rect x='88' y='16' width='3' height='9' opacity='.85'/><rect x='85' y='19' width='9' height='3' opacity='.85'/><rect x='36' y='110' width='3' height='9' opacity='.7'/><rect x='33' y='113' width='9' height='3' opacity='.7'/></g><g fill='%23ffd93d'><rect x='132' y='128' width='3' height='9' opacity='.8'/><rect x='129' y='131' width='9' height='3' opacity='.8'/></g></svg>") 0 0 / 180px 180px;
+  -webkit-mask-image: none;
+  mask-image: none;
+  opacity: 0.9;
+}
+
+:root[data-design="arcade"] .phone::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: auto 0 0 0;
+  height: 96px;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 96' preserveAspectRatio='none' shape-rendering='crispEdges'><g fill='%23060a24'><rect x='0' y='58' width='34' height='38'/><rect x='10' y='44' width='14' height='14'/><rect x='40' y='70' width='46' height='26'/><rect x='92' y='48' width='28' height='48'/><rect x='100' y='34' width='12' height='14'/><rect x='128' y='64' width='52' height='32'/><rect x='188' y='40' width='30' height='56'/><rect x='196' y='26' width='14' height='14'/><rect x='224' y='62' width='42' height='34'/><rect x='274' y='46' width='26' height='50'/><rect x='306' y='66' width='48' height='30'/><rect x='360' y='52' width='30' height='44'/></g><g fill='%23ffd93d' opacity='.9'><rect x='16' y='52' width='4' height='4'/><rect x='99' y='42' width='4' height='4'/><rect x='195' y='34' width='4' height='4'/><rect x='285' y='56' width='4' height='4'/><rect x='372' y='62' width='4' height='4'/></g><g fill='%2338e8ff' opacity='.85'><rect x='52' y='78' width='4' height='4'/><rect x='140' y='72' width='4' height='4'/><rect x='232' y='70' width='4' height='4'/><rect x='318' y='74' width='4' height='4'/></g></svg>") center bottom / 100% 96px no-repeat;
+  opacity: 0.9;
+}
+
+/* ---------- Главный экран ---------- */
+:root[data-design="arcade"] .brand-badge {
+  border-radius: 10px;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' shape-rendering='crispEdges'><rect width='44' height='44' rx='8' fill='%23151b4a'/><g fill='%23ff5a5f'><rect x='10' y='12' width='8' height='6'/><rect x='26' y='12' width='8' height='6'/><rect x='7' y='17' width='14' height='8'/><rect x='23' y='17' width='14' height='8'/><rect x='10' y='24' width='24' height='5'/><rect x='15' y='29' width='14' height='5'/><rect x='19' y='34' width='6' height='4'/></g><rect x='13' y='15' width='4' height='4' fill='%23ffffff'/></svg>") center / 38px 38px no-repeat,
+    linear-gradient(180deg, #1c2466, #0d1238);
+  border: 2px solid var(--arc-cyan);
+  box-shadow: 0 4px 0 var(--arc-deep), inset 0 0 0 2px rgba(56, 232, 255, 0.22);
+}
+
+:root[data-design="arcade"] .brand-badge svg {
+  opacity: 0;
+}
+
+:root[data-design="arcade"] .brand-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: 1.6px;
+  color: var(--arc-yellow);
+  text-shadow: 2px 2px 0 #c9345a, 0 0 12px rgba(255, 217, 61, 0.35);
+}
+
+:root[data-design="arcade"] .brand-sub {
+  font-family: var(--serif);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #8fe9ff;
+}
+
+:root[data-design="arcade"] .pill-btn {
+  height: 38px;
+  border-radius: 8px;
+  border: 2px solid var(--arc-cyan);
+  background: linear-gradient(180deg, #232f7c 0%, #141a52 100%);
+  color: #9ff3ff;
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  box-shadow: 0 4px 0 var(--arc-deep), inset 0 0 0 2px rgba(56, 232, 255, 0.18), 0 8px 12px rgba(0, 0, 16, 0.5);
+}
+
+:root[data-design="arcade"] .pill-btn svg {
+  color: var(--arc-yellow);
+}
+
+:root[data-design="arcade"] .pill-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--arc-deep), inset 0 0 0 2px rgba(56, 232, 255, 0.16);
+}
+
+:root[data-design="arcade"] .hero-art {
+  position: relative;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180' shape-rendering='crispEdges'><g fill='%23dfe8ff'><rect x='14' y='22' width='3' height='3' opacity='.7'/><rect x='98' y='34' width='3' height='3' opacity='.8'/><rect x='142' y='18' width='4' height='4' opacity='.7'/><rect x='64' y='150' width='3' height='3' opacity='.8'/><rect x='148' y='158' width='3' height='3' opacity='.7'/></g></svg>") 0 0 / 180px 180px,
+    radial-gradient(circle at 50% 50%, rgba(56, 232, 255, 0.14) 0%, rgba(56, 232, 255, 0) 68%);
+}
+
+:root[data-design="arcade"] .hero-art svg > circle:nth-of-type(1) {
+  fill: rgba(13, 18, 56, 0);
+}
+
+:root[data-design="arcade"] .hero-art svg > circle:nth-of-type(2) {
+  stroke: rgba(56, 232, 255, 0.5);
+  stroke-dasharray: 2 8;
+}
+
+:root[data-design="arcade"] .home-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--arc-yellow);
+  text-shadow: 3px 3px 0 #e0365f, 6px 6px 0 #1c2a80;
+  margin-top: 4px;
+}
+
+:root[data-design="arcade"] .home-tagline {
+  color: #a9e6ff;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Кнопки-«пауэрапы» */
+:root[data-design="arcade"] .btn-primary {
+  color: #131845;
+  background: linear-gradient(180deg, #fff08a 0%, #ffd93d 44%, #f2b91e 100%);
+  border: 2px solid #fff6c9;
+  box-shadow: 0 5px 0 var(--arc-orange-deep), 0 10px 0 #5c3a06, 0 16px 22px rgba(0, 0, 16, 0.55), inset 0 0 0 3px rgba(255, 255, 255, 0.42), inset 0 0 0 5px rgba(168, 106, 10, 0.24);
+}
+
+:root[data-design="arcade"] .btn-primary:active {
+  box-shadow: 0 2px 0 var(--arc-orange-deep), 0 5px 0 #5c3a06, 0 8px 12px rgba(0, 0, 16, 0.5), inset 0 0 0 3px rgba(255, 255, 255, 0.38);
+}
+
+:root[data-design="arcade"] .btn-play {
+  border-radius: 12px;
+}
+
+:root[data-design="arcade"] .play-ico {
+  border-radius: 8px;
+  background: radial-gradient(circle at 35% 28%, #2a3a9e, #0d1238 76%);
+  color: var(--arc-yellow);
+  box-shadow: inset 0 0 0 2px var(--arc-cyan), 0 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+:root[data-design="arcade"] .play-copy b {
+  letter-spacing: 0.4px;
+}
+
+:root[data-design="arcade"] .play-copy small {
+  opacity: 0.82;
+  font-family: var(--arc-label);
+  letter-spacing: 0.4px;
+}
+
+:root[data-design="arcade"] .btn-soft {
+  height: 48px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #243080 0%, #141a52 100%);
+  color: #7fe9ff;
+  border: 2px solid var(--arc-cyan);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  box-shadow: 0 5px 0 var(--arc-deep), 0 10px 16px rgba(0, 0, 16, 0.5), inset 0 0 0 2px rgba(56, 232, 255, 0.18);
+}
+
+:root[data-design="arcade"] .btn-soft:active {
+  box-shadow: 0 2px 0 var(--arc-deep), 0 5px 10px rgba(0, 0, 16, 0.5);
+}
+
+/* Прогресс и коллекция: панели автомата */
+:root[data-design="arcade"] .home-progress {
+  background: linear-gradient(180deg, #1a235e 0%, #101546 100%);
+  border: 2px solid var(--arc-cyan);
+  border-radius: 10px;
+  box-shadow: 0 5px 0 var(--arc-deep), 0 10px 18px rgba(0, 0, 16, 0.5), inset 0 0 0 2px #0c1136;
+}
+
+:root[data-design="arcade"] .hp-row {
+  color: #9fe9ff;
+  font-family: var(--serif);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+:root[data-design="arcade"] .hp-row b {
+  color: var(--arc-yellow);
+  font-family: var(--serif);
+  font-size: 14.5px;
+  text-shadow: 2px 2px 0 #1c2a80;
+}
+
+:root[data-design="arcade"] .bar {
+  background: #060920;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1.5px #2a3a9e, inset 0 2px 3px rgba(0, 0, 0, 0.7);
+  height: 10px;
+}
+
+:root[data-design="arcade"] .bar > i {
+  background: repeating-linear-gradient(90deg, #2ee6a6 0 8px, #1fb886 8px 10px);
+  border-radius: 1px;
+}
+
+:root[data-design="arcade"] .home-collection-row {
+  margin-top: 10px;
+}
+
+:root[data-design="arcade"] .lab-card,
+:root[data-design="arcade"] .collection-card {
+  background: linear-gradient(180deg, #1a235e 0%, #101546 100%);
+  border: 2px solid var(--arc-cyan);
+  border-radius: 10px;
+  color: var(--arc-text);
+  box-shadow: 0 5px 0 var(--arc-deep), 0 10px 18px rgba(0, 0, 16, 0.5), inset 0 0 0 2px #0c1136;
+}
+
+:root[data-design="arcade"] .collection-icon,
+:root[data-design="arcade"] .lab-title::before {
+  background: linear-gradient(180deg, #ffec7a, #ffd93d 52%, #f2b91e 100%);
+  color: #131845;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5), 0 3px 0 var(--arc-orange-deep);
+}
+
+:root[data-design="arcade"] .collection-copy b {
+  color: #fff3b0;
+  font-family: var(--serif);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  text-shadow: 2px 2px 0 #1c2a80;
+}
+
+:root[data-design="arcade"] .collection-copy small {
+  color: #9fb4ff;
+  font-family: var(--serif);
+  font-size: 10px;
+}
+
+:root[data-design="arcade"] .collection-copy .collection-next {
+  color: var(--arc-green);
+}
+
+:root[data-design="arcade"] .collection-arrow {
+  color: var(--arc-yellow);
+  text-shadow: 2px 2px 0 #1c2a80;
+}
+
+:root[data-design="arcade"] .sound-toggle,
+:root[data-design="arcade"] .collection-sound {
+  background: linear-gradient(180deg, #232f7c, #141a52);
+  color: var(--arc-yellow);
+  border: 2px solid var(--arc-cyan);
+  border-radius: 10px;
+  box-shadow: 0 5px 0 var(--arc-deep), inset 0 0 0 2px rgba(56, 232, 255, 0.16);
+}
+
+:root[data-design="arcade"] .sound-toggle:not(.on) {
+  background: #0e1338;
+  color: #5a68b0;
+  border-color: #2a3a9e;
+}
+
+:root[data-design="arcade"] .lab-title,
+:root[data-design="arcade"] .pick-label {
+  color: #9fe9ff;
+}
+
+:root[data-design="arcade"] .lab-title small {
+  color: #7f8fd8;
+}
+
+:root[data-design="arcade"] .pick-opt {
+  background: linear-gradient(180deg, #1a235e, #101546);
+  border: 1.5px solid #2a3a9e;
+  color: #a9b8ee;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+:root[data-design="arcade"] .pick-opt.active {
+  background: linear-gradient(180deg, #2a3a9e, #1c2a80);
+  border: 1.5px solid var(--arc-yellow);
+  color: #fff3b0;
+  box-shadow: 0 0 0 2px rgba(255, 217, 61, 0.2);
+}
+
+:root[data-design="arcade"] .home-foot {
+  color: rgba(159, 180, 255, 0.7);
+  font-family: var(--serif);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 10px;
+}
+
+:root[data-design="arcade"] .foot-ideas {
+  color: var(--arc-yellow);
+}
+
+/* ---------- Игровой экран ---------- */
+:root[data-design="arcade"] .icon-btn {
+  border-radius: 10px;
+  background: linear-gradient(180deg, #232f7c, #141a52);
+  color: var(--arc-yellow);
+  border: 2px solid var(--arc-cyan);
+  box-shadow: 0 4px 0 var(--arc-deep), 0 8px 12px rgba(0, 0, 16, 0.5), inset 0 0 0 2px rgba(56, 232, 255, 0.16);
+}
+
+:root[data-design="arcade"] .icon-btn:active {
+  transform: translateY(2px);
+}
+
+:root[data-design="arcade"] .level-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 16.5px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--arc-yellow);
+  text-shadow: 2px 2px 0 #e0365f, 4px 4px 0 #1c2a80;
+}
+
+:root[data-design="arcade"] .level-sub {
+  font-family: var(--serif);
+  color: #9fb4ff;
+  letter-spacing: 0.4px;
+}
+
+:root[data-design="arcade"] .timer {
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #151c54, #0d1238);
+  color: var(--arc-green);
+  font-family: var(--serif);
+  font-weight: 700;
+  border: 2px solid var(--arc-cyan);
+  box-shadow: 0 4px 0 var(--arc-deep), 0 8px 12px rgba(0, 0, 16, 0.5), inset 0 0 0 2px rgba(56, 232, 255, 0.14);
+  text-shadow: 0 0 8px rgba(46, 230, 166, 0.55);
+}
+
+:root[data-design="arcade"] .board-card {
+  position: relative;
+  background:
+    repeating-linear-gradient(0deg, rgba(3, 5, 22, 0.3) 0 1px, rgba(3, 5, 22, 0) 1px 3px),
+    linear-gradient(180deg, #1a2364 0%, #0f1544 100%);
+  border: 2px solid var(--arc-cyan);
+  border-radius: 16px;
+  box-shadow: 0 0 0 3px var(--arc-deep), 0 0 0 5px var(--arc-blue), 0 18px 30px rgba(0, 0, 10, 0.6), inset 0 0 0 2px #070b26;
+}
+
+:root[data-design="arcade"] .board-wrap {
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(0deg, rgba(56, 232, 255, 0.07) 0 1px, rgba(56, 232, 255, 0) 1px 24px),
+    repeating-linear-gradient(90deg, rgba(56, 232, 255, 0.07) 0 1px, rgba(56, 232, 255, 0) 1px 24px),
+    #070b26;
+  box-shadow: inset 0 0 0 2px #1c2a80, inset 0 4px 12px rgba(0, 0, 0, 0.7);
+}
+
+/* Клетки: пиксельные блоки */
+:root[data-design="arcade"] .cell {
+  --nc: var(--c);
+  border-radius: 13%;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.34) 0 12%, rgba(255, 255, 255, 0) 12% 88%, rgba(0, 0, 0, 0.2) 88% 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--nc), #ffffff 44%) 0 20%, var(--nc) 20% 70%, color-mix(in srgb, var(--nc), #000000 30%) 70% 100%);
+  box-shadow:
+    inset 0 0 0 2.5px #0a0d26,
+    inset 0 0 0 4.5px rgba(255, 255, 255, 0.3),
+    0 4px 0 #05071a,
+    0 8px 0 color-mix(in srgb, var(--nc), #05071a 66%),
+    0 13px 14px rgba(0, 0, 0, 0.5);
+}
+
+:root[data-design="arcade"] .cell[data-color="y"] { --nc: #ffd93d; }
+:root[data-design="arcade"] .cell[data-color="r"] { --nc: #ff5a5f; }
+:root[data-design="arcade"] .cell[data-color="t"] { --nc: #2ee6a6; }
+:root[data-design="arcade"] .cell[data-color="b"] { --nc: #4d8dff; }
+
+:root[data-design="arcade"] .cell::before {
+  left: 14%;
+  top: 12%;
+  width: 22%;
+  height: 13%;
+  border-radius: 0;
+  transform: none;
+  background: #ffffff;
+  opacity: 0.88;
+  box-shadow: 9px 0 0 -2px rgba(255, 255, 255, 0.6);
+}
+
+:root[data-design="arcade"] .cell::after {
+  right: 15%;
+  bottom: 17%;
+  width: 12%;
+  height: 12%;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: -8px 0 0 -1.5px rgba(255, 255, 255, 0.32);
+}
+
+/* Линия разреза: пунктирный лазер */
+:root[data-design="arcade"] .cut-layer[data-style="ribbon"] .seg-line.lay-halo {
+  stroke: #070b26;
+}
+
+:root[data-design="arcade"] .cut-layer[data-style="ribbon"] .seg-line.lay-core {
+  stroke: #38e8ff;
+}
+
+:root[data-design="arcade"] .cut-layer[data-style="ribbon"] .seg-line.lay-flow {
+  stroke: #ffffff;
+}
+
+:root[data-design="arcade"] .cut-layer[data-style="ribbon"] .tip-body {
+  fill: #ff5a5f;
+  stroke: #070b26;
+}
+
+:root[data-design="arcade"] .cut-layer[data-style="ribbon"] .tip-core {
+  fill: #ffffff;
+}
+
+:root[data-design="arcade"] .cut-layer[data-style="ribbon"] .tip-pulse {
+  fill: rgba(255, 217, 61, 0.34);
+}
+
+:root[data-design="arcade"] .notch-start {
+  fill: #0b0f2e;
+  stroke: #ffd93d;
+}
+
+:root[data-design="arcade"] .notch-start-dot {
+  fill: #ffd93d;
+}
+
+:root[data-design="arcade"] .notch-end {
+  fill: rgba(11, 15, 46, 0.75);
+  stroke: #ffd93d;
+}
+
+:root[data-design="arcade"] .notch-end-dot {
+  fill: #ffd93d;
+}
+
+:root[data-design="arcade"] #lineHalo {
+  stroke: #070b26;
+}
+
+:root[data-design="arcade"] #lineMain {
+  stroke: #38e8ff;
+}
+
+:root[data-design="arcade"] .status {
+  color: #9fe0ff;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 12.5px;
+}
+
+:root[data-design="arcade"] .status.success {
+  color: var(--arc-green);
+  text-shadow: 0 0 8px rgba(46, 230, 166, 0.45);
+}
+
+:root[data-design="arcade"] .status.error {
+  color: #ff8a90;
+}
+
+:root[data-design="arcade"] .status.hint {
+  color: var(--arc-yellow);
+}
+
+/* Панель цветов: блоки пауэрапов */
+:root[data-design="arcade"] .color-panel.panel-set {
+  padding: 8px 14px 12px;
+}
+
+:root[data-design="arcade"] .set-tile {
+  --sc: #ffd93d;
+  border-radius: 11px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.34) 0 12%, rgba(255, 255, 255, 0) 12% 88%, rgba(0, 0, 0, 0.2) 88% 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--sc), #ffffff 44%) 0 20%, var(--sc) 20% 70%, color-mix(in srgb, var(--sc), #000000 30%) 70% 100%);
+  box-shadow:
+    inset 0 0 0 3px #0a0d26,
+    inset 0 0 0 5.5px rgba(255, 255, 255, 0.3),
+    0 4px 0 #05071a,
+    0 8px 0 color-mix(in srgb, var(--sc), #05071a 66%),
+    0 13px 14px rgba(0, 0, 0, 0.5);
+}
+
+:root[data-design="arcade"] .set-tile::before {
+  left: 13%;
+  top: 11%;
+  width: 20%;
+  height: 11%;
+  border-radius: 0;
+  transform: none;
+  background: #ffffff;
+  opacity: 0.88;
+  box-shadow: 11px 0 0 -2px rgba(255, 255, 255, 0.6);
+}
+
+:root[data-design="arcade"] .set-tile::after {
+  right: 14%;
+  bottom: 15%;
+  width: 9%;
+  height: 9%;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: -9px 0 0 -1.5px rgba(255, 255, 255, 0.32);
+}
+
+:root[data-design="arcade"] .set-tile.c-y { --sc: #ffd93d; }
+:root[data-design="arcade"] .set-tile.c-r { --sc: #ff5a5f; }
+:root[data-design="arcade"] .set-tile.c-t { --sc: #2ee6a6; }
+:root[data-design="arcade"] .set-tile.c-b { --sc: #4d8dff; }
+
+:root[data-design="arcade"] .set-tile b {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 29px;
+  color: #0e1338;
+  text-shadow: 0 1.5px 0 rgba(255, 255, 255, 0.45);
+  transform: translateY(3px);
+}
+
+:root[data-design="arcade"] .set-tile.c-r b,
+:root[data-design="arcade"] .set-tile.c-b b {
+  color: #ffffff;
+  text-shadow: 0 2px 0 rgba(10, 13, 40, 0.65);
+}
+
+:root[data-design="arcade"] .set-tile.mismatch {
+  outline: 3px solid #d4ff3a;
+  outline-offset: 2px;
+}
+
+/* Нижние кнопки */
+:root[data-design="arcade"] .ctrl-btn {
+  border-radius: 10px;
+  background: linear-gradient(180deg, #232f7c, #141a52);
+  color: #cfe0ff;
+  border: 2px solid var(--arc-blue);
+  box-shadow: 0 5px 0 var(--arc-deep), 0 10px 14px rgba(0, 0, 16, 0.5), inset 0 0 0 2px rgba(56, 232, 255, 0.16);
+  font-family: var(--arc-label);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.2px;
+}
+
+:root[data-design="arcade"] .ctrl-btn svg {
+  color: var(--arc-cyan);
+}
+
+:root[data-design="arcade"] .ctrl-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--arc-deep), 0 5px 10px rgba(0, 0, 16, 0.5), inset 0 0 0 2px rgba(56, 232, 255, 0.14);
+}
+
+:root[data-design="arcade"] .btn-hint-small {
+  border-radius: 10px;
+  color: #131845;
+  background: linear-gradient(180deg, #fff08a 0%, #ffd93d 44%, #f2b91e 100%);
+  border: 2px solid #fff6c9;
+  box-shadow: 0 5px 0 var(--arc-orange-deep), 0 10px 0 #5c3a06, 0 14px 18px rgba(0, 0, 16, 0.5), inset 0 0 0 3px rgba(255, 255, 255, 0.42);
+}
+
+:root[data-design="arcade"] .btn-hint-small:active:not(:disabled) {
+  box-shadow: 0 2px 0 var(--arc-orange-deep), 0 5px 0 #5c3a06, 0 8px 12px rgba(0, 0, 16, 0.5), inset 0 0 0 3px rgba(255, 255, 255, 0.38);
+}
+
+:root[data-design="arcade"] .hint-ico {
+  border-radius: 8px;
+  background: radial-gradient(circle at 35% 28%, #2a3a9e, #0d1238 76%);
+  box-shadow: inset 0 0 0 2px var(--arc-cyan), 0 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+:root[data-design="arcade"] .hint-ico svg {
+  display: none;
+}
+
+:root[data-design="arcade"] .hint-ico::before {
+  content: "★";
+  font-size: 25px;
+  line-height: 1;
+  color: var(--arc-yellow);
+  text-shadow: 2px 2px 0 #e0365f;
+}
+
+/* ---------- Модалки: экран автомата ---------- */
+:root[data-design="arcade"] .overlay {
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
+    rgba(4, 6, 22, 0.84);
+}
+
+:root[data-design="arcade"] .modal {
+  background:
+    repeating-linear-gradient(0deg, rgba(3, 5, 22, 0.26) 0 1px, rgba(3, 5, 22, 0) 1px 3px),
+    linear-gradient(180deg, #1c2668 0%, #0f1544 100%);
+  border: 2px solid var(--arc-cyan);
+  border-radius: 16px;
+  box-shadow: 0 0 0 3px var(--arc-deep), 0 0 0 5px var(--arc-blue), 0 26px 50px rgba(0, 0, 10, 0.7), inset 0 0 0 2px #070b26;
+}
+
+:root[data-design="arcade"] .modal-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 27px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--arc-yellow);
+  text-shadow: 2px 2px 0 #e0365f, 4px 4px 0 #1c2a80;
+  line-height: 1.15;
+}
+
+:root[data-design="arcade"] .modal-title.left {
+  font-size: 23px;
+}
+
+:root[data-design="arcade"] .modal-sub,
+:root[data-design="arcade"] .result-rule {
+  font-family: var(--serif);
+  color: #9fb4ff;
+}
+
+:root[data-design="arcade"] .result-badge {
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fff08a 0%, #ffd93d 46%, #f2a51e 100%);
+  color: #131845;
+  box-shadow: 0 0 0 2.5px #0b0f2e, 0 0 0 4.5px var(--arc-cyan), 0 5px 0 4.5px #05071a, 0 12px 20px rgba(0, 0, 10, 0.55), inset 0 0 0 3px rgba(255, 255, 255, 0.45);
+}
+
+:root[data-design="arcade"] .star {
+  color: rgba(120, 140, 220, 0.3);
+}
+
+:root[data-design="arcade"] .star.on {
+  color: var(--arc-yellow);
+  filter: none;
+}
+
+:root[data-design="arcade"] .rstat {
+  background: #0a0f34;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 2px #2a3a9e, inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+:root[data-design="arcade"] .rstat b {
+  color: var(--arc-green);
+  font-family: var(--serif);
+  text-shadow: 0 0 8px rgba(46, 230, 166, 0.5);
+}
+
+:root[data-design="arcade"] .rstat span {
+  color: #9fb4ff;
+  font-family: var(--serif);
+  font-size: 10.5px;
+}
+
+:root[data-design="arcade"] .link-btn {
+  color: var(--arc-green);
+  font-family: var(--serif);
+}
+
+:root[data-design="arcade"] .dot-sep {
+  color: #5a68b0;
+}
+
+:root[data-design="arcade"] .levels-modal .icon-btn {
+  border-radius: 8px;
+  background: linear-gradient(180deg, #2a3a9e, #1a2468);
+  color: var(--arc-yellow);
+  border: 2px solid var(--arc-cyan);
+  box-shadow: 0 3px 0 var(--arc-deep), inset 0 0 0 2px rgba(56, 232, 255, 0.16);
+}
+
+:root[data-design="arcade"] .level-btn {
+  background: linear-gradient(180deg, #1a235e, #0f1444);
+  border: 2px solid #2a3a9e;
+  border-radius: 8px;
+  box-shadow: 0 3px 0 var(--arc-deep), inset 0 2px 4px rgba(0, 0, 0, 0.4);
+  color: #dfe8ff;
+}
+
+:root[data-design="arcade"] .level-btn.completed {
+  background: linear-gradient(180deg, #17605c, #0f4248);
+  border-color: var(--arc-green);
+  color: #d6fff2;
+}
+
+:root[data-design="arcade"] .level-btn.completed .lvl-sub {
+  color: #8ff0d4;
+}
+
+:root[data-design="arcade"] .level-btn.current {
+  border: 2px solid var(--arc-yellow);
+  background: linear-gradient(180deg, #2a3a9e, #1a2468);
+  box-shadow: 0 0 0 4px rgba(255, 217, 61, 0.2), 0 3px 0 var(--arc-deep);
+  color: #fff3b0;
+}
+
+:root[data-design="arcade"] .level-btn.current .lvl-sub {
+  color: #ffe9a0;
+}
+
+:root[data-design="arcade"] .level-btn.locked {
+  color: #55639e;
+  background: rgba(9, 13, 44, 0.7);
+  border: 2px dashed #2a3a9e;
+  box-shadow: none;
+}
+
+:root[data-design="arcade"] .lvl-sub {
+  color: #8f9be0;
+}
+
+:root[data-design="arcade"] .lvl-stars {
+  color: var(--arc-yellow);
+}
+
+/* Витрина «Стили и линии» */
+:root[data-design="arcade"] .collection-tab {
+  background: linear-gradient(180deg, #1a235e, #101546);
+  border: 2px solid #2a3a9e;
+  color: #a9b8ee;
+  border-radius: 8px;
+  font-family: var(--serif);
+  font-size: 12.5px;
+}
+
+:root[data-design="arcade"] .collection-tab.active {
+  background: linear-gradient(180deg, #2a3a9e, #1c2a80);
+  border-color: var(--arc-yellow);
+  color: #fff3b0;
+  box-shadow: 0 0 0 2px rgba(255, 217, 61, 0.2);
+}
+
+:root[data-design="arcade"] .collection-item {
+  background: linear-gradient(180deg, #1a235e, #0f1444);
+  border: 2px solid #2a3a9e;
+  border-radius: 10px;
+  box-shadow: 0 3px 0 var(--arc-deep);
+}
+
+:root[data-design="arcade"] .collection-item.active {
+  background: linear-gradient(180deg, #2a3a9e, #1a2468);
+  border-color: var(--arc-yellow);
+  box-shadow: 0 0 0 2px rgba(255, 217, 61, 0.2), 0 3px 0 var(--arc-deep);
+}
+
+:root[data-design="arcade"] .collection-item-copy b {
+  color: #f4f7ff;
+  font-family: var(--serif);
+  font-size: 11.5px;
+  text-transform: uppercase;
+}
+
+:root[data-design="arcade"] .collection-item-copy small {
+  color: #9fb4ff;
+  font-family: var(--serif);
+}
+
+:root[data-design="arcade"] .collection-swatch {
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px #0a0d26, 0 2px 0 rgba(0, 0, 16, 0.65);
+}
+
+:root[data-design="arcade"] .collection-item .item-check {
+  background: var(--arc-yellow);
+  color: #131845;
+  border-radius: 4px;
+}
+
+:root[data-design="arcade"] .collection-item.locked .item-check {
+  background: transparent;
+  color: #6f7fc4;
+}
+
+/* Тост */
+:root[data-design="arcade"] .toast {
+  background: linear-gradient(180deg, #232f7c, #121842);
+  color: #f4f7ff;
+  border: 2px solid var(--arc-cyan);
+  border-radius: 8px;
+  font-family: var(--serif);
+  font-weight: 700;
+  box-shadow: 0 5px 0 var(--arc-deep), 0 10px 22px rgba(0, 0, 16, 0.6), inset 0 0 0 2px #0c1136;
+}
+
+:root[data-design="arcade"] .toast.error {
+  background: linear-gradient(180deg, #6a1c40, #3e1030);
+  border-color: var(--arc-red);
+}
+
+:root[data-design="arcade"] .toast.success {
+  background: linear-gradient(180deg, #14605c, #0c3c44);
+  border-color: var(--arc-green);
+}
+
+/* Карточки идей */
+:root[data-design="arcade"] .idea-card {
+  background: #0c1138;
+  border: 1.5px solid #2a3a9e;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+:root[data-design="arcade"] .idea-card.top {
+  background: linear-gradient(180deg, #2a3a9e, #1a2468);
+  border-color: var(--arc-yellow);
+}
+
+:root[data-design="arcade"] .idea-card b,
+:root[data-design="arcade"] .ideas-section h3 {
+  color: #fff3b0;
+  font-family: var(--serif);
+}
+
+:root[data-design="arcade"] .idea-card p,
+:root[data-design="arcade"] .ideas-section h3 span {
+  color: #9fb4ff;
+}
+
+/* ==========================================================================
+   Витрина «Стили и линии» и награда за уровень (src/collection.css)
+   ========================================================================== */
+:root[data-design="arcade"] .collection-tabs {
+  background: #0a0f34;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 2px #2a3a9e, inset 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+:root[data-design="arcade"] .ctab { color: #9fb4ff; border-radius: 6px; font-family: var(--serif); font-size: 12.5px; text-transform: uppercase; }
+:root[data-design="arcade"] .ctab span { color: #7f8fd8; opacity: 1; }
+:root[data-design="arcade"] .ctab.active {
+  background: linear-gradient(180deg, #2a3a9e, #1c2a80);
+  color: #fff3b0;
+  box-shadow: 0 0 0 2px #ffd93d, inset 0 0 0 2px rgba(255, 255, 255, 0.14);
+}
+:root[data-design="arcade"] .collection-note { color: #8f9be0; font-family: var(--serif); font-size: 10.5px; }
+:root[data-design="arcade"] .collect-item {
+  background: linear-gradient(180deg, #1a235e, #0f1444);
+  border-color: #2a3a9e;
+  color: #dfe8ff;
+  box-shadow: 0 3px 0 var(--arc-deep);
+}
+:root[data-design="arcade"] .collect-item.selected {
+  border-color: var(--arc-yellow);
+  background: linear-gradient(180deg, #2a3a9e, #1a2468);
+  box-shadow: 0 0 0 2px rgba(255, 217, 61, 0.24), 0 3px 0 var(--arc-deep);
+}
+:root[data-design="arcade"] .collect-item.locked { background: linear-gradient(180deg, #101546, #0a0f34); color: #6f7fc4; box-shadow: 0 3px 0 var(--arc-deep); }
+:root[data-design="arcade"] .collect-preview {
+  background: #070b26;
+  box-shadow: inset 0 0 0 2px #2a3a9e, 0 2px 0 rgba(0, 0, 16, 0.6);
+}
+:root[data-design="arcade"] .collect-lock { background: rgba(5, 8, 28, 0.68); color: var(--arc-yellow); }
+:root[data-design="arcade"] .collect-info b { color: #fff3b0; font-family: var(--serif); font-size: 11.5px; }
+:root[data-design="arcade"] .collect-info small { color: #9fb4ff; font-family: var(--serif); }
+:root[data-design="arcade"] .collect-item.locked .collect-info b { color: #8f9be0; }
+:root[data-design="arcade"] .collect-item.locked .collect-info small { color: var(--arc-yellow); }
+:root[data-design="arcade"] .collect-check { background: var(--arc-yellow); color: #131845; border-radius: 6px; box-shadow: 0 2px 0 #05071a; }
+:root[data-design="arcade"] .unlock-reward {
+  background: linear-gradient(180deg, #2a3a9e, #1a2468);
+  border-color: var(--arc-yellow);
+  box-shadow: 0 3px 0 var(--arc-deep);
+}
+:root[data-design="arcade"] .unlock-reward-ico { background: #ffd93d; color: #131845; border-radius: 8px; box-shadow: inset 0 0 0 2px #fff6c9; }
+:root[data-design="arcade"] .unlock-reward-copy small { color: #9ff3ff; font-family: var(--serif); }
+:root[data-design="arcade"] .unlock-reward-copy b { color: #fff3b0; font-family: var(--serif); }

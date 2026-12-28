@@ -1,0 +1,847 @@
+﻿/* ============================================================================
+   Тема «neon» — Ночной неон
+   Киберпанк-ночь: неоновые вывески, синтвейв-сетка на горизонте, светящиеся
+   глянцевые плитки (маджента / циан / лайм / фиолет). Без blur и blend.
+   Все правила скоуплены под :root[data-design="neon"].
+   ========================================================================== */
+
+:root[data-design="neon"] {
+  --serif: Bahnschrift, "Segoe UI", "Trebuchet MS", sans-serif;
+  --ink: #f6efff;
+  --ink-2: #d6c6fa;
+  --muted: #9d8cc9;
+  --neon-night: #0a061c;
+  --neon-plum: #170c33;
+  --neon-panel: #1a0f38;
+  --neon-panel-2: #120929;
+  --neon-magenta: #ff3cac;
+  --neon-cyan: #00f0ff;
+  --neon-lime: #d4ff3a;
+  --neon-violet: #8a5cff;
+  --neon-text: #f6efff;
+  --neon-dim: #b9a6e6;
+  --neon-tube: linear-gradient(135deg, #ff3cac 0%, #8a5cff 50%, #00f0ff 100%);
+}
+
+:root[data-design="neon"] body {
+  background: #05030f;
+}
+
+/* ---------- Фон: неоновые пятна и сетка-горизонт ---------- */
+:root[data-design="neon"] .phone.home,
+:root[data-design="neon"] .phone.game {
+  background:
+    radial-gradient(60% 36% at 6% 4%, rgba(255, 60, 172, 0.42), rgba(255, 60, 172, 0) 70%),
+    radial-gradient(52% 34% at 96% 20%, rgba(0, 240, 255, 0.3), rgba(0, 240, 255, 0) 72%),
+    radial-gradient(76% 42% at 50% 104%, rgba(138, 92, 255, 0.55), rgba(138, 92, 255, 0) 72%),
+    linear-gradient(172deg, #170b36 0%, #0d0622 54%, #070317 100%);
+}
+
+:root[data-design="neon"] .phone::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: auto 0 0 0;
+  height: 210px;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 240, 255, 0.5) 0 1.5px, transparent 1.5px 46px),
+    repeating-linear-gradient(0deg, rgba(255, 60, 172, 0.5) 0 1.5px, transparent 1.5px 28px);
+  transform: perspective(240px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  opacity: 0.5;
+  -webkit-mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0) 100%);
+}
+
+:root[data-design="neon"] .phone::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: -70px;
+  top: 210px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 60, 172, 0.26) 0%, rgba(255, 60, 172, 0) 68%);
+}
+
+/* ---------- Главный экран ---------- */
+:root[data-design="neon"] .brand-badge {
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'><circle cx='22' cy='22' r='19' fill='%2312092a' stroke='%2300f0ff' stroke-width='2.4'/><path d='M22 3a19 19 0 010 38z' fill='%23ff3cac'/><path d='M22 7v30' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/></svg>") center / 38px 38px no-repeat,
+    radial-gradient(circle at 30% 24%, #2c1660, #0e0624 74%);
+  border: 1px solid rgba(0, 240, 255, 0.55);
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.45), 0 0 26px rgba(255, 60, 172, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+:root[data-design="neon"] .brand-badge svg {
+  opacity: 0;
+}
+
+:root[data-design="neon"] .brand-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: 2.6px;
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.85), 0 0 18px rgba(0, 240, 255, 0.4), 2px 2px 0 rgba(255, 60, 172, 0.7);
+}
+
+:root[data-design="neon"] .brand-sub {
+  font-family: Consolas, "Lucida Console", monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--neon-lime);
+  text-shadow: 0 0 8px rgba(212, 255, 58, 0.45);
+}
+
+:root[data-design="neon"] .pill-btn {
+  height: 38px;
+  border-radius: 19px;
+  border: 1.5px solid rgba(0, 240, 255, 0.75);
+  background: linear-gradient(180deg, rgba(26, 15, 62, 0.94), rgba(12, 6, 32, 0.94));
+  color: #c9f8ff;
+  font-family: var(--serif);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.3), inset 0 0 10px rgba(0, 240, 255, 0.14), 0 4px 0 #05021a;
+}
+
+:root[data-design="neon"] .pill-btn svg {
+  color: var(--neon-magenta);
+}
+
+:root[data-design="neon"] .pill-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.25), inset 0 0 10px rgba(0, 240, 255, 0.12), 0 1px 0 #05021a;
+}
+
+:root[data-design="neon"] .hero-art {
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 60, 172, 0.32) 0%, rgba(138, 92, 255, 0.16) 42%, rgba(0, 240, 255, 0.06) 58%, rgba(10, 6, 28, 0) 72%);
+}
+
+:root[data-design="neon"] .hero-art svg > circle:nth-of-type(1) {
+  fill: rgba(20, 10, 50, 0.6);
+}
+
+:root[data-design="neon"] .hero-art svg > circle:nth-of-type(2) {
+  stroke: rgba(0, 240, 255, 0.5);
+}
+
+:root[data-design="neon"] .home-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 33px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.95), 0 0 20px rgba(0, 240, 255, 0.45), 3px 3px 0 rgba(255, 60, 172, 0.85);
+  margin-top: 4px;
+}
+
+:root[data-design="neon"] .home-tagline {
+  color: #cdbdf0;
+  font-weight: 600;
+}
+
+/* Кнопки */
+:root[data-design="neon"] .btn-primary {
+  color: #ffffff;
+  background: linear-gradient(100deg, #ff3cac 0%, #b44cff 46%, #00c8ff 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 5px 0 #45146e, 0 14px 24px rgba(0, 0, 20, 0.65), 0 0 22px rgba(255, 60, 172, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  text-shadow: 0 1px 0 rgba(60, 10, 70, 0.45);
+}
+
+:root[data-design="neon"] .btn-primary:active {
+  box-shadow: 0 2px 0 #45146e, 0 6px 12px rgba(0, 0, 20, 0.6), 0 0 14px rgba(255, 60, 172, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+}
+
+:root[data-design="neon"] .btn-play {
+  border-radius: 26px;
+}
+
+:root[data-design="neon"] .play-ico {
+  background: radial-gradient(circle at 35% 28%, #2a165e, #0f0628 72%);
+  color: var(--neon-cyan);
+  box-shadow: 0 0 0 1.5px rgba(0, 240, 255, 0.85), 0 0 14px rgba(0, 240, 255, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.18);
+}
+
+:root[data-design="neon"] .play-copy small {
+  opacity: 0.9;
+}
+
+:root[data-design="neon"] .btn-soft {
+  height: 48px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(26, 15, 62, 0.92), rgba(12, 6, 32, 0.92));
+  color: #9ff7ff;
+  border: 1.5px solid rgba(0, 240, 255, 0.75);
+  box-shadow: 0 4px 0 #05021a, 0 10px 16px rgba(0, 0, 20, 0.55), 0 0 14px rgba(0, 240, 255, 0.26), inset 0 0 12px rgba(0, 240, 255, 0.12);
+  letter-spacing: 0.4px;
+}
+
+:root[data-design="neon"] .btn-soft:active {
+  box-shadow: 0 1px 0 #05021a, 0 4px 8px rgba(0, 0, 20, 0.55), 0 0 10px rgba(0, 240, 255, 0.22);
+}
+
+/* Прогресс и коллекция */
+:root[data-design="neon"] .home-progress {
+  background: linear-gradient(180deg, rgba(27, 15, 64, 0.94), rgba(13, 7, 36, 0.94));
+  border: 1.5px solid rgba(255, 60, 172, 0.55);
+  border-radius: 22px;
+  box-shadow: 0 10px 22px rgba(0, 0, 20, 0.55), 0 0 16px rgba(255, 60, 172, 0.2), inset 0 1px 0 rgba(255, 190, 235, 0.22);
+}
+
+:root[data-design="neon"] .hp-row {
+  color: #c3b1ee;
+  font-family: var(--serif);
+  letter-spacing: 0.4px;
+}
+
+:root[data-design="neon"] .hp-row b {
+  color: var(--neon-cyan);
+  font-family: Consolas, "Lucida Console", monospace;
+  font-size: 14px;
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.65);
+}
+
+:root[data-design="neon"] .bar {
+  background: #08041c;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 60, 172, 0.35);
+}
+
+:root[data-design="neon"] .bar > i {
+  background: linear-gradient(90deg, #ff3cac 0%, #8a5cff 50%, #00f0ff 100%);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+  border-radius: 6px;
+}
+
+:root[data-design="neon"] .home-collection-row {
+  margin-top: 10px;
+}
+
+:root[data-design="neon"] .lab-card,
+:root[data-design="neon"] .collection-card {
+  background: linear-gradient(180deg, rgba(27, 15, 64, 0.95), rgba(13, 7, 36, 0.95));
+  border: 1.5px solid rgba(0, 240, 255, 0.55);
+  border-radius: 22px;
+  color: var(--neon-text);
+  box-shadow: 0 10px 22px rgba(0, 0, 20, 0.55), 0 0 16px rgba(0, 240, 255, 0.18), inset 0 1px 0 rgba(180, 245, 255, 0.22);
+}
+
+:root[data-design="neon"] .collection-icon,
+:root[data-design="neon"] .lab-title::before {
+  background: linear-gradient(150deg, #ff3cac 0%, #8a5cff 55%, #00d8ff 100%);
+  color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 0 14px rgba(255, 60, 172, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+:root[data-design="neon"] .collection-copy b {
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
+}
+
+:root[data-design="neon"] .collection-copy small {
+  color: #b9a6e6;
+}
+
+:root[data-design="neon"] .collection-copy .collection-next {
+  color: var(--neon-lime);
+  text-shadow: 0 0 8px rgba(212, 255, 58, 0.35);
+}
+
+:root[data-design="neon"] .collection-arrow {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.7);
+}
+
+:root[data-design="neon"] .sound-toggle,
+:root[data-design="neon"] .collection-sound {
+  background: linear-gradient(180deg, #231350, #0f0729);
+  color: var(--neon-cyan);
+  border: 1.5px solid rgba(0, 240, 255, 0.65);
+  box-shadow: 0 4px 0 #05021a, 0 0 14px rgba(0, 240, 255, 0.26), inset 0 1px 0 rgba(180, 245, 255, 0.22);
+}
+
+:root[data-design="neon"] .sound-toggle:not(.on) {
+  background: #0d0724;
+  color: #6a5a9c;
+  border-color: rgba(138, 92, 255, 0.4);
+  box-shadow: 0 4px 0 #05021a;
+}
+
+:root[data-design="neon"] .lab-title,
+:root[data-design="neon"] .pick-label {
+  color: #c3b1ee;
+}
+
+:root[data-design="neon"] .lab-title small {
+  color: #8f7cc0;
+}
+
+:root[data-design="neon"] .pick-opt {
+  background: #150b36;
+  border: 1px solid rgba(138, 92, 255, 0.45);
+  color: #c3b1ee;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-design="neon"] .pick-opt.active {
+  background: linear-gradient(180deg, #3a1a78, #221052);
+  border: 1.5px solid var(--neon-cyan);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
+}
+
+:root[data-design="neon"] .home-foot {
+  color: rgba(200, 180, 245, 0.62);
+  letter-spacing: 1px;
+}
+
+:root[data-design="neon"] .foot-ideas {
+  color: var(--neon-lime);
+}
+
+/* ---------- Игровой экран ---------- */
+:root[data-design="neon"] .icon-btn {
+  background: linear-gradient(180deg, #231350, #0f0729);
+  color: var(--neon-cyan);
+  border: 1.5px solid rgba(0, 240, 255, 0.65);
+  box-shadow: 0 4px 0 #05021a, 0 0 14px rgba(0, 240, 255, 0.26), inset 0 1px 0 rgba(180, 245, 255, 0.22);
+}
+
+:root[data-design="neon"] .icon-btn:active {
+  transform: translateY(2px);
+}
+
+:root[data-design="neon"] .level-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.85), 0 0 16px rgba(0, 240, 255, 0.4), 2px 2px 0 rgba(255, 60, 172, 0.7);
+}
+
+:root[data-design="neon"] .level-sub {
+  font-family: Consolas, "Lucida Console", monospace;
+  color: #b9a6e6;
+  letter-spacing: 0.5px;
+}
+
+:root[data-design="neon"] .timer {
+  height: 36px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #231350, #0f0729);
+  color: var(--neon-cyan);
+  font-family: Consolas, "Lucida Console", monospace;
+  font-weight: 700;
+  border: 1.5px solid rgba(0, 240, 255, 0.65);
+  box-shadow: 0 4px 0 #05021a, 0 0 14px rgba(0, 240, 255, 0.26), inset 0 1px 0 rgba(180, 245, 255, 0.22);
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+}
+
+:root[data-design="neon"] .board-card {
+  position: relative;
+  background:
+    radial-gradient(84% 60% at 86% 0%, rgba(255, 60, 172, 0.3), rgba(255, 60, 172, 0) 70%),
+    radial-gradient(80% 64% at 0% 100%, rgba(0, 240, 255, 0.22), rgba(0, 240, 255, 0) 72%),
+    linear-gradient(180deg, #1d1046 0%, #100828 100%);
+  border: 1.5px solid rgba(255, 60, 172, 0.6);
+  border-radius: 28px;
+  box-shadow: 0 18px 34px rgba(0, 0, 16, 0.7), 0 0 22px rgba(255, 60, 172, 0.24), 0 0 0 1px rgba(0, 240, 255, 0.16), inset 0 1px 0 rgba(255, 190, 235, 0.24);
+}
+
+:root[data-design="neon"] .board-wrap {
+  border-radius: 22px;
+  background:
+    radial-gradient(80% 70% at 50% 40%, rgba(255, 60, 172, 0.1), rgba(255, 60, 172, 0) 70%),
+    linear-gradient(160deg, rgba(8, 4, 24, 0.76), rgba(18, 10, 48, 0.72));
+  box-shadow: inset 0 4px 12px rgba(0, 0, 14, 0.7), inset 0 0 0 1.5px rgba(138, 92, 255, 0.38);
+}
+
+/* Клетки: неоновый глянец */
+:root[data-design="neon"] .cell {
+  --nc: var(--c);
+  border-radius: 25%;
+  background:
+    radial-gradient(120% 95% at 28% 18%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0) 50%),
+    linear-gradient(155deg, color-mix(in srgb, var(--nc), #ffffff 26%) 0%, var(--nc) 46%, color-mix(in srgb, var(--nc), #0a0420 44%) 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -6px 0 rgba(8, 3, 26, 0.3),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 0 0 1.5px color-mix(in srgb, var(--nc), #ffffff 32%),
+    0 4px 0 color-mix(in srgb, var(--nc), #0a0420 58%),
+    0 9px 14px rgba(0, 0, 14, 0.55),
+    0 0 16px color-mix(in srgb, var(--nc), transparent 48%);
+}
+
+:root[data-design="neon"] .cell[data-color="y"] { --nc: #d4ff3a; }
+:root[data-design="neon"] .cell[data-color="r"] { --nc: #ff3cac; }
+:root[data-design="neon"] .cell[data-color="t"] { --nc: #00e5ff; }
+:root[data-design="neon"] .cell[data-color="b"] { --nc: #9a6bff; }
+
+:root[data-design="neon"] .cell::before {
+  left: 13%;
+  top: 10%;
+  width: 44%;
+  height: 14%;
+  border-radius: 999px;
+  transform: rotate(-12deg);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.16));
+}
+
+:root[data-design="neon"] .cell::after {
+  right: 15%;
+  bottom: 15%;
+  width: 11%;
+  height: 11%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0 35%, rgba(255, 255, 255, 0.35) 60%, rgba(255, 255, 255, 0) 72%);
+}
+
+/* Линия разреза: неоновая трубка */
+:root[data-design="neon"] .cut-layer[data-style="ribbon"] .seg-line.lay-halo {
+  stroke: #2a0a52;
+}
+
+:root[data-design="neon"] .cut-layer[data-style="ribbon"] .seg-line.lay-core {
+  stroke: #00f0ff;
+}
+
+:root[data-design="neon"] .cut-layer[data-style="ribbon"] .seg-line.lay-flow {
+  stroke: #ffffff;
+}
+
+:root[data-design="neon"] .cut-layer[data-style="ribbon"] .tip-body {
+  fill: #ff3cac;
+  stroke: #12082c;
+}
+
+:root[data-design="neon"] .cut-layer[data-style="ribbon"] .tip-core {
+  fill: #ffffff;
+}
+
+:root[data-design="neon"] .cut-layer[data-style="ribbon"] .tip-pulse {
+  fill: rgba(0, 240, 255, 0.3);
+}
+
+:root[data-design="neon"] .notch-start {
+  fill: #12082c;
+  stroke: #00f0ff;
+}
+
+:root[data-design="neon"] .notch-start-dot {
+  fill: #00f0ff;
+}
+
+:root[data-design="neon"] .notch-end {
+  fill: rgba(18, 8, 44, 0.7);
+  stroke: #ff7ad4;
+}
+
+:root[data-design="neon"] .notch-end-dot {
+  fill: #ff7ad4;
+}
+
+:root[data-design="neon"] #lineHalo {
+  stroke: #2a0a52;
+}
+
+:root[data-design="neon"] #lineMain {
+  stroke: #00f0ff;
+}
+
+:root[data-design="neon"] .status {
+  color: #c3b1ee;
+  letter-spacing: 0.2px;
+}
+
+:root[data-design="neon"] .status.success {
+  color: var(--neon-lime);
+  text-shadow: 0 0 8px rgba(212, 255, 58, 0.4);
+}
+
+:root[data-design="neon"] .status.error {
+  color: #ff8ac8;
+}
+
+:root[data-design="neon"] .status.hint {
+  color: var(--neon-cyan);
+}
+
+/* Панель цветов: неоновые плитки */
+:root[data-design="neon"] .color-panel.panel-set {
+  padding: 8px 14px 12px;
+}
+
+:root[data-design="neon"] .set-tile {
+  --sc: #00e5ff;
+  border-radius: 20px;
+  background:
+    radial-gradient(110% 90% at 28% 16%, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0) 52%),
+    linear-gradient(155deg, color-mix(in srgb, var(--sc), #ffffff 28%) 0%, var(--sc) 46%, color-mix(in srgb, var(--sc), #0a0420 44%) 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.24),
+    inset 0 -6px 0 rgba(8, 3, 26, 0.28),
+    0 0 0 1.5px color-mix(in srgb, var(--sc), #ffffff 32%),
+    0 4px 0 color-mix(in srgb, var(--sc), #0a0420 58%),
+    0 8px 14px rgba(0, 0, 14, 0.55),
+    0 0 16px color-mix(in srgb, var(--sc), transparent 50%);
+}
+
+:root[data-design="neon"] .set-tile::before {
+  left: 12%;
+  top: 9%;
+  width: 42%;
+  height: 13%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.14));
+}
+
+:root[data-design="neon"] .set-tile::after {
+  right: 13%;
+  bottom: 12%;
+  width: 8%;
+  height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0 40%, rgba(255, 255, 255, 0.3) 62%, rgba(255, 255, 255, 0) 74%);
+}
+
+:root[data-design="neon"] .set-tile.c-y { --sc: #d4ff3a; }
+:root[data-design="neon"] .set-tile.c-r { --sc: #ff3cac; }
+:root[data-design="neon"] .set-tile.c-t { --sc: #00e5ff; }
+:root[data-design="neon"] .set-tile.c-b { --sc: #9a6bff; }
+
+:root[data-design="neon"] .set-tile b {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 29px;
+  color: #0c0524;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+:root[data-design="neon"] .set-tile.c-r b,
+:root[data-design="neon"] .set-tile.c-b b {
+  color: #ffffff;
+  text-shadow: 0 2px 0 rgba(20, 4, 40, 0.5);
+}
+
+:root[data-design="neon"] .set-tile.mismatch {
+  outline: 3px solid #d4ff3a;
+  outline-offset: 2px;
+}
+
+/* Нижние кнопки */
+:root[data-design="neon"] .ctrl-btn {
+  border-radius: 18px;
+  background: linear-gradient(180deg, #241452, #110830);
+  color: #cdeeff;
+  border: 1.5px solid rgba(0, 240, 255, 0.55);
+  box-shadow: 0 4px 0 #05021a, 0 8px 14px rgba(0, 0, 16, 0.55), 0 0 12px rgba(0, 240, 255, 0.2), inset 0 1px 0 rgba(180, 245, 255, 0.22);
+}
+
+:root[data-design="neon"] .ctrl-btn svg {
+  color: var(--neon-cyan);
+}
+
+:root[data-design="neon"] .ctrl-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #05021a, 0 4px 8px rgba(0, 0, 16, 0.55), 0 0 10px rgba(0, 240, 255, 0.18);
+}
+
+:root[data-design="neon"] .btn-hint-small {
+  border-radius: 18px;
+  color: #ffffff;
+  background: linear-gradient(100deg, #ff3cac 0%, #c04bff 50%, #00c8ff 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 5px 0 #45146e, 0 10px 18px rgba(0, 0, 16, 0.6), 0 0 20px rgba(255, 60, 172, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  text-shadow: 0 1px 0 rgba(60, 10, 70, 0.45);
+}
+
+:root[data-design="neon"] .btn-hint-small:active:not(:disabled) {
+  box-shadow: 0 2px 0 #45146e, 0 5px 10px rgba(0, 0, 16, 0.55), 0 0 14px rgba(255, 60, 172, 0.4);
+}
+
+:root[data-design="neon"] .hint-ico {
+  background: radial-gradient(circle at 35% 28%, #2c1660, #0f0628 74%);
+  box-shadow: 0 0 0 1.5px rgba(0, 240, 255, 0.8), 0 0 12px rgba(0, 240, 255, 0.45);
+}
+
+:root[data-design="neon"] .hint-ico svg {
+  display: none;
+}
+
+:root[data-design="neon"] .hint-ico::before {
+  content: "✦";
+  font-size: 23px;
+  line-height: 1;
+  color: #9ff7ff;
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.9), 0 0 16px rgba(255, 60, 172, 0.6);
+}
+
+/* ---------- Модалки ---------- */
+:root[data-design="neon"] .overlay {
+  background:
+    radial-gradient(60% 46% at 50% 42%, rgba(140, 50, 200, 0.42), rgba(140, 50, 200, 0) 72%),
+    rgba(4, 2, 16, 0.84);
+}
+
+:root[data-design="neon"] .modal {
+  background:
+    radial-gradient(90% 50% at 86% 0%, rgba(255, 60, 172, 0.32), rgba(255, 60, 172, 0) 70%),
+    radial-gradient(80% 46% at 0% 100%, rgba(0, 240, 255, 0.22), rgba(0, 240, 255, 0) 72%),
+    linear-gradient(180deg, #1f114c 0%, #0e0728 100%);
+  border: 1.5px solid rgba(0, 240, 255, 0.6);
+  border-radius: 32px;
+  box-shadow: 0 26px 60px rgba(0, 0, 12, 0.8), 0 0 26px rgba(255, 60, 172, 0.26), inset 0 1px 0 rgba(190, 240, 255, 0.26);
+}
+
+:root[data-design="neon"] .modal-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.9), 0 0 18px rgba(0, 240, 255, 0.4), 2px 2px 0 rgba(255, 60, 172, 0.75);
+}
+
+:root[data-design="neon"] .modal-sub,
+:root[data-design="neon"] .result-rule {
+  color: #b9a6e6;
+}
+
+:root[data-design="neon"] .result-badge {
+  background: linear-gradient(150deg, #ff3cac 0%, #8a5cff 50%, #00d8ff 100%);
+  color: #ffffff;
+  box-shadow: 0 5px 0 #45146e, 0 12px 22px rgba(0, 0, 12, 0.6), 0 0 22px rgba(255, 60, 172, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.5);
+}
+
+:root[data-design="neon"] .star {
+  color: rgba(150, 130, 215, 0.3);
+}
+
+:root[data-design="neon"] .star.on {
+  color: var(--neon-lime);
+  filter: none;
+}
+
+:root[data-design="neon"] .rstat {
+  background: rgba(8, 4, 26, 0.8);
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px rgba(138, 92, 255, 0.45), inset 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-design="neon"] .rstat b {
+  color: var(--neon-cyan);
+  font-family: Consolas, "Lucida Console", monospace;
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+}
+
+:root[data-design="neon"] .rstat span {
+  color: #b9a6e6;
+}
+
+:root[data-design="neon"] .link-btn {
+  color: #ff8ad8;
+  text-shadow: 0 0 8px rgba(255, 60, 172, 0.35);
+}
+
+:root[data-design="neon"] .dot-sep {
+  color: #6a5a9c;
+}
+
+:root[data-design="neon"] .levels-modal .icon-btn {
+  background: linear-gradient(180deg, #2c1660, #140a36);
+  color: var(--neon-cyan);
+  border: 1.5px solid rgba(0, 240, 255, 0.6);
+  box-shadow: inset 0 1px 0 rgba(180, 245, 255, 0.22);
+}
+
+:root[data-design="neon"] .level-btn {
+  background: linear-gradient(180deg, #1e1049, #110830);
+  border: 1px solid rgba(138, 92, 255, 0.45);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+  color: #ecdcff;
+}
+
+:root[data-design="neon"] .level-btn.completed {
+  background: linear-gradient(180deg, #14365c, #0d2248);
+  border-color: rgba(0, 240, 255, 0.55);
+  color: #9ff4ff;
+}
+
+:root[data-design="neon"] .level-btn.current {
+  border: 2px solid var(--neon-magenta);
+  background: linear-gradient(180deg, #3a1a78, #221052);
+  box-shadow: 0 0 0 4px rgba(255, 60, 172, 0.2), 0 0 16px rgba(255, 60, 172, 0.4);
+  color: #ffffff;
+}
+
+:root[data-design="neon"] .level-btn.current .lvl-sub {
+  color: #ffc2ec;
+}
+
+:root[data-design="neon"] .level-btn.locked {
+  color: #5f4f92;
+  background: rgba(10, 5, 30, 0.6);
+  border: 1px dashed rgba(138, 92, 255, 0.35);
+  box-shadow: none;
+}
+
+:root[data-design="neon"] .lvl-sub {
+  color: #a794d8;
+}
+
+:root[data-design="neon"] .lvl-stars {
+  color: var(--neon-lime);
+}
+
+/* Витрина «Стили и линии» */
+:root[data-design="neon"] .collection-tab {
+  background: #150b36;
+  border: 1px solid rgba(138, 92, 255, 0.45);
+  color: #b9a6e6;
+}
+
+:root[data-design="neon"] .collection-tab.active {
+  background: linear-gradient(180deg, #3a1a78, #221052);
+  border: 1.5px solid var(--neon-cyan);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
+}
+
+:root[data-design="neon"] .collection-item {
+  background: linear-gradient(180deg, #1e1049, #110830);
+  border: 1px solid rgba(138, 92, 255, 0.45);
+  box-shadow: none;
+}
+
+:root[data-design="neon"] .collection-item.active {
+  background: linear-gradient(180deg, #3a1a78, #221052);
+  border: 2px solid var(--neon-cyan);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+}
+
+:root[data-design="neon"] .collection-item-copy b {
+  color: #f6efff;
+}
+
+:root[data-design="neon"] .collection-item-copy small {
+  color: #b9a6e6;
+}
+
+:root[data-design="neon"] .collection-swatch {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3), 0 2px 0 rgba(0, 0, 16, 0.65);
+}
+
+:root[data-design="neon"] .collection-item .item-check {
+  background: var(--neon-cyan);
+  color: #0c0524;
+}
+
+:root[data-design="neon"] .collection-item.locked .item-check {
+  background: transparent;
+  color: #7a68ad;
+}
+
+/* Тост */
+:root[data-design="neon"] .toast {
+  background: linear-gradient(180deg, #2a1662, #140a36);
+  color: #f4ecff;
+  border: 1.5px solid rgba(0, 240, 255, 0.65);
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(0, 0, 14, 0.65), 0 0 16px rgba(0, 240, 255, 0.28);
+}
+
+:root[data-design="neon"] .toast.error {
+  background: linear-gradient(180deg, #5c1248, #360a34);
+  border-color: rgba(255, 60, 172, 0.7);
+}
+
+:root[data-design="neon"] .toast.success {
+  background: linear-gradient(180deg, #123e62, #0b2448);
+  border-color: rgba(212, 255, 58, 0.65);
+}
+
+/* Карточки идей */
+:root[data-design="neon"] .idea-card {
+  background: rgba(10, 5, 30, 0.8);
+  border: 1px solid rgba(138, 92, 255, 0.35);
+  box-shadow: none;
+}
+
+:root[data-design="neon"] .idea-card.top {
+  background: linear-gradient(180deg, #3a1a78, #221052);
+  border-color: rgba(255, 60, 172, 0.55);
+}
+
+:root[data-design="neon"] .idea-card b,
+:root[data-design="neon"] .ideas-section h3 {
+  color: #f6efff;
+}
+
+:root[data-design="neon"] .idea-card p,
+:root[data-design="neon"] .ideas-section h3 span {
+  color: #b9a6e6;
+}
+
+/* ==========================================================================
+   Витрина «Стили и линии» и награда за уровень (src/collection.css)
+   ========================================================================== */
+:root[data-design="neon"] .collection-tabs {
+  background: rgba(10, 5, 30, 0.82);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(138, 92, 255, 0.45), inset 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+:root[data-design="neon"] .ctab { color: #b9a6e6; border-radius: 10px; }
+:root[data-design="neon"] .ctab span { color: #8f7cc0; opacity: 1; }
+:root[data-design="neon"] .ctab.active {
+  background: linear-gradient(180deg, #3a1a78, #221052);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.32), inset 0 0 0 1.5px var(--neon-cyan);
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+}
+:root[data-design="neon"] .collection-note { color: #b9a6e6; }
+:root[data-design="neon"] .collect-item {
+  background: linear-gradient(180deg, #1e1049, #110830);
+  border-color: rgba(138, 92, 255, 0.48);
+  color: #f6efff;
+}
+:root[data-design="neon"] .collect-item.selected {
+  border-color: var(--neon-cyan);
+  background: linear-gradient(180deg, #3a1a78, #221052);
+  box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.2), 0 0 14px rgba(0, 240, 255, 0.3);
+}
+:root[data-design="neon"] .collect-item.locked { background: rgba(10, 5, 30, 0.72); color: #7a68ad; }
+:root[data-design="neon"] .collect-preview {
+  background: #0c0524;
+  box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.35), 0 3px 8px rgba(0, 0, 16, 0.5);
+}
+:root[data-design="neon"] .collect-lock { background: rgba(6, 3, 20, 0.64); color: var(--neon-lime); }
+:root[data-design="neon"] .collect-info b { color: #ffffff; }
+:root[data-design="neon"] .collect-info small { color: #b9a6e6; }
+:root[data-design="neon"] .collect-item.locked .collect-info b { color: #9b88d0; }
+:root[data-design="neon"] .collect-item.locked .collect-info small { color: var(--neon-lime); }
+:root[data-design="neon"] .collect-check { background: var(--neon-cyan); color: #0c0524; box-shadow: 0 2px 4px rgba(0, 0, 16, 0.5); }
+:root[data-design="neon"] .unlock-reward {
+  background: linear-gradient(135deg, #3a1a78, #221052);
+  border-color: rgba(0, 240, 255, 0.65);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.26);
+}
+:root[data-design="neon"] .unlock-reward-ico { background: radial-gradient(circle at 34% 28%, #e6ff8a, #d4ff3a 58%, #8fbf1a); color: #0c0524; }
+:root[data-design="neon"] .unlock-reward-copy small { color: var(--neon-cyan); }
+:root[data-design="neon"] .unlock-reward-copy b { color: #ffffff; }

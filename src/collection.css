@@ -265,15 +265,15 @@
 }
 
 .collect-item.selected .collect-info {
-  padding-right: 17px;
+  padding-right: 0;
 }
 
 .collect-check {
   position: absolute;
-  right: 6px;
+  left: 39px;
   top: 6px;
-  width: 21px;
-  height: 21px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   background: #3f7b84;
   color: #fffaf2;
@@ -435,6 +435,16 @@
     height: 40px;
     border-radius: 12px;
   }
+  .collect-check {
+    left: 30px;
+    top: 5px;
+    width: 18px;
+    height: 18px;
+  }
+  .collect-check svg {
+    width: 10px;
+    height: 10px;
+  }
   .collect-info b {
     font-size: 11px;
   }
@@ -445,3 +455,80 @@
     font-size: 16px;
   }
 }
+
+
+/* ============================================================================
+ * Образцы (свотчи) для списка линий в окне «Стили и линии» PopolamApp.
+ * Подключение: дописать в конец `src/collection.css` (рядом с .line-bolt … .line-glow).
+ * Разметка уже существует: `<span class="line-swatch line-${s.id}"></span>`.
+ * ========================================================================== */
+
+.line-laser {
+  height: 5px;
+  background: linear-gradient(90deg, #ffb45c, #fff1ec 46%, #fff1ec 54%, #ff2d55);
+  box-shadow: 0 0 6px rgba(255, 45, 85, 0.85), 0 0 0 1.5px rgba(255, 90, 60, 0.55);
+}
+
+.line-rainbow {
+  height: 9px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #ff4d5a 0 20%, #ff9a3c 20% 40%, #ffd93b 40% 60%, #3ecf6e 60% 80%, #2f8fff 80% 100%);
+  box-shadow: 0 0 0 1.5px #22305a, 0 0 0 3px #fffaf0, 0 0 0 4px #22305a;
+}
+
+.line-aurora {
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #74f7c4, #36cfd6 45%, #9b7bff);
+  box-shadow: 0 0 0 1.5px #122a44, 0 0 8px rgba(94, 240, 200, 0.75);
+  transform: skewX(-18deg);
+}
+
+.line-vine {
+  height: 5px;
+  background: linear-gradient(90deg, #8ade6f, #3aa856 45%, #2e8b57);
+  box-shadow: 0 0 0 1.5px #0f3a22;
+}
+
+.line-soap {
+  height: 8px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #4ad8f4, #ff8ad4 30%, #ffe477 52%, #a592ff 76%, #4ad8f4);
+  box-shadow: 0 0 0 1.5px #232a72, 0 0 0 3px rgba(255, 255, 255, 0.85), 0 0 0 4px #232a72;
+}
+
+.line-crystal {
+  height: 8px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(125deg, #e8f7ff 0 4px, #3b8de6 4px 8px);
+  box-shadow: 0 0 0 1.5px #0e2a55;
+}
+
+.line-candy {
+  height: 8px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(90deg, #ee4258 0 4px, #fff6ea 4px 10px);
+  box-shadow: 0 0 0 1.5px #4a1a24;
+}
+
+.line-piano {
+  height: 8px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, #fffdf6 0 4px, #2a2a35 4px 5px, #fffdf6 5px 8px, #2a2a35 8px 9px);
+  box-shadow: 0 0 0 1.5px #15151c;
+}
+
+.line-metro {
+  height: 6px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #ffc04d, #ff7a1f, #f25a18);
+  box-shadow: 0 0 0 1.5px #1a2440;
+}
+
+.line-circuit {
+  height: 6px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ffe98c, #f4b740 45%, #ffd35c 70%, #d98a24);
+  box-shadow: 0 0 0 1.5px #0b3327;
+}
+

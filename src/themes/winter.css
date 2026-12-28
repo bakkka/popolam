@@ -1,0 +1,821 @@
+﻿/* ============================================================================
+   Тема «winter» — Зимняя сказка
+   Полярная ночь, северное сияние, снежные шапки на ледяных кубиках, золотые
+   огоньки и морозные узоры. Только градиенты, тени и data-URI SVG.
+   Все правила скоуплены под :root[data-design="winter"].
+   ========================================================================== */
+
+:root[data-design="winter"] {
+  --serif: Gabriola, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --w-label: Bahnschrift, "Segoe UI", "Trebuchet MS", sans-serif;
+  --ink: #f2f9ff;
+  --ink-2: #d3e7fb;
+  --muted: #93b4d8;
+  --win-deep: #0b1d3b;
+  --win-mid: #173a68;
+  --win-panel: #1c4478;
+  --win-ice: #8fd8f0;
+  --win-frost: #eaf6ff;
+  --win-gold: #ffd27a;
+  --win-gold-deep: #f0ae4a;
+  --win-berry: #e2546b;
+  --win-line: rgba(180, 224, 255, 0.42);
+  --win-text: #eef7ff;
+  --win-dim: #a9c8e8;
+  --win-snowflake: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g stroke='%23e6f4ff' stroke-width='3.2' stroke-linecap='round' fill='none'><path d='M50 8V92'/><path d='M13.6 26.6L86.4 73.4'/><path d='M86.4 26.6L13.6 73.4'/><path d='M50 22l-9-8M50 22l9-8M50 78l-9 8M50 78l9 8M28 44l-11-3M28 56l-11 3M72 44l11-3M72 56l11 3'/></g><g fill='%23e6f4ff'><circle cx='50' cy='8' r='3'/><circle cx='86.4' cy='26.6' r='3'/><circle cx='86.4' cy='73.4' r='3'/><circle cx='50' cy='92' r='3'/><circle cx='13.6' cy='73.4' r='3'/><circle cx='13.6' cy='26.6' r='3'/></g></svg>");
+}
+
+:root[data-design="winter"] body {
+  background: #07152d;
+}
+
+/* ---------- Фон: сияние, снег, сугробы ---------- */
+:root[data-design="winter"] .phone.home,
+:root[data-design="winter"] .phone.game {
+  background:
+    radial-gradient(70% 34% at 14% 4%, rgba(84, 226, 198, 0.3), rgba(84, 226, 198, 0) 70%),
+    radial-gradient(60% 30% at 92% 10%, rgba(150, 120, 255, 0.32), rgba(150, 120, 255, 0) 72%),
+    radial-gradient(70% 34% at 50% 102%, rgba(143, 216, 240, 0.3), rgba(143, 216, 240, 0) 72%),
+    linear-gradient(170deg, #12305c 0%, #0d2347 50%, #091a38 100%);
+}
+
+:root[data-design="winter"] .phone::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='170' height='170'><g fill='%23eaf6ff'><circle cx='16' cy='24' r='1.3' opacity='.85'/><circle cx='58' cy='10' r='1' opacity='.6'/><circle cx='104' cy='30' r='1.7' opacity='.9'/><circle cx='146' cy='16' r='1' opacity='.6'/><circle cx='34' cy='76' r='1.4' opacity='.8'/><circle cx='84' cy='88' r='1' opacity='.55'/><circle cx='128' cy='70' r='1.2' opacity='.75'/><circle cx='164' cy='104' r='1.5' opacity='.85'/><circle cx='22' cy='128' r='1' opacity='.6'/><circle cx='66' cy='150' r='1.6' opacity='.85'/><circle cx='112' cy='132' r='1' opacity='.6'/><circle cx='150' cy='160' r='1.2' opacity='.75'/></g></svg>") 0 0 / 170px 170px,
+    radial-gradient(60% 40% at 96% 4%, rgba(234, 246, 255, 0.1), rgba(234, 246, 255, 0) 70%);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+:root[data-design="winter"] .phone::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: auto 0 0 0;
+  height: 130px;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 130' preserveAspectRatio='none'><path d='M0 72C60 40 120 44 180 70S300 96 390 56V130H0z' fill='%23dcefff' opacity='.12'/><path d='M0 98C70 74 140 82 210 98S330 108 390 88V130H0z' fill='%23eaf6ff' opacity='.16'/></svg>") center bottom / 100% 100% no-repeat;
+}
+
+/* ---------- Главный экран ---------- */
+:root[data-design="winter"] .brand-badge {
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'><circle cx='22' cy='22' r='20' fill='%230f2a52'/><circle cx='22' cy='22' r='19' fill='none' stroke='%238fd8f0' stroke-width='2'/><g stroke='%23eaf6ff' stroke-width='2' stroke-linecap='round' fill='none'><path d='M22 8v28'/><path d='M9.9 15l24.2 14'/><path d='M34.1 15L9.9 29'/><path d='M22 13l-4-3.4M22 13l4-3.4M22 31l-4 3.4M22 31l4 3.4'/></g></svg>") center / 38px 38px no-repeat,
+    radial-gradient(circle at 30% 24%, #2a5a94, #0f2a52 74%);
+  border: 1px solid rgba(180, 224, 255, 0.55);
+  box-shadow: 0 0 16px rgba(143, 216, 240, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 4px 0 #081a38;
+}
+
+:root[data-design="winter"] .brand-badge svg {
+  opacity: 0;
+}
+
+:root[data-design="winter"] .brand-name {
+  font-family: var(--w-label);
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: 2.8px;
+  color: #f6fbff;
+  text-shadow: 0 2px 0 #0b2448, 0 0 14px rgba(143, 216, 240, 0.55);
+}
+
+:root[data-design="winter"] .brand-sub {
+  font-family: var(--w-label);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #a9c8e8;
+}
+
+:root[data-design="winter"] .pill-btn {
+  height: 38px;
+  border-radius: 19px;
+  border: 1px solid rgba(180, 224, 255, 0.55);
+  background: linear-gradient(180deg, rgba(52, 104, 164, 0.95), rgba(22, 56, 104, 0.95));
+  color: #f2f9ff;
+  font-family: var(--w-label);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  box-shadow: 0 4px 0 #081a38, 0 8px 14px rgba(2, 12, 32, 0.5), inset 0 1px 0 rgba(220, 240, 255, 0.4);
+}
+
+:root[data-design="winter"] .pill-btn svg {
+  color: var(--win-gold);
+}
+
+:root[data-design="winter"] .pill-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #081a38, 0 4px 8px rgba(2, 12, 32, 0.5);
+}
+
+:root[data-design="winter"] .hero-art {
+  position: relative;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g stroke='%23eaf6ff' stroke-width='2.6' stroke-linecap='round' fill='none'><path d='M50 8V92'/><path d='M13.6 26.6L86.4 73.4'/><path d='M86.4 26.6L13.6 73.4'/><path d='M50 22l-8-7M50 22l8-7M50 78l-8 7M50 78l8 7'/></g></svg>") 100% 6% / 54px 54px no-repeat,
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g stroke='%23eaf6ff' stroke-width='2.6' stroke-linecap='round' fill='none'><path d='M50 8V92'/><path d='M13.6 26.6L86.4 73.4'/><path d='M86.4 26.6L13.6 73.4'/></g></svg>") 0% 84% / 34px 34px no-repeat,
+    radial-gradient(circle at 50% 50%, rgba(143, 216, 240, 0.32) 0%, rgba(143, 216, 240, 0.08) 46%, rgba(9, 26, 56, 0) 70%);
+}
+
+:root[data-design="winter"] .hero-art svg > circle:nth-of-type(1) {
+  fill: rgba(234, 246, 255, 0.1);
+}
+
+:root[data-design="winter"] .hero-art svg > circle:nth-of-type(2) {
+  stroke: rgba(180, 224, 255, 0.5);
+}
+
+:root[data-design="winter"] .home-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 50px;
+  line-height: 0.95;
+  letter-spacing: 1.5px;
+  color: #f8fcff;
+  text-shadow: 0 2px 0 #0b2448, 0 0 20px rgba(143, 216, 240, 0.6);
+  margin-top: 2px;
+}
+
+:root[data-design="winter"] .home-tagline {
+  color: #cfe4f8;
+  font-weight: 600;
+}
+
+/* Кнопки */
+:root[data-design="winter"] .btn-primary {
+  color: #0d2a52;
+  background: linear-gradient(180deg, #f6fcff 0%, #bfe8f9 44%, #7fc7ea 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 0 #3579a8, 0 14px 24px rgba(2, 14, 36, 0.55), 0 0 22px rgba(143, 216, 240, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.9);
+}
+
+:root[data-design="winter"] .btn-primary:active {
+  box-shadow: 0 3px 0 #3579a8, 0 6px 12px rgba(2, 14, 36, 0.5), 0 0 14px rgba(143, 216, 240, 0.25), inset 0 2px 0 rgba(255, 255, 255, 0.85);
+}
+
+:root[data-design="winter"] .btn-play {
+  border-radius: 26px;
+}
+
+:root[data-design="winter"] .play-ico {
+  background: radial-gradient(circle at 35% 28%, #2a5a94, #12325c 74%);
+  color: #f4fbff;
+  box-shadow: 0 0 0 2px #8fd8f0, 0 0 0 3.5px #12325c, 0 3px 0 3.5px rgba(4, 18, 44, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.22);
+}
+
+:root[data-design="winter"] .play-copy small {
+  opacity: 0.82;
+}
+
+:root[data-design="winter"] .btn-soft {
+  height: 48px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(120, 176, 226, 0.34), rgba(40, 86, 144, 0.34));
+  color: #f2f9ff;
+  border: 1px solid rgba(180, 224, 255, 0.5);
+  box-shadow: 0 4px 0 rgba(6, 24, 52, 0.65), 0 10px 16px rgba(2, 12, 32, 0.4), inset 0 1px 0 rgba(230, 244, 255, 0.35);
+}
+
+:root[data-design="winter"] .btn-soft:active {
+  box-shadow: 0 1px 0 rgba(6, 24, 52, 0.65), 0 4px 8px rgba(2, 12, 32, 0.4);
+}
+
+/* Прогресс и коллекция: морозное стекло */
+:root[data-design="winter"] .home-progress {
+  background: linear-gradient(180deg, rgba(120, 176, 226, 0.28), rgba(30, 72, 128, 0.34));
+  border: 1px solid var(--win-line);
+  border-radius: 22px;
+  box-shadow: 0 10px 22px rgba(2, 12, 32, 0.45), inset 0 1px 0 rgba(230, 244, 255, 0.32);
+}
+
+:root[data-design="winter"] .hp-row {
+  color: #bcd7f1;
+  font-family: var(--w-label);
+  letter-spacing: 0.3px;
+}
+
+:root[data-design="winter"] .hp-row b {
+  color: var(--win-gold);
+  font-family: var(--w-label);
+  font-size: 14.5px;
+  text-shadow: 0 0 10px rgba(255, 210, 122, 0.45);
+}
+
+:root[data-design="winter"] .bar {
+  background: rgba(6, 22, 48, 0.72);
+  border-radius: 6px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(180, 224, 255, 0.3);
+}
+
+:root[data-design="winter"] .bar > i {
+  background: linear-gradient(90deg, #ffe7a8 0%, #ffd27a 50%, #f5b455 100%);
+  box-shadow: 0 0 10px rgba(255, 210, 122, 0.55);
+  border-radius: 6px;
+}
+
+:root[data-design="winter"] .home-collection-row {
+  margin-top: 10px;
+}
+
+:root[data-design="winter"] .lab-card,
+:root[data-design="winter"] .collection-card {
+  background: linear-gradient(180deg, rgba(120, 176, 226, 0.28), rgba(30, 72, 128, 0.34));
+  border: 1px solid var(--win-line);
+  border-radius: 22px;
+  color: var(--win-text);
+  box-shadow: 0 10px 22px rgba(2, 12, 32, 0.45), inset 0 1px 0 rgba(230, 244, 255, 0.32);
+}
+
+:root[data-design="winter"] .collection-icon,
+:root[data-design="winter"] .lab-title::before {
+  background: linear-gradient(160deg, #e6f7ff 0%, #9fdcf2 52%, #5fb0dc 100%);
+  color: #12325c;
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(143, 216, 240, 0.45), inset 0 1px 0 #ffffff;
+}
+
+:root[data-design="winter"] .collection-copy b {
+  color: #f6fbff;
+  font-family: var(--w-label);
+  letter-spacing: 0.3px;
+}
+
+:root[data-design="winter"] .collection-copy small {
+  color: #bcd7f1;
+}
+
+:root[data-design="winter"] .collection-copy .collection-next {
+  color: var(--win-gold);
+}
+
+:root[data-design="winter"] .collection-arrow {
+  color: #9fe2f7;
+}
+
+:root[data-design="winter"] .sound-toggle,
+:root[data-design="winter"] .collection-sound {
+  background: linear-gradient(180deg, rgba(120, 176, 226, 0.34), rgba(40, 86, 144, 0.36));
+  color: #bfe9fb;
+  border: 1px solid rgba(180, 224, 255, 0.5);
+  box-shadow: 0 4px 0 rgba(6, 24, 52, 0.65), inset 0 1px 0 rgba(230, 244, 255, 0.32);
+}
+
+:root[data-design="winter"] .sound-toggle:not(.on) {
+  background: rgba(16, 44, 86, 0.6);
+  color: #6d8fb8;
+  border-color: rgba(140, 180, 226, 0.3);
+}
+
+:root[data-design="winter"] .lab-title,
+:root[data-design="winter"] .pick-label {
+  color: #bcd7f1;
+}
+
+:root[data-design="winter"] .lab-title small {
+  color: #8fb0d4;
+}
+
+:root[data-design="winter"] .pick-opt {
+  background: rgba(16, 44, 86, 0.7);
+  border: 1px solid rgba(160, 204, 246, 0.34);
+  color: #cfe4f8;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-design="winter"] .pick-opt.active {
+  background: linear-gradient(180deg, #2f629e, #1d4478);
+  border: 1.5px solid var(--win-gold);
+  color: #fff6e0;
+  box-shadow: 0 0 12px rgba(255, 210, 122, 0.25);
+}
+
+:root[data-design="winter"] .home-foot {
+  color: rgba(200, 226, 250, 0.62);
+  letter-spacing: 1px;
+}
+
+:root[data-design="winter"] .foot-ideas {
+  color: var(--win-gold);
+}
+
+/* ---------- Игровой экран ---------- */
+:root[data-design="winter"] .icon-btn {
+  background: linear-gradient(180deg, rgba(120, 176, 226, 0.34), rgba(40, 86, 144, 0.36));
+  color: #eaf6ff;
+  border: 1px solid rgba(180, 224, 255, 0.55);
+  box-shadow: 0 4px 0 rgba(6, 24, 52, 0.65), 0 8px 14px rgba(2, 12, 32, 0.45), inset 0 1px 0 rgba(230, 244, 255, 0.35);
+}
+
+:root[data-design="winter"] .icon-btn:active {
+  transform: translateY(2px);
+}
+
+:root[data-design="winter"] .level-name {
+  font-family: var(--w-label);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.8px;
+  color: #f8fcff;
+  text-shadow: 0 2px 0 #0b2448, 0 0 12px rgba(143, 216, 240, 0.45);
+}
+
+:root[data-design="winter"] .level-sub {
+  font-family: var(--w-label);
+  color: #a9c8e8;
+  letter-spacing: 0.6px;
+}
+
+:root[data-design="winter"] .timer {
+  height: 36px;
+  border-radius: 19px;
+  background: linear-gradient(180deg, rgba(120, 176, 226, 0.34), rgba(40, 86, 144, 0.36));
+  color: #f6fbff;
+  font-family: Consolas, "Lucida Console", monospace;
+  font-weight: 700;
+  border: 1px solid rgba(180, 224, 255, 0.55);
+  box-shadow: 0 4px 0 rgba(6, 24, 52, 0.65), 0 8px 14px rgba(2, 12, 32, 0.45), inset 0 1px 0 rgba(230, 244, 255, 0.35);
+}
+
+:root[data-design="winter"] .board-card {
+  position: relative;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150'><g fill='%23eaf6ff'><circle cx='18' cy='22' r='1.1' opacity='.6'/><circle cx='70' cy='12' r='1.3' opacity='.7'/><circle cx='118' cy='40' r='1' opacity='.5'/><circle cx='42' cy='80' r='1.2' opacity='.6'/><circle cx='100' cy='98' r='1.4' opacity='.7'/><circle cx='140' cy='130' r='1' opacity='.5'/><circle cx='26' cy='130' r='1.1' opacity='.6'/></g></svg>") 0 0 / 150px 150px,
+    radial-gradient(90% 60% at 84% 0%, rgba(143, 216, 240, 0.24), rgba(143, 216, 240, 0) 70%),
+    radial-gradient(80% 60% at 0% 100%, rgba(150, 120, 255, 0.2), rgba(150, 120, 255, 0) 72%),
+    linear-gradient(180deg, #1e4a80 0%, #12315e 100%);
+  border: 1.5px solid rgba(180, 224, 255, 0.55);
+  border-radius: 28px;
+  box-shadow: 0 18px 34px rgba(2, 10, 28, 0.6), inset 0 2px 0 rgba(234, 246, 255, 0.45), inset 0 0 0 1px rgba(143, 216, 240, 0.16);
+}
+
+:root[data-design="winter"] .board-wrap {
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(7, 24, 54, 0.72), rgba(14, 44, 86, 0.72));
+  box-shadow: inset 0 4px 12px rgba(0, 8, 24, 0.65), inset 0 0 0 1.5px rgba(160, 210, 250, 0.28);
+}
+
+/* Клетки: ледяные кубики со снежными шапками */
+:root[data-design="winter"] .cell {
+  --nc: var(--c);
+  border-radius: 24%;
+  background:
+    radial-gradient(120% 95% at 28% 30%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(155deg, color-mix(in srgb, var(--nc), #ffffff 34%) 0%, var(--nc) 46%, color-mix(in srgb, var(--nc), #0a2450 42%) 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.34),
+    inset 0 -7px 10px rgba(8, 32, 72, 0.34),
+    0 4px 0 color-mix(in srgb, var(--nc), #081f48 58%),
+    0 9px 14px rgba(2, 12, 34, 0.55),
+    0 0 16px color-mix(in srgb, var(--nc), transparent 62%);
+}
+
+:root[data-design="winter"] .cell[data-color="y"] { --nc: #ffd166; }
+:root[data-design="winter"] .cell[data-color="r"] { --nc: #e2546b; }
+:root[data-design="winter"] .cell[data-color="t"] { --nc: #4fc6d6; }
+:root[data-design="winter"] .cell[data-color="b"] { --nc: #6c8fe0; }
+
+:root[data-design="winter"] .cell::before {
+  left: 5%;
+  top: 3%;
+  width: 90%;
+  height: 30%;
+  border-radius: 46% 46% 48% 48% / 72% 72% 36% 36%;
+  transform: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 250, 255, 0.82) 58%, rgba(234, 246, 255, 0.2) 100%);
+}
+
+:root[data-design="winter"] .cell::after {
+  right: 14%;
+  bottom: 14%;
+  width: 14%;
+  height: 14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0 32%, rgba(255, 255, 255, 0.32) 40% 56%, rgba(255, 255, 255, 0) 66%);
+}
+
+/* Линия разреза: снежная нить с золотым бегунком */
+:root[data-design="winter"] .cut-layer[data-style="ribbon"] .seg-line.lay-halo {
+  stroke: #0f2a52;
+}
+
+:root[data-design="winter"] .cut-layer[data-style="ribbon"] .seg-line.lay-core {
+  stroke: #eaf6ff;
+}
+
+:root[data-design="winter"] .cut-layer[data-style="ribbon"] .seg-line.lay-flow {
+  stroke: #8fd8f0;
+}
+
+:root[data-design="winter"] .cut-layer[data-style="ribbon"] .tip-body {
+  fill: #ffd27a;
+  stroke: #0f2a52;
+}
+
+:root[data-design="winter"] .cut-layer[data-style="ribbon"] .tip-core {
+  fill: #0f2a52;
+}
+
+:root[data-design="winter"] .cut-layer[data-style="ribbon"] .tip-pulse {
+  fill: rgba(255, 210, 122, 0.28);
+}
+
+:root[data-design="winter"] .notch-start {
+  fill: #0f2a52;
+  stroke: #eaf6ff;
+}
+
+:root[data-design="winter"] .notch-start-dot {
+  fill: #eaf6ff;
+}
+
+:root[data-design="winter"] .notch-end {
+  fill: rgba(15, 42, 82, 0.7);
+  stroke: #eaf6ff;
+}
+
+:root[data-design="winter"] .notch-end-dot {
+  fill: #eaf6ff;
+}
+
+:root[data-design="winter"] #lineHalo {
+  stroke: #0f2a52;
+}
+
+:root[data-design="winter"] #lineMain {
+  stroke: #eaf6ff;
+}
+
+:root[data-design="winter"] .status {
+  color: #bcd7f1;
+  letter-spacing: 0.2px;
+}
+
+:root[data-design="winter"] .status.success {
+  color: var(--win-gold);
+}
+
+:root[data-design="winter"] .status.error {
+  color: #ff93a6;
+}
+
+:root[data-design="winter"] .status.hint {
+  color: var(--win-gold);
+}
+
+/* Панель цветов */
+:root[data-design="winter"] .color-panel.panel-set {
+  padding: 8px 14px 12px;
+}
+
+:root[data-design="winter"] .set-tile {
+  --sc: #8fd8f0;
+  border-radius: 20px;
+  background:
+    radial-gradient(110% 90% at 28% 30%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 52%),
+    linear-gradient(155deg, color-mix(in srgb, var(--sc), #ffffff 34%) 0%, var(--sc) 46%, color-mix(in srgb, var(--sc), #0a2450 42%) 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.34),
+    inset 0 -7px 10px rgba(8, 32, 72, 0.32),
+    0 4px 0 color-mix(in srgb, var(--sc), #081f48 58%),
+    0 8px 14px rgba(2, 12, 34, 0.55),
+    0 0 16px color-mix(in srgb, var(--sc), transparent 62%);
+}
+
+:root[data-design="winter"] .set-tile::before {
+  left: 5%;
+  top: 3%;
+  width: 90%;
+  height: 27%;
+  border-radius: 46% 46% 48% 48% / 72% 72% 36% 36%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 250, 255, 0.82) 58%, rgba(234, 246, 255, 0.2) 100%);
+}
+
+:root[data-design="winter"] .set-tile::after {
+  right: 13%;
+  bottom: 13%;
+  width: 9%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0 36%, rgba(255, 255, 255, 0.3) 46% 60%, rgba(255, 255, 255, 0) 68%);
+}
+
+:root[data-design="winter"] .set-tile.c-y { --sc: #ffd166; }
+:root[data-design="winter"] .set-tile.c-r { --sc: #e2546b; }
+:root[data-design="winter"] .set-tile.c-t { --sc: #4fc6d6; }
+:root[data-design="winter"] .set-tile.c-b { --sc: #6c8fe0; }
+
+:root[data-design="winter"] .set-tile b {
+  font-family: var(--w-label);
+  font-weight: 700;
+  font-size: 29px;
+  color: #ffffff;
+  text-shadow: 0 2px 0 rgba(8, 28, 64, 0.6);
+  transform: translateY(2px);
+}
+
+:root[data-design="winter"] .set-tile.c-y b,
+:root[data-design="winter"] .set-tile.c-t b {
+  color: #0d2a52;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+:root[data-design="winter"] .set-tile.mismatch {
+  outline: 3px solid #ff8a9c;
+  outline-offset: 2px;
+}
+
+/* Нижние кнопки */
+:root[data-design="winter"] .ctrl-btn {
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(120, 176, 226, 0.34), rgba(40, 86, 144, 0.36));
+  color: #eaf6ff;
+  border: 1px solid rgba(180, 224, 255, 0.5);
+  box-shadow: 0 4px 0 rgba(6, 24, 52, 0.65), 0 8px 14px rgba(2, 12, 32, 0.45), inset 0 1px 0 rgba(230, 244, 255, 0.35);
+}
+
+:root[data-design="winter"] .ctrl-btn svg {
+  color: #bfe9fb;
+}
+
+:root[data-design="winter"] .ctrl-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(6, 24, 52, 0.65), 0 4px 8px rgba(2, 12, 32, 0.45);
+}
+
+:root[data-design="winter"] .btn-hint-small {
+  border-radius: 18px;
+  color: #0d2a52;
+  background: linear-gradient(180deg, #fff0c8 0%, #ffd27a 48%, #f0ae4a 100%);
+  border: 1px solid rgba(255, 246, 224, 0.85);
+  box-shadow: 0 5px 0 #a4651c, 0 10px 18px rgba(2, 12, 32, 0.55), 0 0 18px rgba(255, 210, 122, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.65);
+}
+
+:root[data-design="winter"] .btn-hint-small:active:not(:disabled) {
+  box-shadow: 0 2px 0 #a4651c, 0 5px 10px rgba(2, 12, 32, 0.5);
+}
+
+:root[data-design="winter"] .hint-ico {
+  background: radial-gradient(circle at 35% 28%, #ffffff, #eaf6ff 70%, #c6e6f8);
+  box-shadow: inset 0 2px 3px rgba(60, 110, 160, 0.2), 0 0 0 2px rgba(240, 174, 74, 0.5);
+}
+
+/* ---------- Модалки ---------- */
+:root[data-design="winter"] .overlay {
+  background:
+    radial-gradient(60% 46% at 50% 42%, rgba(50, 110, 180, 0.4), rgba(50, 110, 180, 0) 72%),
+    rgba(3, 10, 26, 0.82);
+}
+
+:root[data-design="winter"] .modal {
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150'><g fill='%23eaf6ff'><circle cx='18' cy='22' r='1.1' opacity='.6'/><circle cx='70' cy='12' r='1.3' opacity='.7'/><circle cx='118' cy='40' r='1' opacity='.5'/><circle cx='42' cy='80' r='1.2' opacity='.6'/><circle cx='100' cy='98' r='1.4' opacity='.7'/></g></svg>") 0 0 / 150px 150px,
+    radial-gradient(90% 50% at 84% 0%, rgba(143, 216, 240, 0.24), rgba(143, 216, 240, 0) 70%),
+    linear-gradient(180deg, #1c467c 0%, #0f2a54 100%);
+  border: 1.5px solid rgba(180, 224, 255, 0.55);
+  border-radius: 32px;
+  box-shadow: 0 26px 60px rgba(0, 6, 20, 0.75), inset 0 2px 0 rgba(234, 246, 255, 0.4);
+}
+
+:root[data-design="winter"] .modal-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 0.95;
+  color: #f8fcff;
+  text-shadow: 0 2px 0 #0b2448, 0 0 18px rgba(143, 216, 240, 0.55);
+}
+
+:root[data-design="winter"] .modal-sub,
+:root[data-design="winter"] .result-rule {
+  color: #b3d0ee;
+}
+
+:root[data-design="winter"] .result-badge {
+  background: radial-gradient(circle at 34% 28%, #fff3cf 0%, #ffd27a 50%, #e9a23c 100%);
+  color: #0d2a52;
+  box-shadow: 0 5px 0 #a4651c, 0 12px 22px rgba(0, 6, 20, 0.55), 0 0 22px rgba(255, 210, 122, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.7);
+}
+
+:root[data-design="winter"] .star {
+  color: rgba(150, 185, 225, 0.3);
+}
+
+:root[data-design="winter"] .star.on {
+  color: var(--win-gold);
+  filter: none;
+}
+
+:root[data-design="winter"] .rstat {
+  background: rgba(7, 24, 54, 0.72);
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px rgba(160, 204, 246, 0.32), inset 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-design="winter"] .rstat b {
+  color: var(--win-gold);
+  font-family: var(--w-label);
+}
+
+:root[data-design="winter"] .rstat span {
+  color: #a9c8e8;
+}
+
+:root[data-design="winter"] .link-btn {
+  color: #ffd98f;
+}
+
+:root[data-design="winter"] .dot-sep {
+  color: #6f92bc;
+}
+
+:root[data-design="winter"] .levels-modal .icon-btn {
+  background: linear-gradient(180deg, #3f78b4, #1d4478);
+  color: #f2f9ff;
+  border: 1px solid rgba(180, 224, 255, 0.5);
+  box-shadow: inset 0 1px 0 rgba(230, 244, 255, 0.32);
+}
+
+:root[data-design="winter"] .level-btn {
+  background: linear-gradient(180deg, #1c4478, #12305a);
+  border: 1px solid rgba(160, 204, 246, 0.34);
+  box-shadow: inset 0 2px 4px rgba(0, 8, 24, 0.4);
+  color: #eaf6ff;
+}
+
+:root[data-design="winter"] .level-btn.completed {
+  background: linear-gradient(180deg, #2a6f96, #174a72);
+  border-color: rgba(143, 216, 240, 0.65);
+  color: #f2fcff;
+}
+
+:root[data-design="winter"] .level-btn.current {
+  border: 2px solid var(--win-gold);
+  background: linear-gradient(180deg, #2f6aa4, #1b4478);
+  box-shadow: 0 0 0 4px rgba(255, 210, 122, 0.18), 0 0 16px rgba(255, 210, 122, 0.3);
+  color: #fff8e8;
+}
+
+:root[data-design="winter"] .level-btn.current .lvl-sub {
+  color: #ffe4ad;
+}
+
+:root[data-design="winter"] .level-btn.locked {
+  color: #5f80a8;
+  background: rgba(10, 30, 62, 0.6);
+  border: 1px dashed rgba(160, 204, 246, 0.3);
+  box-shadow: none;
+}
+
+:root[data-design="winter"] .lvl-sub {
+  color: #a0c0e2;
+}
+
+:root[data-design="winter"] .lvl-stars {
+  color: var(--win-gold);
+}
+
+/* Витрина «Стили и линии» */
+:root[data-design="winter"] .collection-tab {
+  background: rgba(16, 44, 86, 0.7);
+  border: 1px solid rgba(160, 204, 246, 0.34);
+  color: #bcd7f1;
+}
+
+:root[data-design="winter"] .collection-tab.active {
+  background: linear-gradient(180deg, #2f629e, #1d4478);
+  border: 1.5px solid var(--win-gold);
+  color: #fff6e0;
+  box-shadow: 0 0 12px rgba(255, 210, 122, 0.25);
+}
+
+:root[data-design="winter"] .collection-item {
+  background: linear-gradient(180deg, #1c4478, #12305a);
+  border: 1px solid rgba(160, 204, 246, 0.34);
+  box-shadow: none;
+}
+
+:root[data-design="winter"] .collection-item.active {
+  background: linear-gradient(180deg, #2f6aa4, #1b4478);
+  border: 2px solid var(--win-gold);
+  box-shadow: 0 0 14px rgba(255, 210, 122, 0.28);
+}
+
+:root[data-design="winter"] .collection-item-copy b {
+  color: #f6fbff;
+}
+
+:root[data-design="winter"] .collection-item-copy small {
+  color: #a9c8e8;
+}
+
+:root[data-design="winter"] .collection-swatch {
+  box-shadow: inset 0 0 0 1px rgba(234, 246, 255, 0.4), 0 2px 0 rgba(4, 16, 38, 0.65);
+}
+
+:root[data-design="winter"] .collection-item .item-check {
+  background: var(--win-gold);
+  color: #12305a;
+}
+
+:root[data-design="winter"] .collection-item.locked .item-check {
+  background: transparent;
+  color: #7a9cc4;
+}
+
+/* Тост */
+:root[data-design="winter"] .toast {
+  background: linear-gradient(180deg, #245692, #143560);
+  color: #f2f9ff;
+  border: 1px solid rgba(180, 224, 255, 0.55);
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(0, 6, 20, 0.6), 0 0 14px rgba(143, 216, 240, 0.22);
+}
+
+:root[data-design="winter"] .toast.error {
+  background: linear-gradient(180deg, #7a2640, #4c162a);
+  border-color: rgba(255, 150, 170, 0.65);
+}
+
+:root[data-design="winter"] .toast.success {
+  background: linear-gradient(180deg, #1c5a66, #113c4c);
+  border-color: rgba(143, 216, 240, 0.65);
+}
+
+/* Карточки идей */
+:root[data-design="winter"] .idea-card {
+  background: rgba(9, 28, 60, 0.7);
+  border: 1px solid rgba(160, 204, 246, 0.28);
+  box-shadow: none;
+}
+
+:root[data-design="winter"] .idea-card.top {
+  background: linear-gradient(180deg, #2f6aa4, #1b4478);
+  border-color: rgba(255, 210, 122, 0.55);
+}
+
+:root[data-design="winter"] .idea-card b,
+:root[data-design="winter"] .ideas-section h3 {
+  color: #f2f9ff;
+}
+
+:root[data-design="winter"] .idea-card p,
+:root[data-design="winter"] .ideas-section h3 span {
+  color: #a9c8e8;
+}
+
+/* ==========================================================================
+   Витрина «Стили и линии» и награда за уровень (src/collection.css)
+   ========================================================================== */
+:root[data-design="winter"] .collection-tabs {
+  background: rgba(8, 26, 58, 0.68);
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px rgba(160, 204, 246, 0.34), inset 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+:root[data-design="winter"] .ctab { color: #bcd7f1; border-radius: 12px; }
+:root[data-design="winter"] .ctab span { color: #8fb0d4; opacity: 1; }
+:root[data-design="winter"] .ctab.active {
+  background: linear-gradient(180deg, #2f629e, #1d4478);
+  color: #fff6e0;
+  box-shadow: 0 0 12px rgba(255, 210, 122, 0.24), inset 0 0 0 1px rgba(255, 210, 122, 0.65);
+}
+:root[data-design="winter"] .collection-note { color: #a9c8e8; }
+:root[data-design="winter"] .collect-item {
+  background: linear-gradient(180deg, #1c4478, #12305a);
+  border-color: rgba(160, 204, 246, 0.36);
+  color: #eaf6ff;
+}
+:root[data-design="winter"] .collect-item.selected {
+  border-color: var(--win-gold);
+  background: linear-gradient(180deg, #2f6aa4, #1b4478);
+  box-shadow: 0 0 0 2px rgba(255, 210, 122, 0.2), 0 0 14px rgba(255, 210, 122, 0.24);
+}
+:root[data-design="winter"] .collect-item.locked { background: rgba(10, 30, 62, 0.7); color: #7a9cc4; }
+:root[data-design="winter"] .collect-preview {
+  background: #0b2248;
+  box-shadow: inset 0 0 0 1px rgba(160, 204, 246, 0.42), 0 3px 8px rgba(0, 6, 20, 0.5);
+}
+:root[data-design="winter"] .collect-lock { background: rgba(4, 14, 34, 0.62); color: var(--win-gold); }
+:root[data-design="winter"] .collect-info b { color: #f6fbff; }
+:root[data-design="winter"] .collect-info small { color: #a9c8e8; }
+:root[data-design="winter"] .collect-item.locked .collect-info b { color: #8fb0d4; }
+:root[data-design="winter"] .collect-item.locked .collect-info small { color: var(--win-gold); }
+:root[data-design="winter"] .collect-check { background: var(--win-gold); color: #12305a; }
+:root[data-design="winter"] .unlock-reward {
+  background: linear-gradient(135deg, #2f6aa4, #1b4478);
+  border-color: rgba(255, 210, 122, 0.65);
+  box-shadow: 0 0 14px rgba(255, 210, 122, 0.2);
+}
+:root[data-design="winter"] .unlock-reward-ico { background: radial-gradient(circle at 34% 28%, #fff3cf, #ffd27a 58%, #e9a23c); color: #12305a; }
+:root[data-design="winter"] .unlock-reward-copy small { color: #ffe4ad; }
+:root[data-design="winter"] .unlock-reward-copy b { color: #fff8e8; }
