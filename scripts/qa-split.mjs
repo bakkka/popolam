@@ -100,19 +100,17 @@ async function splitInfo(page, lvl) {
       };
     });
     const groups = [...document.querySelectorAll('.split-layer .half-plate-group')].map((g) => {
-      const fill = g.querySelector('.plate-fill');
       const cut = g.querySelector('.plate-cut-contour');
       const outer = g.querySelector('.plate-outer-contour');
-      const shadows = [...g.querySelectorAll('rect[fill="currentColor"]')];
       return {
         cls: g.getAttribute('class'),
-        fill: fill?.getAttribute('fill') || '',
+        fill: cut?.getAttribute('fill') || '',
         cutStroke: cut?.getAttribute('fill') || '',
         outerStroke: outer?.getAttribute('stroke') || '',
         cutOpacity: cut?.getAttribute('opacity') || '',
         outerOpacity: outer?.getAttribute('opacity') || '',
+        hasFillLayer: Boolean(g.querySelector('.plate-fill')),
         masksInGroup: g.querySelectorAll('[mask]').length,
-        shadows: shadows.length,
         anim: getComputedStyle(g).animationName,
       };
     });
@@ -180,15 +178,15 @@ for (const s of samples) {
   const tag = s.tag;
 
   check(`${tag}: solved`, info.solved);
-  check(`${tag}: two half plates (маски/клипы/тени/анимация)`, info.groups.length === 2 && info.masks === 6 && info.clips === 2, JSON.stringify({ groups: info.groups.length, masks: info.masks, clips: info.clips }));
+  check(`${tag}: two half outlines (маски/клипы/анимация)`, info.groups.length === 2 && info.masks === 4 && info.clips === 2, JSON.stringify({ groups: info.groups.length, masks: info.masks, clips: info.clips }));
   const [g0, g1] = info.groups;
   if (g0 && g1) {
     check(
-      `${tag}: plates have tinted fill + cut contour + outer contour + 2 shadows`,
-      [g0, g1].every((g) => g.fill && g.cutStroke === g.fill && g.outerStroke === g.fill && g.shadows === 2 && g.masksInGroup >= 2),
+      `${tag}: plates have cut contour + outer contour and no whitening fill`,
+      [g0, g1].every((g) => g.fill && g.cutStroke === g.fill && g.outerStroke === g.fill && !g.hasFillLayer && g.masksInGroup === 2 && Number(g.cutOpacity) >= 0.6),
       JSON.stringify(info.groups),
     );
-    check(`${tag}: halves tinted with two different accents`, g0.fill !== g1.fill, `${g0.fill} / ${g1.fill}`);
+    check(`${tag}: halves outlined with two different accents`, g0.fill !== g1.fill, `${g0.fill} / ${g1.fill}`);
     check(`${tag}: plate entrance animation declared`, [g0, g1].every((g) => g.anim.includes('splitPlateIn')), `${g0.anim} / ${g1.anim}`);
   }
 

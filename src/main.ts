@@ -408,7 +408,7 @@ const SOLVED_COMPRESS = 0.18;
 const SOLVED_GAP = 0.025;
 const PLATE_MARGIN = 0.085;
 const PLATE_GAP = 0.06;
-const PLATE_BORDER = 0.03;
+const PLATE_BORDER = 0.036;
 const PLATE_RADIUS = 0.24;
 /** Приблизительная видимая полуширина штриха линии в клетках — для зазора от кубиков. */
 const LINE_HALF_WIDTH: Record<LineStyleId, number> = {
@@ -1169,16 +1169,11 @@ function buildSplitLayer(n: number, cells: SolvedCell[]): SVGSVGElement {
   for (const s of sides) {
     if (!s.cells.length) continue;
     const clipId = `${uid}-clip-${s.side}`;
-    const outerId = `${uid}-outer-${s.side}`;
     const cutOnlyId = `${uid}-cutonly-${s.side}`;
     const bandId = `${uid}-band-${s.side}`;
     const polyD = tracePolyominoPath(s.cells, n);
     defs += `
       <clipPath id="${clipId}"><path d="${polyD}"/></clipPath>
-      <mask id="${outerId}" maskUnits="userSpaceOnUse" x="0" y="0" width="${n}" height="${n}">
-        <g clip-path="url(#${clipId})"><rect x="${M}" y="${M}" width="${n - 2 * M}" height="${n - 2 * M}" rx="${R}" fill="#fff"/></g>
-        <path d="${cutD}" fill="none" stroke="#000" stroke-width="${2 * G}" stroke-linejoin="round" stroke-linecap="round"/>
-      </mask>
       <mask id="${cutOnlyId}" maskUnits="userSpaceOnUse" x="0" y="0" width="${n}" height="${n}">
         <rect x="0" y="0" width="${n}" height="${n}" fill="#fff"/>
         <path d="${cutD}" fill="none" stroke="#000" stroke-width="${2 * (G + B)}" stroke-linejoin="round" stroke-linecap="round"/>
@@ -1189,20 +1184,11 @@ function buildSplitLayer(n: number, cells: SolvedCell[]): SVGSVGElement {
       </mask>`;
     groups += `
       <g class="half-plate-group half-${s.side}">
-        <g transform="translate(0.014 0.075)" opacity="0.17">
-          <rect x="0" y="0" width="${n}" height="${n}" fill="currentColor" mask="url(#${outerId})"/>
-        </g>
-        <g transform="translate(0.006 0.036)" opacity="0.09">
-          <rect x="0" y="0" width="${n}" height="${n}" fill="currentColor" mask="url(#${outerId})"/>
-        </g>
-        <rect class="plate-fill" x="0" y="0" width="${n}" height="${n}" fill="${s.accent}" opacity="0.14" mask="url(#${outerId})"/>
         <g clip-path="url(#${clipId})">
-          <g mask="url(#${outerId})">
-            <rect class="plate-cut-contour" x="0" y="0" width="${n}" height="${n}" fill="${s.accent}" opacity="0.55" mask="url(#${bandId})"/>
-          </g>
+          <rect class="plate-cut-contour" x="0" y="0" width="${n}" height="${n}" fill="${s.accent}" opacity="0.72" mask="url(#${bandId})"/>
         </g>
         <g clip-path="url(#${clipId})" mask="url(#${cutOnlyId})">
-          <rect class="plate-outer-contour" x="${M + B / 2}" y="${M + B / 2}" width="${n - 2 * M - B}" height="${n - 2 * M - B}" rx="${Math.max(0.04, R - B / 2)}" fill="none" stroke="${s.accent}" stroke-width="${B}" opacity="0.55"/>
+          <rect class="plate-outer-contour" x="${M + B / 2}" y="${M + B / 2}" width="${n - 2 * M - B}" height="${n - 2 * M - B}" rx="${Math.max(0.04, R - B / 2)}" fill="none" stroke="${s.accent}" stroke-width="${B}" opacity="0.72"/>
         </g>
       </g>`;
   }
