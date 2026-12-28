@@ -722,6 +722,51 @@ button {
   transition-duration: var(--solve-dur, 0.62s), 0.3s;
 }
 
+/* После победы линия растворяется: половины собираются на своих подложках */
+.board-wrap.solved .cut-layer {
+  opacity: 0;
+  transition: opacity 0.42s ease 0.12s;
+}
+
+/* Подложки половин после победы: цветные области, контур и тень под клетками */
+.board-wrap > .split-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  color: inherit;
+}
+
+.split-layer .half-plate-group {
+  animation: splitPlateIn var(--solve-dur, 0.62s) var(--cell-ease, cubic-bezier(0.2, 0.75, 0.2, 1)) both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes splitPlateIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-layer .half-plate-group {
+    animation: none;
+  }
+  .board-wrap.solved .cut-layer {
+    transition-duration: 0.01s;
+    transition-delay: 0s;
+  }
+}
+
 .cut-layer {
   position: absolute;
   inset: 0;

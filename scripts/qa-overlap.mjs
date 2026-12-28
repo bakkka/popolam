@@ -75,9 +75,9 @@ async function openCase(design, style, levelIndex) {
   return { context, page, errors };
 }
 
-async function findOverlaps(page, n, pathPts, halfUnits) {
+async function findOverlaps(page, n, pathPts, halfUnits, ignoreLine = false) {
   return page.evaluate(
-    ({ n, pathPts, halfUnits }) => {
+    ({ n, pathPts, halfUnits, ignoreLine }) => {
       const wrap = document.querySelector('#boardWrap');
       const wr = wrap.getBoundingClientRect();
       const w = wr.width;
@@ -194,7 +194,7 @@ async function findOverlaps(page, n, pathPts, halfUnits) {
             });
           }
         }
-        for (const seg of segs) {
+        for (const seg of ignoreLine ? [] : segs) {
           if (overlapQuadRect(cell.q, seg)) {
             const el = cells[cell.ci];
             hits.push({
@@ -229,7 +229,7 @@ async function findOverlaps(page, n, pathPts, halfUnits) {
       }
       return hits;
     },
-    { n, pathPts, halfUnits },
+    { n, pathPts, halfUnits, ignoreLine: Boolean(ignoreLine) },
   );
 }
 
@@ -248,27 +248,30 @@ async function runCase(levelIndex, design, style, opts = { partial: false, midOn
   if (opts.partial) {
     for (let i = 1; i < sol.length; i++) {
       await page.mouse.move(...pt(sol[i]), { steps: 2 });
-      if (!opts.midOnly || i === mid) await page.waitForTimeout(opts.midOnly ? 430 : 390);
+      if (i === sol.length - 1) continue; // финальный шаг запускает победу и сборку половин
+      if (!opts.midOnly || i === mid) await page.waitForTimeout(390);
       if (!opts.midOnly || i === mid) {
         const hits = await findOverlaps(page, n, sol.slice(0, i + 1), half);
         totalChecks++;
         if (hits.length) overlaps.push({ at: i, hits });
       }
     }
+  } else if (opts.midOnly) {
+    for (let i = 1; i <= mid; i++) await page.mouse.move(...pt(sol[i]), { steps: 2 });
+    await page.waitForTimeout(430);
+    const hits = await findOverlaps(page, n, sol.slice(0, mid + 1), half);
+    totalChecks++;
+    if (hits.length) overlaps.push({ at: 'mid', hits });
+    await page.mouse.up();
   } else {
     for (let i = 1; i < sol.length; i++) await page.mouse.move(...pt(sol[i]), { steps: 2 });
-    await page.waitForTimeout(430);
-    if (opts.midOnly) {
-      const hits = await findOverlaps(page, n, sol.slice(0, mid + 1), half);
-      totalChecks++;
-      if (hits.length) overlaps.push({ at: 'mid', hits });
-      await page.mouse.up();
-    }
   }
   if (!opts.midOnly) {
     await page.mouse.up();
     await page.waitForTimeout(900);
-    const hits = await findOverlaps(page, n, sol, half);
+    // После победы линия растворяется, а клетки стягиваются к центрам тяжести половин:
+    // проверяем, что клетки не пересекают друг друга и не выходят за карточку.
+    const hits = await findOverlaps(page, n, sol, half, true);
     totalChecks++;
     if (hits.length) overlaps.push({ at: 'final', hits });
   }

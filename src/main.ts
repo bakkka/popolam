@@ -403,6 +403,13 @@ let cellUnitH = 1;
 const SPLIT_DIST_PCT = 30;
 const SPLIT_ROT_DEG = 2.4;
 const LIVE_SPLIT_MAX = 0.98;
+/** После победы каждая половина стягивается к своему центру тяжести внутри своей области. */
+const SOLVED_COMPRESS = 0.18;
+const SOLVED_GAP = 0.025;
+const PLATE_MARGIN = 0.085;
+const PLATE_GAP = 0.06;
+const PLATE_BORDER = 0.03;
+const PLATE_RADIUS = 0.24;
 /** Приблизительная видимая полуширина штриха линии в клетках — для зазора от кубиков. */
 const LINE_HALF_WIDTH: Record<LineStyleId, number> = {
   classic: 0.105,
@@ -921,6 +928,288 @@ function setCellSplit(
   }
 }
 
+function setCellFinal(index: number, txPct: number, tyPct: number, rotDeg: number, scale: number): void {
+  const cell = cellEls[index];
+  if (!cell) return;
+  const key = `${txPct.toFixed(2)}|${tyPct.toFixed(2)}|${rotDeg.toFixed(2)}|${scale.toFixed(3)}`;
+  if (lastCellVars[index] !== key) {
+    lastCellVars[index] = key;
+    cell.style.setProperty('--tx', `${txPct.toFixed(2)}%`);
+    cell.style.setProperty('--ty', `${tyPct.toFixed(2)}%`);
+    cell.style.setProperty('--rot', `${rotDeg.toFixed(2)}deg`);
+    cell.style.setProperty('--cell-scale', `${scale.toFixed(3)}`);
+    cell.style.setProperty('--split-delay', '0ms');
+  }
+}
+
+interface SolvedCell {
+  index: number;
+  r: number;
+  c: number;
+  side: 0 | 1;
+  cx: number;
+  cy: number;
+  rotDeg: number;
+  scale: number;
+  /** Финальная позиция центра клетки в координатах сетки. */
+  x: number;
+  y: number;
+}
+
+/**
+ * После победы клетки каждой половины стягиваются к её центру тяжести (не более
+ * чем на SOLVED_COMPRESS по пути к центроиду), оставаясь на своей стороне линии.
+ * Сдвиг каждой клетки ограничивается зазором от линии и от других клеток.
+ */
+function computeSolvedCells(validation: CutValidation, segs: CutSegmentBox[]): SolvedCell[] {
+  const n = level.size;
+  const total = n * n;
+  const cells: SolvedCell[] = [];
+  for (let i = 0; i < total; i++) {
+    const r = Math.floor(i / n);
+    const c = i % n;
+    cells.push({
+      index: i,
+      r,
+      c,
+      side: validation.side[i] === 0 ? 0 : 1,
+      cx: c + 0.5,
+      cy: r + 0.5,
+      rotDeg: 0,
+      scale: 1,
+      x: c + 0.5,
+      y: r + 0.5,
+    });
+  }
+
+  const centroids: Array<{ x: number; y: number }> = [0, 1].map((side) => {
+    const group = cells.filter((cell) => cell.side === side);
+    const cnt = Math.max(1, group.length);
+    return {
+      x: group.reduce((sum, cell) => sum + cell.cx, 0) / cnt,
+      y: group.reduce((sum, cell) => sum + cell.cy, 0) / cnt,
+    };
+  });
+
+  const scale = Math.max(
+    0.84,
+    Math.min(1, (1 - SOLVED_COMPRESS - 0.035) / Math.max(cellUnitW, cellUnitH)),
+  );
+  for (const cell of cells) cell.scale = scale;
+  const hw = (cellUnitW * scale) / 2;
+  const hh = (cellUnitH * scale) / 2;
+  const clearance = PLATE_GAP + PLATE_BORDER - 0.004;
+
+  const lineClear = (x: number, y: number): boolean => {
+    for (const seg of segs) {
+      if (
+        x + hw > seg.minX - clearance &&
+        x - hw < seg.maxX + clearance &&
+        y + hh > seg.minY - clearance &&
+        y - hh < seg.maxY + clearance
+      ) {
+        return false;
+      }
+    }
+    return true;
+  };
+  const separated = (x: number, y: number, other: SolvedCell): boolean =>
+    Math.abs(other.x - x) >= hw * 2 + SOLVED_GAP || Math.abs(other.y - y) >= hh * 2 + SOLVED_GAP;
+  const canPlace = (cell: SolvedCell, x: number, y: number): boolean => {
+    if (!lineClear(x, y)) return false;
+    for (const other of cells) {
+      if (other.index === cell.index) continue;
+      if (!separated(x, y, other)) return false;
+    }
+    return true;
+  };
+
+  const order = [...cells].sort((a, b) => {
+    const da = Math.hypot(a.cx - centroids[a.side].x, a.cy - centroids[a.side].y);
+    const db = Math.hypot(b.cx - centroids[b.side].x, b.cy - centroids[b.side].y);
+    return da - db || a.index - b.index;
+  });
+
+  const moveCellToward = (cell: SolvedCell, tx: number, ty: number): void => {
+    const sx = cell.x;
+    const sy = cell.y;
+    if (canPlace(cell, tx, ty)) {
+      cell.x = tx;
+      cell.y = ty;
+      return;
+    }
+    if (!canPlace(cell, sx, sy)) return;
+    const curDist = Math.hypot(tx - sx, ty - sy);
+    if (curDist < 1e-4) return;
+
+    const bisect = (fromX: number, fromY: number, toX: number, toY: number): [number, number] => {
+      const dx = toX - fromX;
+      const dy = toY - fromY;
+      if (Math.abs(dx) < 1e-5 && Math.abs(dy) < 1e-5) return [fromX, fromY];
+      if (canPlace(cell, toX, toY)) return [toX, toY];
+      let lo = 0;
+      let hi = 1;
+      for (let it = 0; it < 12; it++) {
+        const mid = (lo + hi) / 2;
+        if (canPlace(cell, fromX + dx * mid, fromY + dy * mid)) lo = mid;
+        else hi = mid;
+      }
+      return [fromX + dx * lo, fromY + dy * lo];
+    };
+
+    const straight = bisect(sx, sy, tx, ty);
+    const xy = bisect(...bisect(sx, sy, tx, sy), tx, ty);
+    const yx = bisect(...bisect(sx, sy, sx, ty), tx, ty);
+    const candidates: Array<[number, number]> = [straight, xy, yx];
+    let best: [number, number] = [sx, sy];
+    let bestDist = curDist;
+    for (const [cx, cy] of candidates) {
+      const d = Math.hypot(tx - cx, ty - cy);
+      if (d < bestDist - 1e-4) {
+        bestDist = d;
+        best = [cx, cy];
+      }
+    }
+    cell.x = best[0];
+    cell.y = best[1];
+  };
+
+  for (const cell of order) {
+    const g = centroids[cell.side];
+    const tx = cell.x + (g.x - cell.x) * SOLVED_COMPRESS;
+    const ty = cell.y + (g.y - cell.y) * SOLVED_COMPRESS;
+    moveCellToward(cell, tx, ty);
+  }
+
+  // Несколько проходов уточнения: подтягиваем оставшиеся клетки к их целям,
+  // когда соседи уже сдвинулись и появилось свободное место.
+  for (let pass = 0; pass < 4; pass++) {
+    let changed = false;
+    for (const cell of order) {
+      const g = centroids[cell.side];
+      const tx = cell.cx + (g.x - cell.cx) * (1 - SOLVED_COMPRESS);
+      const ty = cell.cy + (g.y - cell.cy) * (1 - SOLVED_COMPRESS);
+      const before = Math.hypot(cell.x - tx, cell.y - ty);
+      moveCellToward(cell, tx, ty);
+      const after = Math.hypot(cell.x - tx, cell.y - ty);
+      if (before - after > 0.002) changed = true;
+    }
+    if (!changed) break;
+  }
+  return cells;
+
+}
+
+/** Внешний контур объединения клеток половины (по исходной сетке). */
+function tracePolyominoPath(cells: SolvedCell[], n: number): string {
+  const set = new Set(cells.map((cell) => `${cell.r},${cell.c}`));
+  const edges = new Map<string, Array<[number, number]>>();
+  const add = (x1: number, y1: number, x2: number, y2: number): void => {
+    const key = `${x1},${y1}`;
+    const list = edges.get(key) ?? [];
+    list.push([x2, y2]);
+    edges.set(key, list);
+  };
+  for (const cell of cells) {
+    const { r, c } = cell;
+    if (!set.has(`${r - 1},${c}`)) add(c, r, c + 1, r);
+    if (!set.has(`${r},${c + 1}`)) add(c + 1, r, c + 1, r + 1);
+    if (!set.has(`${r + 1},${c}`)) add(c + 1, r + 1, c, r + 1);
+    if (!set.has(`${r},${c - 1}`)) add(c, r + 1, c, r);
+  }
+  let d = '';
+  while (edges.size) {
+    const firstKey = edges.keys().next().value as string;
+    const [sx, sy] = firstKey.split(',').map(Number);
+    let curX = sx;
+    let curY = sy;
+    const pts: Array<[number, number]> = [[sx, sy]];
+    for (let guard = 0; guard < n * n * 4 + 8; guard++) {
+      const key = `${curX},${curY}`;
+      const list = edges.get(key);
+      if (!list || !list.length) break;
+      const [nx, ny] = list.shift() as [number, number];
+      if (!list.length) edges.delete(key);
+      curX = nx;
+      curY = ny;
+      if (curX === sx && curY === sy) break;
+      pts.push([curX, curY]);
+    }
+    if (pts.length >= 3) {
+      d += `M${pts.map((p) => `${p[0]} ${p[1]}`).join(' L')} Z `;
+    }
+  }
+  return d.trim();
+}
+
+/**
+ * Подложки-области половин: каждая половина получает свой цветной фон по форме
+ * своей стороны линии, контур по краю/разрезу и мягкую тень. Между подложками —
+ * зазор вдоль линии разреза.
+ */
+function buildSplitLayer(n: number, cells: SolvedCell[]): SVGSVGElement {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', 'split-layer');
+  svg.setAttribute('viewBox', `0 0 ${n} ${n}`);
+  svg.setAttribute('aria-hidden', 'true');
+
+  const pal = HERO_PALETTES[settings.designStyle] ?? HERO_PALETTES.classic;
+  const uid = `sp${level.id}`;
+  const cutD = currentPath.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0]} ${p[1]}`).join(' ');
+  const M = PLATE_MARGIN;
+  const B = PLATE_BORDER;
+  const G = PLATE_GAP;
+  const R = Math.min(PLATE_RADIUS, n / 2 - M);
+  const sides: Array<{ side: 0 | 1; cells: SolvedCell[]; accent: string }> = [
+    { side: 0, cells: cells.filter((cell) => cell.side === 0), accent: pal.T },
+    { side: 1, cells: cells.filter((cell) => cell.side === 1), accent: pal.R },
+  ];
+  let defs = '';
+  let groups = '';
+  for (const s of sides) {
+    if (!s.cells.length) continue;
+    const clipId = `${uid}-clip-${s.side}`;
+    const outerId = `${uid}-outer-${s.side}`;
+    const cutOnlyId = `${uid}-cutonly-${s.side}`;
+    const bandId = `${uid}-band-${s.side}`;
+    const polyD = tracePolyominoPath(s.cells, n);
+    defs += `
+      <clipPath id="${clipId}"><path d="${polyD}"/></clipPath>
+      <mask id="${outerId}" maskUnits="userSpaceOnUse" x="0" y="0" width="${n}" height="${n}">
+        <g clip-path="url(#${clipId})"><rect x="${M}" y="${M}" width="${n - 2 * M}" height="${n - 2 * M}" rx="${R}" fill="#fff"/></g>
+        <path d="${cutD}" fill="none" stroke="#000" stroke-width="${2 * G}" stroke-linejoin="round" stroke-linecap="round"/>
+      </mask>
+      <mask id="${cutOnlyId}" maskUnits="userSpaceOnUse" x="0" y="0" width="${n}" height="${n}">
+        <rect x="0" y="0" width="${n}" height="${n}" fill="#fff"/>
+        <path d="${cutD}" fill="none" stroke="#000" stroke-width="${2 * (G + B)}" stroke-linejoin="round" stroke-linecap="round"/>
+      </mask>
+      <mask id="${bandId}" maskUnits="userSpaceOnUse" x="0" y="0" width="${n}" height="${n}">
+        <path d="${cutD}" fill="none" stroke="#fff" stroke-width="${2 * (G + B)}" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="${cutD}" fill="none" stroke="#000" stroke-width="${2 * G}" stroke-linejoin="round" stroke-linecap="round"/>
+      </mask>`;
+    groups += `
+      <g class="half-plate-group half-${s.side}">
+        <g transform="translate(0.014 0.075)" opacity="0.17">
+          <rect x="0" y="0" width="${n}" height="${n}" fill="currentColor" mask="url(#${outerId})"/>
+        </g>
+        <g transform="translate(0.006 0.036)" opacity="0.09">
+          <rect x="0" y="0" width="${n}" height="${n}" fill="currentColor" mask="url(#${outerId})"/>
+        </g>
+        <rect class="plate-fill" x="0" y="0" width="${n}" height="${n}" fill="${s.accent}" opacity="0.14" mask="url(#${outerId})"/>
+        <g clip-path="url(#${clipId})">
+          <g mask="url(#${outerId})">
+            <rect class="plate-cut-contour" x="0" y="0" width="${n}" height="${n}" fill="${s.accent}" opacity="0.55" mask="url(#${bandId})"/>
+          </g>
+        </g>
+        <g clip-path="url(#${clipId})" mask="url(#${cutOnlyId})">
+          <rect class="plate-outer-contour" x="${M + B / 2}" y="${M + B / 2}" width="${n - 2 * M - B}" height="${n - 2 * M - B}" rx="${Math.max(0.04, R - B / 2)}" fill="none" stroke="${s.accent}" stroke-width="${B}" opacity="0.55"/>
+        </g>
+      </g>`;
+  }
+  svg.innerHTML = `<defs>${defs}</defs>${groups}`;
+  return svg;
+}
+
 /**
  * Пока линия ведётся, ВСЕ клетки отходят от ближайшего участка разреза —
  * независимо от того, с какой стороны старт и куда сейчас идёт линия.
@@ -1271,35 +1560,15 @@ function onSolved(validation: CutValidation): void {
   svgEl.classList.remove('invalid');
   svgEl.classList.add('success');
   const segs = cutSegmentBoxes(currentPath);
-  const spread = SPLIT_DIST_PCT;
-  for (let i = 0; i < cellEls.length; i++) {
-    const isLeft = validation.side[i] === 0;
-    const cell = cellEls[i];
-    cell.classList.add(isLeft ? 'side-0' : 'side-1');
-    const r = Math.floor(i / level.size);
-    const c = i % level.size;
-    const normal = nearestCut(c + 0.5, r + 0.5, currentPath);
-    const sideSign: -1 | 1 = isLeft ? -1 : 1;
-    const placed = placeCell(
-      c + 0.5,
-      r + 0.5,
-      normal.x,
-      normal.y,
-      spread,
-      sideSign * SPLIT_ROT_DEG,
-      segs,
-    );
-    setCellSplit(
-      i,
-      sideSign,
-      1,
-      0,
-      placed.nx,
-      placed.ny,
-      placed.scale,
-      placed.frac,
-    );
+  const solvedCells = computeSolvedCells(validation, segs);
+  for (const cell of solvedCells) {
+    cellEls[cell.index].classList.add(cell.side === 0 ? 'side-0' : 'side-1');
+    const txPct = ((cell.x - cell.cx) / cellUnitW) * 100;
+    const tyPct = ((cell.y - cell.cy) / cellUnitH) * 100;
+    setCellFinal(cell.index, txPct, tyPct, cell.rotDeg, cell.scale);
   }
+  wrapEl.querySelector('.split-layer')?.remove();
+  wrapEl.appendChild(buildSplitLayer(level.size, solvedCells));
   wrapEl.classList.add('solved');
   setStatus(
     hintsUsed === 0
