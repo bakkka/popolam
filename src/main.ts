@@ -1524,6 +1524,7 @@ function onSolved(validation: CutValidation): void {
   }
   wrapEl.querySelector('.split-layer')?.remove();
   wrapEl.appendChild(buildSplitLayer(level.size, solvedCells));
+  (wrapEl.closest('.board-card') as HTMLElement | null)?.classList.add('solved');
   wrapEl.classList.add('solved');
   setStatus(
     hintsUsed === 0

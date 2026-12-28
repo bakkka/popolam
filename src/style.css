@@ -642,6 +642,25 @@ button {
   border: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 14px 34px rgba(47, 76, 80, 0.15), 0 2px 0 rgba(255, 255, 255, 0.8) inset;
   padding: 14px;
+  transition: background-color 0.45s ease, border-color 0.4s ease, box-shadow 0.5s ease;
+}
+
+.board-card::before,
+.board-card::after {
+  transition: opacity 0.35s ease;
+}
+
+/* После победы рамка и фон поля растворяются — поле переходит в общий фон экрана */
+.board-card.solved {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.board-card.solved::before,
+.board-card.solved::after {
+  opacity: 0 !important;
 }
 
 .board-wrap {
@@ -653,10 +672,14 @@ button {
   touch-action: none;
   -webkit-user-select: none;
   user-select: none;
+  transition: background-color 0.45s ease, border-color 0.4s ease, box-shadow 0.5s ease;
 }
 
 .board-wrap.solved {
   z-index: 2;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
 }
 
 .board {
@@ -762,6 +785,12 @@ button {
   .split-layer .half-plate-group,
   .split-layer .channel-group {
     animation: none;
+  }
+  .board-card,
+  .board-card::before,
+  .board-card::after,
+  .board-wrap {
+    transition: none;
   }
   .board-wrap.solved .cut-layer {
     transition-duration: 0.01s;

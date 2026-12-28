@@ -128,6 +128,9 @@ async function splitInfo(page, lvl) {
     const channelAnim = channel ? getComputedStyle(channel).animationName : '';
     const cut = document.querySelector('#cutLayer');
     const card = document.querySelector('.board-card')?.getBoundingClientRect();
+    const cardEl = document.querySelector('.board-card');
+    const cardCs = cardEl ? getComputedStyle(cardEl) : null;
+    const wrapCs = getComputedStyle(wrap);
     const fx = document.querySelector('.fx-layer');
     const split = document.querySelector('.split-layer');
     return {
@@ -164,6 +167,13 @@ async function splitInfo(page, lvl) {
       solution,
       card: card ? { x: card.x, y: card.y, w: card.width, h: card.height } : null,
       wrap: { x: wr.x, y: wr.y, w: wr.width, h: wr.height },
+      cardSolved: Boolean(cardEl?.classList.contains('solved')),
+      cardBg: cardCs ? `${cardCs.backgroundImage}|${cardCs.backgroundColor}` : null,
+      cardBorder: cardCs ? cardCs.borderTopColor : null,
+      cardShadow: cardCs ? cardCs.boxShadow : null,
+      cardPseudo: cardEl ? `${getComputedStyle(cardEl, '::before').opacity}|${getComputedStyle(cardEl, '::after').opacity}` : null,
+      wrapBg: `${wrapCs.backgroundImage}|${wrapCs.backgroundColor}`,
+      wrapShadow: wrapCs.boxShadow,
     };
   }, lvl.solution);
 }
@@ -193,6 +203,25 @@ function checkCellMotion(tag, info) {
       info.cells.filter((c) => c.side === 1).length === (n * n) / 2,
   );
   check(`${tag}: cut line faded out`, info.cutOpacity < 0.02, `opacity=${info.cutOpacity}`);
+  check(
+    `${tag}: field frame and background melt into global background`,
+    info.cardSolved &&
+      info.cardBg === 'none|rgba(0, 0, 0, 0)' &&
+      info.cardBorder === 'rgba(0, 0, 0, 0)' &&
+      info.cardShadow === 'none' &&
+      info.cardPseudo === '0|0' &&
+      info.wrapBg === 'none|rgba(0, 0, 0, 0)' &&
+      info.wrapShadow === 'none',
+    JSON.stringify({
+      cardSolved: info.cardSolved,
+      cardBg: info.cardBg,
+      border: info.cardBorder,
+      shadow: info.cardShadow,
+      pseudo: info.cardPseudo,
+      wrapBg: info.wrapBg,
+      wrapShadow: info.wrapShadow,
+    }),
+  );
   check(
     `${tag}: z-order line > cells > split layer`,
     info.cutZ > info.boardZ && info.boardZ > info.splitZ,
