@@ -1153,7 +1153,6 @@ function buildSplitLayer(n: number, cells: SolvedCell[]): SVGSVGElement {
   svg.setAttribute('viewBox', `0 0 ${n} ${n}`);
   svg.setAttribute('aria-hidden', 'true');
 
-  const pal = HERO_PALETTES[settings.designStyle] ?? HERO_PALETTES.classic;
   const uid = `sp${level.id}`;
   const cutD = currentPath.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0]} ${p[1]}`).join(' ');
   const M = PLATE_MARGIN;
@@ -1161,19 +1160,24 @@ function buildSplitLayer(n: number, cells: SolvedCell[]): SVGSVGElement {
   const G = PLATE_GAP;
   const R = Math.min(PLATE_RADIUS, n / 2 - M);
   const sides: Array<{ side: 0 | 1; cells: SolvedCell[]; accent: string }> = [
-    { side: 0, cells: cells.filter((cell) => cell.side === 0), accent: pal.T },
-    { side: 1, cells: cells.filter((cell) => cell.side === 1), accent: pal.R },
+    { side: 0, cells: cells.filter((cell) => cell.side === 0), accent: '#f2b94c' },
+    { side: 1, cells: cells.filter((cell) => cell.side === 1), accent: '#6f9bff' },
   ];
   let defs = '';
   let groups = '';
   for (const s of sides) {
     if (!s.cells.length) continue;
     const clipId = `${uid}-clip-${s.side}`;
+    const outerId = `${uid}-outer-${s.side}`;
     const cutOnlyId = `${uid}-cutonly-${s.side}`;
     const bandId = `${uid}-band-${s.side}`;
     const polyD = tracePolyominoPath(s.cells, n);
     defs += `
       <clipPath id="${clipId}"><path d="${polyD}"/></clipPath>
+      <mask id="${outerId}" maskUnits="userSpaceOnUse" x="0" y="0" width="${n}" height="${n}">
+        <g clip-path="url(#${clipId})"><rect x="${M}" y="${M}" width="${n - 2 * M}" height="${n - 2 * M}" rx="${R}" fill="#fff"/></g>
+        <path d="${cutD}" fill="none" stroke="#000" stroke-width="${2 * G}" stroke-linejoin="round" stroke-linecap="round"/>
+      </mask>
       <mask id="${cutOnlyId}" maskUnits="userSpaceOnUse" x="0" y="0" width="${n}" height="${n}">
         <rect x="0" y="0" width="${n}" height="${n}" fill="#fff"/>
         <path d="${cutD}" fill="none" stroke="#000" stroke-width="${2 * (G + B)}" stroke-linejoin="round" stroke-linecap="round"/>
@@ -1184,11 +1188,14 @@ function buildSplitLayer(n: number, cells: SolvedCell[]): SVGSVGElement {
       </mask>`;
     groups += `
       <g class="half-plate-group half-${s.side}">
+        <rect class="plate-fill" x="0" y="0" width="${n}" height="${n}" fill="${s.accent}" opacity="0.14" mask="url(#${outerId})"/>
         <g clip-path="url(#${clipId})">
-          <rect class="plate-cut-contour" x="0" y="0" width="${n}" height="${n}" fill="${s.accent}" opacity="0.72" mask="url(#${bandId})"/>
+          <g mask="url(#${outerId})">
+            <rect class="plate-cut-contour" x="0" y="0" width="${n}" height="${n}" fill="${s.accent}" opacity="0.78" mask="url(#${bandId})"/>
+          </g>
         </g>
         <g clip-path="url(#${clipId})" mask="url(#${cutOnlyId})">
-          <rect class="plate-outer-contour" x="${M + B / 2}" y="${M + B / 2}" width="${n - 2 * M - B}" height="${n - 2 * M - B}" rx="${Math.max(0.04, R - B / 2)}" fill="none" stroke="${s.accent}" stroke-width="${B}" opacity="0.72"/>
+          <rect class="plate-outer-contour" x="${M + B / 2}" y="${M + B / 2}" width="${n - 2 * M - B}" height="${n - 2 * M - B}" rx="${Math.max(0.04, R - B / 2)}" fill="none" stroke="${s.accent}" stroke-width="${B}" opacity="0.78"/>
         </g>
       </g>`;
   }

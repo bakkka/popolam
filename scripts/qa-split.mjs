@@ -102,14 +102,15 @@ async function splitInfo(page, lvl) {
     const groups = [...document.querySelectorAll('.split-layer .half-plate-group')].map((g) => {
       const cut = g.querySelector('.plate-cut-contour');
       const outer = g.querySelector('.plate-outer-contour');
+      const fill = g.querySelector('.plate-fill');
       return {
         cls: g.getAttribute('class'),
-        fill: cut?.getAttribute('fill') || '',
+        fill: fill?.getAttribute('fill') || '',
         cutStroke: cut?.getAttribute('fill') || '',
         outerStroke: outer?.getAttribute('stroke') || '',
         cutOpacity: cut?.getAttribute('opacity') || '',
         outerOpacity: outer?.getAttribute('opacity') || '',
-        hasFillLayer: Boolean(g.querySelector('.plate-fill')),
+        hasFillLayer: Boolean(fill),
         masksInGroup: g.querySelectorAll('[mask]').length,
         anim: getComputedStyle(g).animationName,
       };
@@ -178,12 +179,12 @@ for (const s of samples) {
   const tag = s.tag;
 
   check(`${tag}: solved`, info.solved);
-  check(`${tag}: two half outlines (маски/клипы/анимация)`, info.groups.length === 2 && info.masks === 4 && info.clips === 2, JSON.stringify({ groups: info.groups.length, masks: info.masks, clips: info.clips }));
+  check(`${tag}: two half plates (маски/клипы/анимация)`, info.groups.length === 2 && info.masks === 6 && info.clips === 2, JSON.stringify({ groups: info.groups.length, masks: info.masks, clips: info.clips }));
   const [g0, g1] = info.groups;
   if (g0 && g1) {
     check(
-      `${tag}: plates have cut contour + outer contour and no whitening fill`,
-      [g0, g1].every((g) => g.fill && g.cutStroke === g.fill && g.outerStroke === g.fill && !g.hasFillLayer && g.masksInGroup === 2 && Number(g.cutOpacity) >= 0.6),
+      `${tag}: plates have translucent fill + cut contour + outer contour`,
+      [g0, g1].every((g) => g.fill && g.cutStroke === g.fill && g.outerStroke === g.fill && g.hasFillLayer && g.masksInGroup >= 2 && Number(g.cutOpacity) >= 0.6),
       JSON.stringify(info.groups),
     );
     check(`${tag}: halves outlined with two different accents`, g0.fill !== g1.fill, `${g0.fill} / ${g1.fill}`);
@@ -283,24 +284,27 @@ for (const s of samples) {
   await context.close();
 }
 
-// 3) Темы: акценты подложек берутся из палитры темы
+// 3) Цвета контура и полупрозрачного фона — золотой и синий (не зелёный/красный)
 const expected = {
-  classic: ['#3f98a4', '#ee6b5c'],
-  neon: ['#00e5ff', '#ff3cac'],
-  cosmos: ['#39d9c8', '#ff5d8f'],
-  confection: ['#4fd1c5', '#ff6f91'],
-  winter: ['#4fc6d6', '#e2546b'],
-  aquarium: ['#5fe9d2', '#ff917c'],
-  graffiti: ['#4be9dc', '#ff539c'],
+  classic: ['#f2b94c', '#6f9bff'],
+  neon: ['#f2b94c', '#6f9bff'],
+  cosmos: ['#f2b94c', '#6f9bff'],
+  confection: ['#f2b94c', '#6f9bff'],
+  winter: ['#f2b94c', '#6f9bff'],
+  aquarium: ['#f2b94c', '#6f9bff'],
+  graffiti: ['#f2b94c', '#6f9bff'],
 };
 for (const design of Object.keys(expected)) {
   const { context, page, errors } = await openLevel(0, design);
   await dragSolution(page, LEVELS[0]);
   await page.waitForSelector('#boardWrap.solved', { timeout: 4000 });
-  await page.waitForTimeout(900);
+  await page
+    .waitForFunction(() => Number(getComputedStyle(document.querySelector('#cutLayer')).opacity) < 0.05, { timeout: 3000 })
+    .catch(() => {});
+  await page.waitForTimeout(750);
   const info = await splitInfo(page, LEVELS[0]);
   const fills = info.groups.map((g) => g.fill.toLowerCase());
-  check(`${design}: both plate accents match theme palette`, fills[0] === expected[design][0] && fills[1] === expected[design][1], JSON.stringify(fills));
+  check(`${design}: both plate accents are gold and blue`, fills[0] === expected[design][0] && fills[1] === expected[design][1], JSON.stringify(fills));
   check(`${design}: cut line faded`, info.cutOpacity < 0.02, `opacity=${info.cutOpacity}`);
   check(`${design}: no errors`, errors.length === 0, errors.join('; '));
   await context.close();
