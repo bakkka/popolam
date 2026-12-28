@@ -740,7 +740,8 @@ button {
   color: inherit;
 }
 
-.split-layer .half-plate-group {
+.split-layer .half-plate-group,
+.split-layer .channel-group {
   animation: splitPlateIn var(--solve-dur, 0.62s) var(--cell-ease, cubic-bezier(0.2, 0.75, 0.2, 1)) both;
   transform-box: fill-box;
   transform-origin: center;
@@ -758,7 +759,8 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .split-layer .half-plate-group {
+  .split-layer .half-plate-group,
+  .split-layer .channel-group {
     animation: none;
   }
   .board-wrap.solved .cut-layer {

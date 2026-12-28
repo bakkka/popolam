@@ -406,10 +406,10 @@ const LIVE_SPLIT_MAX = 0.98;
 /** После победы каждая половина стягивается к своему центру тяжести внутри своей области. */
 const SOLVED_COMPRESS = 0.18;
 const SOLVED_GAP = 0.025;
-const PLATE_MARGIN = 0.085;
-const PLATE_GAP = 0.06;
-const PLATE_BORDER = 0.036;
-const PLATE_RADIUS = 0.24;
+const SOLVED_LINE_CLEARANCE = 0.092;
+/** Тонкий контур вокруг силуэта сжатой половины (отступ и толщина линии в клетках сетки). */
+const GROUP_PAD = 0.075;
+const GROUP_LINE = 0.036;
 /** Приблизительная видимая полуширина штриха линии в клетках — для зазора от кубиков. */
 const LINE_HALF_WIDTH: Record<LineStyleId, number> = {
   classic: 0.105,
@@ -998,7 +998,7 @@ function computeSolvedCells(validation: CutValidation, segs: CutSegmentBox[]): S
   for (const cell of cells) cell.scale = scale;
   const hw = (cellUnitW * scale) / 2;
   const hh = (cellUnitH * scale) / 2;
-  const clearance = PLATE_GAP + PLATE_BORDER - 0.004;
+  const clearance = SOLVED_LINE_CLEARANCE;
 
   const lineClear = (x: number, y: number): boolean => {
     for (const seg of segs) {
@@ -1100,52 +1100,9 @@ function computeSolvedCells(validation: CutValidation, segs: CutSegmentBox[]): S
 
 }
 
-/** Внешний контур объединения клеток половины (по исходной сетке). */
-function tracePolyominoPath(cells: SolvedCell[], n: number): string {
-  const set = new Set(cells.map((cell) => `${cell.r},${cell.c}`));
-  const edges = new Map<string, Array<[number, number]>>();
-  const add = (x1: number, y1: number, x2: number, y2: number): void => {
-    const key = `${x1},${y1}`;
-    const list = edges.get(key) ?? [];
-    list.push([x2, y2]);
-    edges.set(key, list);
-  };
-  for (const cell of cells) {
-    const { r, c } = cell;
-    if (!set.has(`${r - 1},${c}`)) add(c, r, c + 1, r);
-    if (!set.has(`${r},${c + 1}`)) add(c + 1, r, c + 1, r + 1);
-    if (!set.has(`${r + 1},${c}`)) add(c + 1, r + 1, c, r + 1);
-    if (!set.has(`${r},${c - 1}`)) add(c, r + 1, c, r);
-  }
-  let d = '';
-  while (edges.size) {
-    const firstKey = edges.keys().next().value as string;
-    const [sx, sy] = firstKey.split(',').map(Number);
-    let curX = sx;
-    let curY = sy;
-    const pts: Array<[number, number]> = [[sx, sy]];
-    for (let guard = 0; guard < n * n * 4 + 8; guard++) {
-      const key = `${curX},${curY}`;
-      const list = edges.get(key);
-      if (!list || !list.length) break;
-      const [nx, ny] = list.shift() as [number, number];
-      if (!list.length) edges.delete(key);
-      curX = nx;
-      curY = ny;
-      if (curX === sx && curY === sy) break;
-      pts.push([curX, curY]);
-    }
-    if (pts.length >= 3) {
-      d += `M${pts.map((p) => `${p[0]} ${p[1]}`).join(' L')} Z `;
-    }
-  }
-  return d.trim();
-}
-
 /**
- * Подложки-области половин: каждая половина получает свой цветной фон по форме
- * своей стороны линии, контур по краю/разрезу и мягкую тень. Между подложками —
- * зазор вдоль линии разреза.
+ * После победы каждая сжатая половина обводится тонким контуром (текущий цвет темы)
+ * по фактическому силуэту своих клеток — без фоновых заливок и без старых границ.
  */
 function buildSplitLayer(n: number, cells: SolvedCell[]): SVGSVGElement {
   const svg = document.createElementNS(SVG_NS, 'svg');
@@ -1154,49 +1111,54 @@ function buildSplitLayer(n: number, cells: SolvedCell[]): SVGSVGElement {
   svg.setAttribute('aria-hidden', 'true');
 
   const uid = `sp${level.id}`;
-  const cutD = currentPath.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0]} ${p[1]}`).join(' ');
-  const M = PLATE_MARGIN;
-  const B = PLATE_BORDER;
-  const G = PLATE_GAP;
-  const R = Math.min(PLATE_RADIUS, n / 2 - M);
-  const sides: Array<{ side: 0 | 1; cells: SolvedCell[]; accent: string }> = [
-    { side: 0, cells: cells.filter((cell) => cell.side === 0), accent: '#f2b94c' },
-    { side: 1, cells: cells.filter((cell) => cell.side === 1), accent: '#6f9bff' },
+  if (settings.winStyle === 'channel') {
+    const cutD = currentPath.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0]} ${p[1]}`).join(' ');
+    const grooveW = 0.1;
+    const edgeW = 0.032;
+    const outerW = grooveW + edgeW * 2;
+    const clipId = `${uid}-channel-clip`;
+    const clipSize = Math.max(0.1, n - 0.04);
+    svg.innerHTML = `<defs><clipPath id="${clipId}"><rect x="0.02" y="0.02" width="${clipSize.toFixed(3)}" height="${clipSize.toFixed(3)}" rx="0.22"/></clipPath></defs>
+      <g class="channel-group" clip-path="url(#${clipId})">
+        <path class="channel-edge" d="${cutD}" fill="none" stroke="#fff6e4" stroke-opacity="0.85" stroke-width="${outerW.toFixed(3)}" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="channel-groove" d="${cutD}" fill="none" stroke="#0a141f" stroke-opacity="0.74" stroke-width="${grooveW.toFixed(3)}" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>`;
+    return svg;
+  }
+  const pad = GROUP_PAD;
+  const line = GROUP_LINE;
+  const innerPad = Math.max(0.004, pad - line);
+  const sides: Array<{ side: 0 | 1; cells: SolvedCell[] }> = [
+    { side: 0, cells: cells.filter((cell) => cell.side === 0) },
+    { side: 1, cells: cells.filter((cell) => cell.side === 1) },
   ];
   let defs = '';
   let groups = '';
   for (const s of sides) {
     if (!s.cells.length) continue;
-    const clipId = `${uid}-clip-${s.side}`;
-    const outerId = `${uid}-outer-${s.side}`;
-    const cutOnlyId = `${uid}-cutonly-${s.side}`;
-    const bandId = `${uid}-band-${s.side}`;
-    const polyD = tracePolyominoPath(s.cells, n);
+    const maskId = `${uid}-outline-${s.side}`;
+    const cellW = cellUnitW * s.cells[0].scale;
+    const cellH = cellUnitH * s.cells[0].scale;
+    const rects = (ext: number): string =>
+      s.cells
+        .map((cell) => {
+          const w = cellW + ext * 2;
+          const h = cellH + ext * 2;
+          const x = cell.x - w / 2;
+          const y = cell.y - h / 2;
+          const rx = Math.max(0.02, ext);
+          return `<rect x="${x.toFixed(4)}" y="${y.toFixed(4)}" width="${w.toFixed(4)}" height="${h.toFixed(4)}" rx="${rx.toFixed(4)}"/>`;
+        })
+        .join('');
     defs += `
-      <clipPath id="${clipId}"><path d="${polyD}"/></clipPath>
-      <mask id="${outerId}" maskUnits="userSpaceOnUse" x="0" y="0" width="${n}" height="${n}">
-        <g clip-path="url(#${clipId})"><rect x="${M}" y="${M}" width="${n - 2 * M}" height="${n - 2 * M}" rx="${R}" fill="#fff"/></g>
-        <path d="${cutD}" fill="none" stroke="#000" stroke-width="${2 * G}" stroke-linejoin="round" stroke-linecap="round"/>
-      </mask>
-      <mask id="${cutOnlyId}" maskUnits="userSpaceOnUse" x="0" y="0" width="${n}" height="${n}">
-        <rect x="0" y="0" width="${n}" height="${n}" fill="#fff"/>
-        <path d="${cutD}" fill="none" stroke="#000" stroke-width="${2 * (G + B)}" stroke-linejoin="round" stroke-linecap="round"/>
-      </mask>
-      <mask id="${bandId}" maskUnits="userSpaceOnUse" x="0" y="0" width="${n}" height="${n}">
-        <path d="${cutD}" fill="none" stroke="#fff" stroke-width="${2 * (G + B)}" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="${cutD}" fill="none" stroke="#000" stroke-width="${2 * G}" stroke-linejoin="round" stroke-linecap="round"/>
+      <mask id="${maskId}" maskUnits="userSpaceOnUse" x="-0.5" y="-0.5" width="${n + 1}" height="${n + 1}">
+        <rect x="-0.5" y="-0.5" width="${n + 1}" height="${n + 1}" fill="#000"/>
+        <g class="outline-pad" fill="#fff">${rects(pad)}</g>
+        <g class="outline-cut" fill="#000">${rects(innerPad)}</g>
       </mask>`;
     groups += `
       <g class="half-plate-group half-${s.side}">
-        <rect class="plate-fill" x="0" y="0" width="${n}" height="${n}" fill="${s.accent}" opacity="0.14" mask="url(#${outerId})"/>
-        <g clip-path="url(#${clipId})">
-          <g mask="url(#${outerId})">
-            <rect class="plate-cut-contour" x="0" y="0" width="${n}" height="${n}" fill="${s.accent}" opacity="0.78" mask="url(#${bandId})"/>
-          </g>
-        </g>
-        <g clip-path="url(#${clipId})" mask="url(#${cutOnlyId})">
-          <rect class="plate-outer-contour" x="${M + B / 2}" y="${M + B / 2}" width="${n - 2 * M - B}" height="${n - 2 * M - B}" rx="${Math.max(0.04, R - B / 2)}" fill="none" stroke="${s.accent}" stroke-width="${B}" opacity="0.78"/>
-        </g>
+        <rect class="group-outline" x="-0.5" y="-0.5" width="${n + 1}" height="${n + 1}" fill="currentColor" opacity="0.72" mask="url(#${maskId})"/>
       </g>`;
   }
   svg.innerHTML = `<defs>${defs}</defs>${groups}`;
@@ -1756,6 +1718,13 @@ function showLevelsModal(): void {
         </span>
         <span class="test-mode-arrow">${testOn ? 'Выйти' : 'Включить'}</span>
       </button>
+      <div class="win-style-row">
+        <span class="win-style-label">Победа</span>
+        <div class="win-style-seg" role="group" aria-label="Оформление победы">
+          <button type="button" class="win-style-btn ${settings.winStyle === 'channel' ? 'active' : ''}" data-win-style="channel" aria-pressed="${settings.winStyle === 'channel'}">Тёмный канал</button>
+          <button type="button" class="win-style-btn ${settings.winStyle === 'outline' ? 'active' : ''}" data-win-style="outline" aria-pressed="${settings.winStyle === 'outline'}">Контур</button>
+        </div>
+      </div>
       <div class="levels-grid">${items}</div>
     </div>`);
 
@@ -1775,6 +1744,24 @@ function showLevelsModal(): void {
       'info',
     );
   };
+
+  overlayRoot.querySelectorAll<HTMLButtonElement>('.win-style-btn').forEach((btn) => {
+    btn.onclick = () => {
+      const style = btn.dataset.winStyle === 'outline' ? 'outline' : 'channel';
+      if (settings.winStyle === style) return;
+      settings.winStyle = style;
+      saveSettings(settings);
+      overlayRoot.querySelectorAll<HTMLButtonElement>('.win-style-btn').forEach((b) => {
+        const on = b.dataset.winStyle === style;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      showToast(
+        style === 'channel' ? 'Победа: тёмный канал вдоль разреза' : 'Победа: контур вокруг сжатой группы',
+        'info',
+      );
+    };
+  });
 
   overlayRoot.querySelectorAll<HTMLButtonElement>('.level-btn').forEach((btn) => {
     btn.onclick = () => {

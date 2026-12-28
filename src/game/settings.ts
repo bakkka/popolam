@@ -36,6 +36,7 @@ export type LineStyleId =
   | 'glow'
   | NewLineStyleId;
 export type PanelStyleId = 'set';
+export type WinStyleId = 'outline' | 'channel';
 
 export interface DesignStyleInfo {
   id: DesignStyleId;
@@ -108,6 +109,7 @@ export interface Settings {
   designStyle: DesignStyleId;
   lineStyle: LineStyleId;
   panelStyle: PanelStyleId;
+  winStyle: WinStyleId;
   sound: boolean;
 }
 
@@ -115,6 +117,7 @@ export const DEFAULT_SETTINGS: Settings = {
   designStyle: 'classic',
   lineStyle: 'ribbon',
   panelStyle: 'set',
+  winStyle: 'channel',
   sound: true,
 };
 
@@ -142,6 +145,7 @@ export function loadSettings(): Settings {
         typeof parsed.panelStyle === 'string' && VALID_PANELS.has(parsed.panelStyle)
           ? (parsed.panelStyle as PanelStyleId)
           : DEFAULT_SETTINGS.panelStyle,
+      winStyle: parsed.winStyle === 'outline' ? 'outline' : 'channel',
       sound: typeof parsed.sound === 'boolean' ? parsed.sound : DEFAULT_SETTINGS.sound,
     };
   } catch {

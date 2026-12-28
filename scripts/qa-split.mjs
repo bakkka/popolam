@@ -17,7 +17,7 @@ const browser = await chromium.launch({
   headless: true,
 });
 
-async function openLevel(levelIndex, design = 'classic', line = 'ribbon') {
+async function openContext({ design = 'classic', line = 'ribbon', winStyle, progress } = {}) {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
@@ -32,24 +32,29 @@ async function openLevel(levelIndex, design = 'classic', line = 'ribbon') {
     if (m.type() === 'error') errors.push(m.text());
   });
   await page.addInitScript(
-    ({ design, line }) => {
+    ({ design, line, winStyle, progress }) => {
+      const st = { designStyle: design, lineStyle: line, panelStyle: 'set', sound: false };
+      if (winStyle) st.winStyle = winStyle;
+      localStorage.setItem('popolam.settings.v1', JSON.stringify(st));
       localStorage.setItem(
-        'popolam.settings.v1',
-        JSON.stringify({ designStyle: design, lineStyle: line, panelStyle: 'set', sound: false }),
+        'popolam.progress.v1',
+        JSON.stringify(progress ?? { completed: {}, demoUnlockAll: true }),
       );
-      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true }));
     },
-    { design, line },
+    { design, line, winStyle, progress },
   );
   await page.goto('http://localhost:5173/', { waitUntil: 'networkidle' });
-  await page.waitForSelector('#btnLevels');
+  return { context, page, errors };
+}
+
+async function openLevel(page, levelIndex) {
+  await page.waitForSelector('#btnCollection');
   await page.click('#btnLevels');
   await page.waitForSelector('.levels-modal');
-  await page.waitForTimeout(80);
+  await page.waitForTimeout(70);
   await page.click(`.level-btn[data-level="${levelIndex}"]`);
   await page.waitForSelector('#boardWrap');
   await page.waitForTimeout(180);
-  return { context, page, errors };
 }
 
 async function dragSolution(page, lvl) {
@@ -66,6 +71,19 @@ async function dragSolution(page, lvl) {
   await page.mouse.up();
 }
 
+async function solveAndWait(page, lvl) {
+  await dragSolution(page, lvl);
+  await page.waitForSelector('#boardWrap.solved', { timeout: 4000 });
+  const hadFx = await page.evaluate(() => Boolean(document.querySelector('.fx-layer')));
+  await page
+    .waitForFunction(() => Number(getComputedStyle(document.querySelector('#cutLayer')).opacity) < 0.05, {
+      timeout: 3000,
+    })
+    .catch(() => {});
+  await page.waitForTimeout(750);
+  return hadFx;
+}
+
 async function splitInfo(page, lvl) {
   return page.evaluate((solution) => {
     const wrap = document.querySelector('#boardWrap');
@@ -80,8 +98,6 @@ async function splitInfo(page, lvl) {
     const cells = [...document.querySelectorAll('.cell')].map((cell) => {
       const r = cell.getBoundingClientRect();
       const idx = Number(cell.dataset.cell);
-      const rr = Math.floor(idx / n);
-      const cc = idx % n;
       const g = toGrid(r);
       return {
         idx,
@@ -92,29 +108,24 @@ async function splitInfo(page, lvl) {
         y1: g.y + g.h,
         cx: g.x + g.w / 2,
         cy: g.y + g.h / 2,
-        ox: cc + 0.5,
-        oy: rr + 0.5,
+        ox: (idx % n) + 0.5,
+        oy: Math.floor(idx / n) + 0.5,
         scale: parseFloat(cell.style.getPropertyValue('--cell-scale') || '1'),
-        tx: parseFloat(cell.style.getPropertyValue('--tx') || '0'),
-        ty: parseFloat(cell.style.getPropertyValue('--ty') || '0'),
       };
     });
-    const groups = [...document.querySelectorAll('.split-layer .half-plate-group')].map((g) => {
-      const cut = g.querySelector('.plate-cut-contour');
-      const outer = g.querySelector('.plate-outer-contour');
-      const fill = g.querySelector('.plate-fill');
+    const channel = document.querySelector('.split-layer .channel-group');
+    const groove = document.querySelector('.split-layer .channel-groove');
+    const edge = document.querySelector('.split-layer .channel-edge');
+    const outlineGroups = [...document.querySelectorAll('.split-layer .half-plate-group')].map((g) => {
+      const outline = g.querySelector('.group-outline');
       return {
-        cls: g.getAttribute('class'),
-        fill: fill?.getAttribute('fill') || '',
-        cutStroke: cut?.getAttribute('fill') || '',
-        outerStroke: outer?.getAttribute('stroke') || '',
-        cutOpacity: cut?.getAttribute('opacity') || '',
-        outerOpacity: outer?.getAttribute('opacity') || '',
-        hasFillLayer: Boolean(fill),
+        outlineFill: outline?.getAttribute('fill') || '',
+        outlineOpacity: outline?.getAttribute('opacity') || '',
         masksInGroup: g.querySelectorAll('[mask]').length,
         anim: getComputedStyle(g).animationName,
       };
     });
+    const channelAnim = channel ? getComputedStyle(channel).animationName : '';
     const cut = document.querySelector('#cutLayer');
     const card = document.querySelector('.board-card')?.getBoundingClientRect();
     const fx = document.querySelector('.fx-layer');
@@ -122,9 +133,28 @@ async function splitInfo(page, lvl) {
     return {
       n,
       solved: wrap.classList.contains('solved'),
-      groups,
+      hasChannel: Boolean(channel),
+      channelAnim,
+      groove: groove
+        ? {
+            stroke: groove.getAttribute('stroke'),
+            opacity: groove.getAttribute('stroke-opacity'),
+            width: Number(groove.getAttribute('stroke-width')),
+          }
+        : null,
+      edge: edge
+        ? {
+            stroke: edge.getAttribute('stroke'),
+            opacity: edge.getAttribute('stroke-opacity'),
+            width: Number(edge.getAttribute('stroke-width')),
+          }
+        : null,
+      outlineGroups,
       masks: document.querySelectorAll('.split-layer mask').length,
       clips: document.querySelectorAll('.split-layer clipPath').length,
+      padCounts: [...document.querySelectorAll('.split-layer .outline-pad')].map((g) => g.children.length),
+      cutCounts: [...document.querySelectorAll('.split-layer .outline-cut')].map((g) => g.children.length),
+      backgroundFills: document.querySelectorAll('.split-layer .plate-fill').length,
       cutOpacity: Number(getComputedStyle(cut).opacity),
       cutZ: Number(getComputedStyle(cut).zIndex),
       boardZ: Number(getComputedStyle(document.querySelector('.board')).zIndex),
@@ -139,7 +169,6 @@ async function splitInfo(page, lvl) {
 }
 
 function boxSegClearance(cell, path) {
-  // минимальный зазор от прямоугольника клетки до ортогональной линии разреза (в клетках сетки)
   let min = Infinity;
   for (let i = 0; i + 1 < path.length; i++) {
     const [ax, ay] = path[i];
@@ -150,54 +179,25 @@ function boxSegClearance(cell, path) {
     const maxY = Math.max(ay, by);
     const dx = Math.max(minX - cell.x1, cell.x0 - maxX, 0);
     const dy = Math.max(minY - cell.y1, cell.y0 - maxY, 0);
-    const gap = Math.hypot(dx, dy);
-    if (gap < min) min = gap;
+    min = Math.min(min, Math.hypot(dx, dy));
   }
   return min;
 }
 
-const samples = [
-  { idx: 0, tag: 'L1 4×4' },
-  { idx: 1, tag: 'L2 4×4' },
-  { idx: 10, tag: 'L11 6×6' },
-  { idx: 24, tag: 'L25 6×6 зигзаг' },
-  { idx: 40, tag: 'L41 4×4 новая' },
-  { idx: 100, tag: 'L101 6×6' },
-  { idx: 189, tag: 'L190 6×6 финал' },
-];
-
-for (const s of samples) {
-  const lvl = LEVELS[s.idx];
-  const { context, page, errors } = await openLevel(s.idx);
-  await dragSolution(page, lvl);
-  await page.waitForSelector('#boardWrap.solved', { timeout: 4000 });
-  await page
-    .waitForFunction(() => Number(getComputedStyle(document.querySelector('#cutLayer')).opacity) < 0.05, { timeout: 3000 })
-    .catch(() => {});
-  await page.waitForTimeout(750);
-  const info = await splitInfo(page, lvl);
-  const tag = s.tag;
-
-  check(`${tag}: solved`, info.solved);
-  check(`${tag}: two half plates (маски/клипы/анимация)`, info.groups.length === 2 && info.masks === 6 && info.clips === 2, JSON.stringify({ groups: info.groups.length, masks: info.masks, clips: info.clips }));
-  const [g0, g1] = info.groups;
-  if (g0 && g1) {
-    check(
-      `${tag}: plates have translucent fill + cut contour + outer contour`,
-      [g0, g1].every((g) => g.fill && g.cutStroke === g.fill && g.outerStroke === g.fill && g.hasFillLayer && g.masksInGroup >= 2 && Number(g.cutOpacity) >= 0.6),
-      JSON.stringify(info.groups),
-    );
-    check(`${tag}: halves outlined with two different accents`, g0.fill !== g1.fill, `${g0.fill} / ${g1.fill}`);
-    check(`${tag}: plate entrance animation declared`, [g0, g1].every((g) => g.anim.includes('splitPlateIn')), `${g0.anim} / ${g1.anim}`);
-  }
-
+function checkCellMotion(tag, info) {
   const n = info.n;
-  check(`${tag}: equal cell counts on both sides`, info.cells.filter((c) => c.side === 0).length === (n * n) / 2 && info.cells.filter((c) => c.side === 1).length === (n * n) / 2);
+  check(`${tag}: solved`, info.solved);
+  check(
+    `${tag}: equal cell counts on both sides`,
+    info.cells.filter((c) => c.side === 0).length === (n * n) / 2 &&
+      info.cells.filter((c) => c.side === 1).length === (n * n) / 2,
+  );
   check(`${tag}: cut line faded out`, info.cutOpacity < 0.02, `opacity=${info.cutOpacity}`);
-  check(`${tag}: z-order line > cells > plates`, info.cutZ > info.boardZ && info.boardZ > info.splitZ, `${info.cutZ}/${info.boardZ}/${info.splitZ}`);
-  check(`${tag}: fireworks layer present`, info.hasFx);
-
-  // 1) Клетки сдвигаются к центру тяжести своей половины (и никогда — от него)
+  check(
+    `${tag}: z-order line > cells > split layer`,
+    info.cutZ > info.boardZ && info.boardZ > info.splitZ,
+    `${info.cutZ}/${info.boardZ}/${info.splitZ}`,
+  );
   const centroids = [0, 1].map((side) => {
     const g = info.cells.filter((c) => c.side === side);
     return { x: g.reduce((a, c) => a + c.ox, 0) / g.length, y: g.reduce((a, c) => a + c.oy, 0) / g.length };
@@ -205,7 +205,6 @@ for (const s of samples) {
   let away = 0;
   let movedCount = 0;
   let maxShift = 0;
-  let maxGain = 0;
   for (const c of info.cells) {
     const g = centroids[c.side];
     const before = Math.hypot(c.ox - g.x, c.oy - g.y);
@@ -213,13 +212,15 @@ for (const s of samples) {
     const shift = Math.hypot(c.cx - c.ox, c.cy - c.oy);
     if (after > before + 0.005) away++;
     if (shift > 0.01) movedCount++;
-    if (shift > maxShift) maxShift = shift;
-    if (before - after > maxGain) maxGain = before - after;
+    maxShift = Math.max(maxShift, shift);
   }
   check(`${tag}: cells never move away from their half centroid`, away === 0, `away=${away}`);
-  check(`${tag}: cells visibly gather toward centroids`, movedCount >= info.cells.length * 0.75 && maxShift > 0.2, `moved=${movedCount}/${info.cells.length}, maxShift=${maxShift.toFixed(2)}, maxGain=${maxGain.toFixed(2)}`);
+  check(
+    `${tag}: cells visibly gather toward centroids`,
+    movedCount >= info.cells.length * 0.75 && maxShift > 0.2,
+    `moved=${movedCount}/${info.cells.length}, maxShift=${maxShift.toFixed(2)}`,
+  );
 
-  // Соседние клетки одной половины должны сомкнуться (как на эталоне «соединяются»)
   const byIdx = new Map(info.cells.map((c) => [c.idx, c]));
   const adjacentGaps = [];
   for (let r = 0; r < n; r++) {
@@ -247,10 +248,9 @@ for (const s of samples) {
     `median=${medGap.toFixed(3)}, >0.12: ${bigGaps}/${adjacentGaps.length}, max=${(adjacentGaps[adjacentGaps.length - 1] ?? 0).toFixed(3)}`,
   );
 
-  // 2) Клетки не пересекают линию, друг друга и остаются в карточке
   let minLineGap = Infinity;
   for (const c of info.cells) minLineGap = Math.min(minLineGap, boxSegClearance(c, info.solution));
-  check(`${tag}: cells stay clear of the cut line and their own side`, minLineGap > 0.05, `minLineGap=${minLineGap.toFixed(3)}`);
+  check(`${tag}: cells stay clear of the cut line`, minLineGap > 0.085, `minLineGap=${minLineGap.toFixed(3)}`);
 
   let overlaps = 0;
   let minGap = Infinity;
@@ -261,11 +261,11 @@ for (const s of samples) {
       const gx = Math.max(b.x0 - a.x1, a.x0 - b.x1);
       const gy = Math.max(b.y0 - a.y1, a.y0 - b.y1);
       const gap = Math.max(gx, gy);
-      if (gap < minGap) minGap = gap;
+      minGap = Math.min(minGap, gap);
       if (gap < 0.02) overlaps++;
     }
   }
-  check(`${tag}: cells do not overlap`, overlaps === 0, `minGap=${minGap.toFixed(3)} (${(minGap * (info.wrap.w / n)).toFixed(1)}px)`);
+  check(`${tag}: cells do not overlap`, overlaps === 0, `minGap=${minGap.toFixed(3)}`);
 
   const card = info.card;
   const inCard = (c) => {
@@ -276,36 +276,124 @@ for (const s of samples) {
     return card && x0 >= card.x - 1 && x1 <= card.x + card.w + 1 && y0 >= card.y - 1 && y1 <= card.y + card.h + 1;
   };
   check(`${tag}: cells stay inside board-card`, info.cells.every(inCard));
+}
 
+// 1) Режим по умолчанию — «Тёмный канал» вдоль разреза (4-й вариант)
+const samples = [
+  { idx: 0, tag: 'L1 4×4' },
+  { idx: 1, tag: 'L2 4×4' },
+  { idx: 10, tag: 'L11 6×6' },
+  { idx: 24, tag: 'L25 6×6 зигзаг' },
+  { idx: 40, tag: 'L41 4×4 новая' },
+  { idx: 100, tag: 'L101 6×6' },
+  { idx: 189, tag: 'L190 6×6 финал' },
+];
+for (const s of samples) {
+  const lvl = LEVELS[s.idx];
+  const { context, page, errors } = await openContext();
+  await openLevel(page, s.idx);
+  const hadFx = await solveAndWait(page, lvl);
+  const info = await splitInfo(page, lvl);
+  const tag = s.tag;
+  check(`${tag}: fireworks layer appears at victory`, hadFx);
+  check(
+    `${tag}: channel groove + light edges, no outline/background`,
+    info.hasChannel &&
+      info.groove &&
+      info.edge &&
+      info.groove.stroke === '#0a141f' &&
+      info.edge.stroke === '#fff6e4' &&
+      info.edge.width > info.groove.width &&
+      info.outlineGroups.length === 0 &&
+      info.backgroundFills === 0 &&
+      info.masks === 0,
+    JSON.stringify({ groove: info.groove, edge: info.edge, outline: info.outlineGroups.length, masks: info.masks }),
+  );
+  check(`${tag}: channel entrance animation declared`, info.channelAnim.includes('splitPlateIn'), info.channelAnim);
+  checkCellMotion(tag, info);
   await page.waitForSelector('.result-modal', { timeout: 4000 });
   const modalText = (await page.locator('.result-modal').innerText()).replace(/\s+/g, ' ');
-  check(`${tag}: result modal appears with victory`, modalText.includes('Поровну!') && modalText.includes(String(lvl.id)), modalText.slice(0, 70));
+  check(`${tag}: result modal appears with victory`, modalText.includes('Поровну!') && modalText.includes(String(lvl.id)), modalText.slice(0, 60));
   check(`${tag}: no errors`, errors.length === 0, errors.join('; '));
   await context.close();
 }
 
-// 3) Цвета контура и полупрозрачного фона — золотой и синий (не зелёный/красный)
-const expected = {
-  classic: ['#f2b94c', '#6f9bff'],
-  neon: ['#f2b94c', '#6f9bff'],
-  cosmos: ['#f2b94c', '#6f9bff'],
-  confection: ['#f2b94c', '#6f9bff'],
-  winter: ['#f2b94c', '#6f9bff'],
-  aquarium: ['#f2b94c', '#6f9bff'],
-  graffiti: ['#f2b94c', '#6f9bff'],
-};
-for (const design of Object.keys(expected)) {
-  const { context, page, errors } = await openLevel(0, design);
-  await dragSolution(page, LEVELS[0]);
-  await page.waitForSelector('#boardWrap.solved', { timeout: 4000 });
-  await page
-    .waitForFunction(() => Number(getComputedStyle(document.querySelector('#cutLayer')).opacity) < 0.05, { timeout: 3000 })
-    .catch(() => {});
-  await page.waitForTimeout(750);
+// 2) Режим «Контур» вокруг сжатой группы, без фона
+for (const s of [
+  { idx: 0, tag: 'L1 4×4 [контур]' },
+  { idx: 10, tag: 'L11 6×6 [контур]' },
+  { idx: 189, design: 'neon', tag: 'L190 neon [контур]' },
+]) {
+  const lvl = LEVELS[s.idx];
+  const { context, page, errors } = await openContext({ design: s.design ?? 'classic', winStyle: 'outline' });
+  await openLevel(page, s.idx);
+  await solveAndWait(page, lvl);
+  const info = await splitInfo(page, lvl);
+  const tag = s.tag;
+  check(`${tag}: channel absent`, !info.hasChannel, String(info.hasChannel));
+  check(
+    `${tag}: two outline groups with currentColor contour`,
+    info.outlineGroups.length === 2 &&
+      info.outlineGroups.every((g) => g.outlineFill === 'currentColor' && Number(g.outlineOpacity) >= 0.6 && g.anim.includes('splitPlateIn')),
+    JSON.stringify(info.outlineGroups),
+  );
+  check(
+    `${tag}: outline masks wrap actual cells (no background fills/clips)`,
+    info.masks === 2 &&
+      info.clips === 0 &&
+      info.backgroundFills === 0 &&
+      JSON.stringify(info.padCounts) === JSON.stringify([(lvl.size * lvl.size) / 2, (lvl.size * lvl.size) / 2]) &&
+      JSON.stringify(info.cutCounts) === JSON.stringify(info.padCounts),
+    JSON.stringify({ masks: info.masks, clips: info.clips, pad: info.padCounts, cut: info.cutCounts, fills: info.backgroundFills }),
+  );
+  checkCellMotion(tag, info);
+  check(`${tag}: no errors`, errors.length === 0, errors.join('; '));
+  await context.close();
+}
+
+// 3) Выбор оформления победы в меню «Уровни»
+{
+  const { context, page, errors } = await openContext();
+  await page.waitForSelector('#btnCollection');
+  await page.click('#btnLevels');
+  await page.waitForSelector('.levels-modal');
+  await page.waitForTimeout(100);
+  const btns = await page.locator('.win-style-btn').count();
+  check('levels modal has win style selector with 2 options', btns === 2, String(btns));
+  check(
+    'default win style is channel',
+    (await page.locator('.win-style-btn.active').getAttribute('data-win-style')) === 'channel',
+  );
+  await page.click('.win-style-btn[data-win-style="outline"]');
+  await page.waitForTimeout(100);
+  check(
+    'choosing outline saves setting and updates active',
+    (await page.locator('.win-style-btn.active').getAttribute('data-win-style')) === 'outline' &&
+      JSON.parse(await page.evaluate(() => localStorage.getItem('popolam.settings.v1'))).winStyle === 'outline',
+  );
+  await page.screenshot({ path: 'qa/split-winstyle-modal.png' });
+  await page.click('.win-style-btn[data-win-style="channel"]');
+  await page.waitForTimeout(100);
+  check(
+    'choosing channel saves setting and updates active',
+    (await page.locator('.win-style-btn.active').getAttribute('data-win-style')) === 'channel' &&
+      JSON.parse(await page.evaluate(() => localStorage.getItem('popolam.settings.v1'))).winStyle === 'channel',
+  );
+  check('no errors in selector scenario', errors.length === 0, errors.join('; '));
+  await context.close();
+}
+
+// 4) Темы: канал и контур читаемы в разных темах, ошибок нет
+for (const design of ['classic', 'neon', 'cosmos', 'confection', 'winter', 'aquarium', 'graffiti']) {
+  const { context, page, errors } = await openContext({ design });
+  await openLevel(page, 0);
+  await solveAndWait(page, LEVELS[0]);
   const info = await splitInfo(page, LEVELS[0]);
-  const fills = info.groups.map((g) => g.fill.toLowerCase());
-  check(`${design}: both plate accents are gold and blue`, fills[0] === expected[design][0] && fills[1] === expected[design][1], JSON.stringify(fills));
-  check(`${design}: cut line faded`, info.cutOpacity < 0.02, `opacity=${info.cutOpacity}`);
+  check(
+    `${design}: channel mode renders in theme`,
+    info.hasChannel && info.groove?.stroke === '#0a141f' && info.edge?.stroke === '#fff6e4',
+    JSON.stringify({ groove: info.groove, edge: info.edge }),
+  );
   check(`${design}: no errors`, errors.length === 0, errors.join('; '));
   await context.close();
 }
