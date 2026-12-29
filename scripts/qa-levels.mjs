@@ -6,7 +6,7 @@
 //   • вьюпорты 390×844, 360×800, 844×390: отсутствие горизонтального переполнения,
 //     читаемость поля 8×8, скриншоты в qa/.
 //
-// Запуск: node scripts/qa-levels.mjs   (dev-сервер: BASE_URL, по умолчанию http://localhost:5183/)
+// Запуск: node scripts/qa-levels.mjs   (dev-сервер: BASE_URL, по умолчанию http://localhost:5173/)
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,7 +18,7 @@ const ROOT = path.resolve(__dirname, '..');
 const QA_DIR = path.join(ROOT, 'qa');
 fs.mkdirSync(QA_DIR, { recursive: true });
 const levels = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/levels.json'), 'utf8')).levels;
-const BASE = process.env.BASE_URL || 'http://localhost:5183/';
+const BASE = process.env.BASE_URL || 'http://localhost:5173/';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const SKIP_SOLVE = process.argv.includes('--skip-solve');
 
@@ -347,7 +347,7 @@ if (!SKIP_SOLVE) {
         const title = await page.locator('.result-modal .modal-title').innerText();
         const sub = await page.locator('.result-modal .modal-sub').innerText();
         const coinKind = await page.locator('#resultCoins').getAttribute('data-kind');
-        if (!title.includes('Поровну') || !sub.includes(`Уровень ${lvl.id}`) || !sub.includes(`глава «`) || coinKind !== 'test-mode') {
+        if (!title.includes('Поровну') || !sub.includes(`Уровень ${lvl.id}`) || !sub.includes(`${lvl.size}×${lvl.size}`) || coinKind !== 'test-mode') {
           failed.push(`#${lvl.id} result ${JSON.stringify({ title, sub, coinKind })}`);
           break;
         }
@@ -424,17 +424,20 @@ for (const [lvl, label] of [
   check('8×8 классика: подсказка добавляет отрезок', st1.includes('Подсказка'), st1);
   await page.click('#btnHint');
   await page.waitForTimeout(60);
-  check('8×8 классика: после двух подсказок кнопка предлагает «Решение целиком»', (await page.locator('#btnHint.full-solution').count()) === 1);
-  // третий клик показывает решение целиком
-  await page.click('#btnHint');
+  const cap1 = await page.evaluate(() => {
+    const b = document.querySelector('#btnHint');
+    return { disabled: b.disabled, cls: b.className, text: b.innerText.replace(/\s+/g, ' '), solved: Boolean(document.querySelector('#boardWrap.solved')) };
+  });
+  check('8×8 классика: после двух подсказок кнопка заблокирована («Лимит · подсказок 2/2»)', cap1.disabled && cap1.cls.includes('hints-exhausted') && cap1.text.includes('2/2') && cap1.text.includes('Лимит') && !cap1.solved, JSON.stringify(cap1));
+  const segsAfter2 = await page.locator('#segmentsLayer .seg').count();
+  await page.click('#btnHint', { force: true });
   await page.waitForTimeout(120);
-  check('8×8 классика: кнопка «Решение целиком» открывает решение', (await page.locator('#boardWrap.solved').count()) === 1 || (await page.locator('#btnHint.full-solution').count()) === 1);
-  for (let i = 0; i < 24 && (await page.locator('#boardWrap.solved').count()) === 0; i++) {
-    await page.click('#btnHint');
-    await page.waitForTimeout(35);
-  }
+  const segsAfter3 = await page.locator('#segmentsLayer .seg').count();
+  check('8×8 классика: третье нажатие не добавляет подсказку и не решает уровень', segsAfter3 === segsAfter2 && (await page.locator('#boardWrap.solved').count()) === 0, `segs ${segsAfter2}→${segsAfter3}`);
+  // доливаем остаток решения вручную от конца подсказанного пути
+  await dragPath(page, firstClassic8, firstClassic8.solution.slice(2));
   await page.waitForSelector('#boardWrap.solved', { timeout: 6000 });
-  check('8×8 классика: подсказки доводят до корректного решения', (await page.locator('#boardWrap.solved').count()) === 1);
+  check('8×8 классика: после двух подсказок остаток решения доводит до победы', (await page.locator('#boardWrap.solved').count()) === 1);
   await page.waitForSelector('.result-modal', { timeout: 7000 });
   await page.click('#btnModalLevels');
   await page.waitForSelector('.levels-modal');
@@ -444,12 +447,16 @@ for (const [lvl, label] of [
   await page.click('#btnHint');
   await page.waitForTimeout(120);
   check('8×8 монолит: подсказка работает', (await page.locator('#status').innerText()).includes('Подсказка'));
-  for (let i = 0; i < 32 && (await page.locator('#boardWrap.solved').count()) === 0; i++) {
-    await page.click('#btnHint');
-    await page.waitForTimeout(35);
-  }
+  await page.click('#btnHint');
+  await page.waitForTimeout(60);
+  const cap2 = await page.evaluate(() => {
+    const b = document.querySelector('#btnHint');
+    return { disabled: b.disabled, cls: b.className, text: b.innerText.replace(/\s+/g, ' '), solved: Boolean(document.querySelector('#boardWrap.solved')) };
+  });
+  check('8×8 монолит: лимит подсказок 2, автопоказа решения нет', cap2.disabled && cap2.cls.includes('hints-exhausted') && cap2.text.includes('2/2') && !cap2.solved, JSON.stringify(cap2));
+  await dragPath(page, firstMonolith8, firstMonolith8.solution.slice(2));
   await page.waitForSelector('#boardWrap.solved', { timeout: 6000 });
-  check('8×8 монолит: подсказки доводят до корректного решения (не пересекая швы)', (await page.locator('#boardWrap.solved').count()) === 1);
+  check('8×8 монолит: остаток решения вручную доводит до победы (не пересекая швы)', (await page.locator('#boardWrap.solved').count()) === 1);
   await page.waitForSelector('.result-modal', { timeout: 7000 });
   await page.click('#btnModalLevels');
   await page.waitForSelector('.levels-modal');
