@@ -37,6 +37,7 @@ for (const style of [
   'piano',
   'metro',
   'circuit',
+  'zipper','paws','road','brick','rope','magnet','equalizer','feather','phone','thermometer','braid','beads','dna','vitrage','honey','garland','film','puzzle','octopus','magma',
 ]) {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },

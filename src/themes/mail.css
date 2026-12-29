@@ -1,0 +1,323 @@
+/* ============================================================================
+   <mail> · «Авиапочта» / short: «Почта»
+   Характер: конверты из плотной бумаги, красно-синяя авиационная окантовка,
+   почтовые штемпели и марки.
+   Палитра кубиков: R #d34b45 · Y #e8b84a · T #40978a · B #34579f
+   ========================================================================== */
+
+:root[data-design="mail"] {
+  /* ????????????? ? ?????????????? UI-??????????? (???????, ???????, ????????? ???, ???????) */
+  --ink: #27344f;
+  --ink-2: #4e5f7d;
+  --serif: var(--n20-font-display);
+  --ui-panel: #fffaf0;
+  --ui-panel-2: #f3ecdf;
+  --ui-border: rgba(52,87,159,.24);
+  --ui-accent: #34579f;
+  --ui-accent-2: #c44741;
+  --ui-on-accent: #fffaf0;
+  --ui-shadow: rgba(20,30,55,.36);
+  --ui-chip: #fffaf0;
+  --ui-chip-ink: #27344f;
+
+  color-scheme: light;
+
+  --n20-r: #d34b45;
+  --n20-y: #e8b84a;
+  --n20-t: #2f7f74;
+  --n20-b: #30469f;
+  --n20-y-ink: #322306;
+  --n20-r-ink: #fffaf0;
+  --n20-t-ink: #fffaf0;
+  --n20-b-ink: #fffaf0;
+
+  --n20-font-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --n20-font-display: "Bahnschrift", "Trebuchet MS", "Segoe UI", sans-serif;
+  --n20-font-ui: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --n20-display-weight: 800;
+  --n20-display-spacing: 0.4px;
+
+  --n20-ink: #27344f;
+  --n20-ink-2: #4e5f7d;
+  --n20-muted: #73809a;
+  --n20-page-ink: #22314f;
+  --n20-page-soft: #4a5d7d;
+  --n20-accent: #34579f;
+  --n20-on-accent: #fffaf0;
+  --n20-accent-strong: #2c4d95;
+  --n20-link: #2c4d95;
+  --n20-ok: #2b7d73;
+  --n20-bad: #b23b36;
+  --n20-hint: #895a1c;
+  --n20-star-on: #d7a23a;
+  --n20-star-off: #d8d0c0;
+  --n20-star-filter: none;
+  --n20-overlay-bg: rgba(25, 35, 60, 0.55);
+
+  --n20-body-bg: #c8c0ae;
+  --n20-page-bg:
+    radial-gradient(56% 30% at 50% 0%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%),
+    repeating-linear-gradient(90deg, rgba(52, 87, 159, 0.035) 0 1px, rgba(52, 87, 159, 0) 1px 30px),
+    linear-gradient(168deg, #f6f1e5 0%, #ede6d6 55%, #e2dac7 100%);
+  /* Авиационная красно-синяя лента по верхнему и нижнему краю */
+  --n20-deco1-bg:
+    repeating-linear-gradient(135deg, #d34b45 0 10px, #fff8ea 10px 20px, #34579f 20px 30px, #fff8ea 30px 40px) 0 0 / 100% 12px no-repeat,
+    repeating-linear-gradient(135deg, #d34b45 0 10px, #fff8ea 10px 20px, #34579f 20px 30px, #fff8ea 30px 40px) 0 100% / 100% 12px no-repeat;
+  --n20-deco1-opacity: 1;
+  /* Круглые почтовые штемпели */
+  --n20-deco2-bg:
+    radial-gradient(circle at 88% 11%, rgba(52, 87, 159, 0) 0 34px, rgba(52, 87, 159, 0.15) 34px 36px, rgba(52, 87, 159, 0) 37px 44px, rgba(52, 87, 159, 0.11) 44px 46px, rgba(52, 87, 159, 0) 47px),
+    radial-gradient(circle at 6% 90%, rgba(211, 75, 69, 0) 0 26px, rgba(211, 75, 69, 0.13) 26px 28px, rgba(211, 75, 69, 0) 29px 36px, rgba(211, 75, 69, 0.1) 36px 38px, rgba(211, 75, 69, 0) 39px);
+  --n20-deco2-opacity: 1;
+
+  --n20-card-bg:
+    repeating-linear-gradient(135deg, rgba(211, 75, 69, 0.6) 0 6px, rgba(255, 250, 240, 0.1) 6px 12px, rgba(52, 87, 159, 0.6) 12px 18px, rgba(255, 250, 240, 0.1) 18px 24px) top 0 left 0 / 100% 5px no-repeat,
+    linear-gradient(180deg, #fffaf0, #f6f0e2);
+  --n20-card-border: 1.5px solid #34579f;
+  --n20-card-border-color: #34579f;
+  --n20-card-shadow: 0 5px 0 rgba(52, 87, 159, 0.2), 0 14px 24px rgba(40, 45, 60, 0.12);
+  --n20-card-radius: 12px;
+  --n20-card-ink: #27344f;
+  --n20-card-soft: #4e5f7d;
+  --n20-card-muted: #73809a;
+  --n20-card-done-bg:
+    repeating-linear-gradient(135deg, rgba(64, 151, 138, 0.55) 0 6px, rgba(245, 252, 249, 0.15) 6px 12px, rgba(52, 87, 159, 0.45) 12px 18px, rgba(245, 252, 249, 0.15) 18px 24px) top 0 left 0 / 100% 5px no-repeat,
+    linear-gradient(180deg, #f1f8f6, #e3f0ec);
+  --n20-card-done-border: #40978a;
+
+  --n20-inset-bg: rgba(52, 87, 159, 0.07);
+  --n20-inset-border: 1.5px solid rgba(52, 87, 159, 0.22);
+  --n20-inset-border-color: rgba(52, 87, 159, 0.22);
+  --n20-inset-radius: 10px;
+  --n20-inset-radius-lg: 12px;
+  --n20-track-bg: rgba(52, 87, 159, 0.15);
+  --n20-bar-bg: linear-gradient(90deg, #34579f, #40978a);
+  --n20-bar-done-bg: linear-gradient(90deg, #40978a, #2b7d73);
+
+  --n20-active-bg: linear-gradient(180deg, #3f65b3, #2a4a90);
+  --n20-active-ink: #fffaf0;
+  --n20-active-border-color: #1c3470;
+  --n20-active-shadow: 0 3px 0 #1c3470;
+
+  --n20-chip-bg: #fffaf0;
+  --n20-chip-border: 1.5px solid #34579f;
+  --n20-chip-ink: #27344f;
+  --n20-chip-shadow: 0 3px 0 rgba(52, 87, 159, 0.2);
+  --n20-chip-radius: 8px;
+
+  --n20-pill-bg: #34579f;
+  --n20-pill-ink: #fffaf0;
+  --n20-pill-border: 1.5px solid #1f3a7a;
+  --n20-pill-radius: 8px;
+  --n20-pill-shadow: 0 3px 0 #1f3a7a;
+  --n20-pill-icon: #e8b84a;
+
+  --n20-btn-bg: linear-gradient(180deg, #3f64b5 0%, #34579f 55%, #284589 100%);
+  --n20-btn-ink: #fffaf0;
+  --n20-btn-border: 1.5px solid #1b3372;
+  --n20-btn-shadow: 0 6px 0 #1b3372, 0 12px 20px rgba(35, 55, 110, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --n20-btn-shadow-active: 0 2px 0 #1b3372, 0 5px 10px rgba(35, 55, 110, 0.24);
+  --n20-btn-radius: 14px;
+  --n20-btn-weight: 800;
+  --n20-btn-tracking: 0.4px;
+  --n20-play-radius: 16px;
+  --n20-play-pad: 0 68px 0 22px;
+  --n20-play-title-tracking: 0.4px;
+  --n20-play-ico-bg: #fffaf0;
+  --n20-play-ico-ink: #2c4d95;
+  --n20-play-ico-radius: 50%;
+  --n20-play-ico-border: 2px dashed #34579f;
+  --n20-play-ico-shadow: 0 3px 0 rgba(52, 87, 159, 0.28);
+
+  --n20-soft-bg: linear-gradient(180deg, #fffaf0, #f2ebdc);
+  --n20-soft-ink: #2c4d95;
+  --n20-soft-border: 1.5px solid #34579f;
+  --n20-soft-shadow: 0 5px 0 rgba(52, 87, 159, 0.22), inset 0 1px 0 #ffffff;
+  --n20-soft-shadow-active: 0 2px 0 rgba(52, 87, 159, 0.22);
+  --n20-soft-radius: 14px;
+
+  --n20-badge-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='9' fill='%23fffaf0' stroke='%2334579f' stroke-width='2' stroke-dasharray='4 3'/%3E%3Crect x='7' y='12' width='30' height='20' rx='2' fill='%23f7ecd4' stroke='%2334579f' stroke-width='2'/%3E%3Cpath d='M7 13l15 11 15-11' fill='none' stroke='%23d34b45' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='22' cy='24' r='5' fill='%23e8b84a'/%3E%3Cpath d='M22 19a5 5 0 0 1 0 10z' fill='%2334579f'/%3E%3C/svg%3E") center / cover no-repeat,
+    #fffaf0;
+  --n20-badge-border: 2px solid #34579f;
+  --n20-badge-radius: 10px;
+  --n20-badge-shadow: 0 4px 0 rgba(52, 87, 159, 0.22), 0 8px 14px rgba(40, 45, 60, 0.14);
+  --n20-brand-weight: 800;
+  --n20-brand-tracking: 2.6px;
+  --n20-title-weight: 800;
+  --n20-title-spacing: 0.5px;
+  --n20-title-shadow: 0 2px 0 #fffaf0, 0 4px 0 rgba(52, 87, 159, 0.18);
+  --n20-page-title-shadow: none;
+  --n20-sub-tracking: 0.6px;
+
+  --n20-hero-bg:
+    radial-gradient(circle at 50% 48%, rgba(255, 250, 240, 0.96) 0 43%, rgba(255, 250, 240, 0) 45%),
+    repeating-conic-gradient(from 45deg at 50% 50%, rgba(211, 75, 69, 0.24) 0 12deg, rgba(255, 250, 240, 0.5) 12deg 24deg, rgba(52, 87, 159, 0.22) 24deg 36deg, rgba(255, 250, 240, 0.5) 36deg 48deg);
+  --n20-hero-border: 1.5px dashed #34579f;
+  --n20-hero-shadow: 0 6px 0 rgba(52, 87, 159, 0.18), 0 14px 24px rgba(40, 45, 60, 0.14);
+  --n20-hero-radius: 18px;
+  --n20-hero-pad: 10px;
+  --n20-hero-disc: rgba(255, 250, 240, 0.78);
+  --n20-hero-ring: rgba(52, 87, 159, 0.48);
+  --n20-hero-dash: 3 6;
+
+  --n20-icon-bg: rgba(52, 87, 159, 0.1);
+  --n20-icon-ink: #2c4d95;
+  --n20-icon-radius: 10px;
+  --n20-icon2-bg: rgba(211, 75, 69, 0.12);
+  --n20-icon2-ink: #b23b36;
+  --n20-iconbtn-bg: #fffaf0;
+  --n20-iconbtn-ink: #2c4d95;
+  --n20-iconbtn-border: 1.5px solid #34579f;
+  --n20-iconbtn-shadow: 0 3px 0 rgba(52, 87, 159, 0.24);
+  --n20-iconbtn-radius: 12px;
+  --n20-timer-bg: #fffaf0;
+  --n20-timer-ink: #2c4d95;
+  --n20-timer-border: 1.5px solid #34579f;
+  --n20-timer-radius: 10px;
+  --n20-timer-shadow: 0 3px 0 rgba(52, 87, 159, 0.24);
+  --n20-timer-font: "Courier New", Consolas, monospace;
+  --n20-timer-tracking: 0.4px;
+  --n20-daily-ico-bg: linear-gradient(180deg, #3f64b5, #2a4a90);
+  --n20-daily-ico-ink: #fffaf0;
+  --n20-daily-ico-radius: 12px;
+  --n20-daily-ico-border: 2px solid #fffaf0;
+  --n20-daily-ico-shadow: 0 3px 0 #1b3372;
+  --n20-daily-btn-radius: 12px;
+  --n20-coinrow-radius: 10px;
+
+  --n20-board-card-bg: linear-gradient(180deg, #fffaf0, #f4eddf);
+  --n20-board-card-border: 1.5px solid #34579f;
+  --n20-board-card-shadow: 0 6px 0 rgba(52, 87, 159, 0.22), 0 16px 28px rgba(40, 45, 60, 0.15), inset 0 0 0 3px #fffaf0;
+  --n20-board-radius: 18px;
+  --n20-board-pad: 16px;
+  --n20-board-card-before:
+    repeating-linear-gradient(135deg, rgba(211, 75, 69, 0.65) 0 7px, rgba(255, 250, 240, 0.1) 7px 14px, rgba(52, 87, 159, 0.65) 14px 21px, rgba(255, 250, 240, 0.1) 21px 28px) 0 5px / 100% 6px no-repeat,
+    repeating-linear-gradient(135deg, rgba(211, 75, 69, 0.65) 0 7px, rgba(255, 250, 240, 0.1) 7px 14px, rgba(52, 87, 159, 0.65) 14px 21px, rgba(255, 250, 240, 0.1) 21px 28px) 0 calc(100% - 5px) / 100% 6px no-repeat;
+  --n20-board-card-before-opacity: 0.9;
+  --n20-board-bg: #fdf7ea;
+  --n20-board-border: 1.5px solid rgba(52, 87, 159, 0.36);
+  --n20-board-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.45);
+  --n20-board-radius-inner: 10px;
+
+  --n20-cell-radius: 14%;
+  --n20-mono-radius: 11%;
+  --n20-cell-border: 1.5px solid rgba(30, 44, 74, 0.48);
+  --n20-cell-shadow:
+    inset 0 2px 0 rgba(255, 250, 240, 0.46),
+    inset 0 -4px 0 rgba(30, 44, 74, 0.12),
+    0 4px 0 rgba(52, 87, 159, 0.25),
+    0 7px 10px rgba(40, 45, 60, 0.14);
+  --n20-cell-light: #fffaf0;
+  --n20-cell-dark: #1c2640;
+  --n20-cell-before: linear-gradient(180deg, rgba(255, 250, 240, 0.68), rgba(255, 250, 240, 0.06));
+  --n20-cell-before-opacity: 0.52;
+  --n20-cell-after: rgba(255, 250, 240, 0.32);
+  --n20-cell-after-opacity: 0.45;
+
+  --n20-line-halo: #fffaf0;
+  --n20-line-main: #22355e;
+  --n20-line-ok: #2b7d73;
+  --n20-line-bad: #b23b36;
+  --n20-notch-fill: #fffaf0;
+  --n20-notch-stroke: #34579f;
+  --n20-notch-dot: #34579f;
+  --n20-notch-end-fill: rgba(255, 250, 240, 0.66);
+  --n20-notch-end-stroke: #d34b45;
+  --n20-notch-end-dot: #d34b45;
+
+  --n20-panel-bg: rgba(255, 250, 240, 0.84);
+  --n20-panel-border: 1.5px dashed #34579f;
+  --n20-panel-radius: 14px;
+  --n20-panel-shadow: 0 4px 0 rgba(52, 87, 159, 0.14);
+  --n20-tile-radius: 12px;
+  --n20-tile-border: 2px solid #fffaf0;
+  --n20-tile-shadow: 0 4px 0 rgba(52, 87, 159, 0.28), 0 8px 12px rgba(40, 45, 60, 0.12);
+  --n20-tile-light: #fffaf0;
+  --n20-tile-dark: #1c2640;
+  --n20-tile-before-opacity: 0.5;
+  --n20-tile-after-opacity: 0.42;
+  --n20-tile-font: "Bahnschrift", "Segoe UI", sans-serif;
+  --n20-tile-num-shadow: none;
+
+  --n20-overlay-bg: rgba(25, 35, 60, 0.55);
+  --n20-modal-bg: linear-gradient(180deg, #fffaf0, #f4eddf);
+  --n20-modal-border: 2px solid #34579f;
+  --n20-modal-ink: #27344f;
+  --n20-modal-soft: #4e5f7d;
+  --n20-modal-shadow:
+    inset 0 0 0 3px #fffaf0,
+    inset 0 0 0 4.5px rgba(211, 75, 69, 0.26),
+    0 8px 0 rgba(52, 87, 159, 0.28),
+    0 28px 56px rgba(25, 35, 60, 0.38);
+  --n20-modal-radius: 20px;
+  --n20-result-bg: linear-gradient(180deg, #3f64b5, #284589);
+  --n20-result-ink: #fffaf0;
+  --n20-result-border: 2px solid #fffaf0;
+  --n20-result-shadow: 0 5px 0 #1b3372, 0 12px 20px rgba(25, 45, 100, 0.26);
+  --n20-toast-bg: #27344f;
+  --n20-toast-ink: #fffaf0;
+  --n20-toast-border: 1.5px solid #e8b84a;
+  --n20-toast-radius: 12px;
+  --n20-toast-bad-bg: #9e3531;
+  --n20-toast-ok-bg: #2b6f66;
+
+  --n20-tier-bg: #fffaf0;
+  --n20-tier-border: 1.5px solid rgba(52, 87, 159, 0.3);
+  --n20-tier-ink: #27344f;
+  --n20-tier-soft: #526482;
+  --n20-tier-radius: 12px;
+  --n20-tier-done-bg: #e9f3f3;
+  --n20-tier-done-border: #40978a;
+  --n20-tier-done-ink: #1e4b4a;
+  --n20-tier-done-soft: #2b7d73;
+  --n20-tier-cur-bg: #e8efff;
+  --n20-tier-cur-border: 2px solid #34579f;
+  --n20-tier-cur-shadow: 0 0 0 3px rgba(52, 87, 159, 0.16);
+  --n20-tier-lock-bg: rgba(255, 250, 240, 0.52);
+  --n20-tier-lock-border: 1.5px dashed rgba(82, 100, 130, 0.4);
+  --n20-tier-lock-border-color: rgba(82, 100, 130, 0.4);
+  --n20-lock-border-style: dashed;
+  --n20-preview-bg: rgba(52, 87, 159, 0.08);
+  --n20-preview-radius: 8px;
+  --n20-tabs-radius: 12px;
+  --n20-tab-radius: 8px;
+  --n20-task-done-bg: linear-gradient(180deg, #eef8f6, #e0f0ec);
+  --n20-task-done-border: #40978a;
+  --n20-task-icon-bg: rgba(52, 87, 159, 0.11);
+  --n20-task-icon-ink: #2c4d95;
+  --n20-task-icon-border: rgba(52, 87, 159, 0.22);
+  --n20-task-title-font: "Bahnschrift", "Segoe UI", sans-serif;
+  --n20-task-title-tracking: 0.2px;
+}
+
+:root[data-design="mail"] .home-title {
+  color: #2c4d95;
+}
+
+/* «Печатная машинка» в подписях и таймере */
+:root[data-design="mail"] .brand-sub,
+:root[data-design="mail"] .level-sub,
+:root[data-design="mail"] .win-style-label {
+  font-family: "Courier New", Consolas, monospace;
+  letter-spacing: 0.3px;
+}
+
+/* Почтовый штемпель на кнопке «Играть» */
+:root[data-design="mail"] .btn-play::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 38px;
+  height: 38px;
+  transform: translateY(-50%) rotate(-12deg);
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 250, 240, 0.78);
+  background: radial-gradient(circle, #e8b84a 0 7px, rgba(232, 184, 74, 0) 8px);
+  pointer-events: none;
+}
+
+:root[data-design="mail"] .task-tier i.on {
+  background: #34579f;
+}

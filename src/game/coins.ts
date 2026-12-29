@@ -242,7 +242,7 @@ export function completeChallenge(progress: Progress, challengeId: string): Chal
 
 // ---------- Уровни ----------
 
-export type LevelCoinKind = 'first' | 'improve' | 'repeat' | 'test-mode';
+export type LevelCoinKind = 'first' | 'improve' | 'repeat' | 'test-mode' | 'hint';
 
 export interface LevelCoinAward {
   kind: LevelCoinKind;
@@ -275,12 +275,15 @@ export function awardLevelCoins(
   const rec = own(progress.levelRewards, key);
   const testMode = Boolean(progress.demoUnlockAll) && !LEVEL_COIN_RULES.testModePays;
   const legacyStars = prevResult ? clampStars(prevResult.stars, 1) : 0;
-  const baseline = Math.max(rec ? clampStars(rec.stars, 1) : 0, legacyStars);
+  // «hinted»-запись означает, что уровень был пройден с подсказкой и ещё не оплачен:
+  // чистый повтор после неё получает полную награду, а не только разницу.
+  const recBaseline = rec && !rec.hinted ? clampStars(rec.stars, 1) : 0;
+  const baseline = Math.max(recBaseline, rec ? 0 : legacyStars);
 
   if (testMode) {
-    const nextStars = Math.max(baseline, stars);
-    if (!rec) {
-      progress.levelRewards[key] = { stars: nextStars, coins: 0 };
+    const nextStars = Math.max(recBaseline, stars);
+    if (!rec || rec.hinted) {
+      progress.levelRewards[key] = { stars: nextStars, coins: rec?.coins ?? 0 };
       saveProgress(progress);
     } else if (nextStars !== rec.stars) {
       rec.stars = nextStars;

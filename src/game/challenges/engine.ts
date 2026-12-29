@@ -211,7 +211,7 @@ function profileBest(rec, requiredMask) {
 function freshLevel(id) {
   return {
     id, attempts: 0, solveCount: 0, solved: false, bestStars: 0, bestHints: null,
-    profiles: {}, styleMask: 0, lineMask: 0, winMask: 0, firstTryDone: false,
+    profiles: {}, styleMask: 0, styleMaskHi: 0, lineMask: 0, lineMaskHi: 0, winMask: 0, firstTryDone: false,
   };
 }
 
@@ -377,8 +377,14 @@ export function applySolve(state, event = {}) {
   const maskKey = String(info.flagsMask);
   if (rec.profiles[maskKey] == null || info.timeMs < rec.profiles[maskKey]) rec.profiles[maskKey] = info.timeMs;
   if (info.flags.first_try) rec.firstTryDone = true;
-  rec.styleMask |= (1 << DESIGN_INDEX[info.designStyle]) >>> 0;
-  rec.lineMask |= (1 << LINE_INDEX[info.lineStyle]) >>> 0;
+  // Стилей и линий теперь по 41 (> 32 бита): индексы 0–31 идут в основной маске,
+  // 32–40 — в дополнительной (Hi), чтобы старшие не заворачивались на младшие биты.
+  const designIdx = DESIGN_INDEX[info.designStyle];
+  if (designIdx < 32) rec.styleMask = ((rec.styleMask | (1 << designIdx)) >>> 0);
+  else rec.styleMaskHi = (((rec.styleMaskHi ?? 0) | (1 << (designIdx - 32))) >>> 0);
+  const lineIdx = LINE_INDEX[info.lineStyle];
+  if (lineIdx < 32) rec.lineMask = ((rec.lineMask | (1 << lineIdx)) >>> 0);
+  else rec.lineMaskHi = (((rec.lineMaskHi ?? 0) | (1 << (lineIdx - 32))) >>> 0);
   rec.winMask |= (1 << WIN_INDEX[info.winStyle]) >>> 0;
 
   // 2. Глобальные счётчики
@@ -589,6 +595,13 @@ export function evaluateCondition(cond, state, ctx = {}) {
         let n;
         if (cond.count_mode === 'solves') {
           n = isLine ? state.totals.lineSolves[id] : state.totals.styleSolves[id];
+        } else if (idx >= 32) {
+          const bitHi = (1 << (idx - 32)) >>> 0;
+          n = 0;
+          for (const rec of Object.values(state.levels)) {
+            const hi = isLine ? rec.lineMaskHi : rec.styleMaskHi;
+            if (((hi ?? 0) & bitHi) !== 0) n++;
+          }
         } else {
           const bit = (1 << idx) >>> 0;
           n = 0;
@@ -614,8 +627,12 @@ export function evaluateCondition(cond, state, ctx = {}) {
         const meta = state.levelMeta[rec.id];
         if (!matchLevelProps(cond.filter, meta)) continue;
         if (!rec.solved) continue;
-        const mask = cond.dimension === 'design_styles' ? rec.styleMask : cond.dimension === 'line_styles' ? rec.lineMask : rec.winMask;
-        const v = popcount(mask);
+        const v =
+          cond.dimension === 'design_styles'
+            ? popcount(rec.styleMask) + popcount(rec.styleMaskHi ?? 0)
+            : cond.dimension === 'line_styles'
+              ? popcount(rec.lineMask) + popcount(rec.lineMaskHi ?? 0)
+              : popcount(rec.winMask);
         if (v > maxVariety) maxVariety = v;
         if (v >= cond.min_per_level) qualifying++;
       }

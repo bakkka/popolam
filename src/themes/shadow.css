@@ -1,0 +1,330 @@
+/* ============================================================================
+   <shadow> · «Театр теней» / short: «Тени»
+   Характер: яванский театр теней ваянг: индиго-ночь, тёплый золотой экран,
+   резные силуэты-гунгананы и филигрань. Тёмная тема.
+   Палитра кубиков: R #df5b4e · Y #f4b23f · T #2fa58f · B #5a78d6
+   ========================================================================== */
+
+:root[data-design="shadow"] {
+  /* ????????????? ? ?????????????? UI-??????????? (???????, ???????, ????????? ???, ???????) */
+  --ink: #f6ead2;
+  --ink-2: #d4c3a4;
+  --serif: var(--n20-font-display);
+  --ui-panel: #252247;
+  --ui-panel-2: #1b1938;
+  --ui-border: rgba(244,178,63,.30);
+  --ui-accent: #f4b23f;
+  --ui-accent-2: #6f8ee6;
+  --ui-on-accent: #2a1a0c;
+  --ui-shadow: rgba(0,0,0,.60);
+  --ui-chip: #2d2a55;
+  --ui-chip-ink: #f6ead2;
+
+  color-scheme: dark;
+
+  --n20-r: #df5b4e;
+  --n20-y: #f4b23f;
+  --n20-t: #2fa58f;
+  --n20-b: #5a78d6;
+  --n20-r-ink: #2a0a06;
+  --n20-y-ink: #2b1c04;
+  --n20-t-ink: #06201b;
+  --n20-b-ink: #0b1236;
+
+  --n20-font-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --n20-font-display: Georgia, "Times New Roman", serif;
+  --n20-font-ui: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --n20-display-weight: 700;
+  --n20-display-spacing: 0.5px;
+
+  --n20-ink: #f6ead2;
+  --n20-ink-2: #d4c3a4;
+  --n20-muted: #a8997e;
+  --n20-page-ink: #f6ead2;
+  --n20-page-soft: #d4c3a4;
+  --n20-page-accent: #f4b23f;
+  --n20-page-ok: #63e0c2;
+  --n20-page-bad: #ff8a7a;
+  --n20-page-hint: #f4b23f;
+  --n20-page-title-shadow: 0 0 16px rgba(244, 178, 63, 0.32), 0 2px 0 rgba(0, 0, 0, 0.3);
+  --n20-accent: #f4b23f;
+  --n20-on-accent: #2a1a0c;
+  --n20-accent-strong: #f7bd56;
+  --n20-link: #f7bd56;
+  --n20-ok: #63e0c2;
+  --n20-bad: #ff8a7a;
+  --n20-hint: #f4b23f;
+  --n20-star-on: #ffc552;
+  --n20-star-off: #3b3759;
+  --n20-star-filter: none;
+  --n20-overlay-bg: rgba(6, 5, 18, 0.74);
+
+  --n20-body-bg: #0d0c1c;
+  --n20-page-bg:
+    radial-gradient(48% 34% at 50% 16%, rgba(244, 178, 63, 0.34), rgba(244, 178, 63, 0.08) 55%, rgba(244, 178, 63, 0) 78%),
+    radial-gradient(42% 30% at 50% 92%, rgba(90, 120, 214, 0.18), rgba(90, 120, 214, 0) 74%),
+    linear-gradient(180deg, #1b1a36 0%, #15142c 58%, #100f22 100%);
+  /* Филигранные завитки ваянга в углах */
+  --n20-deco1-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140' fill='none' stroke='%23f4b23f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 8h50c0 16-12 28-28 28H8'/%3E%3Cpath d='M8 8v50c16 0 28-12 28-28'/%3E%3Cpath d='M24 24c14 0 22 10 22 22s-8 22-22 22'/%3E%3Cpath d='M8 66c0 18 12 30 30 30'/%3E%3Ccircle cx='52' cy='52' r='4' fill='%23f4b23f' stroke='none'/%3E%3Ccircle cx='70' cy='70' r='3' fill='%23f4b23f' stroke='none'/%3E%3Cpath d='M82 30c8-10 22-12 32-4M92 44c8-6 18-6 26 0'/%3E%3C/svg%3E") left 0 top 10px / 132px 132px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140' fill='none' stroke='%23f4b23f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 8h50c0 16-12 28-28 28H8'/%3E%3Cpath d='M8 8v50c16 0 28-12 28-28'/%3E%3Cpath d='M24 24c14 0 22 10 22 22s-8 22-22 22'/%3E%3Cpath d='M8 66c0 18 12 30 30 30'/%3E%3Ccircle cx='52' cy='52' r='4' fill='%23f4b23f' stroke='none'/%3E%3Ccircle cx='70' cy='70' r='3' fill='%23f4b23f' stroke='none'/%3E%3C/svg%3E") right 0 bottom 20px / 124px 124px no-repeat;
+  --n20-deco1-opacity: 0.32;
+  --n20-deco2-bg:
+    radial-gradient(circle at 1px 1px, rgba(244, 178, 63, 0.35) 0 1px, rgba(244, 178, 63, 0) 1.5px) 0 0 / 44px 46px,
+    radial-gradient(40% 28% at 50% 100%, rgba(244, 178, 63, 0.1), rgba(244, 178, 63, 0) 70%);
+  --n20-deco2-opacity: 0.45;
+
+  --n20-card-bg: linear-gradient(180deg, #252247, #1c1a3a);
+  --n20-card-border: 1px solid rgba(244, 178, 63, 0.42);
+  --n20-card-border-color: rgba(244, 178, 63, 0.42);
+  --n20-card-shadow: 0 5px 0 rgba(0, 0, 0, 0.28), 0 14px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 235, 190, 0.1);
+  --n20-card-radius: 18px;
+  --n20-card-ink: #f6ead2;
+  --n20-card-soft: #d4c3a4;
+  --n20-card-muted: #a8997e;
+  --n20-card-done-bg: linear-gradient(180deg, #262a4f, #1d2142);
+  --n20-card-done-border: #63e0c2;
+
+  --n20-inset-bg: rgba(244, 178, 63, 0.08);
+  --n20-inset-border: 1px solid rgba(244, 178, 63, 0.22);
+  --n20-inset-border-color: rgba(244, 178, 63, 0.22);
+  --n20-inset-radius: 12px;
+  --n20-inset-radius-lg: 14px;
+  --n20-track-bg: rgba(244, 178, 63, 0.14);
+  --n20-bar-bg: linear-gradient(90deg, #f4b23f, #df5b4e);
+  --n20-bar-done-bg: linear-gradient(90deg, #63e0c2, #2fa58f);
+
+  --n20-active-bg: linear-gradient(180deg, #f8bd55, #e09a2c);
+  --n20-active-ink: #2a1a0c;
+  --n20-active-border-color: #8a5a14;
+  --n20-active-shadow: 0 3px 0 #8a5a14;
+  --n20-glow-bg: rgba(244, 178, 63, 0.12);
+  --n20-focus-ring: 0 0 0 2px rgba(244, 178, 63, 0.28);
+
+  --n20-chip-bg: rgba(37, 34, 70, 0.9);
+  --n20-chip-border: 1.5px solid rgba(244, 178, 63, 0.4);
+  --n20-chip-ink: #f6ead2;
+  --n20-chip-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+  --n20-chip-radius: 999px;
+
+  --n20-pill-bg: #f4b23f;
+  --n20-pill-ink: #2a1a0c;
+  --n20-pill-border: 1.5px solid #b57a1c;
+  --n20-pill-radius: 999px;
+  --n20-pill-shadow: 0 3px 0 #8a5a14;
+  --n20-pill-icon: #2a1a0c;
+
+  --n20-btn-bg: linear-gradient(180deg, #f9c45f 0%, #efa92f 100%);
+  --n20-btn-ink: #2a1a0c;
+  --n20-btn-border: 2px solid #8a5a14;
+  --n20-btn-shadow: 0 6px 0 #7a4a10, 0 12px 20px rgba(0, 0, 0, 0.35), 0 0 22px rgba(244, 178, 63, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  --n20-btn-shadow-active: 0 2px 0 #7a4a10, 0 5px 10px rgba(0, 0, 0, 0.3);
+  --n20-btn-radius: 16px;
+  --n20-btn-weight: 700;
+  --n20-btn-tracking: 0.3px;
+  --n20-play-radius: 20px;
+  --n20-play-pad: 0 66px 0 22px;
+  --n20-play-title-tracking: 0.4px;
+  --n20-play-ico-bg: #231f44;
+  --n20-play-ico-ink: #f7bd56;
+  --n20-play-ico-radius: 50%;
+  --n20-play-ico-border: 2px solid #f4b23f;
+  --n20-play-ico-shadow: 0 3px 0 #0e0c22;
+  --n20-play-sub-opacity: 0.84;
+
+  --n20-soft-bg: #252247;
+  --n20-soft-ink: #f6ead2;
+  --n20-soft-border: 2px solid rgba(244, 178, 63, 0.5);
+  --n20-soft-shadow: 0 5px 0 rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 235, 190, 0.1);
+  --n20-soft-shadow-active: 0 2px 0 rgba(0, 0, 0, 0.3);
+  --n20-soft-radius: 16px;
+
+  --n20-badge-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='12' fill='%231b1938' stroke='%23f4b23f' stroke-width='2'/%3E%3Cpath d='M22 6C15 12 11 20 15 28c2 4 5 6 7 9 2-3 5-5 7-9 4-8 0-16-7-22z' fill='%23f4b23f'/%3E%3Cpath d='M22 11v20M22 18l-5-4M22 18l5-4M22 24l-5-4M22 24l5-4M22 30l-4-3M22 30l4-3' stroke='%231b1938' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='10' r='2' fill='%23df5b4e'/%3E%3C/svg%3E") center / cover no-repeat,
+    #1b1938;
+  --n20-badge-border: 2px solid #f4b23f;
+  --n20-badge-radius: 13px;
+  --n20-badge-shadow: 0 4px 0 rgba(0, 0, 0, 0.3), 0 0 14px rgba(244, 178, 63, 0.18);
+  --n20-brand-weight: 700;
+  --n20-brand-tracking: 2.4px;
+  --n20-title-weight: 700;
+  --n20-title-spacing: 0.5px;
+  --n20-title-shadow: 0 0 16px rgba(244, 178, 63, 0.32), 0 2px 0 rgba(0, 0, 0, 0.3);
+  --n20-page-title-shadow: 0 0 16px rgba(244, 178, 63, 0.28);
+
+  --n20-hero-bg:
+    radial-gradient(circle at 50% 48%, rgba(255, 228, 168, 0.95) 0 44%, rgba(244, 178, 63, 0.35) 62%, rgba(244, 178, 63, 0) 76%),
+    linear-gradient(180deg, #2a2447, #1a1734);
+  --n20-hero-border: 2px solid #f4b23f;
+  --n20-hero-shadow: 0 6px 0 rgba(0, 0, 0, 0.32), 0 0 30px rgba(244, 178, 63, 0.25), inset 0 0 26px rgba(244, 178, 63, 0.2);
+  --n20-hero-radius: 86px 86px 22px 22px;
+  --n20-hero-pad: 12px;
+  --n20-hero-disc: rgba(255, 236, 190, 0.78);
+  --n20-hero-ring: rgba(90, 60, 20, 0.5);
+  --n20-hero-dash: 3 6;
+
+  --n20-icon-bg: rgba(244, 178, 63, 0.14);
+  --n20-icon-ink: #f7bd56;
+  --n20-icon-radius: 12px;
+  --n20-icon2-bg: rgba(90, 120, 214, 0.18);
+  --n20-icon2-ink: #a9bdff;
+  --n20-iconbtn-bg: #252247;
+  --n20-iconbtn-ink: #f7bd56;
+  --n20-iconbtn-border: 1.5px solid rgba(244, 178, 63, 0.55);
+  --n20-iconbtn-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+  --n20-iconbtn-radius: 50%;
+  --n20-timer-bg: #252247;
+  --n20-timer-ink: #f7bd56;
+  --n20-timer-border: 1.5px solid rgba(244, 178, 63, 0.55);
+  --n20-timer-radius: 999px;
+  --n20-timer-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+  --n20-daily-ico-bg: rgba(244, 178, 63, 0.16);
+  --n20-daily-ico-ink: #f7bd56;
+  --n20-daily-ico-radius: 50%;
+  --n20-daily-ico-border: 1.5px solid #f4b23f;
+  --n20-daily-ico-shadow: none;
+  --n20-daily-btn-bg: linear-gradient(180deg, #f9c45f, #efa92f);
+  --n20-daily-btn-ink: #2a1a0c;
+  --n20-daily-btn-border: 2px solid #8a5a14;
+  --n20-daily-btn-shadow: 0 4px 0 #7a4a10;
+  --n20-daily-btn-shadow-active: 0 2px 0 #7a4a10;
+  --n20-daily-btn-radius: 12px;
+  --n20-coinrow-radius: 999px;
+
+  --n20-board-card-bg: linear-gradient(180deg, #252247, #1c1a3a);
+  --n20-board-card-border: 1.5px solid #f4b23f;
+  --n20-board-card-shadow: 0 6px 0 rgba(0, 0, 0, 0.32), 0 0 28px rgba(244, 178, 63, 0.14), 0 16px 28px rgba(0, 0, 0, 0.4);
+  --n20-board-radius: 24px;
+  --n20-board-pad: 15px;
+  --n20-board-card-before:
+    linear-gradient(90deg, rgba(244, 178, 63, 0.55), rgba(244, 178, 63, 0.55)) 18px 8px / calc(100% - 36px) 2px no-repeat,
+    linear-gradient(90deg, rgba(244, 178, 63, 0.55), rgba(244, 178, 63, 0.55)) 18px calc(100% - 10px) / calc(100% - 36px) 2px no-repeat,
+    radial-gradient(circle at 5px 5px, rgba(244, 178, 63, 0.65) 0 2.2px, rgba(244, 178, 63, 0) 2.6px) 0 5px / 18px 8px repeat-x,
+    radial-gradient(circle at 5px 5px, rgba(244, 178, 63, 0.65) 0 2.2px, rgba(244, 178, 63, 0) 2.6px) 9px calc(100% - 5px) / 18px 8px repeat-x;
+  --n20-board-card-before-opacity: 0.85;
+  --n20-board-bg: #17152f;
+  --n20-board-border: 1.5px dashed rgba(244, 178, 63, 0.34);
+  --n20-board-shadow: inset 0 0 22px rgba(0, 0, 0, 0.4);
+  --n20-board-radius-inner: 12px;
+
+  --n20-cell-radius: 26%;
+  --n20-mono-radius: 22%;
+  --n20-cell-border: 1.5px solid rgba(10, 8, 26, 0.7);
+  --n20-cell-shadow:
+    0 0 0 1px rgba(244, 178, 63, 0.22),
+    inset 0 3px 0 rgba(255, 240, 200, 0.32),
+    inset 0 -5px 0 rgba(0, 0, 0, 0.25),
+    0 4px 0 rgba(0, 0, 0, 0.4),
+    0 0 14px rgba(244, 178, 63, 0.1);
+  --n20-cell-light: #fff0cf;
+  --n20-cell-dark: #130f2a;
+  --n20-cell-before: linear-gradient(180deg, rgba(255, 240, 200, 0.66), rgba(255, 240, 200, 0.06));
+  --n20-cell-before-opacity: 0.55;
+  --n20-cell-after: rgba(255, 240, 200, 0.32);
+  --n20-cell-after-opacity: 0.35;
+
+  --n20-line-halo: #17152f;
+  --n20-line-main: #fff2d0;
+  --n20-line-ok: #63e0c2;
+  --n20-line-bad: #ff8a7a;
+  --n20-notch-fill: #fff2d0;
+  --n20-notch-stroke: #17152f;
+  --n20-notch-dot: #17152f;
+  --n20-notch-end-fill: rgba(255, 242, 208, 0.78);
+  --n20-notch-end-stroke: #17152f;
+  --n20-notch-end-dot: #17152f;
+
+  --n20-panel-bg: rgba(37, 34, 70, 0.9);
+  --n20-panel-border: 1.5px solid rgba(244, 178, 63, 0.42);
+  --n20-panel-radius: 22px;
+  --n20-panel-shadow: 0 4px 0 rgba(0, 0, 0, 0.3), inset 0 0 18px rgba(244, 178, 63, 0.06);
+  --n20-tile-radius: 16px;
+  --n20-tile-border: 1.5px solid rgba(255, 242, 208, 0.3);
+  --n20-tile-shadow: 0 4px 0 rgba(0, 0, 0, 0.4), 0 0 14px rgba(244, 178, 63, 0.08);
+  --n20-tile-light: #fff0cf;
+  --n20-tile-dark: #130f2a;
+  --n20-tile-before-opacity: 0.48;
+  --n20-tile-after-opacity: 0.34;
+  --n20-tile-font: Georgia, "Times New Roman", serif;
+  --n20-tile-num-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+
+  --n20-overlay-bg: rgba(6, 5, 18, 0.74);
+  --n20-modal-bg: linear-gradient(180deg, #252247, #1b1938);
+  --n20-modal-border: 2px solid #f4b23f;
+  --n20-modal-ink: #f6ead2;
+  --n20-modal-soft: #d4c3a4;
+  --n20-modal-shadow: 0 8px 0 rgba(0, 0, 0, 0.34), 0 0 34px rgba(244, 178, 63, 0.16), 0 28px 56px rgba(0, 0, 0, 0.55);
+  --n20-modal-radius: 24px;
+  --n20-modal-title-shadow: 0 0 14px rgba(244, 178, 63, 0.24);
+  --n20-result-bg: linear-gradient(180deg, #f9c45f, #e29b2c);
+  --n20-result-ink: #2a1a0c;
+  --n20-result-border: 2px solid #f4b23f;
+  --n20-result-shadow: 0 5px 0 #7a4a10, 0 12px 20px rgba(0, 0, 0, 0.34);
+  --n20-toast-bg: #252247;
+  --n20-toast-ink: #f6ead2;
+  --n20-toast-border: 2px solid #f4b23f;
+  --n20-toast-radius: 14px;
+  --n20-toast-bad-bg: #5c1f25;
+  --n20-toast-ok-bg: #1e4a44;
+
+  --n20-tier-bg: rgba(244, 178, 63, 0.055);
+  --n20-tier-border: 1.5px solid rgba(244, 178, 63, 0.26);
+  --n20-tier-ink: #f6ead2;
+  --n20-tier-soft: #d4c3a4;
+  --n20-tier-radius: 14px;
+  --n20-tier-done-bg: rgba(99, 224, 194, 0.14);
+  --n20-tier-done-border: #63e0c2;
+  --n20-tier-done-ink: #f6ead2;
+  --n20-tier-done-soft: #a9f0df;
+  --n20-tier-cur-bg: rgba(244, 178, 63, 0.16);
+  --n20-tier-cur-border: 2px solid #f4b23f;
+  --n20-tier-cur-shadow: 0 0 0 2px rgba(244, 178, 63, 0.2);
+  --n20-tier-lock-bg: transparent;
+  --n20-tier-lock-border: 1px dashed rgba(244, 178, 63, 0.28);
+  --n20-tier-lock-border-color: rgba(244, 178, 63, 0.28);
+  --n20-lock-border-style: dashed;
+  --n20-preview-bg: rgba(244, 178, 63, 0.08);
+  --n20-preview-radius: 11px;
+  --n20-tabs-radius: 14px;
+  --n20-tab-radius: 10px;
+  --n20-swatch-radius: 8px;
+  --n20-task-bg: linear-gradient(180deg, #252247, #1c1a3a);
+  --n20-task-done-bg: linear-gradient(180deg, #212c49, #1a2540);
+  --n20-task-done-border: #63e0c2;
+  --n20-task-secret-bg: rgba(244, 178, 63, 0.05);
+  --n20-task-icon-bg: rgba(244, 178, 63, 0.14);
+  --n20-task-icon-ink: #f7bd56;
+  --n20-task-icon-border: rgba(244, 178, 63, 0.26);
+  --n20-task-title-font: Georgia, "Times New Roman", serif;
+}
+
+:root[data-design="shadow"] .home-title {
+  color: #f4b23f;
+}
+
+:root[data-design="shadow"] .brand-name {
+  color: #f7bd56;
+}
+
+/* Силуэт гунганана на кнопке «Играть» */
+:root[data-design="shadow"] .btn-play::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 36px;
+  height: 40px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='40' viewBox='0 0 36 40'%3E%3Cpath d='M18 2C11 8 7 16 11 24c2 4 5 6 7 9 2-3 5-5 7-9 4-8 0-16-7-22z' fill='%23231f44'/%3E%3Cpath d='M18 8v18M18 14l-4-3M18 14l4-3M18 20l-4-3M18 20l4-3' stroke='%23f4b23f' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0.92;
+}
+
+:root[data-design="shadow"] .task-check,
+:root[data-design="shadow"] .collect-check {
+  color: #1b1938;
+}
+
+:root[data-design="shadow"] .task-tier i.on {
+  background: #f4b23f;
+}

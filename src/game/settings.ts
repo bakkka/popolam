@@ -1,4 +1,5 @@
 import { NEW_LINE_STYLE_IDS, NEW_LINE_STYLE_META, type NewLineStyleId } from './new-lines';
+import { NEW_LINE20_STYLE_IDS, NEW_LINE20_STYLE_META, type NewLine20StyleId } from './new-lines-20';
 
 export type DesignStyleId =
   | 'classic'
@@ -21,7 +22,27 @@ export type DesignStyleId =
   | 'neon'
   | 'seabreeze'
   | 'collage'
-  | 'confection';
+  | 'confection'
+  | 'noir'
+  | 'fiesta'
+  | 'picnic'
+  | 'jungle'
+  | 'opart'
+  | 'gzhel'
+  | 'mail'
+  | 'stadium'
+  | 'chalkboard'
+  | 'rosemaling'
+  | 'provence'
+  | 'zellige'
+  | 'chess'
+  | 'terminal'
+  | 'pirates'
+  | 'shadow'
+  | 'fireflies'
+  | 'tiki'
+  | 'cinema'
+  | 'vitrage';
 export type LineStyleId =
   | 'classic'
   | 'ribbon'
@@ -34,9 +55,11 @@ export type LineStyleId =
   | 'train'
   | 'water'
   | 'glow'
-  | NewLineStyleId;
+  | NewLineStyleId
+  | NewLine20StyleId;
 export type PanelStyleId = 'set';
-export type WinStyleId = 'outline' | 'channel';
+/** Оформление победы: остался только «Контур» (тёмный канал убран). */
+export type WinStyleId = 'outline';
 
 export interface DesignStyleInfo {
   id: DesignStyleId;
@@ -67,6 +90,27 @@ export const DESIGN_STYLES: DesignStyleInfo[] = [
   { id: 'seabreeze', name: 'Морской бриз', short: 'Бриз', sw: 'linear-gradient(135deg,#fbf8f0 0 28%,#39b6d6 28% 54%,#1e3a66 54% 76%,#f8c650 76%)' },
   { id: 'collage', name: 'Бумажный коллаж', short: 'Коллаж', sw: 'linear-gradient(135deg,#d9bf95 0 30%,#d9483b 30% 54%,#2f8f8a 54% 76%,#e3a72f 76%)' },
   { id: 'confection', name: 'Конфетная лавка', short: 'Конфетная', sw: 'linear-gradient(135deg,#ffe3ee 0 26%,#ff6f91 26% 52%,#ffd166 52% 72%,#4fd1c5 72%)' },
+  // ---- 20 новых стилей (new20) ----
+  { id: 'noir', name: 'Нуарный детектив', short: 'Нуар', sw: 'linear-gradient(135deg,#1f2328 0 34%,#e7e1d5 34% 62%,#a83438 62% 82%,#c89733 82%)' },
+  { id: 'fiesta', name: 'Фиеста в Мехико', short: 'Фиеста', sw: 'linear-gradient(135deg,#2e58c6 0 25%,#f5b625 25% 50%,#e6454f 50% 75%,#0e8a75 75%)' },
+  { id: 'picnic', name: 'Пикник в клетку', short: 'Пикник', sw: 'linear-gradient(135deg,#fff8ee 0 28%,#d44e48 28% 48%,#3b8763 48% 72%,#f2c64b 72%)' },
+  { id: 'jungle', name: 'Тропические заросли', short: 'Джунгли', sw: 'linear-gradient(135deg,#0f513f 0 28%,#147d6a 28% 52%,#f2c94c 52% 74%,#dc4b3d 74%)' },
+  { id: 'opart', name: 'Оп-арт', short: 'Оп-арт', sw: 'linear-gradient(135deg,#f7f6f1 0 24%,#111216 24% 42%,#ff4f47 42% 62%,#ffd12e 62% 78%,#3f6dff 78%)' },
+  { id: 'gzhel', name: 'Гжельский фарфор', short: 'Гжель', sw: 'linear-gradient(135deg,#f7fbff 0 30%,#2f4fbd 30% 62%,#8cb8ea 62% 82%,#e6b24a 82%)' },
+  { id: 'mail', name: 'Авиапочта', short: 'Почта', sw: 'repeating-linear-gradient(135deg,#d34b45 0 10px,#fff8ea 10px 18px,#30469f 18px 28px,#fff8ea 28px 36px)' },
+  { id: 'stadium', name: 'Матч на стадионе', short: 'Стадион', sw: 'linear-gradient(135deg,#147a52 0 30%,#f1f7ee 30% 48%,#d9443b 48% 72%,#f5c93f 72%)' },
+  { id: 'chalkboard', name: 'Школьная доска', short: 'Доска', sw: 'linear-gradient(135deg,#1e3a32 0 45%,#f5dc72 45% 57%,#f08a7f 57% 72%,#6fd2bd 72% 86%,#8fa9f0 86%)' },
+  { id: 'rosemaling', name: 'Северная роспись', short: 'Роспись', sw: 'linear-gradient(135deg,#f5ecd9 0 24%,#3452a6 24% 44%,#c54b43 44% 66%,#e2ad4e 66% 82%,#357d6e 82%)' },
+  { id: 'provence', name: 'Лавандовый Прованс', short: 'Прованс', sw: 'linear-gradient(135deg,#efe9fa 0 26%,#7f7cc9 26% 52%,#ebc052 52% 72%,#79a88a 72%)' },
+  { id: 'zellige', name: 'Марракеш', short: 'Марракеш', sw: 'linear-gradient(135deg,#2c56b4 0 28%,#f0b63a 28% 50%,#d55a3f 50% 72%,#1fa58a 72%)' },
+  { id: 'chess', name: 'Шахматный клуб', short: 'Шахматы', sw: 'linear-gradient(135deg,#f5f0e3 0 25%,#2d2620 25% 45%,#1f5a4d 45% 67%,#dfb154 67% 83%,#b64b55 83%)' },
+  { id: 'terminal', name: 'Фосфорный терминал', short: 'Терминал', sw: 'linear-gradient(135deg,#06130e 0 38%,#3bf0a5 38% 60%,#ffd447 60% 74%,#5aa7ff 74%)' },
+  { id: 'pirates', name: 'Пиратская карта', short: 'Карта', sw: 'linear-gradient(135deg,#efdcb6 0 30%,#7a5a32 30% 42%,#c64b3f 42% 62%,#3a4d9e 62% 82%,#3f9188 82%)' },
+  { id: 'shadow', name: 'Театр теней', short: 'Тени', sw: 'linear-gradient(135deg,#17162e 0 32%,#f4b23f 32% 54%,#5a78d6 54% 72%,#df5b4e 72% 86%,#2fa58f 86%)' },
+  { id: 'fireflies', name: 'Лес светлячков', short: 'Светлячки', sw: 'linear-gradient(135deg,#0b2324 0 34%,#4fd6b0 34% 52%,#ffd35c 52% 70%,#f26a5a 70% 85%,#6c9cff 85%)' },
+  { id: 'tiki', name: 'Тики-бар', short: 'Тики', sw: 'linear-gradient(135deg,#231812 0 30%,#e8614c 30% 52%,#f4b23e 52% 70%,#2fa58f 70% 86%,#4e7dc9 86%)' },
+  { id: 'cinema', name: 'Киносеанс', short: 'Кино', sw: 'linear-gradient(135deg,#32121c 0 28%,#d8535a 28% 50%,#f2c14e 50% 72%,#1f7f76 72% 86%,#fff4de 86%)' },
+  { id: 'vitrage', name: 'Готический витраж', short: 'Витраж', sw: 'linear-gradient(135deg,#11131d 0 24%,#d23a55 24% 44%,#f2b544 44% 60%,#238a76 60% 76%,#3f6dcc 76%)' },
 ];
 
 export interface LineStyleInfo {
@@ -91,6 +135,11 @@ export const LINE_STYLES: LineStyleInfo[] = [
   // вторая волна (new-lines.ts)
   ...NEW_LINE_STYLE_IDS.map((id) => {
     const m = NEW_LINE_STYLE_META[id];
+    return { id, name: m.name, short: m.short, hint: m.hint };
+  }),
+  // третья волна (new-lines-20.ts)
+  ...NEW_LINE20_STYLE_IDS.map((id) => {
+    const m = NEW_LINE20_STYLE_META[id];
     return { id, name: m.name, short: m.short, hint: m.hint };
   }),
 ];
@@ -119,7 +168,7 @@ export const DEFAULT_SETTINGS: Settings = {
   designStyle: 'classic',
   lineStyle: 'ribbon',
   panelStyle: 'set',
-  winStyle: 'channel',
+  winStyle: 'outline',
   sound: true,
   symbols: false,
 };
@@ -148,7 +197,8 @@ export function loadSettings(): Settings {
         typeof parsed.panelStyle === 'string' && VALID_PANELS.has(parsed.panelStyle)
           ? (parsed.panelStyle as PanelStyleId)
           : DEFAULT_SETTINGS.panelStyle,
-      winStyle: parsed.winStyle === 'outline' ? 'outline' : 'channel',
+      // «Тёмный канал» убран: старые сохранения с channel мягко переходят на «Контур».
+      winStyle: 'outline',
       sound: typeof parsed.sound === 'boolean' ? parsed.sound : DEFAULT_SETTINGS.sound,
       symbols: typeof parsed.symbols === 'boolean' ? parsed.symbols : DEFAULT_SETTINGS.symbols,
     };

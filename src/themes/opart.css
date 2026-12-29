@@ -1,0 +1,354 @@
+/* ============================================================================
+   <opart> · «Оп-арт» / short: «Оп-арт»
+   Характер: оптические иллюзии, жёсткие полосы и концентрические круги,
+   плакатная типографика, острые углы и смещённые тени.
+   Палитра кубиков: R #ff4f47 · Y #ffd12e · T #1fb8aa · B #3f6dff
+   ========================================================================== */
+
+:root[data-design="opart"] {
+  /* ????????????? ? ?????????????? UI-??????????? (???????, ???????, ????????? ???, ???????) */
+  --ink: #121317;
+  --ink-2: #3b3d44;
+  --serif: var(--n20-font-display);
+  --ui-panel: #fffefa;
+  --ui-panel-2: #f0efe9;
+  --ui-border: rgba(18,19,23,.32);
+  --ui-accent: #b82c27;
+  --ui-accent-2: #e0a800;
+  --ui-on-accent: #fffefa;
+  --ui-shadow: rgba(10,10,12,.28);
+  --ui-chip: #fffefa;
+  --ui-chip-ink: #121317;
+
+  color-scheme: light;
+
+  --n20-r: #ff4f47;
+  --n20-y: #ffd12e;
+  --n20-t: #1fb8aa;
+  --n20-b: #3f6dff;
+  --n20-y-ink: #0e0e13;
+  --n20-r-ink: #0e0e13;
+  --n20-t-ink: #0e0e13;
+  --n20-b-ink: #ffffff;
+
+  --n20-font-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --n20-font-display: "Bahnschrift", "Arial Narrow", "Segoe UI", sans-serif;
+  --n20-font-ui: "Bahnschrift", "Segoe UI", sans-serif;
+  --n20-display-weight: 800;
+  --n20-display-spacing: 0.8px;
+  --n20-display-transform: uppercase;
+
+  --n20-ink: #121317;
+  --n20-ink-2: #3b3d44;
+  --n20-muted: #6d6f77;
+  --n20-page-ink: #121317;
+  --n20-page-soft: #3f4148;
+  --n20-accent: #ff4f47;
+  --n20-on-accent: #111216;
+  --n20-accent-strong: #111216;
+  --n20-link: #111216;
+  --n20-ok: #0f7c72;
+  --n20-bad: #d92d20;
+  --n20-hint: #7d5a00;
+  --n20-star-on: #ffd12e;
+  --n20-star-off: #dcdcd6;
+  --n20-star-filter: none;
+  --n20-overlay-bg: rgba(17, 17, 20, 0.68);
+
+  --n20-body-bg: #c9c8c1;
+  --n20-page-bg:
+    repeating-linear-gradient(90deg, rgba(17, 18, 23, 0.045) 0 2px, rgba(17, 18, 23, 0) 2px 36px),
+    #f7f6f1;
+  /* Чёрно-белые полосы сверху и снизу */
+  --n20-deco1-bg:
+    repeating-linear-gradient(135deg, #131418 0 7px, #f7f6f1 7px 14px) 0 0 / 100% 14px no-repeat,
+    repeating-linear-gradient(135deg, #131418 0 7px, #f7f6f1 7px 14px) 0 100% / 100% 14px no-repeat;
+  --n20-deco1-opacity: 1;
+  /* Концентрические круги в правом верхнем углу */
+  --n20-deco2-bg:
+    repeating-radial-gradient(circle at 104% 13%, rgba(17, 18, 23, 0) 0 108px, rgba(17, 18, 23, 0.1) 108px 113px, rgba(17, 18, 23, 0) 113px 136px, rgba(17, 18, 23, 0.1) 136px 141px, rgba(17, 18, 23, 0) 141px 164px, rgba(17, 18, 23, 0.1) 164px 169px, rgba(17, 18, 23, 0) 169px 192px);
+  --n20-deco2-opacity: 0.85;
+
+  --n20-card-bg: #fffefa;
+  --n20-card-border: 3px solid #121317;
+  --n20-card-border-color: #121317;
+  --n20-card-shadow: 6px 6px 0 #121317, 0 14px 22px rgba(0, 0, 0, 0.12);
+  --n20-card-radius: 0px;
+  --n20-card-ink: #121317;
+  --n20-card-soft: #3b3d44;
+  --n20-card-muted: #6d6f77;
+  --n20-card-done-bg: #ffd12e;
+  --n20-card-done-border: #121317;
+
+  --n20-inset-bg: #f0efe9;
+  --n20-inset-border: 2px solid #121317;
+  --n20-inset-border-color: #121317;
+  --n20-inset-radius: 0px;
+  --n20-inset-radius-lg: 0px;
+  --n20-track-bg: #e4e3dc;
+  --n20-track-shadow: inset 0 0 0 2px #121317;
+  --n20-bar-bg: #121317;
+  --n20-bar-done-bg: #121317;
+
+  --n20-active-bg: #ff4f47;
+  --n20-active-ink: #111216;
+  --n20-active-border-color: #111216;
+  --n20-active-shadow: 3px 3px 0 #111216;
+  --n20-glow-bg: #fff1a8;
+  --n20-focus-ring: 4px 4px 0 #111216;
+
+  --n20-chip-bg: #fffefa;
+  --n20-chip-border: 2px solid #121317;
+  --n20-chip-ink: #121317;
+  --n20-chip-shadow: 3px 3px 0 #121317;
+  --n20-chip-radius: 0px;
+
+  --n20-pill-bg: #121317;
+  --n20-pill-ink: #fffefa;
+  --n20-pill-border: 2px solid #121317;
+  --n20-pill-radius: 0px;
+  --n20-pill-shadow: 3px 3px 0 #ff4f47;
+  --n20-pill-icon: #ffd12e;
+
+  --n20-btn-bg: #17181d;
+  --n20-btn-ink: #fffefa;
+  --n20-btn-border: 2px solid #000000;
+  --n20-btn-shadow: 6px 6px 0 #ff4f47, 0 12px 18px rgba(0, 0, 0, 0.18);
+  --n20-btn-shadow-active: 2px 2px 0 #ff4f47, 0 4px 8px rgba(0, 0, 0, 0.16);
+  --n20-btn-radius: 0px;
+  --n20-btn-weight: 800;
+  --n20-btn-tracking: 1px;
+  --n20-btn-transform: uppercase;
+  --n20-play-radius: 0px;
+  --n20-play-pad: 0 70px 0 20px;
+  --n20-play-title-tracking: 1.4px;
+  --n20-play-title-transform: uppercase;
+  --n20-play-ico-bg: #ffd12e;
+  --n20-play-ico-ink: #111216;
+  --n20-play-ico-radius: 0px;
+  --n20-play-ico-border: 2px solid #111216;
+  --n20-play-ico-shadow: 3px 3px 0 #111216;
+
+  --n20-soft-bg: #fffefa;
+  --n20-soft-ink: #121317;
+  --n20-soft-border: 2px solid #121317;
+  --n20-soft-shadow: 5px 5px 0 #121317;
+  --n20-soft-shadow-active: 2px 2px 0 #121317;
+  --n20-soft-radius: 0px;
+
+  --n20-badge-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' fill='%23121317'/%3E%3Ccircle cx='22' cy='22' r='13' fill='%23f7f6f1'/%3E%3Cpath d='M22 9a13 13 0 0 1 0 26z' fill='%23ff4f47'/%3E%3Cpath d='M22 6v32' stroke='%23121317' stroke-width='3.5'/%3E%3Cpath d='M0 0l8 8M36 36l8 8' stroke='%23ffd12e' stroke-width='3'/%3E%3C/svg%3E") center / cover no-repeat,
+    #121317;
+  --n20-badge-border: 3px solid #121317;
+  --n20-badge-radius: 0px;
+  --n20-badge-shadow: 4px 4px 0 #ff4f47;
+  --n20-brand-weight: 800;
+  --n20-brand-tracking: 2.8px;
+  --n20-brand-transform: uppercase;
+  --n20-title-weight: 800;
+  --n20-title-spacing: 1px;
+  --n20-title-transform: uppercase;
+  --n20-title-shadow: 4px 4px 0 #ff4f47, 8px 8px 0 #ffd12e;
+  --n20-tagline-weight: 700;
+  --n20-page-title-shadow: 3px 3px 0 #ffd12e;
+
+  --n20-hero-bg: repeating-radial-gradient(circle at 50% 50%, #121317 0 4px, #fffefa 4px 15px);
+  --n20-hero-border: 3px solid #121317;
+  --n20-hero-shadow: 6px 6px 0 #ffd12e, 0 14px 22px rgba(0, 0, 0, 0.16);
+  --n20-hero-radius: 0px;
+  --n20-hero-pad: 12px;
+  --n20-hero-disc: rgba(255, 254, 250, 0.88);
+  --n20-hero-ring: rgba(255, 79, 71, 0.95);
+  --n20-hero-dash: 1.5 5;
+
+  --n20-icon-bg: #ffd12e;
+  --n20-icon-ink: #111216;
+  --n20-icon-radius: 0px;
+  --n20-icon-shadow: 2px 2px 0 #111216;
+  --n20-icon2-bg: #ff4f47;
+  --n20-icon2-ink: #111216;
+  --n20-icon2-shadow: 2px 2px 0 #111216;
+  --n20-iconbtn-bg: #fffefa;
+  --n20-iconbtn-ink: #111216;
+  --n20-iconbtn-border: 2px solid #111216;
+  --n20-iconbtn-shadow: 3px 3px 0 #111216;
+  --n20-iconbtn-radius: 0px;
+  --n20-timer-bg: #121317;
+  --n20-timer-ink: #ffd12e;
+  --n20-timer-border: 2px solid #121317;
+  --n20-timer-radius: 0px;
+  --n20-timer-shadow: 3px 3px 0 #ff4f47;
+  --n20-timer-font: "Bahnschrift", "Segoe UI", monospace;
+  --n20-timer-tracking: 0.8px;
+  --n20-daily-ico-bg: #ff4f47;
+  --n20-daily-ico-ink: #111216;
+  --n20-daily-ico-radius: 0px;
+  --n20-daily-ico-border: 2px solid #111216;
+  --n20-daily-ico-shadow: 2px 2px 0 #111216;
+  --n20-daily-btn-radius: 0px;
+  --n20-coinrow-radius: 0px;
+
+  --n20-board-card-bg: #fffefa;
+  --n20-board-card-border: 3px solid #111216;
+  --n20-board-card-shadow: 8px 8px 0 #111216, 0 16px 26px rgba(0, 0, 0, 0.14);
+  --n20-board-radius: 0px;
+  --n20-board-card-before:
+    repeating-linear-gradient(135deg, rgba(17, 18, 23, 0.16) 0 6px, rgba(17, 18, 23, 0) 6px 14px) 0 0 / 100% 9px no-repeat,
+    repeating-linear-gradient(135deg, rgba(17, 18, 23, 0.16) 0 6px, rgba(17, 18, 23, 0) 6px 14px) 0 100% / 100% 9px no-repeat;
+  --n20-board-card-before-opacity: 0.9;
+  --n20-board-bg: #fffefa;
+  --n20-board-border: 2px solid #111216;
+  --n20-board-shadow: inset 0 0 0 4px #f0efe9;
+  --n20-board-radius-inner: 0px;
+
+  --n20-cell-radius: 0px;
+  --n20-mono-radius: 0px;
+  --n20-cell-border: 2px solid #111216;
+  --n20-cell-shadow: 3px 3px 0 #111216;
+  --n20-cell-light: #ffffff;
+  --n20-cell-dark: #101116;
+  --n20-cell-before-opacity: 0;
+  --n20-cell-after-opacity: 0;
+
+  --n20-line-halo: #fffefa;
+  --n20-line-main: #121317;
+  --n20-line-ok: #0f7c72;
+  --n20-line-bad: #d92d20;
+  --n20-notch-fill: #ffd12e;
+  --n20-notch-stroke: #111216;
+  --n20-notch-dot: #111216;
+  --n20-notch-end-fill: rgba(255, 209, 46, 0.55);
+  --n20-notch-end-stroke: #111216;
+  --n20-notch-end-dot: #111216;
+
+  --n20-panel-bg: #fffefa;
+  --n20-panel-border: 3px solid #111216;
+  --n20-panel-radius: 0px;
+  --n20-panel-shadow: 6px 6px 0 #111216;
+  --n20-tile-radius: 0px;
+  --n20-tile-border: 2px solid #111216;
+  --n20-tile-shadow: 3px 3px 0 #111216;
+  --n20-tile-light: #ffffff;
+  --n20-tile-dark: #111216;
+  --n20-tile-before-opacity: 0;
+  --n20-tile-after-opacity: 0;
+  --n20-tile-font: "Bahnschrift", "Segoe UI", sans-serif;
+  --n20-tile-num-shadow: none;
+
+  --n20-overlay-bg: rgba(17, 17, 20, 0.68);
+  --n20-modal-bg: #fffefa;
+  --n20-modal-border: 3px solid #111216;
+  --n20-modal-ink: #121317;
+  --n20-modal-soft: #3b3d44;
+  --n20-modal-shadow: 10px 10px 0 #111216, 14px 14px 0 #ffd12e, 0 28px 50px rgba(0, 0, 0, 0.24);
+  --n20-modal-radius: 0px;
+  --n20-modal-title-tracking: 1.2px;
+  --n20-result-bg: #ff4f47;
+  --n20-result-ink: #111216;
+  --n20-result-border: 3px solid #111216;
+  --n20-result-shadow: 4px 4px 0 #111216;
+  --n20-result-radius: 0px;
+  --n20-toast-bg: #121317;
+  --n20-toast-ink: #fffefa;
+  --n20-toast-border: 2px solid #ffd12e;
+  --n20-toast-radius: 0px;
+  --n20-toast-bad-bg: #d92d20;
+  --n20-toast-ok-bg: #0f7c72;
+
+  --n20-tier-bg: #fffefa;
+  --n20-tier-border: 2px solid #111216;
+  --n20-tier-ink: #121317;
+  --n20-tier-soft: #44464d;
+  --n20-tier-radius: 0px;
+  --n20-tier-shadow: 3px 3px 0 rgba(17, 18, 23, 0.22);
+  --n20-tier-font: "Bahnschrift", "Segoe UI", sans-serif;
+  --n20-tier-done-bg: #ffd12e;
+  --n20-tier-done-border: #111216;
+  --n20-tier-done-ink: #121317;
+  --n20-tier-done-soft: #33343a;
+  --n20-tier-cur-bg: #ff4f47;
+  --n20-tier-cur-border: 3px solid #111216;
+  --n20-tier-cur-shadow: 5px 5px 0 #111216;
+  --n20-tier-lock-bg: transparent;
+  --n20-tier-lock-border: 1.5px dashed rgba(17, 18, 23, 0.38);
+  --n20-tier-lock-border-color: rgba(17, 18, 23, 0.38);
+  --n20-lock-border-style: dashed;
+  --n20-preview-bg: #f0efe9;
+  --n20-preview-radius: 0px;
+  --n20-tabs-radius: 0px;
+  --n20-tab-radius: 0px;
+  --n20-swatch-radius: 0px;
+  --n20-task-radius: 0px;
+  --n20-task-done-bg: #ffd12e;
+  --n20-task-done-border: #111216;
+  --n20-task-secret-bg: #f0efe9;
+  --n20-task-icon-bg: #121317;
+  --n20-task-icon-ink: #ffd12e;
+  --n20-task-icon-border: #111216;
+  --n20-task-icon-radius: 0px;
+  --n20-task-title-font: "Bahnschrift", "Segoe UI", sans-serif;
+  --n20-task-title-tracking: 0.3px;
+  --n20-task-check-bg: #ff4f47;
+  --n20-task-check-shadow: 2px 2px 0 #111216;
+}
+
+/* Клетки — плоские плакатные квадраты */
+:root[data-design="opart"] .cell {
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--cell-c) 93%, #ffffff) 0%,
+    var(--cell-c) 55%,
+    color-mix(in srgb, var(--cell-c) 93%, #000000) 100%
+  );
+}
+
+:root[data-design="opart"] .home-title {
+  color: #121317;
+  margin-top: 18px;
+}
+
+/* Чёрная плашка-подзаголовок */
+:root[data-design="opart"] .home-tagline {
+  background: #121317;
+  color: #fffefa;
+  padding: 6px 12px 5px;
+  max-width: 340px;
+  line-height: 1.3;
+  border-radius: 0;
+}
+
+/* Мишень на кнопке «Играть» */
+:root[data-design="opart"] .btn-play::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #ffd12e 0 22%,
+    #111216 23% 42%,
+    #ff4f47 43% 62%,
+    #111216 63% 82%,
+    #fffefa 83%
+  );
+  pointer-events: none;
+}
+
+:root[data-design="opart"] .task-title {
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+:root[data-design="opart"] .task-check,
+:root[data-design="opart"] .collect-check,
+:root[data-design="opart"] .tasks-new-badge {
+  border-radius: 0;
+}
+
+:root[data-design="opart"] .task-tier i {
+  border-radius: 0;
+}

@@ -198,20 +198,14 @@ async function markerInfo(page) {
     .join(' ');
   check('line points follow reversed solution prefix', linePts.includes(revPrefix), `${revPrefix} | got: ${linePts.slice(0, 120)}`);
 
-  // Добиваем подсказками до победы
-  let solved = false;
-  for (let i = 0; i < 16; i++) {
-    if (await page.locator('#btnHint').isDisabled()) break;
-    await page.click('#btnHint');
-    await page.waitForTimeout(150);
-  }
-  await page
-    .waitForSelector('.result-modal', { timeout: 5000 })
-    .then(() => {
-      solved = true;
-    })
-    .catch(() => {});
-  check('hints from the end lead to solution', solved);
+  // Вторая подсказка исчерпывает лимит (2 на уровень): кнопка блокируется, автопоказа решения нет
+  await page.click('#btnHint');
+  await page.waitForTimeout(180);
+  const hintState = await page.evaluate(() => {
+    const btn = document.querySelector('#btnHint');
+    return { disabled: btn.disabled, text: btn.innerText.replace(/\s+/g, ' '), cls: btn.className, solved: Boolean(document.querySelector('#boardWrap.solved')) };
+  });
+  check('second hint exhausts the limit (2/2) and does not auto-solve', hintState.disabled && hintState.cls.includes('hints-exhausted') && hintState.text.includes('2/2') && !hintState.solved, JSON.stringify(hintState));
   check('no errors in hint-from-end scenario', errors.length === 0, errors.join('; '));
   await context.close();
 }

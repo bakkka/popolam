@@ -136,16 +136,18 @@ function bfsPath(lvl, target) {
 }
 
 // 1) Все 5 уровней с монолитами: данные, наличие плит, решение драгом
-check('5 monolith levels appended (ids 191–195)', blockLevels.length === 5 && blockLevels.every((l, i) => l.id === 191 + i), blockLevels.map((l) => l.id).join(','));
+const originalBlocks = blockLevels.filter((l) => l.id >= 191 && l.id <= 195);
+check('includes 5 original monolith levels 191–195', originalBlocks.length === 5 && originalBlocks.every((l, i) => l.id === 191 + i), originalBlocks.map((l) => l.id).join(','));
+check('monolith level set expanded (many blocks levels)', blockLevels.length >= 30, `count=${blockLevels.length}`);
 {
   const { context, page, errors } = await openPage();
   await page.click('#btnLevels');
   await page.waitForSelector('.levels-modal');
-  check('levels modal has 195 levels and 5 monolith dots after test mode', (await page.locator('.level-btn').count()) === 195);
+  check('levels modal has 258 levels', (await page.locator('.level-btn').count()) === 258);
   await page.click('#btnTestMode');
   await page.waitForTimeout(100);
-  check('5 mode dots shown in test mode', (await page.locator('.level-btn .mode-dot').count()) === 5);
-  for (const lvl of blockLevels) {
+  check('monolith mode dots shown in test mode', (await page.locator('.level-btn .mode-dot').count()) === blockLevels.length, `dots=${await page.locator('.level-btn .mode-dot').count()} blocks=${blockLevels.length}`);
+  for (const lvl of originalBlocks) {
     if (!(await page.locator('.levels-modal').count())) {
       await page.click('#btnLevels');
       await page.waitForSelector('.levels-modal');
@@ -242,14 +244,14 @@ check('5 monolith levels appended (ids 191–195)', blockLevels.length === 5 && 
   await page.waitForTimeout(150);
   const status = await page.locator('#status').innerText();
   check('hint adds a segment on a monolith level', status.includes('Подсказка'), status);
-  // Подсказки до победы должны довести до корректного решения
-  for (let i = 0; i < 30; i++) {
-    if (await page.locator('#boardWrap.solved').count()) break;
-    await page.click('#btnHint');
-    await page.waitForTimeout(30);
-  }
-  await page.waitForSelector('#boardWrap.solved', { timeout: 5000 });
-  check('hints lead to a valid solution on a monolith level', (await page.locator('#boardWrap.solved').count()) === 1);
+  // Максимум 2 подсказки на уровень: после второй кнопка блокируется, автопоказа решения нет
+  await page.click('#btnHint');
+  await page.waitForTimeout(160);
+  const hintState = await page.evaluate(() => {
+    const btn = document.querySelector('#btnHint');
+    return { disabled: btn.disabled, text: btn.innerText.replace(/\s+/g, ' '), cls: btn.className, solved: Boolean(document.querySelector('#boardWrap.solved')) };
+  });
+  check('hint limit is 2 per level: button disabled, no auto-solve', hintState.disabled && hintState.cls.includes('hints-exhausted') && hintState.text.includes('2/2') && !hintState.solved, JSON.stringify(hintState));
   check('no errors in monolith hint scenario', errors.length === 0, errors.join('; '));
   await context.close();
 }

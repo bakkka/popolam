@@ -1,0 +1,320 @@
+/* ============================================================================
+   <stadium> · «Матч на стадионе» / short: «Стадион»
+   Характер: свежая трава, белая разметка, беговая дорожка и табло матча.
+   Палитра кубиков: R #e94f45 · Y #f5c93f · T #1f9a6a · B #3f74d6
+   ========================================================================== */
+
+:root[data-design="stadium"] {
+  /* ????????????? ? ?????????????? UI-??????????? (???????, ???????, ????????? ???, ???????) */
+  --ink: #123a2b;
+  --ink-2: #3b5e50;
+  --serif: var(--n20-font-display);
+  --ui-panel: #fffefa;
+  --ui-panel-2: #edf6ea;
+  --ui-border: rgba(31,154,106,.26);
+  --ui-accent: #0f6a46;
+  --ui-accent-2: #e94f45;
+  --ui-on-accent: #fffdf4;
+  --ui-shadow: rgba(8,35,22,.36);
+  --ui-chip: #fffefa;
+  --ui-chip-ink: #123a2b;
+
+  color-scheme: light;
+
+  --n20-r: #d9443b;
+  --n20-y: #f5c93f;
+  --n20-t: #147a52;
+  --n20-b: #3f74d6;
+  --n20-y-ink: #2a2004;
+  --n20-r-ink: #fffdf4;
+  --n20-t-ink: #fffdf4;
+  --n20-b-ink: #fffdf4;
+
+  --n20-font-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --n20-font-display: "Bahnschrift", "Arial Narrow", "Segoe UI", sans-serif;
+  --n20-font-ui: "Bahnschrift", "Segoe UI", sans-serif;
+  --n20-display-weight: 800;
+  --n20-display-spacing: 0.8px;
+  --n20-display-transform: uppercase;
+
+  --n20-ink: #123a2b;
+  --n20-ink-2: #3b5e50;
+  --n20-muted: #698579;
+  --n20-page-ink: #113728;
+  --n20-page-soft: #3b5d4f;
+  --n20-accent: #1f9a6a;
+  --n20-on-accent: #fffdf4;
+  --n20-accent-strong: #147a52;
+  --n20-link: #147a52;
+  --n20-ok: #147a52;
+  --n20-bad: #b3342e;
+  --n20-hint: #895c0e;
+  --n20-star-on: #e0a51c;
+  --n20-star-off: #d5ddcf;
+  --n20-star-filter: none;
+  --n20-overlay-bg: rgba(10, 35, 25, 0.6);
+
+  --n20-body-bg: #a9c4a4;
+  --n20-page-bg:
+    radial-gradient(60% 34% at 50% 0%, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0) 70%),
+    repeating-linear-gradient(90deg, rgba(40, 168, 115, 0.1) 0 46px, rgba(40, 168, 115, 0.025) 46px 92px),
+    linear-gradient(180deg, #f3f9ef 0%, #e8f3e3 56%, #d8ead3 100%);
+  /* Беговая дорожка на верхнем и нижнем крае */
+  --n20-deco1-bg:
+    repeating-linear-gradient(90deg, #e94f45 0 18px, #fff8ec 18px 21px, #f5c93f 21px 39px, #fff8ec 39px 42px) 0 0 / 100% 9px no-repeat,
+    repeating-linear-gradient(90deg, #f5c93f 0 18px, #fff8ec 18px 21px, #e94f45 21px 39px, #fff8ec 39px 42px) 0 100% / 100% 9px no-repeat;
+  --n20-deco1-opacity: 1;
+  /* Дуги разметки поля внизу */
+  --n20-deco2-bg:
+    radial-gradient(circle at 50% 110%, rgba(31, 154, 106, 0) 0 150px, rgba(31, 154, 106, 0.16) 150px 154px, rgba(31, 154, 106, 0) 155px 220px, rgba(31, 154, 106, 0.11) 220px 224px, rgba(31, 154, 106, 0) 225px);
+  --n20-deco2-opacity: 1;
+
+  --n20-card-bg: linear-gradient(180deg, #fffefa, #f2f8ee);
+  --n20-card-border: 1.5px solid rgba(31, 154, 106, 0.45);
+  --n20-card-border-color: rgba(31, 154, 106, 0.45);
+  --n20-card-shadow: 0 5px 0 rgba(20, 122, 82, 0.25), 0 13px 22px rgba(20, 60, 40, 0.12);
+  --n20-card-radius: 18px;
+  --n20-card-ink: #123a2b;
+  --n20-card-soft: #3b5e50;
+  --n20-card-muted: #698579;
+  --n20-card-done-bg: linear-gradient(180deg, #ecf8f0, #def1e5);
+  --n20-card-done-border: #1f9a6a;
+
+  --n20-inset-bg: rgba(31, 154, 106, 0.09);
+  --n20-inset-border: 1.5px solid rgba(20, 100, 70, 0.24);
+  --n20-inset-border-color: rgba(20, 100, 70, 0.24);
+  --n20-inset-radius: 12px;
+  --n20-inset-radius-lg: 15px;
+  --n20-track-bg: rgba(20, 100, 70, 0.15);
+  --n20-bar-bg: linear-gradient(90deg, #f5c93f, #e94f45);
+  --n20-bar-done-bg: linear-gradient(90deg, #27b07b, #147a52);
+
+  --n20-active-bg: linear-gradient(180deg, #cf3f36, #ad2d27);
+  --n20-active-ink: #fffdf4;
+  --n20-active-border-color: #8f231d;
+  --n20-active-shadow: 0 3px 0 #8f231d;
+
+  --n20-chip-bg: #fffefa;
+  --n20-chip-border: 1.5px solid #1f9a6a;
+  --n20-chip-ink: #123a2b;
+  --n20-chip-shadow: 0 3px 0 rgba(31, 154, 106, 0.24);
+  --n20-chip-radius: 999px;
+
+  --n20-pill-bg: #123a2b;
+  --n20-pill-ink: #fffdf4;
+  --n20-pill-border: 1.5px solid #0a241a;
+  --n20-pill-radius: 999px;
+  --n20-pill-shadow: 0 3px 0 #0a241a;
+  --n20-pill-icon: #f5c93f;
+
+  --n20-btn-bg: linear-gradient(180deg, #157d57 0%, #116a49 55%, #0d5539 100%);
+  --n20-btn-ink: #fffdf4;
+  --n20-btn-border: 2px solid #0d5639;
+  --n20-btn-shadow: 0 6px 0 #0d5639, 0 12px 20px rgba(15, 90, 60, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --n20-btn-shadow-active: 0 2px 0 #0d5639, 0 5px 10px rgba(15, 90, 60, 0.24);
+  --n20-btn-radius: 18px;
+  --n20-btn-weight: 800;
+  --n20-btn-tracking: 0.9px;
+  --n20-btn-transform: uppercase;
+  --n20-play-radius: 24px;
+  --n20-play-pad: 0 74px 0 22px;
+  --n20-play-title-tracking: 1.1px;
+  --n20-play-title-transform: uppercase;
+  --n20-play-ico-bg: linear-gradient(180deg, #f9d24f, #efb82c);
+  --n20-play-ico-ink: #2a2004;
+  --n20-play-ico-radius: 50%;
+  --n20-play-ico-border: 2px solid #b08317;
+  --n20-play-ico-shadow: 0 3px 0 #b08317, inset 0 1px 0 rgba(255, 255, 255, 0.45);
+
+  --n20-soft-bg: linear-gradient(180deg, #fffefa, #eef6ea);
+  --n20-soft-ink: #147a52;
+  --n20-soft-border: 2px solid #1f9a6a;
+  --n20-soft-shadow: 0 5px 0 rgba(20, 122, 82, 0.35), inset 0 1px 0 #ffffff;
+  --n20-soft-shadow-active: 0 2px 0 rgba(20, 122, 82, 0.35);
+  --n20-soft-radius: 18px;
+
+  --n20-badge-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='11' fill='%23123a2b'/%3E%3Crect x='5' y='5' width='34' height='34' rx='4' fill='none' stroke='%23fffdf4' stroke-width='2'/%3E%3Cpath d='M22 5v34' stroke='%23fffdf4' stroke-width='2'/%3E%3Ccircle cx='22' cy='22' r='8.5' fill='%23f5c93f'/%3E%3Cpath d='M22 13.5a8.5 8.5 0 0 1 0 17z' fill='%23e94f45'/%3E%3Cpath d='M22 12v20' stroke='%23123a2b' stroke-width='2.4'/%3E%3C/svg%3E") center / cover no-repeat,
+    #123a2b;
+  --n20-badge-border: 2px solid #fffdf4;
+  --n20-badge-radius: 13px;
+  --n20-badge-shadow: 0 4px 0 rgba(18, 58, 43, 0.3), 0 8px 14px rgba(15, 60, 40, 0.18);
+  --n20-brand-weight: 800;
+  --n20-brand-tracking: 2.6px;
+  --n20-brand-transform: uppercase;
+  --n20-title-weight: 800;
+  --n20-title-spacing: 1px;
+  --n20-title-transform: uppercase;
+  --n20-title-shadow: 0 2px 0 #fffefa, 0 4px 0 rgba(20, 122, 82, 0.28);
+  --n20-page-title-shadow: none;
+
+  --n20-hero-bg:
+    radial-gradient(circle at 50% 46%, rgba(255, 254, 248, 0.96) 0 40%, rgba(255, 254, 248, 0) 41%),
+    repeating-conic-gradient(from -90deg at 50% 50%, rgba(31, 154, 106, 0.16) 0 15deg, rgba(31, 154, 106, 0) 15deg 30deg);
+  --n20-hero-border: 2px solid #1f9a6a;
+  --n20-hero-shadow: 0 6px 0 rgba(20, 122, 82, 0.25), 0 14px 24px rgba(20, 60, 40, 0.15);
+  --n20-hero-radius: 26px;
+  --n20-hero-pad: 10px;
+  --n20-hero-disc: rgba(255, 254, 248, 0.72);
+  --n20-hero-ring: rgba(233, 79, 69, 0.55);
+  --n20-hero-dash: 4 6;
+
+  --n20-icon-bg: rgba(31, 154, 106, 0.14);
+  --n20-icon-ink: #147a52;
+  --n20-icon-radius: 12px;
+  --n20-icon2-bg: rgba(233, 79, 69, 0.14);
+  --n20-icon2-ink: #b3342e;
+  --n20-iconbtn-bg: #fffefa;
+  --n20-iconbtn-ink: #147a52;
+  --n20-iconbtn-border: 2px solid #1f9a6a;
+  --n20-iconbtn-shadow: 0 3px 0 rgba(20, 122, 82, 0.26);
+  --n20-iconbtn-radius: 50%;
+  --n20-timer-bg: #123a2b;
+  --n20-timer-ink: #f5c93f;
+  --n20-timer-border: 2px solid #0a241a;
+  --n20-timer-radius: 10px;
+  --n20-timer-shadow: 0 3px 0 #0a241a;
+  --n20-timer-font: "Bahnschrift", "Segoe UI", monospace;
+  --n20-timer-tracking: 0.6px;
+  --n20-daily-ico-bg: linear-gradient(180deg, #f06458, #d8433a);
+  --n20-daily-ico-ink: #fffdf4;
+  --n20-daily-ico-radius: 50%;
+  --n20-daily-ico-border: 2px solid #fffdf4;
+  --n20-daily-ico-shadow: 0 3px 0 #8f231d;
+  --n20-daily-btn-radius: 12px;
+  --n20-coinrow-radius: 12px;
+
+  --n20-board-card-bg: linear-gradient(180deg, #fffefa, #eff6ea);
+  --n20-board-card-border: 2px solid #1f9a6a;
+  --n20-board-card-shadow: 0 6px 0 rgba(20, 122, 82, 0.25), 0 16px 28px rgba(20, 60, 40, 0.15), inset 0 0 0 3px #fffefa;
+  --n20-board-radius: 26px;
+  --n20-board-card-before:
+    linear-gradient(90deg, rgba(31, 154, 106, 0.22) 0 100%) 20px 5px / calc(100% - 40px) 2px no-repeat,
+    linear-gradient(90deg, rgba(31, 154, 106, 0.22) 0 100%) 20px calc(100% - 6px) / calc(100% - 40px) 2px no-repeat;
+  --n20-board-card-before-opacity: 1;
+  --n20-board-bg: #f4f9f0;
+  --n20-board-border: 1.5px dashed rgba(31, 154, 106, 0.45);
+  --n20-board-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.5);
+  --n20-board-radius-inner: 16px;
+
+  --n20-cell-radius: 18%;
+  --n20-mono-radius: 14%;
+  --n20-cell-border: 1.5px solid rgba(12, 45, 30, 0.45);
+  --n20-cell-shadow:
+    inset 0 2px 0 rgba(255, 253, 244, 0.42),
+    inset 0 -4px 0 rgba(12, 45, 30, 0.13),
+    0 4px 0 rgba(15, 60, 40, 0.26),
+    0 7px 10px rgba(15, 60, 40, 0.14);
+  --n20-cell-light: #fffdf2;
+  --n20-cell-dark: #11352a;
+  --n20-cell-before: linear-gradient(180deg, rgba(255, 253, 244, 0.68), rgba(255, 253, 244, 0.06));
+  --n20-cell-before-opacity: 0.55;
+  --n20-cell-after: rgba(255, 253, 244, 0.32);
+  --n20-cell-after-opacity: 0.42;
+
+  --n20-line-halo: #fffdf4;
+  --n20-line-main: #123a2b;
+  --n20-line-ok: #147a52;
+  --n20-line-bad: #b3342e;
+  --n20-notch-fill: #fffdf4;
+  --n20-notch-stroke: #1f9a6a;
+  --n20-notch-dot: #1f9a6a;
+  --n20-notch-end-fill: rgba(255, 253, 244, 0.66);
+  --n20-notch-end-stroke: #e94f45;
+  --n20-notch-end-dot: #e94f45;
+
+  --n20-panel-bg: rgba(255, 254, 248, 0.84);
+  --n20-panel-border: 2px solid rgba(31, 154, 106, 0.4);
+  --n20-panel-radius: 20px;
+  --n20-panel-shadow: 0 4px 0 rgba(20, 122, 82, 0.16);
+  --n20-tile-radius: 16px;
+  --n20-tile-border: 2px solid #fffefa;
+  --n20-tile-shadow: 0 4px 0 rgba(15, 60, 40, 0.26), 0 8px 12px rgba(15, 60, 40, 0.12);
+  --n20-tile-light: #fffdf2;
+  --n20-tile-dark: #11352a;
+  --n20-tile-before-opacity: 0.55;
+  --n20-tile-after-opacity: 0.42;
+  --n20-tile-font: "Bahnschrift", "Segoe UI", sans-serif;
+  --n20-tile-num-shadow: none;
+
+  --n20-overlay-bg: rgba(10, 35, 25, 0.6);
+  --n20-modal-bg: linear-gradient(180deg, #fffefa, #eff6ea);
+  --n20-modal-border: 2px solid #1f9a6a;
+  --n20-modal-ink: #123a2b;
+  --n20-modal-soft: #3b5e50;
+  --n20-modal-shadow: 0 8px 0 rgba(20, 122, 82, 0.28), 0 28px 56px rgba(10, 35, 25, 0.4), inset 0 0 0 3px #fffefa;
+  --n20-modal-radius: 26px;
+  --n20-result-bg: linear-gradient(180deg, #2bb37d, #147a52);
+  --n20-result-ink: #fffdf4;
+  --n20-result-border: 2px solid #fffdf4;
+  --n20-result-shadow: 0 5px 0 #0d5639, 0 12px 20px rgba(15, 60, 40, 0.28);
+  --n20-toast-bg: #123a2b;
+  --n20-toast-ink: #fffdf4;
+  --n20-toast-border: 2px solid #f5c93f;
+  --n20-toast-radius: 14px;
+  --n20-toast-bad-bg: #a8332d;
+  --n20-toast-ok-bg: #147a52;
+
+  --n20-tier-bg: #fffefa;
+  --n20-tier-border: 1.5px solid rgba(31, 154, 106, 0.32);
+  --n20-tier-ink: #123a2b;
+  --n20-tier-soft: #47695b;
+  --n20-tier-radius: 14px;
+  --n20-tier-font: "Bahnschrift", "Segoe UI", sans-serif;
+  --n20-tier-done-bg: #e3f3ea;
+  --n20-tier-done-border: #1f9a6a;
+  --n20-tier-done-ink: #0f4a33;
+  --n20-tier-done-soft: #147a52;
+  --n20-tier-cur-bg: #fff6d6;
+  --n20-tier-cur-border: 2px solid #e94f45;
+  --n20-tier-cur-shadow: 0 0 0 3px rgba(233, 79, 69, 0.18);
+  --n20-tier-lock-bg: rgba(255, 254, 248, 0.5);
+  --n20-tier-lock-border: 1.5px dashed rgba(71, 105, 91, 0.4);
+  --n20-tier-lock-border-color: rgba(71, 105, 91, 0.4);
+  --n20-lock-border-style: dashed;
+  --n20-preview-bg: rgba(31, 154, 106, 0.12);
+  --n20-preview-radius: 12px;
+  --n20-tabs-radius: 14px;
+  --n20-tab-radius: 10px;
+  --n20-task-done-bg: linear-gradient(180deg, #ecf8f0, #def0e5);
+  --n20-task-done-border: #1f9a6a;
+  --n20-task-icon-bg: rgba(31, 154, 106, 0.15);
+  --n20-task-icon-ink: #147a52;
+  --n20-task-icon-border: rgba(20, 122, 82, 0.25);
+  --n20-task-title-font: "Bahnschrift", "Segoe UI", sans-serif;
+  --n20-task-title-tracking: 0.2px;
+}
+
+:root[data-design="stadium"] .home-title {
+  color: #123a2b;
+}
+
+/* Цветные полосы-акценты на карточках главной */
+:root[data-design="stadium"] .home-progress,
+:root[data-design="stadium"] .home-collection-row .lab-card {
+  border-left: 6px solid #1f9a6a;
+}
+
+:root[data-design="stadium"] .daily-card {
+  border-left: 6px solid #e94f45;
+}
+
+/* Полосатый флажок стадиона на кнопке «Играть» */
+:root[data-design="stadium"] .btn-play::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 44px;
+  height: 34px;
+  transform: translateY(-50%) skewX(-12deg);
+  border-radius: 4px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  background: repeating-linear-gradient(90deg, #f5c93f 0 8px, #123a2b 8px 12px, #e94f45 12px 22px, #123a2b 22px 26px);
+  pointer-events: none;
+  opacity: 0.96;
+}
+
+:root[data-design="stadium"] .task-tier i.on {
+  background: #1f9a6a;
+}

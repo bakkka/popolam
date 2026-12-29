@@ -1,0 +1,8231 @@
+{
+ "mode": "baseline",
+ "total": 195,
+ "auditMs": 12584,
+ "invalid": [
+  {
+   "id": 191,
+   "issues": [
+    "meta.turns=9, фактически 4"
+   ]
+  },
+  {
+   "id": 192,
+   "issues": [
+    "meta.turns=9, фактически 6",
+    "meta.blockShapes=1x2, фактически 2x1"
+   ]
+  },
+  {
+   "id": 193,
+   "issues": [
+    "meta.turns=12, фактически 8"
+   ]
+  },
+  {
+   "id": 194,
+   "issues": [
+    "meta.turns=13, фактически 8",
+    "meta.blockShapes=2x2,2x2,2x1, фактически 2x2,2x2,1x2"
+   ]
+  },
+  {
+   "id": 195,
+   "issues": [
+    "meta.turns=14, фактически 8"
+   ]
+  }
+ ],
+ "duplicates": {
+  "canonicalRelabel": [],
+  "canonicalColor": [],
+  "exact": []
+ },
+ "challengeChecks": [
+  {
+   "id": "path_three_color",
+   "need": "условие: ≥17 полей 4×4 с 3 цветами; классических 4×4 3ц — ровно 17 и все R,Y,T",
+   "value": "18 всего / 17 классических",
+   "ok": true
+  },
+  {
+   "id": "path_first_big",
+   "need": "уровень 11 — 6×6",
+   "value": 6,
+   "ok": true
+  },
+  {
+   "id": "mech_straight_line",
+   "need": "ровно 1 поле с 0 поворотов",
+   "value": 1,
+   "ok": true
+  },
+  {
+   "id": "mech_turns_le2_all",
+   "need": "не менее 4 полей с ≤2 поворотами (условие min 4)",
+   "value": 4,
+   "ok": true,
+   "note": "41,42,43,57"
+  },
+  {
+   "id": "path_turns_eight",
+   "need": "≥ 10 полей с поворотами ≥ 8 (min_turns: 8)",
+   "value": 75,
+   "ok": true
+  },
+  {
+   "id": "path_long_route",
+   "need": "≥ 20 полей с отрезками ≥ 14 (min_steps: 14)",
+   "value": 39,
+   "ok": true
+  },
+  {
+   "id": "boss_190",
+   "need": "уровень 190 существует, 6×6, решение единственно",
+   "value": "6×6, solutions=1",
+   "ok": true
+  },
+  {
+   "id": "all_unique",
+   "need": "у всех уровней ровно 1 решение",
+   "value": "195/195",
+   "ok": true
+  }
+ ],
+ "baselineDiff": [],
+ "metaDiff": [],
+ "econChecks": [
+  {
+   "name": "coin-rules sizeMultiplier[4]",
+   "ok": true,
+   "value": 1
+  },
+  {
+   "name": "economy sizeMultiplier[4]",
+   "ok": true,
+   "value": 1
+  },
+  {
+   "name": "levelCoinValue(4, 1) = 10",
+   "ok": true,
+   "value": 10
+  },
+  {
+   "name": "levelCoinValue(4, 2) = 20",
+   "ok": true,
+   "value": 20
+  },
+  {
+   "name": "levelCoinValue(4, 3) = 30",
+   "ok": true,
+   "value": 30
+  },
+  {
+   "name": "coin-rules sizeMultiplier[6]",
+   "ok": true,
+   "value": 2
+  },
+  {
+   "name": "economy sizeMultiplier[6]",
+   "ok": true,
+   "value": 2
+  },
+  {
+   "name": "levelCoinValue(6, 1) = 20",
+   "ok": true,
+   "value": 20
+  },
+  {
+   "name": "levelCoinValue(6, 2) = 40",
+   "ok": true,
+   "value": 40
+  },
+  {
+   "name": "levelCoinValue(6, 3) = 60",
+   "ok": true,
+   "value": 60
+  },
+  {
+   "name": "coin-rules sizeMultiplier[8]",
+   "ok": true,
+   "value": 4
+  },
+  {
+   "name": "economy sizeMultiplier[8]",
+   "ok": true,
+   "value": 4
+  },
+  {
+   "name": "levelCoinValue(8, 1) = 40",
+   "ok": true,
+   "value": 40
+  },
+  {
+   "name": "levelCoinValue(8, 2) = 80",
+   "ok": true,
+   "value": 80
+  },
+  {
+   "name": "levelCoinValue(8, 3) = 120",
+   "ok": true,
+   "value": 120
+  }
+ ],
+ "stats": {
+  "total": 195,
+  "bySize": {
+   "4": 32,
+   "6": 163
+  },
+  "bySizeMode": {
+   "4×4 3ц classic": 17,
+   "4×4 4ц classic": 13,
+   "6×6 4ц classic": 160,
+   "4×4 3ц blocks": 1,
+   "4×4 4ц blocks": 1,
+   "6×6 4ц blocks": 3
+  },
+  "byColors": {
+   "3": 18,
+   "4": 177
+  },
+  "turns": {
+   "0": 1,
+   "2": 3,
+   "4": 36,
+   "6": 80,
+   "8": 75
+  },
+  "steps": {
+   "4": 1,
+   "6": 4,
+   "7": 8,
+   "8": 5,
+   "9": 6,
+   "10": 34,
+   "11": 27,
+   "12": 36,
+   "13": 35,
+   "14": 38,
+   "15": 1
+  },
+  "orientation": {
+   "4 v": 16,
+   "4 h": 14,
+   "6 h": 80,
+   "6 v": 80,
+   "4b v": 1,
+   "4b h": 1,
+   "6b v": 2,
+   "6b h": 1
+  },
+  "chapters": {
+   "—": {
+    "count": 195,
+    "sizes": {
+     "4": 32,
+     "6": 163
+    },
+    "modes": {
+     "classic": 190,
+     "blocks": 5
+    },
+    "colors": {
+     "3": 18,
+     "4": 177
+    },
+    "stepsMin": 4,
+    "stepsMax": 15,
+    "turnsMin": 0,
+    "turnsMax": 8,
+    "diffMin": 99,
+    "diffMax": 0,
+    "stepsAvg": 11.5,
+    "turnsAvg": 6.3
+   }
+  },
+  "anchors": 8,
+  "loadBearing": 4,
+  "blocksTotal": 10,
+  "blockShapes": {
+   "2x1": 2,
+   "2x2": 5,
+   "1x2": 1,
+   "3x1": 1,
+   "1x3": 1
+  },
+  "classicBlocks": 0,
+  "nonBitmap": 0,
+  "difficulty": {}
+ },
+ "rows": [
+  {
+   "ok": true,
+   "id": 1,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 3,
+   "colorsList": [
+    "T",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "T": 4,
+    "Y": 6,
+    "R": 6
+   },
+   "halves": {
+    "T": 2,
+    "Y": 3,
+    "R": 3
+   },
+   "steps": 8,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 2,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "Y",
+    "R",
+    "T"
+   ],
+   "totals": {
+    "B": 4,
+    "Y": 4,
+    "R": 4,
+    "T": 4
+   },
+   "halves": {
+    "B": 2,
+    "Y": 2,
+    "R": 2,
+    "T": 2
+   },
+   "steps": 8,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 3,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 3,
+   "colorsList": [
+    "R",
+    "Y",
+    "T"
+   ],
+   "totals": {
+    "R": 6,
+    "Y": 6,
+    "T": 4
+   },
+   "halves": {
+    "R": 3,
+    "Y": 3,
+    "T": 2
+   },
+   "steps": 10,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 4,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 3,
+   "colorsList": [
+    "Y",
+    "T",
+    "R"
+   ],
+   "totals": {
+    "Y": 6,
+    "T": 4,
+    "R": 6
+   },
+   "halves": {
+    "Y": 3,
+    "T": 2,
+    "R": 3
+   },
+   "steps": 9,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 5,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 3,
+   "colorsList": [
+    "Y",
+    "T",
+    "R"
+   ],
+   "totals": {
+    "Y": 6,
+    "T": 4,
+    "R": 6
+   },
+   "halves": {
+    "Y": 3,
+    "T": 2,
+    "R": 3
+   },
+   "steps": 10,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 6,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 3,
+   "colorsList": [
+    "T",
+    "R",
+    "Y"
+   ],
+   "totals": {
+    "T": 4,
+    "R": 6,
+    "Y": 6
+   },
+   "halves": {
+    "T": 2,
+    "R": 3,
+    "Y": 3
+   },
+   "steps": 9,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 69,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 7,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "T",
+    "B",
+    "R"
+   ],
+   "totals": {
+    "Y": 4,
+    "T": 4,
+    "B": 4,
+    "R": 4
+   },
+   "halves": {
+    "Y": 2,
+    "T": 2,
+    "B": 2,
+    "R": 2
+   },
+   "steps": 10,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 8,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "B",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "T": 4,
+    "B": 4,
+    "Y": 4,
+    "R": 4
+   },
+   "halves": {
+    "T": 2,
+    "B": 2,
+    "Y": 2,
+    "R": 2
+   },
+   "steps": 10,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 9,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "R",
+    "T",
+    "Y"
+   ],
+   "totals": {
+    "B": 4,
+    "R": 4,
+    "T": 4,
+    "Y": 4
+   },
+   "halves": {
+    "B": 2,
+    "R": 2,
+    "T": 2,
+    "Y": 2
+   },
+   "steps": 9,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 10,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "B",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "T": 4,
+    "B": 4,
+    "Y": 4,
+    "R": 4
+   },
+   "halves": {
+    "T": 2,
+    "B": 2,
+    "Y": 2,
+    "R": 2
+   },
+   "steps": 9,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 69,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 11,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "T",
+    "R",
+    "B"
+   ],
+   "totals": {
+    "Y": 10,
+    "T": 8,
+    "R": 10,
+    "B": 8
+   },
+   "halves": {
+    "Y": 5,
+    "T": 4,
+    "R": 5,
+    "B": 4
+   },
+   "steps": 10,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 12,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "B",
+    "R",
+    "T"
+   ],
+   "totals": {
+    "Y": 10,
+    "B": 6,
+    "R": 12,
+    "T": 8
+   },
+   "halves": {
+    "Y": 5,
+    "B": 3,
+    "R": 6,
+    "T": 4
+   },
+   "steps": 10,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 13,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "T",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "B": 8,
+    "T": 8,
+    "Y": 8,
+    "R": 12
+   },
+   "halves": {
+    "B": 4,
+    "T": 4,
+    "Y": 4,
+    "R": 6
+   },
+   "steps": 10,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 14,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "B",
+    "T",
+    "R"
+   ],
+   "totals": {
+    "Y": 10,
+    "B": 8,
+    "T": 8,
+    "R": 10
+   },
+   "halves": {
+    "Y": 5,
+    "B": 4,
+    "T": 4,
+    "R": 5
+   },
+   "steps": 10,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 15,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "B",
+    "R",
+    "Y"
+   ],
+   "totals": {
+    "T": 8,
+    "B": 6,
+    "R": 12,
+    "Y": 10
+   },
+   "halves": {
+    "T": 4,
+    "B": 3,
+    "R": 6,
+    "Y": 5
+   },
+   "steps": 10,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 16,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "B",
+    "R",
+    "Y"
+   ],
+   "totals": {
+    "T": 8,
+    "B": 8,
+    "R": 12,
+    "Y": 8
+   },
+   "halves": {
+    "T": 4,
+    "B": 4,
+    "R": 6,
+    "Y": 4
+   },
+   "steps": 10,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 17,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "B",
+    "Y",
+    "T"
+   ],
+   "totals": {
+    "R": 12,
+    "B": 6,
+    "Y": 10,
+    "T": 8
+   },
+   "halves": {
+    "R": 6,
+    "B": 3,
+    "Y": 5,
+    "T": 4
+   },
+   "steps": 10,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 18,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "T",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "B": 8,
+    "T": 8,
+    "Y": 8,
+    "R": 12
+   },
+   "halves": {
+    "B": 4,
+    "T": 4,
+    "Y": 4,
+    "R": 6
+   },
+   "steps": 10,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 19,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "T",
+    "Y",
+    "B"
+   ],
+   "totals": {
+    "R": 12,
+    "T": 8,
+    "Y": 10,
+    "B": 6
+   },
+   "halves": {
+    "R": 6,
+    "T": 4,
+    "Y": 5,
+    "B": 3
+   },
+   "steps": 10,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 20,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "T",
+    "R",
+    "B"
+   ],
+   "totals": {
+    "Y": 10,
+    "T": 8,
+    "R": 10,
+    "B": 8
+   },
+   "halves": {
+    "Y": 5,
+    "T": 4,
+    "R": 5,
+    "B": 4
+   },
+   "steps": 10,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 21,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "B",
+    "T",
+    "R"
+   ],
+   "totals": {
+    "Y": 8,
+    "B": 8,
+    "T": 8,
+    "R": 12
+   },
+   "halves": {
+    "Y": 4,
+    "B": 4,
+    "T": 4,
+    "R": 6
+   },
+   "steps": 10,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 22,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "Y",
+    "B",
+    "R"
+   ],
+   "totals": {
+    "T": 8,
+    "Y": 10,
+    "B": 6,
+    "R": 12
+   },
+   "halves": {
+    "T": 4,
+    "Y": 5,
+    "B": 3,
+    "R": 6
+   },
+   "steps": 10,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 23,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "T",
+    "R",
+    "B"
+   ],
+   "totals": {
+    "Y": 10,
+    "T": 8,
+    "R": 12,
+    "B": 6
+   },
+   "halves": {
+    "Y": 5,
+    "T": 4,
+    "R": 6,
+    "B": 3
+   },
+   "steps": 10,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 24,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "B",
+    "R",
+    "Y"
+   ],
+   "totals": {
+    "T": 8,
+    "B": 8,
+    "R": 10,
+    "Y": 10
+   },
+   "halves": {
+    "T": 4,
+    "B": 4,
+    "R": 5,
+    "Y": 5
+   },
+   "steps": 11,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 25,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "R",
+    "Y",
+    "T"
+   ],
+   "totals": {
+    "B": 8,
+    "R": 12,
+    "Y": 8,
+    "T": 8
+   },
+   "halves": {
+    "B": 4,
+    "R": 6,
+    "Y": 4,
+    "T": 4
+   },
+   "steps": 11,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 26,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "R",
+    "Y",
+    "B"
+   ],
+   "totals": {
+    "T": 8,
+    "R": 12,
+    "Y": 8,
+    "B": 8
+   },
+   "halves": {
+    "T": 4,
+    "R": 6,
+    "Y": 4,
+    "B": 4
+   },
+   "steps": 10,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 27,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "T",
+    "R",
+    "B"
+   ],
+   "totals": {
+    "Y": 10,
+    "T": 8,
+    "R": 12,
+    "B": 6
+   },
+   "halves": {
+    "Y": 5,
+    "T": 4,
+    "R": 6,
+    "B": 3
+   },
+   "steps": 10,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 28,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "B",
+    "R",
+    "T"
+   ],
+   "totals": {
+    "Y": 10,
+    "B": 8,
+    "R": 10,
+    "T": 8
+   },
+   "halves": {
+    "Y": 5,
+    "B": 4,
+    "R": 5,
+    "T": 4
+   },
+   "steps": 11,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 29,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "R",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "Y": 10,
+    "R": 10,
+    "T": 8,
+    "B": 8
+   },
+   "halves": {
+    "Y": 5,
+    "R": 5,
+    "T": 4,
+    "B": 4
+   },
+   "steps": 11,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 30,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "R",
+    "T",
+    "Y"
+   ],
+   "totals": {
+    "B": 6,
+    "R": 12,
+    "T": 8,
+    "Y": 10
+   },
+   "halves": {
+    "B": 3,
+    "R": 6,
+    "T": 4,
+    "Y": 5
+   },
+   "steps": 10,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 31,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "R": 10,
+    "Y": 10,
+    "T": 8,
+    "B": 8
+   },
+   "halves": {
+    "R": 5,
+    "Y": 5,
+    "T": 4,
+    "B": 4
+   },
+   "steps": 11,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 32,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "T",
+    "Y",
+    "B"
+   ],
+   "totals": {
+    "R": 12,
+    "T": 8,
+    "Y": 8,
+    "B": 8
+   },
+   "halves": {
+    "R": 6,
+    "T": 4,
+    "Y": 4,
+    "B": 4
+   },
+   "steps": 12,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 33,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "R": 12,
+    "Y": 10,
+    "T": 8,
+    "B": 6
+   },
+   "halves": {
+    "R": 6,
+    "Y": 5,
+    "T": 4,
+    "B": 3
+   },
+   "steps": 11,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 34,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "R",
+    "B",
+    "Y"
+   ],
+   "totals": {
+    "T": 8,
+    "R": 10,
+    "B": 8,
+    "Y": 10
+   },
+   "halves": {
+    "T": 4,
+    "R": 5,
+    "B": 4,
+    "Y": 5
+   },
+   "steps": 12,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 35,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "B",
+    "Y",
+    "T"
+   ],
+   "totals": {
+    "R": 12,
+    "B": 8,
+    "Y": 8,
+    "T": 8
+   },
+   "halves": {
+    "R": 6,
+    "B": 4,
+    "Y": 4,
+    "T": 4
+   },
+   "steps": 11,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 36,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "T",
+    "B",
+    "Y"
+   ],
+   "totals": {
+    "R": 10,
+    "T": 8,
+    "B": 8,
+    "Y": 10
+   },
+   "halves": {
+    "R": 5,
+    "T": 4,
+    "B": 4,
+    "Y": 5
+   },
+   "steps": 12,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 37,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "R": 12,
+    "Y": 10,
+    "T": 8,
+    "B": 6
+   },
+   "halves": {
+    "R": 6,
+    "Y": 5,
+    "T": 4,
+    "B": 3
+   },
+   "steps": 12,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 38,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "R",
+    "T",
+    "Y"
+   ],
+   "totals": {
+    "B": 8,
+    "R": 10,
+    "T": 8,
+    "Y": 10
+   },
+   "halves": {
+    "B": 4,
+    "R": 5,
+    "T": 4,
+    "Y": 5
+   },
+   "steps": 12,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 39,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "R",
+    "B",
+    "Y"
+   ],
+   "totals": {
+    "T": 8,
+    "R": 12,
+    "B": 8,
+    "Y": 8
+   },
+   "halves": {
+    "T": 4,
+    "R": 6,
+    "B": 4,
+    "Y": 4
+   },
+   "steps": 12,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 40,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "Y",
+    "B",
+    "R"
+   ],
+   "totals": {
+    "T": 8,
+    "Y": 8,
+    "B": 8,
+    "R": 12
+   },
+   "halves": {
+    "T": 4,
+    "Y": 4,
+    "B": 4,
+    "R": 6
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 41,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 3,
+   "colorsList": [
+    "T",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "T": 8,
+    "Y": 4,
+    "R": 4
+   },
+   "halves": {
+    "T": 4,
+    "Y": 2,
+    "R": 2
+   },
+   "steps": 4,
+   "turns": 0,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 69,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 42,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 3,
+   "colorsList": [
+    "Y",
+    "R",
+    "T"
+   ],
+   "totals": {
+    "Y": 8,
+    "R": 4,
+    "T": 4
+   },
+   "halves": {
+    "Y": 4,
+    "R": 2,
+    "T": 2
+   },
+   "steps": 6,
+   "turns": 2,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 43,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 3,
+   "colorsList": [
+    "T",
+    "R",
+    "Y"
+   ],
+   "totals": {
+    "T": 8,
+    "R": 4,
+    "Y": 4
+   },
+   "halves": {
+    "T": 4,
+    "R": 2,
+    "Y": 2
+   },
+   "steps": 6,
+   "turns": 2,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 44,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 3,
+   "colorsList": [
+    "T",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "T": 6,
+    "Y": 6,
+    "R": 4
+   },
+   "halves": {
+    "T": 3,
+    "Y": 3,
+    "R": 2
+   },
+   "steps": 6,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 45,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 3,
+   "colorsList": [
+    "R",
+    "Y",
+    "T"
+   ],
+   "totals": {
+    "R": 6,
+    "Y": 4,
+    "T": 6
+   },
+   "halves": {
+    "R": 3,
+    "Y": 2,
+    "T": 3
+   },
+   "steps": 6,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 46,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 3,
+   "colorsList": [
+    "Y",
+    "R",
+    "T"
+   ],
+   "totals": {
+    "Y": 6,
+    "R": 4,
+    "T": 6
+   },
+   "halves": {
+    "Y": 3,
+    "R": 2,
+    "T": 3
+   },
+   "steps": 8,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 47,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 3,
+   "colorsList": [
+    "R",
+    "Y",
+    "T"
+   ],
+   "totals": {
+    "R": 6,
+    "Y": 4,
+    "T": 6
+   },
+   "halves": {
+    "R": 3,
+    "Y": 2,
+    "T": 3
+   },
+   "steps": 7,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 69,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 48,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 3,
+   "colorsList": [
+    "Y",
+    "T",
+    "R"
+   ],
+   "totals": {
+    "Y": 6,
+    "T": 4,
+    "R": 6
+   },
+   "halves": {
+    "Y": 3,
+    "T": 2,
+    "R": 3
+   },
+   "steps": 7,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 69,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 49,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 3,
+   "colorsList": [
+    "Y",
+    "T",
+    "R"
+   ],
+   "totals": {
+    "Y": 8,
+    "T": 4,
+    "R": 4
+   },
+   "halves": {
+    "Y": 4,
+    "T": 2,
+    "R": 2
+   },
+   "steps": 7,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 69,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 50,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 3,
+   "colorsList": [
+    "R",
+    "T",
+    "Y"
+   ],
+   "totals": {
+    "R": 4,
+    "T": 4,
+    "Y": 8
+   },
+   "halves": {
+    "R": 2,
+    "T": 2,
+    "Y": 4
+   },
+   "steps": 7,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 51,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 3,
+   "colorsList": [
+    "Y",
+    "T",
+    "R"
+   ],
+   "totals": {
+    "Y": 6,
+    "T": 4,
+    "R": 6
+   },
+   "halves": {
+    "Y": 3,
+    "T": 2,
+    "R": 3
+   },
+   "steps": 7,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 52,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 3,
+   "colorsList": [
+    "T",
+    "R",
+    "Y"
+   ],
+   "totals": {
+    "T": 6,
+    "R": 6,
+    "Y": 4
+   },
+   "halves": {
+    "T": 3,
+    "R": 3,
+    "Y": 2
+   },
+   "steps": 7,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 53,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "R": 4,
+    "Y": 4,
+    "T": 4,
+    "B": 4
+   },
+   "halves": {
+    "R": 2,
+    "Y": 2,
+    "T": 2,
+    "B": 2
+   },
+   "steps": 7,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 54,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "Y",
+    "R",
+    "T"
+   ],
+   "totals": {
+    "B": 4,
+    "Y": 4,
+    "R": 4,
+    "T": 4
+   },
+   "halves": {
+    "B": 2,
+    "Y": 2,
+    "R": 2,
+    "T": 2
+   },
+   "steps": 7,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 69,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 55,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "Y",
+    "B",
+    "T"
+   ],
+   "totals": {
+    "R": 4,
+    "Y": 4,
+    "B": 4,
+    "T": 4
+   },
+   "halves": {
+    "R": 2,
+    "Y": 2,
+    "B": 2,
+    "T": 2
+   },
+   "steps": 8,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 69,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 56,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "T",
+    "B",
+    "Y"
+   ],
+   "totals": {
+    "R": 4,
+    "T": 4,
+    "B": 4,
+    "Y": 4
+   },
+   "halves": {
+    "R": 2,
+    "T": 2,
+    "B": 2,
+    "Y": 2
+   },
+   "steps": 8,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 69,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 57,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "T",
+    "Y",
+    "B"
+   ],
+   "totals": {
+    "R": 6,
+    "T": 14,
+    "Y": 10,
+    "B": 6
+   },
+   "halves": {
+    "R": 3,
+    "T": 7,
+    "Y": 5,
+    "B": 3
+   },
+   "steps": 10,
+   "turns": 2,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 58,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "B",
+    "Y",
+    "T"
+   ],
+   "totals": {
+    "R": 4,
+    "B": 4,
+    "Y": 4,
+    "T": 4
+   },
+   "halves": {
+    "R": 2,
+    "B": 2,
+    "Y": 2,
+    "T": 2
+   },
+   "steps": 9,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 59,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "R",
+    "Y",
+    "T"
+   ],
+   "totals": {
+    "B": 4,
+    "R": 4,
+    "Y": 4,
+    "T": 4
+   },
+   "halves": {
+    "B": 2,
+    "R": 2,
+    "Y": 2,
+    "T": 2
+   },
+   "steps": 9,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 69,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 60,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "Y",
+    "T",
+    "R"
+   ],
+   "totals": {
+    "B": 4,
+    "Y": 4,
+    "T": 4,
+    "R": 4
+   },
+   "halves": {
+    "B": 2,
+    "Y": 2,
+    "T": 2,
+    "R": 2
+   },
+   "steps": 10,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 61,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "B",
+    "T",
+    "Y"
+   ],
+   "totals": {
+    "R": 4,
+    "B": 4,
+    "T": 4,
+    "Y": 4
+   },
+   "halves": {
+    "R": 2,
+    "B": 2,
+    "T": 2,
+    "Y": 2
+   },
+   "steps": 10,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 62,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "R",
+    "Y",
+    "B"
+   ],
+   "totals": {
+    "T": 8,
+    "R": 10,
+    "Y": 8,
+    "B": 10
+   },
+   "halves": {
+    "T": 4,
+    "R": 5,
+    "Y": 4,
+    "B": 5
+   },
+   "steps": 10,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 63,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "B",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "T": 10,
+    "B": 6,
+    "Y": 6,
+    "R": 14
+   },
+   "halves": {
+    "T": 5,
+    "B": 3,
+    "Y": 3,
+    "R": 7
+   },
+   "steps": 10,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 64,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "B",
+    "R",
+    "Y"
+   ],
+   "totals": {
+    "T": 16,
+    "B": 6,
+    "R": 8,
+    "Y": 6
+   },
+   "halves": {
+    "T": 8,
+    "B": 3,
+    "R": 4,
+    "Y": 3
+   },
+   "steps": 11,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 65,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "Y",
+    "R",
+    "B"
+   ],
+   "totals": {
+    "T": 10,
+    "Y": 8,
+    "R": 8,
+    "B": 10
+   },
+   "halves": {
+    "T": 5,
+    "Y": 4,
+    "R": 4,
+    "B": 5
+   },
+   "steps": 10,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 66,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "T",
+    "R",
+    "Y"
+   ],
+   "totals": {
+    "B": 6,
+    "T": 10,
+    "R": 14,
+    "Y": 6
+   },
+   "halves": {
+    "B": 3,
+    "T": 5,
+    "R": 7,
+    "Y": 3
+   },
+   "steps": 10,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 67,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "T",
+    "B",
+    "Y"
+   ],
+   "totals": {
+    "R": 16,
+    "T": 10,
+    "B": 6,
+    "Y": 4
+   },
+   "halves": {
+    "R": 8,
+    "T": 5,
+    "B": 3,
+    "Y": 2
+   },
+   "steps": 10,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 68,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "B",
+    "T",
+    "Y"
+   ],
+   "totals": {
+    "R": 10,
+    "B": 10,
+    "T": 6,
+    "Y": 10
+   },
+   "halves": {
+    "R": 5,
+    "B": 5,
+    "T": 3,
+    "Y": 5
+   },
+   "steps": 11,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 69,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "Y",
+    "B",
+    "T"
+   ],
+   "totals": {
+    "R": 12,
+    "Y": 8,
+    "B": 8,
+    "T": 8
+   },
+   "halves": {
+    "R": 6,
+    "Y": 4,
+    "B": 4,
+    "T": 4
+   },
+   "steps": 12,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 70,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "B",
+    "R",
+    "T"
+   ],
+   "totals": {
+    "Y": 8,
+    "B": 6,
+    "R": 6,
+    "T": 16
+   },
+   "halves": {
+    "Y": 4,
+    "B": 3,
+    "R": 3,
+    "T": 8
+   },
+   "steps": 12,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 71,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "T",
+    "Y",
+    "B"
+   ],
+   "totals": {
+    "R": 6,
+    "T": 12,
+    "Y": 8,
+    "B": 10
+   },
+   "halves": {
+    "R": 3,
+    "T": 6,
+    "Y": 4,
+    "B": 5
+   },
+   "steps": 10,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 72,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "B",
+    "T",
+    "Y"
+   ],
+   "totals": {
+    "R": 10,
+    "B": 6,
+    "T": 6,
+    "Y": 14
+   },
+   "halves": {
+    "R": 5,
+    "B": 3,
+    "T": 3,
+    "Y": 7
+   },
+   "steps": 12,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 73,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "R",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "Y": 10,
+    "R": 10,
+    "T": 8,
+    "B": 8
+   },
+   "halves": {
+    "Y": 5,
+    "R": 5,
+    "T": 4,
+    "B": 4
+   },
+   "steps": 12,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 74,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "B",
+    "T",
+    "Y"
+   ],
+   "totals": {
+    "R": 8,
+    "B": 8,
+    "T": 12,
+    "Y": 8
+   },
+   "halves": {
+    "R": 4,
+    "B": 4,
+    "T": 6,
+    "Y": 4
+   },
+   "steps": 10,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 75,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "R",
+    "B",
+    "T"
+   ],
+   "totals": {
+    "Y": 12,
+    "R": 6,
+    "B": 12,
+    "T": 6
+   },
+   "halves": {
+    "Y": 6,
+    "R": 3,
+    "B": 6,
+    "T": 3
+   },
+   "steps": 12,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 76,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "B",
+    "R",
+    "T"
+   ],
+   "totals": {
+    "Y": 6,
+    "B": 4,
+    "R": 10,
+    "T": 16
+   },
+   "halves": {
+    "Y": 3,
+    "B": 2,
+    "R": 5,
+    "T": 8
+   },
+   "steps": 11,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 77,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "T",
+    "B",
+    "Y"
+   ],
+   "totals": {
+    "R": 12,
+    "T": 8,
+    "B": 8,
+    "Y": 8
+   },
+   "halves": {
+    "R": 6,
+    "T": 4,
+    "B": 4,
+    "Y": 4
+   },
+   "steps": 10,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 78,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "R",
+    "B",
+    "Y"
+   ],
+   "totals": {
+    "T": 6,
+    "R": 12,
+    "B": 12,
+    "Y": 6
+   },
+   "halves": {
+    "T": 3,
+    "R": 6,
+    "B": 6,
+    "Y": 3
+   },
+   "steps": 11,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 79,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "B",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "T": 10,
+    "B": 10,
+    "Y": 10,
+    "R": 6
+   },
+   "halves": {
+    "T": 5,
+    "B": 5,
+    "Y": 5,
+    "R": 3
+   },
+   "steps": 14,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 80,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "Y",
+    "R",
+    "B"
+   ],
+   "totals": {
+    "T": 12,
+    "Y": 8,
+    "R": 8,
+    "B": 8
+   },
+   "halves": {
+    "T": 6,
+    "Y": 4,
+    "R": 4,
+    "B": 4
+   },
+   "steps": 14,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 81,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "B",
+    "T",
+    "R"
+   ],
+   "totals": {
+    "Y": 8,
+    "B": 14,
+    "T": 8,
+    "R": 6
+   },
+   "halves": {
+    "Y": 4,
+    "B": 7,
+    "T": 4,
+    "R": 3
+   },
+   "steps": 11,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 82,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "R",
+    "Y",
+    "T"
+   ],
+   "totals": {
+    "B": 6,
+    "R": 12,
+    "Y": 4,
+    "T": 14
+   },
+   "halves": {
+    "B": 3,
+    "R": 6,
+    "Y": 2,
+    "T": 7
+   },
+   "steps": 14,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 83,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "Y",
+    "B",
+    "R"
+   ],
+   "totals": {
+    "T": 14,
+    "Y": 6,
+    "B": 12,
+    "R": 4
+   },
+   "halves": {
+    "T": 7,
+    "Y": 3,
+    "B": 6,
+    "R": 2
+   },
+   "steps": 11,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 84,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "T",
+    "Y",
+    "B"
+   ],
+   "totals": {
+    "R": 16,
+    "T": 10,
+    "Y": 6,
+    "B": 4
+   },
+   "halves": {
+    "R": 8,
+    "T": 5,
+    "Y": 3,
+    "B": 2
+   },
+   "steps": 11,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 85,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "Y",
+    "R",
+    "T"
+   ],
+   "totals": {
+    "B": 8,
+    "Y": 8,
+    "R": 8,
+    "T": 12
+   },
+   "halves": {
+    "B": 4,
+    "Y": 4,
+    "R": 4,
+    "T": 6
+   },
+   "steps": 14,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 86,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "T",
+    "B",
+    "R"
+   ],
+   "totals": {
+    "Y": 8,
+    "T": 6,
+    "B": 12,
+    "R": 10
+   },
+   "halves": {
+    "Y": 4,
+    "T": 3,
+    "B": 6,
+    "R": 5
+   },
+   "steps": 11,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 87,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "T",
+    "B",
+    "Y"
+   ],
+   "totals": {
+    "R": 8,
+    "T": 8,
+    "B": 8,
+    "Y": 12
+   },
+   "halves": {
+    "R": 4,
+    "T": 4,
+    "B": 4,
+    "Y": 6
+   },
+   "steps": 11,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 88,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "Y",
+    "R",
+    "T"
+   ],
+   "totals": {
+    "B": 10,
+    "Y": 6,
+    "R": 10,
+    "T": 10
+   },
+   "halves": {
+    "B": 5,
+    "Y": 3,
+    "R": 5,
+    "T": 5
+   },
+   "steps": 12,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 89,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "B",
+    "T",
+    "R"
+   ],
+   "totals": {
+    "Y": 14,
+    "B": 8,
+    "T": 8,
+    "R": 6
+   },
+   "halves": {
+    "Y": 7,
+    "B": 4,
+    "T": 4,
+    "R": 3
+   },
+   "steps": 11,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 90,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "T",
+    "Y",
+    "B"
+   ],
+   "totals": {
+    "R": 10,
+    "T": 12,
+    "Y": 8,
+    "B": 6
+   },
+   "halves": {
+    "R": 5,
+    "T": 6,
+    "Y": 4,
+    "B": 3
+   },
+   "steps": 10,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 91,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "R",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "Y": 16,
+    "R": 6,
+    "T": 4,
+    "B": 10
+   },
+   "halves": {
+    "Y": 8,
+    "R": 3,
+    "T": 2,
+    "B": 5
+   },
+   "steps": 12,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 92,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "R",
+    "T",
+    "Y"
+   ],
+   "totals": {
+    "B": 8,
+    "R": 8,
+    "T": 12,
+    "Y": 8
+   },
+   "halves": {
+    "B": 4,
+    "R": 4,
+    "T": 6,
+    "Y": 4
+   },
+   "steps": 12,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 93,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "T",
+    "R",
+    "B"
+   ],
+   "totals": {
+    "Y": 10,
+    "T": 10,
+    "R": 6,
+    "B": 10
+   },
+   "halves": {
+    "Y": 5,
+    "T": 5,
+    "R": 3,
+    "B": 5
+   },
+   "steps": 13,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 94,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "R",
+    "Y",
+    "B"
+   ],
+   "totals": {
+    "T": 6,
+    "R": 10,
+    "Y": 8,
+    "B": 12
+   },
+   "halves": {
+    "T": 3,
+    "R": 5,
+    "Y": 4,
+    "B": 6
+   },
+   "steps": 12,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 95,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "B",
+    "T",
+    "R"
+   ],
+   "totals": {
+    "Y": 8,
+    "B": 8,
+    "T": 12,
+    "R": 8
+   },
+   "halves": {
+    "Y": 4,
+    "B": 4,
+    "T": 6,
+    "R": 4
+   },
+   "steps": 11,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 96,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "B",
+    "R",
+    "Y"
+   ],
+   "totals": {
+    "T": 8,
+    "B": 8,
+    "R": 14,
+    "Y": 6
+   },
+   "halves": {
+    "T": 4,
+    "B": 4,
+    "R": 7,
+    "Y": 3
+   },
+   "steps": 12,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 97,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "R",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "Y": 6,
+    "R": 10,
+    "T": 10,
+    "B": 10
+   },
+   "halves": {
+    "Y": 3,
+    "R": 5,
+    "T": 5,
+    "B": 5
+   },
+   "steps": 12,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 98,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "B",
+    "Y",
+    "T"
+   ],
+   "totals": {
+    "R": 10,
+    "B": 14,
+    "Y": 6,
+    "T": 6
+   },
+   "halves": {
+    "R": 5,
+    "B": 7,
+    "Y": 3,
+    "T": 3
+   },
+   "steps": 11,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 99,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "T",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "B": 10,
+    "T": 16,
+    "Y": 4,
+    "R": 6
+   },
+   "halves": {
+    "B": 5,
+    "T": 8,
+    "Y": 2,
+    "R": 3
+   },
+   "steps": 12,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 100,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "Y",
+    "B",
+    "R"
+   ],
+   "totals": {
+    "T": 12,
+    "Y": 6,
+    "B": 12,
+    "R": 6
+   },
+   "halves": {
+    "T": 6,
+    "Y": 3,
+    "B": 6,
+    "R": 3
+   },
+   "steps": 11,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 101,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "R",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "Y": 16,
+    "R": 6,
+    "T": 8,
+    "B": 6
+   },
+   "halves": {
+    "Y": 8,
+    "R": 3,
+    "T": 4,
+    "B": 3
+   },
+   "steps": 12,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 102,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "R",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "Y": 12,
+    "R": 10,
+    "T": 6,
+    "B": 8
+   },
+   "halves": {
+    "Y": 6,
+    "R": 5,
+    "T": 3,
+    "B": 4
+   },
+   "steps": 12,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 103,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "T",
+    "R",
+    "B"
+   ],
+   "totals": {
+    "Y": 16,
+    "T": 4,
+    "R": 6,
+    "B": 10
+   },
+   "halves": {
+    "Y": 8,
+    "T": 2,
+    "R": 3,
+    "B": 5
+   },
+   "steps": 13,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 104,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "R",
+    "B",
+    "Y"
+   ],
+   "totals": {
+    "T": 10,
+    "R": 10,
+    "B": 10,
+    "Y": 6
+   },
+   "halves": {
+    "T": 5,
+    "R": 5,
+    "B": 5,
+    "Y": 3
+   },
+   "steps": 12,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 105,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "R",
+    "Y",
+    "B"
+   ],
+   "totals": {
+    "T": 6,
+    "R": 12,
+    "Y": 8,
+    "B": 10
+   },
+   "halves": {
+    "T": 3,
+    "R": 6,
+    "Y": 4,
+    "B": 5
+   },
+   "steps": 11,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 106,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "R",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "Y": 10,
+    "R": 8,
+    "T": 8,
+    "B": 10
+   },
+   "halves": {
+    "Y": 5,
+    "R": 4,
+    "T": 4,
+    "B": 5
+   },
+   "steps": 12,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 107,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "B",
+    "T",
+    "R"
+   ],
+   "totals": {
+    "Y": 8,
+    "B": 10,
+    "T": 8,
+    "R": 10
+   },
+   "halves": {
+    "Y": 4,
+    "B": 5,
+    "T": 4,
+    "R": 5
+   },
+   "steps": 12,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 108,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "R": 10,
+    "Y": 6,
+    "T": 16,
+    "B": 4
+   },
+   "halves": {
+    "R": 5,
+    "Y": 3,
+    "T": 8,
+    "B": 2
+   },
+   "steps": 13,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 109,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "R",
+    "Y",
+    "T"
+   ],
+   "totals": {
+    "B": 10,
+    "R": 8,
+    "Y": 10,
+    "T": 8
+   },
+   "halves": {
+    "B": 5,
+    "R": 4,
+    "Y": 5,
+    "T": 4
+   },
+   "steps": 13,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 110,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "Y",
+    "R",
+    "B"
+   ],
+   "totals": {
+    "T": 12,
+    "Y": 6,
+    "R": 12,
+    "B": 6
+   },
+   "halves": {
+    "T": 6,
+    "Y": 3,
+    "R": 6,
+    "B": 3
+   },
+   "steps": 11,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 111,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "Y",
+    "R",
+    "B"
+   ],
+   "totals": {
+    "T": 10,
+    "Y": 6,
+    "R": 6,
+    "B": 14
+   },
+   "halves": {
+    "T": 5,
+    "Y": 3,
+    "R": 3,
+    "B": 7
+   },
+   "steps": 13,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 112,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "B",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "T": 12,
+    "B": 12,
+    "Y": 6,
+    "R": 6
+   },
+   "halves": {
+    "T": 6,
+    "B": 6,
+    "Y": 3,
+    "R": 3
+   },
+   "steps": 13,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 113,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "R": 14,
+    "Y": 12,
+    "T": 4,
+    "B": 6
+   },
+   "halves": {
+    "R": 7,
+    "Y": 6,
+    "T": 2,
+    "B": 3
+   },
+   "steps": 14,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 114,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "T",
+    "R",
+    "Y"
+   ],
+   "totals": {
+    "B": 6,
+    "T": 10,
+    "R": 10,
+    "Y": 10
+   },
+   "halves": {
+    "B": 3,
+    "T": 5,
+    "R": 5,
+    "Y": 5
+   },
+   "steps": 13,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 115,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "B",
+    "R",
+    "T"
+   ],
+   "totals": {
+    "Y": 4,
+    "B": 12,
+    "R": 14,
+    "T": 6
+   },
+   "halves": {
+    "Y": 2,
+    "B": 6,
+    "R": 7,
+    "T": 3
+   },
+   "steps": 11,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 116,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "Y",
+    "B",
+    "R"
+   ],
+   "totals": {
+    "T": 12,
+    "Y": 6,
+    "B": 12,
+    "R": 6
+   },
+   "halves": {
+    "T": 6,
+    "Y": 3,
+    "B": 6,
+    "R": 3
+   },
+   "steps": 13,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 117,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "R",
+    "B",
+    "Y"
+   ],
+   "totals": {
+    "T": 10,
+    "R": 10,
+    "B": 10,
+    "Y": 6
+   },
+   "halves": {
+    "T": 5,
+    "R": 5,
+    "B": 5,
+    "Y": 3
+   },
+   "steps": 13,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 118,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "R",
+    "Y",
+    "T"
+   ],
+   "totals": {
+    "B": 6,
+    "R": 12,
+    "Y": 6,
+    "T": 12
+   },
+   "halves": {
+    "B": 3,
+    "R": 6,
+    "Y": 3,
+    "T": 6
+   },
+   "steps": 14,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 119,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "Y",
+    "R",
+    "T"
+   ],
+   "totals": {
+    "B": 12,
+    "Y": 6,
+    "R": 12,
+    "T": 6
+   },
+   "halves": {
+    "B": 6,
+    "Y": 3,
+    "R": 6,
+    "T": 3
+   },
+   "steps": 13,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 120,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "R",
+    "B",
+    "Y"
+   ],
+   "totals": {
+    "T": 10,
+    "R": 6,
+    "B": 16,
+    "Y": 4
+   },
+   "halves": {
+    "T": 5,
+    "R": 3,
+    "B": 8,
+    "Y": 2
+   },
+   "steps": 12,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 121,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "Y",
+    "R",
+    "B"
+   ],
+   "totals": {
+    "T": 6,
+    "Y": 12,
+    "R": 14,
+    "B": 4
+   },
+   "halves": {
+    "T": 3,
+    "Y": 6,
+    "R": 7,
+    "B": 2
+   },
+   "steps": 13,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 122,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "T",
+    "B",
+    "Y"
+   ],
+   "totals": {
+    "R": 12,
+    "T": 6,
+    "B": 8,
+    "Y": 10
+   },
+   "halves": {
+    "R": 6,
+    "T": 3,
+    "B": 4,
+    "Y": 5
+   },
+   "steps": 13,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 123,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "T",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "B": 8,
+    "T": 10,
+    "Y": 8,
+    "R": 10
+   },
+   "halves": {
+    "B": 4,
+    "T": 5,
+    "Y": 4,
+    "R": 5
+   },
+   "steps": 14,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 124,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "R",
+    "Y",
+    "T"
+   ],
+   "totals": {
+    "B": 10,
+    "R": 6,
+    "Y": 14,
+    "T": 6
+   },
+   "halves": {
+    "B": 5,
+    "R": 3,
+    "Y": 7,
+    "T": 3
+   },
+   "steps": 14,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 125,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "B",
+    "Y",
+    "T"
+   ],
+   "totals": {
+    "R": 12,
+    "B": 6,
+    "Y": 12,
+    "T": 6
+   },
+   "halves": {
+    "R": 6,
+    "B": 3,
+    "Y": 6,
+    "T": 3
+   },
+   "steps": 11,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 126,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "R",
+    "B",
+    "Y"
+   ],
+   "totals": {
+    "T": 8,
+    "R": 12,
+    "B": 8,
+    "Y": 8
+   },
+   "halves": {
+    "T": 4,
+    "R": 6,
+    "B": 4,
+    "Y": 4
+   },
+   "steps": 14,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 127,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "B",
+    "T",
+    "Y"
+   ],
+   "totals": {
+    "R": 10,
+    "B": 10,
+    "T": 10,
+    "Y": 6
+   },
+   "halves": {
+    "R": 5,
+    "B": 5,
+    "T": 5,
+    "Y": 3
+   },
+   "steps": 13,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 128,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "T",
+    "R",
+    "Y"
+   ],
+   "totals": {
+    "B": 6,
+    "T": 6,
+    "R": 12,
+    "Y": 12
+   },
+   "halves": {
+    "B": 3,
+    "T": 3,
+    "R": 6,
+    "Y": 6
+   },
+   "steps": 14,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 129,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "Y",
+    "T",
+    "R"
+   ],
+   "totals": {
+    "B": 12,
+    "Y": 4,
+    "T": 14,
+    "R": 6
+   },
+   "halves": {
+    "B": 6,
+    "Y": 2,
+    "T": 7,
+    "R": 3
+   },
+   "steps": 14,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 130,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "R",
+    "B",
+    "Y"
+   ],
+   "totals": {
+    "T": 8,
+    "R": 8,
+    "B": 10,
+    "Y": 10
+   },
+   "halves": {
+    "T": 4,
+    "R": 4,
+    "B": 5,
+    "Y": 5
+   },
+   "steps": 11,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 131,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "Y",
+    "R",
+    "T"
+   ],
+   "totals": {
+    "B": 6,
+    "Y": 8,
+    "R": 16,
+    "T": 6
+   },
+   "halves": {
+    "B": 3,
+    "Y": 4,
+    "R": 8,
+    "T": 3
+   },
+   "steps": 14,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 132,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "R",
+    "T",
+    "Y"
+   ],
+   "totals": {
+    "B": 10,
+    "R": 8,
+    "T": 10,
+    "Y": 8
+   },
+   "halves": {
+    "B": 5,
+    "R": 4,
+    "T": 5,
+    "Y": 4
+   },
+   "steps": 14,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 133,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "Y",
+    "T",
+    "R"
+   ],
+   "totals": {
+    "B": 10,
+    "Y": 10,
+    "T": 6,
+    "R": 10
+   },
+   "halves": {
+    "B": 5,
+    "Y": 5,
+    "T": 3,
+    "R": 5
+   },
+   "steps": 12,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 134,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "T",
+    "R",
+    "Y"
+   ],
+   "totals": {
+    "B": 8,
+    "T": 6,
+    "R": 14,
+    "Y": 8
+   },
+   "halves": {
+    "B": 4,
+    "T": 3,
+    "R": 7,
+    "Y": 4
+   },
+   "steps": 14,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 135,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "B",
+    "T",
+    "Y"
+   ],
+   "totals": {
+    "R": 6,
+    "B": 16,
+    "T": 6,
+    "Y": 8
+   },
+   "halves": {
+    "R": 3,
+    "B": 8,
+    "T": 3,
+    "Y": 4
+   },
+   "steps": 14,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 136,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "R",
+    "B",
+    "Y"
+   ],
+   "totals": {
+    "T": 16,
+    "R": 10,
+    "B": 4,
+    "Y": 6
+   },
+   "halves": {
+    "T": 8,
+    "R": 5,
+    "B": 2,
+    "Y": 3
+   },
+   "steps": 12,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 137,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "R": 14,
+    "Y": 6,
+    "T": 12,
+    "B": 4
+   },
+   "halves": {
+    "R": 7,
+    "Y": 3,
+    "T": 6,
+    "B": 2
+   },
+   "steps": 14,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 138,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "Y",
+    "B",
+    "R"
+   ],
+   "totals": {
+    "T": 10,
+    "Y": 10,
+    "B": 10,
+    "R": 6
+   },
+   "halves": {
+    "T": 5,
+    "Y": 5,
+    "B": 5,
+    "R": 3
+   },
+   "steps": 14,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 139,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "B",
+    "Y",
+    "T"
+   ],
+   "totals": {
+    "R": 6,
+    "B": 14,
+    "Y": 12,
+    "T": 4
+   },
+   "halves": {
+    "R": 3,
+    "B": 7,
+    "Y": 6,
+    "T": 2
+   },
+   "steps": 12,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 140,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "R",
+    "Y",
+    "B"
+   ],
+   "totals": {
+    "T": 10,
+    "R": 10,
+    "Y": 6,
+    "B": 10
+   },
+   "halves": {
+    "T": 5,
+    "R": 5,
+    "Y": 3,
+    "B": 5
+   },
+   "steps": 14,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 141,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "R",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "Y": 16,
+    "R": 6,
+    "T": 8,
+    "B": 6
+   },
+   "halves": {
+    "Y": 8,
+    "R": 3,
+    "T": 4,
+    "B": 3
+   },
+   "steps": 12,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 142,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "B",
+    "R",
+    "T"
+   ],
+   "totals": {
+    "Y": 10,
+    "B": 10,
+    "R": 10,
+    "T": 6
+   },
+   "halves": {
+    "Y": 5,
+    "B": 5,
+    "R": 5,
+    "T": 3
+   },
+   "steps": 12,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 143,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "Y",
+    "B",
+    "R"
+   ],
+   "totals": {
+    "T": 16,
+    "Y": 8,
+    "B": 6,
+    "R": 6
+   },
+   "halves": {
+    "T": 8,
+    "Y": 4,
+    "B": 3,
+    "R": 3
+   },
+   "steps": 11,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 144,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "T",
+    "R",
+    "Y"
+   ],
+   "totals": {
+    "B": 14,
+    "T": 12,
+    "R": 4,
+    "Y": 6
+   },
+   "halves": {
+    "B": 7,
+    "T": 6,
+    "R": 2,
+    "Y": 3
+   },
+   "steps": 11,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 145,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "R",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "Y": 14,
+    "R": 8,
+    "T": 8,
+    "B": 6
+   },
+   "halves": {
+    "Y": 7,
+    "R": 4,
+    "T": 4,
+    "B": 3
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 146,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "T",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "B": 6,
+    "T": 6,
+    "Y": 14,
+    "R": 10
+   },
+   "halves": {
+    "B": 3,
+    "T": 3,
+    "Y": 7,
+    "R": 5
+   },
+   "steps": 12,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 147,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "B",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "T": 6,
+    "B": 10,
+    "Y": 10,
+    "R": 10
+   },
+   "halves": {
+    "T": 3,
+    "B": 5,
+    "Y": 5,
+    "R": 5
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 148,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "B",
+    "T",
+    "Y"
+   ],
+   "totals": {
+    "R": 8,
+    "B": 10,
+    "T": 8,
+    "Y": 10
+   },
+   "halves": {
+    "R": 4,
+    "B": 5,
+    "T": 4,
+    "Y": 5
+   },
+   "steps": 12,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 149,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "T",
+    "B",
+    "R"
+   ],
+   "totals": {
+    "Y": 6,
+    "T": 8,
+    "B": 16,
+    "R": 6
+   },
+   "halves": {
+    "Y": 3,
+    "T": 4,
+    "B": 8,
+    "R": 3
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 150,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "T",
+    "B",
+    "R"
+   ],
+   "totals": {
+    "Y": 8,
+    "T": 8,
+    "B": 8,
+    "R": 12
+   },
+   "halves": {
+    "Y": 4,
+    "T": 4,
+    "B": 4,
+    "R": 6
+   },
+   "steps": 12,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 151,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "B",
+    "T",
+    "R"
+   ],
+   "totals": {
+    "Y": 16,
+    "B": 8,
+    "T": 6,
+    "R": 6
+   },
+   "halves": {
+    "Y": 8,
+    "B": 4,
+    "T": 3,
+    "R": 3
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 152,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "R",
+    "Y",
+    "B"
+   ],
+   "totals": {
+    "T": 10,
+    "R": 10,
+    "Y": 8,
+    "B": 8
+   },
+   "halves": {
+    "T": 5,
+    "R": 5,
+    "Y": 4,
+    "B": 4
+   },
+   "steps": 12,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 153,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "R",
+    "T",
+    "Y"
+   ],
+   "totals": {
+    "B": 12,
+    "R": 6,
+    "T": 8,
+    "Y": 10
+   },
+   "halves": {
+    "B": 6,
+    "R": 3,
+    "T": 4,
+    "Y": 5
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 154,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "T",
+    "B",
+    "Y"
+   ],
+   "totals": {
+    "R": 6,
+    "T": 10,
+    "B": 10,
+    "Y": 10
+   },
+   "halves": {
+    "R": 3,
+    "T": 5,
+    "B": 5,
+    "Y": 5
+   },
+   "steps": 12,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 155,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "T",
+    "R",
+    "B"
+   ],
+   "totals": {
+    "Y": 12,
+    "T": 14,
+    "R": 4,
+    "B": 6
+   },
+   "halves": {
+    "Y": 6,
+    "T": 7,
+    "R": 2,
+    "B": 3
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 156,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "B",
+    "R",
+    "T"
+   ],
+   "totals": {
+    "Y": 6,
+    "B": 12,
+    "R": 12,
+    "T": 6
+   },
+   "halves": {
+    "Y": 3,
+    "B": 6,
+    "R": 6,
+    "T": 3
+   },
+   "steps": 12,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 157,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "B",
+    "R",
+    "T"
+   ],
+   "totals": {
+    "Y": 10,
+    "B": 10,
+    "R": 6,
+    "T": 10
+   },
+   "halves": {
+    "Y": 5,
+    "B": 5,
+    "R": 3,
+    "T": 5
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 158,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "Y",
+    "T",
+    "R"
+   ],
+   "totals": {
+    "B": 8,
+    "Y": 8,
+    "T": 12,
+    "R": 8
+   },
+   "halves": {
+    "B": 4,
+    "Y": 4,
+    "T": 6,
+    "R": 4
+   },
+   "steps": 12,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 159,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "B",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "T": 6,
+    "B": 12,
+    "Y": 14,
+    "R": 4
+   },
+   "halves": {
+    "T": 3,
+    "B": 6,
+    "Y": 7,
+    "R": 2
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 160,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "Y",
+    "B",
+    "T"
+   ],
+   "totals": {
+    "R": 16,
+    "Y": 4,
+    "B": 6,
+    "T": 10
+   },
+   "halves": {
+    "R": 8,
+    "Y": 2,
+    "B": 3,
+    "T": 5
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 161,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "R",
+    "Y",
+    "B"
+   ],
+   "totals": {
+    "T": 10,
+    "R": 6,
+    "Y": 10,
+    "B": 10
+   },
+   "halves": {
+    "T": 5,
+    "R": 3,
+    "Y": 5,
+    "B": 5
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 162,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "B",
+    "Y",
+    "T"
+   ],
+   "totals": {
+    "R": 14,
+    "B": 12,
+    "Y": 6,
+    "T": 4
+   },
+   "halves": {
+    "R": 7,
+    "B": 6,
+    "Y": 3,
+    "T": 2
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 163,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "R",
+    "Y",
+    "T"
+   ],
+   "totals": {
+    "B": 10,
+    "R": 10,
+    "Y": 8,
+    "T": 8
+   },
+   "halves": {
+    "B": 5,
+    "R": 5,
+    "Y": 4,
+    "T": 4
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 164,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "R",
+    "Y",
+    "T"
+   ],
+   "totals": {
+    "B": 10,
+    "R": 10,
+    "Y": 6,
+    "T": 10
+   },
+   "halves": {
+    "B": 5,
+    "R": 5,
+    "Y": 3,
+    "T": 5
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 165,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "R",
+    "T",
+    "Y"
+   ],
+   "totals": {
+    "B": 6,
+    "R": 14,
+    "T": 6,
+    "Y": 10
+   },
+   "halves": {
+    "B": 3,
+    "R": 7,
+    "T": 3,
+    "Y": 5
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 166,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "R",
+    "B",
+    "Y"
+   ],
+   "totals": {
+    "T": 10,
+    "R": 8,
+    "B": 10,
+    "Y": 8
+   },
+   "halves": {
+    "T": 5,
+    "R": 4,
+    "B": 5,
+    "Y": 4
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 167,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "R",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "Y": 10,
+    "R": 6,
+    "T": 14,
+    "B": 6
+   },
+   "halves": {
+    "Y": 5,
+    "R": 3,
+    "T": 7,
+    "B": 3
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 168,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "T",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "B": 8,
+    "T": 12,
+    "Y": 8,
+    "R": 8
+   },
+   "halves": {
+    "B": 4,
+    "T": 6,
+    "Y": 4,
+    "R": 4
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 169,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "R",
+    "B",
+    "Y"
+   ],
+   "totals": {
+    "T": 8,
+    "R": 16,
+    "B": 6,
+    "Y": 6
+   },
+   "halves": {
+    "T": 4,
+    "R": 8,
+    "B": 3,
+    "Y": 3
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 170,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "B",
+    "R",
+    "T"
+   ],
+   "totals": {
+    "Y": 14,
+    "B": 10,
+    "R": 6,
+    "T": 6
+   },
+   "halves": {
+    "Y": 7,
+    "B": 5,
+    "R": 3,
+    "T": 3
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 171,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "Y",
+    "B",
+    "R"
+   ],
+   "totals": {
+    "T": 10,
+    "Y": 6,
+    "B": 10,
+    "R": 10
+   },
+   "halves": {
+    "T": 5,
+    "Y": 3,
+    "B": 5,
+    "R": 5
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 172,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "R",
+    "T",
+    "Y"
+   ],
+   "totals": {
+    "B": 8,
+    "R": 8,
+    "T": 8,
+    "Y": 12
+   },
+   "halves": {
+    "B": 4,
+    "R": 4,
+    "T": 4,
+    "Y": 6
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 173,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "T",
+    "R",
+    "Y"
+   ],
+   "totals": {
+    "B": 6,
+    "T": 12,
+    "R": 12,
+    "Y": 6
+   },
+   "halves": {
+    "B": 3,
+    "T": 6,
+    "R": 6,
+    "Y": 3
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 174,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "B",
+    "T",
+    "R"
+   ],
+   "totals": {
+    "Y": 10,
+    "B": 6,
+    "T": 14,
+    "R": 6
+   },
+   "halves": {
+    "Y": 5,
+    "B": 3,
+    "T": 7,
+    "R": 3
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 175,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "B",
+    "T",
+    "Y"
+   ],
+   "totals": {
+    "R": 12,
+    "B": 8,
+    "T": 10,
+    "Y": 6
+   },
+   "halves": {
+    "R": 6,
+    "B": 4,
+    "T": 5,
+    "Y": 3
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 176,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "T",
+    "B",
+    "Y"
+   ],
+   "totals": {
+    "R": 6,
+    "T": 14,
+    "B": 10,
+    "Y": 6
+   },
+   "halves": {
+    "R": 3,
+    "T": 7,
+    "B": 5,
+    "Y": 3
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 177,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "B",
+    "T",
+    "Y"
+   ],
+   "totals": {
+    "R": 6,
+    "B": 10,
+    "T": 10,
+    "Y": 10
+   },
+   "halves": {
+    "R": 3,
+    "B": 5,
+    "T": 5,
+    "Y": 5
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 178,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "R": 14,
+    "Y": 6,
+    "T": 10,
+    "B": 6
+   },
+   "halves": {
+    "R": 7,
+    "Y": 3,
+    "T": 5,
+    "B": 3
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 179,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "R",
+    "B",
+    "T"
+   ],
+   "totals": {
+    "Y": 12,
+    "R": 6,
+    "B": 12,
+    "T": 6
+   },
+   "halves": {
+    "Y": 6,
+    "R": 3,
+    "B": 6,
+    "T": 3
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 180,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "R",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "Y": 4,
+    "R": 14,
+    "T": 12,
+    "B": 6
+   },
+   "halves": {
+    "Y": 2,
+    "R": 7,
+    "T": 6,
+    "B": 3
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 181,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "T",
+    "Y",
+    "B"
+   ],
+   "totals": {
+    "R": 4,
+    "T": 12,
+    "Y": 14,
+    "B": 6
+   },
+   "halves": {
+    "R": 2,
+    "T": 6,
+    "Y": 7,
+    "B": 3
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 182,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "Y",
+    "B",
+    "R"
+   ],
+   "totals": {
+    "T": 10,
+    "Y": 16,
+    "B": 6,
+    "R": 4
+   },
+   "halves": {
+    "T": 5,
+    "Y": 8,
+    "B": 3,
+    "R": 2
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 183,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "Y",
+    "R",
+    "B"
+   ],
+   "totals": {
+    "T": 10,
+    "Y": 12,
+    "R": 6,
+    "B": 8
+   },
+   "halves": {
+    "T": 5,
+    "Y": 6,
+    "R": 3,
+    "B": 4
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 184,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "T",
+    "R",
+    "B"
+   ],
+   "totals": {
+    "Y": 12,
+    "T": 14,
+    "R": 6,
+    "B": 4
+   },
+   "halves": {
+    "Y": 6,
+    "T": 7,
+    "R": 3,
+    "B": 2
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 185,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "B",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "T": 6,
+    "B": 12,
+    "Y": 10,
+    "R": 8
+   },
+   "halves": {
+    "T": 3,
+    "B": 6,
+    "Y": 5,
+    "R": 4
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 186,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "Y",
+    "R",
+    "B"
+   ],
+   "totals": {
+    "T": 6,
+    "Y": 16,
+    "R": 8,
+    "B": 6
+   },
+   "halves": {
+    "T": 3,
+    "Y": 8,
+    "R": 4,
+    "B": 3
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 187,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "R",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "Y": 16,
+    "R": 8,
+    "T": 6,
+    "B": 6
+   },
+   "halves": {
+    "Y": 8,
+    "R": 4,
+    "T": 3,
+    "B": 3
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 188,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "T",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "B": 8,
+    "T": 8,
+    "Y": 8,
+    "R": 12
+   },
+   "halves": {
+    "B": 4,
+    "T": 4,
+    "Y": 4,
+    "R": 6
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 189,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "T",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "B": 8,
+    "T": 10,
+    "Y": 10,
+    "R": 8
+   },
+   "halves": {
+    "B": 4,
+    "T": 5,
+    "Y": 5,
+    "R": 4
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": true,
+   "id": 190,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "R",
+    "B",
+    "Y"
+   ],
+   "totals": {
+    "T": 8,
+    "R": 14,
+    "B": 6,
+    "Y": 8
+   },
+   "halves": {
+    "T": 4,
+    "R": 7,
+    "B": 3,
+    "Y": 4
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": false,
+   "id": 191,
+   "size": 4,
+   "mode": "blocks",
+   "orientation": "v",
+   "colors": 3,
+   "colorsList": [
+    "T",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "T": 4,
+    "Y": 6,
+    "R": 6
+   },
+   "halves": {
+    "T": 2,
+    "Y": 3,
+    "R": 3
+   },
+   "steps": 10,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": 1,
+   "blocks": 1,
+   "anchors": 1,
+   "blockShapes": [
+    "2x1"
+   ],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [
+    "meta.turns=9, фактически 4"
+   ],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": false,
+   "id": 192,
+   "size": 4,
+   "mode": "blocks",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "Y",
+    "T",
+    "R",
+    "B"
+   ],
+   "totals": {
+    "Y": 4,
+    "T": 4,
+    "R": 4,
+    "B": 4
+   },
+   "halves": {
+    "Y": 2,
+    "T": 2,
+    "R": 2,
+    "B": 2
+   },
+   "steps": 10,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": 2,
+   "blocks": 1,
+   "anchors": 1,
+   "blockShapes": [
+    "2x1"
+   ],
+   "dfs": {
+    "found": 1,
+    "nodes": 51,
+    "aborted": false
+   },
+   "issues": [
+    "meta.turns=9, фактически 6",
+    "meta.blockShapes=1x2, фактически 2x1"
+   ],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": false,
+   "id": 193,
+   "size": 6,
+   "mode": "blocks",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "B",
+    "T",
+    "Y"
+   ],
+   "totals": {
+    "R": 10,
+    "B": 8,
+    "T": 8,
+    "Y": 10
+   },
+   "halves": {
+    "R": 5,
+    "B": 4,
+    "T": 4,
+    "Y": 5
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": 2,
+   "blocks": 2,
+   "anchors": 2,
+   "blockShapes": [
+    "2x2",
+    "2x2"
+   ],
+   "dfs": {
+    "found": 1,
+    "nodes": 18823,
+    "aborted": false
+   },
+   "issues": [
+    "meta.turns=12, фактически 8"
+   ],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": false,
+   "id": 194,
+   "size": 6,
+   "mode": "blocks",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "R",
+    "Y",
+    "B",
+    "T"
+   ],
+   "totals": {
+    "R": 12,
+    "Y": 8,
+    "B": 8,
+    "T": 8
+   },
+   "halves": {
+    "R": 6,
+    "Y": 4,
+    "B": 4,
+    "T": 4
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": 2,
+   "blocks": 3,
+   "anchors": 2,
+   "blockShapes": [
+    "2x2",
+    "2x2",
+    "1x2"
+   ],
+   "dfs": {
+    "found": 1,
+    "nodes": 4195,
+    "aborted": false
+   },
+   "issues": [
+    "meta.turns=13, фактически 8",
+    "meta.blockShapes=2x2,2x2,2x1, фактически 2x2,2x2,1x2"
+   ],
+   "difficulty": null,
+   "chapter": null
+  },
+  {
+   "ok": false,
+   "id": 195,
+   "size": 6,
+   "mode": "blocks",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "Y",
+    "B",
+    "R"
+   ],
+   "totals": {
+    "T": 8,
+    "Y": 10,
+    "B": 6,
+    "R": 12
+   },
+   "halves": {
+    "T": 4,
+    "Y": 5,
+    "B": 3,
+    "R": 6
+   },
+   "steps": 15,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": 2,
+   "blocks": 3,
+   "anchors": 2,
+   "blockShapes": [
+    "3x1",
+    "2x2",
+    "1x3"
+   ],
+   "dfs": {
+    "found": 1,
+    "nodes": 4743,
+    "aborted": false
+   },
+   "issues": [
+    "meta.turns=14, фактически 8"
+   ],
+   "difficulty": null,
+   "chapter": null
+  }
+ ]
+}

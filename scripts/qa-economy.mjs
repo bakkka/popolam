@@ -55,19 +55,22 @@ const read = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem
 {
   const { context, page, errors } = await openPage({ progress: { completed: {}, coins: 1000 } });
   const homeCoins = (await page.locator('#homeCoins').innerText()).replace(/\s+/g, ' ');
-  check('home coin row shows balance and chests hint', homeCoins.includes('1000') && homeCoins.toLowerCase().includes('сундуки'), homeCoins);
+  const homeAria = await page.locator('#homeCoins').getAttribute('aria-label');
+  const coinInHeader = await page.evaluate(() => Boolean(document.querySelector('.home-top #homeCoins #coinBalance')));
+  check('coin chip sits in the top-right header and shows balance', homeCoins.includes('1000') && homeAria.toLowerCase().includes('сундуки') && coinInHeader, `${homeCoins} | ${homeAria}`);
+  check('duplicate header Levels button removed, All levels button remains', (await page.locator('.home-top #btnLevels').count()) === 0 && (await page.locator('#btnLevels').innerText()).includes('Все уровни'));
   await page.click('#homeCoins');
   await page.waitForSelector('.chests-modal');
   await page.waitForTimeout(150);
   check('chests modal has 4 MVP chests', (await page.locator('.chest-card').count()) === 4);
-  check('chests modal has 2 MVP bundles', (await page.locator('.bundle-card').count()) === 2);
+  check('chests modal has 3 donation bundles', (await page.locator('.bundle-card').count()) === 3);
   const modalText = (await page.locator('.chests-modal').innerText()).replace(/\s+/g, ' ');
   check('odds are disclosed for every chest', ['62%', '30%', '7%', '1%', '58%', '36%', '6%'].every((p) => modalText.includes(p)));
   check('pity guarantee is shown', modalText.includes('Гарантия нового предмета: через 10 сундуков'));
   check('ads card explains Android-only availability', modalText.includes('Реклама за монеты') && modalText.includes('+40 монет') && modalText.includes('в приложении для Android'));
   check('test-mode freeze note absent on normal profile', !modalText.includes('экономика отключена'));
   const chestButtons = await page.locator('.chest-open-btn').allInnerTexts();
-  check('chest buttons show prices', chestButtons.some((t) => t.includes('150')) && chestButtons.some((t) => t.includes('350')) && chestButtons.filter((t) => t.includes('240')).length === 2, JSON.stringify(chestButtons));
+  check('chest buttons show new higher prices', chestButtons.some((t) => t.includes('300')) && chestButtons.some((t) => t.includes('700')) && chestButtons.filter((t) => t.includes('480')).length === 2, JSON.stringify(chestButtons));
   check('no errors in chests modal', errors.length === 0, errors.join('; '));
   await context.close();
 }
@@ -84,7 +87,7 @@ const read = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem
   check('style chest result shows new style', resultText.toLowerCase().includes('новое!') && resultText.toLowerCase().includes('стиль оформления'), resultText.slice(0, 140));
   const p1 = await read(page, 'popolam.progress.v1');
   const e1 = await read(page, 'popolam.economy.v1');
-  check('style chest deducted 240 coins and wrote ledger', p1.coins === 760 && p1.coinLedger.length === 1 && p1.coinLedger[0].reason === 'chest' && p1.coinLedger[0].delta === -240, JSON.stringify(p1.coinLedger));
+  check('style chest deducted 480 coins and wrote ledger', p1.coins === 520 && p1.coinLedger.length === 1 && p1.coinLedger[0].reason === 'chest' && p1.coinLedger[0].delta === -480, JSON.stringify(p1.coinLedger));
   const collected = Object.keys(e1.collection || {});
   check('style chest added one style to economy collection', collected.length === 1 && collected[0].startsWith('style:') && e1.collection[collected[0]] === 'chest' && e1.chestsOpened.styleChest === 1, JSON.stringify(e1.collection));
   check('pity resets after new item', e1.pity.styleChest === 0);
@@ -94,7 +97,7 @@ const read = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem
   await page.click('#btnChestTake');
   await page.waitForSelector('#btnPlay');
   await page.waitForTimeout(100);
-  check('home balance updated after chest', (await page.locator('#coinBalance').innerText()) === '760');
+  check('home balance updated after chest', (await page.locator('#coinBalance').innerText()) === '520');
   await page.click('#btnCollection');
   await page.waitForSelector('.collection-modal');
   await page.waitForTimeout(120);
@@ -111,7 +114,7 @@ const read = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem
   await page.waitForSelector('#btnPlay');
   await page.waitForTimeout(120);
   check('style from chest stays applied after reload', (await page.evaluate(() => document.documentElement.dataset.design)) === newStyleId);
-  check('home collection count includes chest style', (await page.locator('#btnCollection').innerText()).includes('3 из 21 стилей'), (await page.locator('#btnCollection').innerText()).replace(/\s+/g, ' '));
+  check('home collection count includes chest style', (await page.locator('#btnCollection').innerText()).match(/3 из \d+ стилей/) !== null, (await page.locator('#btnCollection').innerText()).replace(/\s+/g, ' '));
   check('no errors in chest open scenario', errors.length === 0, errors.join('; '));
   await context.close();
 }
@@ -127,7 +130,7 @@ const read = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem
   await page.locator('.chest-open-btn[data-chest="woodenChest"]').click();
   await page.waitForTimeout(120);
   const toast = (await page.locator('#toast-root').innerText()).replace(/\s+/g, ' ');
-  check('clicking unaffordable chest shows shortfall toast', toast.includes('Не хватает 50 монет'), toast);
+  check('clicking unaffordable chest shows shortfall toast', toast.includes('Не хватает 200 монет'), toast);
   const p = await read(page, 'popolam.progress.v1');
   const e = await read(page, 'popolam.economy.v1');
   check('unaffordable chest spends nothing', p.coins === 100 && (p.coinLedger || []).length === 0 && !e, JSON.stringify({ coins: p.coins, ledger: p.coinLedger, eco: e }));
@@ -250,40 +253,42 @@ const read = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem
       };
     }
 
-    // Наборы: «Спасибо!» и «Стартовый набор», идемпотентность, блокировка по 5 уровням
+    // Наборы: «Спасибо!» $0.99, «Друг „Пополам“» $2.49, «Меценат» $4.99; идемпотентность и блокировка «Мецената» до 10 уровня
     {
       const progress = freshProgress();
       const economy = eco.emptyEconomyState();
-      const starterLocked = eco.applyBundlePurchase(progress, economy, 'popolam_starter');
+      const patronLocked = eco.applyBundlePurchase(progress, economy, 'popolam_patron');
       const thanks = eco.applyBundlePurchase(progress, economy, 'popolam_thanks');
       const thanksAgain = eco.applyBundlePurchase(progress, economy, 'popolam_thanks');
-      for (let id = 1; id <= 5; id++) progress.completed[String(id)] = { timeMs: 1000, hints: 0, stars: 3 };
-      const starter = eco.applyBundlePurchase(progress, economy, 'popolam_starter');
+      const friend = eco.applyBundlePurchase(progress, economy, 'popolam_friend');
+      const coinsAfterThanksAndFriend = progress.coins;
+      for (let id = 1; id <= 10; id++) progress.completed[String(id)] = { timeMs: 1000, hints: 0, stars: 3 };
+      const patron = eco.applyBundlePurchase(progress, economy, 'popolam_patron');
       results.bundles = {
-        starterLocked: starterLocked.ok === false && starterLocked.error === 'locked',
+        patronLocked: patronLocked.ok === false && patronLocked.error === 'locked',
         thanksOk: thanks.ok,
         thanksAgainError: thanksAgain.ok === false ? thanksAgain.error : null,
-        coinsAfterThanks: 400,
-        coinsAfterStarter: progress.coins,
+        friendOk: friend.ok,
+        coinsAfterThanksAndFriend,
+        coinsAfterPatron: progress.coins,
         vouchers: { ...economy.vouchers },
         badges: [...economy.badges],
         purchases: Object.keys(economy.purchases).sort(),
-        starterOk: starter.ok,
+        patronOk: patron.ok,
       };
-      // Ваучеры: потратить выбор стиля
+      // Ваучеры: потратить один выбор стиля
       const use = eco.useVoucher(progress, economy, 'style', 'neon');
       results.vouchers = {
         useOk: use.ok,
         left: economy.vouchers.stylePicks,
         source: economy.collection['style:neon'],
         nowAvailable: eco.isItemAvailable('style', 'neon', progress, economy),
-        secondUseNoVoucher: eco.useVoucher(progress, economy, 'style', 'confection').error,
       };
-      // Повторный набор с уже открытыми всеми стилями/линиями → ваучеры заменяются на 300 монет
+      // Набор «Друг» при уже открытых всех стилях/линиях → оба выбора заменяются на 300 монет (600)
       const progressFull = freshProgress();
-      for (let id = 1; id <= 195; id++) progressFull.completed[String(id)] = { timeMs: 1000, hints: 0, stars: 3 };
+      for (let id = 1; id <= 258; id++) progressFull.completed[String(id)] = { timeMs: 1000, hints: 0, stars: 3 };
       const econFull = eco.emptyEconomyState();
-      const bundleFull = eco.applyBundlePurchase(progressFull, econFull, 'popolam_starter');
+      const bundleFull = eco.applyBundlePurchase(progressFull, econFull, 'popolam_friend');
       results.bundleFallback = {
         ok: bundleFull.ok,
         coins: progressFull.coins,
@@ -291,7 +296,6 @@ const read = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem
         vouchers: { ...econFull.vouchers },
       };
       results.collectionComplete = eco.isCollectionComplete(progressFull, econFull);
-      const wooden = eco.MVP_CHESTS.find((c) => c.id === 'woodenChest');
       const chestFull = eco.openChest(progressFull, econFull, 'woodenChest', () => 0.5);
       results.chestOnComplete = { ok: chestFull.ok, error: chestFull.error, coins: progressFull.coins, ledger: progressFull.coinLedger.length };
     }
@@ -366,17 +370,17 @@ const read = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem
     return results;
   });
 
-  check('pity: 10 duplicates with rng=0 then guaranteed new', api.pity.firstTenDup && api.pity.dustAfterTen === 100 && api.pity.pityAfterTen === 10 && api.pity.eleventhNew && api.pity.pityAfterEleventh === 0 && api.pity.coinsSpent === 11 * 150, JSON.stringify(api.pity));
+  check('pity: 10 duplicates with rng=0 then guaranteed new', api.pity.firstTenDup && api.pity.dustAfterTen === 100 && api.pity.pityAfterTen === 10 && api.pity.eleventhNew && api.pity.pityAfterEleventh === 0 && api.pity.coinsSpent === 11 * 300, JSON.stringify(api.pity));
   check('craft: insufficient dust rejected, then 100 dust unlocks rare', api.craft.failError === 'insufficient-dust' && api.craft.failShort === 1 && api.craft.ok && api.craft.dust === 0 && api.craft.source === 'craft' && api.craft.againError === 'already-owned', JSON.stringify(api.craft));
-  check('bundles: starter locked until 5 levels, thanks gives 400 + badge, idempotent', api.bundles.starterLocked && api.bundles.thanksOk && api.bundles.thanksAgainError === 'already-owned' && api.bundles.coinsAfterStarter === 1400 && api.bundles.vouchers.stylePicks === 1 && api.bundles.vouchers.linePicks === 1 && api.bundles.badges.includes('friend') && api.bundles.badges.includes('patron') && api.bundles.purchases.join(',') === 'popolam_starter,popolam_thanks', JSON.stringify(api.bundles));
-  check('voucher unlocks chosen style, second use rejected', api.vouchers.useOk && api.vouchers.left === 0 && api.vouchers.source === 'bundle' && api.vouchers.nowAvailable && api.vouchers.secondUseNoVoucher === 'no-voucher', JSON.stringify(api.vouchers));
-  check('bundle picks convert to 300 coins each when collection already full by progress', api.bundleFallback.ok && api.bundleFallback.voucherBonus === 600 && api.bundleFallback.coins === 1600 && api.bundleFallback.vouchers.stylePicks === 0 && api.bundleFallback.vouchers.linePicks === 0, JSON.stringify(api.bundleFallback));
-  check('collection complete: ads and chests disabled, no coins spent', api.collectionComplete && api.chestOnComplete.error === 'pool-complete' && api.chestOnComplete.coins === 1600 && api.chestOnComplete.ledger === 2, JSON.stringify(api.chestOnComplete));
+  check('bundles: thanks $0.99 +150, friend $2.49 +500 and picks, patron $4.99 locked until 10 levels', api.bundles.thanksOk && api.bundles.thanksAgainError === 'already-owned' && api.bundles.friendOk && api.bundles.coinsAfterThanksAndFriend === 650 && api.bundles.patronLocked && api.bundles.patronOk && api.bundles.coinsAfterPatron === 2050 && api.bundles.vouchers.stylePicks === 3 && api.bundles.vouchers.linePicks === 3 && api.bundles.badges.includes('thanks') && api.bundles.badges.includes('friend') && api.bundles.badges.includes('patron') && api.bundles.purchases.join(',') === 'popolam_friend,popolam_patron,popolam_thanks', JSON.stringify(api.bundles));
+  check('voucher unlocks chosen style and decrements pick', api.vouchers.useOk && api.vouchers.left === 2 && api.vouchers.source === 'bundle' && api.vouchers.nowAvailable, JSON.stringify(api.vouchers));
+  check('bundle picks convert to 300 coins each when collection already full by progress', api.bundleFallback.ok && api.bundleFallback.voucherBonus === 600 && api.bundleFallback.coins === 1100 && api.bundleFallback.vouchers.stylePicks === 0 && api.bundleFallback.vouchers.linePicks === 0, JSON.stringify(api.bundleFallback));
+  check('collection complete: ads and chests disabled, no coins spent', api.collectionComplete && api.chestOnComplete.error === 'pool-complete' && api.chestOnComplete.coins === 1100 && api.chestOnComplete.ledger === 2, JSON.stringify(api.chestOnComplete));
   check('ads: first reward +40, cooldown works', api.ads.r1.ok && api.ads.r1.awarded === 40 && api.ads.r1.left === 4 && api.ads.coolError === 'cooldown', JSON.stringify(api.ads.r1));
   check('ads: 5 rewards per day then cap, next day resets', api.ads.seq.length === 4 && api.ads.seq.every((x) => x === 40) && api.ads.coinsAfterFive === 200 && api.ads.capError === 'daily-cap' && api.ads.nextDay.awarded === 40 && api.ads.nextDay.left === 4, JSON.stringify({ seq: api.ads.seq, coins: api.ads.coinsAfterFive, cap: api.ads.capError, next: api.ads.nextDay }));
   check('ads: clock rollback does not reset the daily cap', api.ads.rollbackError === 'daily-cap' && api.ads.viewsAfter === 5, JSON.stringify({ rollback: api.ads.rollbackError, views: api.ads.viewsAfter }));
   check('test mode freezes chest, craft, ads, bundles', api.testMode.chestError === 'test-mode' && api.testMode.craftError === 'test-mode' && api.testMode.adError === 'test-mode' && api.testMode.bundleError === 'test-mode' && api.testMode.coins === 500 && api.testMode.dust === 50 && api.testMode.collection === 0, JSON.stringify(api.testMode));
-  check('chest pool: 37 items, no starters, MVP prices/pools/pity', api.pool.total === 37 && api.pool.startersInPool === 0 && api.pool.chestItems.map((c) => `${c.id}:${c.price}:${c.pool}:${c.pity}`).join('|') === 'woodenChest:150:37:10|lineChest:240:18:8|styleChest:240:19:8|silverChest:350:37:7', JSON.stringify(api.pool));
+  check('chest pool: 77 items, no starters, MVP prices/pools/pity', api.pool.total === 77 && api.pool.startersInPool === 0 && api.pool.chestItems.map((c) => `${c.id}:${c.price}:${c.pool}:${c.pity}`).join('|') === 'woodenChest:300:77:10|lineChest:480:38:8|styleChest:480:39:8|silverChest:700:77:7', JSON.stringify(api.pool));
   check('no errors in economy logic scenario', errors.length === 0, errors.join('; '));
   await context.close();
 }

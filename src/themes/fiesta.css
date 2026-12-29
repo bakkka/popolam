@@ -1,0 +1,343 @@
+/* ============================================================================
+   <fiesta> · «Фиеста в Мехико» / short: «Фиеста»
+   Характер: мексиканский праздник, гирлянды папель пикадо, кобальт, бархатцы,
+   фуксия и бирюза на тёплой бумаге. Клетки — расписные плитки-калавера.
+   Палитра кубиков: R #e6454f · Y #f5b625 · T #12a58b · B #2e58c6
+   ========================================================================== */
+
+:root[data-design="fiesta"] {
+  /* ????????????? ? ?????????????? UI-??????????? (???????, ???????, ????????? ???, ???????) */
+  --ink: #2c2a4e;
+  --ink-2: #5e4742;
+  --serif: var(--n20-font-display);
+  --ui-panel: #fff8e8;
+  --ui-panel-2: #ffefd2;
+  --ui-border: rgba(46,88,198,.24);
+  --ui-accent: #2e58c6;
+  --ui-accent-2: #d7357f;
+  --ui-on-accent: #fff8e6;
+  --ui-shadow: rgba(70,30,15,.38);
+  --ui-chip: #fff5e0;
+  --ui-chip-ink: #2c2a4e;
+
+  color-scheme: light;
+
+  --n20-r: #e6454f;
+  --n20-y: #f5b625;
+  --n20-t: #0e8a75;
+  --n20-b: #2e58c6;
+  --n20-y-ink: #3a2304;
+  --n20-r-ink: #fff8ea;
+  --n20-t-ink: #fff8ea;
+  --n20-b-ink: #fff8ea;
+
+  --n20-font-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --n20-font-display: "Bahnschrift", "Trebuchet MS", "Segoe UI", sans-serif;
+  --n20-font-ui: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --n20-display-weight: 800;
+  --n20-display-spacing: 0.4px;
+
+  --n20-ink: #2c2a4e;
+  --n20-ink-2: #5e4742;
+  --n20-muted: #7d675f;
+  --n20-page-ink: #2b2a55;
+  --n20-page-soft: #654640;
+  --n20-accent: #2e58c6;
+  --n20-on-accent: #fff8e6;
+  --n20-accent-strong: #b02a6a;
+  --n20-link: #a32360;
+  --n20-ok: #0d7c68;
+  --n20-bad: #b3313d;
+  --n20-hint: #8f5608;
+  --n20-star-on: #e39a14;
+  --n20-star-off: #d8c9b8;
+  --n20-star-filter: none;
+  --n20-overlay-bg: rgba(43, 22, 58, 0.62);
+
+  --n20-body-bg: #d9a987;
+  --n20-page-bg:
+    radial-gradient(50% 26% at 96% 10%, rgba(245, 182, 37, 0.45), rgba(245, 182, 37, 0) 72%),
+    radial-gradient(52% 30% at 0% 94%, rgba(214, 53, 127, 0.2), rgba(214, 53, 127, 0) 72%),
+    linear-gradient(180deg, #fff8e8 0%, #fff0d6 56%, #f9e2c2 100%);
+  /* Гирлянда папель пикадо по верхнему краю */
+  --n20-deco1-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='34' viewBox='0 0 160 34'%3E%3Cpath d='M0 0h30L15 27z' fill='%232e58c6'/%3E%3Cpath d='M32 0h30L47 27z' fill='%23d7357f'/%3E%3Cpath d='M64 0h30L79 27z' fill='%23f5b625'/%3E%3Cpath d='M96 0h30L111 27z' fill='%2312a58b'/%3E%3Cpath d='M128 0h30L143 27z' fill='%23e6454f'/%3E%3Ccircle cx='15' cy='8' r='2.6' fill='%23fff4dc'/%3E%3Ccircle cx='47' cy='8' r='2.6' fill='%23fff4dc'/%3E%3Ccircle cx='79' cy='8' r='2.6' fill='%23fff4dc'/%3E%3Ccircle cx='111' cy='8' r='2.6' fill='%23fff4dc'/%3E%3Ccircle cx='143' cy='8' r='2.6' fill='%23fff4dc'/%3E%3C/svg%3E") center top / 144px 30px repeat-x,
+    linear-gradient(180deg, rgba(230, 69, 79, 0.12), rgba(230, 69, 79, 0) 60px);
+  --n20-deco1-opacity: 1;
+  /* Разноцветное конфетти по углам */
+  --n20-deco2-bg:
+    radial-gradient(circle at 14px 14px, rgba(230, 69, 79, 0.35) 0 3px, transparent 3.5px) 0 0 / 46px 42px,
+    radial-gradient(circle at 10px 10px, rgba(18, 165, 139, 0.32) 0 3px, transparent 3.5px) 20px 16px / 52px 48px,
+    radial-gradient(circle at 10px 10px, rgba(245, 182, 37, 0.42) 0 3px, transparent 3.5px) 8px 24px / 58px 44px;
+  --n20-deco2-opacity: 0.34;
+
+  --n20-card-bg: linear-gradient(180deg, #fffaf0, #fff2dc);
+  --n20-card-border: 2px solid #2e58c6;
+  --n20-card-border-color: #2e58c6;
+  --n20-card-shadow:
+    inset 0 0 0 2px #fffaf0,
+    inset 0 0 0 3.5px rgba(214, 53, 127, 0.4),
+    0 5px 0 rgba(46, 88, 198, 0.22),
+    0 12px 20px rgba(91, 42, 18, 0.14);
+  --n20-card-radius: 18px;
+  --n20-card-ink: #2c2a4e;
+  --n20-card-soft: #624842;
+  --n20-card-muted: #7c675f;
+  --n20-card-done-bg: linear-gradient(180deg, #eefaf4, #dff3e9);
+  --n20-card-done-border: #12a58b;
+
+  --n20-inset-bg: rgba(46, 88, 198, 0.08);
+  --n20-inset-border: 1.5px solid rgba(46, 88, 198, 0.24);
+  --n20-inset-border-color: rgba(46, 88, 198, 0.24);
+  --n20-inset-radius: 12px;
+  --n20-inset-radius-lg: 14px;
+  --n20-track-bg: rgba(46, 88, 198, 0.14);
+  --n20-bar-bg: linear-gradient(90deg, #f5b625 0 34%, #e6454f 34% 67%, #12a58b 67%);
+  --n20-bar-done-bg: linear-gradient(90deg, #12a58b, #0d7c68);
+
+  --n20-active-bg: linear-gradient(180deg, #bc2d72, #981f58);
+  --n20-active-ink: #fff8ea;
+  --n20-active-border-color: #7b1846;
+  --n20-active-shadow: 0 3px 0 #7b1846;
+
+  --n20-chip-bg: #fff5e0;
+  --n20-chip-border: 2px solid #2e58c6;
+  --n20-chip-ink: #2c2a4e;
+  --n20-chip-shadow: 0 3px 0 rgba(46, 88, 198, 0.24);
+  --n20-chip-radius: 999px;
+
+  --n20-pill-bg: #2e58c6;
+  --n20-pill-ink: #fff8e6;
+  --n20-pill-border: 2px solid #1b3b93;
+  --n20-pill-radius: 999px;
+  --n20-pill-shadow: 0 3px 0 #1b3b93;
+  --n20-pill-icon: #f5b625;
+
+  --n20-btn-bg: linear-gradient(180deg, #3a69df 0%, #2e58c6 52%, #2344a0 100%);
+  --n20-btn-ink: #fff8e6;
+  --n20-btn-border: 2px solid #173585;
+  --n20-btn-shadow: 0 6px 0 #173585, 0 12px 20px rgba(36, 73, 172, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --n20-btn-shadow-active: 0 2px 0 #173585, 0 5px 10px rgba(36, 73, 172, 0.26);
+  --n20-btn-radius: 20px;
+  --n20-btn-weight: 800;
+  --n20-btn-tracking: 0.5px;
+  --n20-play-radius: 24px;
+  --n20-play-pad: 0 68px 0 22px;
+  --n20-play-title-tracking: 0.6px;
+  --n20-play-ico-bg: linear-gradient(180deg, #f9c443, #f0a617);
+  --n20-play-ico-ink: #412305;
+  --n20-play-ico-radius: 50%;
+  --n20-play-ico-border: 2px solid #a86c09;
+  --n20-play-ico-shadow: 0 3px 0 #a86c09, inset 0 1px 0 rgba(255, 255, 255, 0.45);
+
+  --n20-soft-bg: linear-gradient(180deg, #fff8e8, #ffeccd);
+  --n20-soft-ink: #2e3a6a;
+  --n20-soft-border: 2px solid #dba01e;
+  --n20-soft-shadow: 0 5px 0 rgba(190, 132, 18, 0.55), inset 0 1px 0 #ffffff;
+  --n20-soft-shadow-active: 0 2px 0 rgba(190, 132, 18, 0.55);
+  --n20-soft-radius: 20px;
+
+  --n20-badge-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%232e58c6'/%3E%3Cpath d='M0 36l8-8 7 8 7-8 7 8 7-8 8 8v8H0z' fill='%2312a58b'/%3E%3Ccircle cx='22' cy='19' r='10' fill='%23fff3d8'/%3E%3Cpath d='M22 9a10 10 0 0 1 0 20z' fill='%23e6454f'/%3E%3Cpath d='M22 7.5v23' stroke='%232e58c6' stroke-width='2.6'/%3E%3Ccircle cx='8' cy='8' r='2' fill='%23f5b625'/%3E%3Ccircle cx='36' cy='7' r='2' fill='%23d7357f'/%3E%3C/svg%3E") center / cover no-repeat,
+    #2e58c6;
+  --n20-badge-border: 2px solid #fffaef;
+  --n20-badge-radius: 14px;
+  --n20-badge-shadow: 0 4px 0 rgba(46, 88, 198, 0.28), 0 8px 14px rgba(90, 40, 18, 0.18);
+  --n20-brand-weight: 800;
+  --n20-brand-tracking: 2.6px;
+  --n20-title-weight: 800;
+  --n20-title-spacing: 0.6px;
+  --n20-title-shadow: 0 3px 0 #f5b625, 0 6px 0 rgba(214, 53, 127, 0.3);
+  --n20-tagline-weight: 600;
+  --n20-page-title-shadow: none;
+
+  --n20-hero-bg:
+    radial-gradient(circle at 50% 46%, rgba(255, 249, 232, 0.95) 0 36%, rgba(255, 249, 232, 0) 37%),
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(230, 69, 79, 0.26) 0 12deg, rgba(245, 182, 37, 0.3) 12deg 24deg, rgba(18, 165, 139, 0.22) 24deg 36deg, rgba(214, 53, 127, 0.22) 36deg 48deg, rgba(46, 88, 198, 0.2) 48deg 60deg);
+  --n20-hero-border: 2px solid #2e58c6;
+  --n20-hero-shadow: 0 5px 0 rgba(46, 88, 198, 0.24), 0 12px 22px rgba(90, 40, 18, 0.14);
+  --n20-hero-radius: 24px;
+  --n20-hero-pad: 10px;
+  --n20-hero-disc: rgba(255, 248, 230, 0.8);
+  --n20-hero-ring: rgba(176, 42, 106, 0.55);
+  --n20-hero-dash: 3 6;
+
+  --n20-icon-bg: rgba(230, 69, 79, 0.14);
+  --n20-icon-ink: #b02a6a;
+  --n20-icon-radius: 12px;
+  --n20-icon2-bg: rgba(46, 88, 198, 0.13);
+  --n20-icon2-ink: #2e58c6;
+  --n20-iconbtn-bg: #fff6e2;
+  --n20-iconbtn-ink: #2e58c6;
+  --n20-iconbtn-border: 2px solid #2e58c6;
+  --n20-iconbtn-shadow: 0 3px 0 rgba(46, 88, 198, 0.3);
+  --n20-iconbtn-radius: 14px;
+  --n20-timer-bg: #2e58c6;
+  --n20-timer-ink: #fff6df;
+  --n20-timer-border: 2px solid #1b3b93;
+  --n20-timer-radius: 13px;
+  --n20-timer-shadow: 0 3px 0 #1b3b93;
+  --n20-timer-font: "Bahnschrift", "Segoe UI", sans-serif;
+  --n20-timer-tracking: 0.5px;
+  --n20-daily-ico-bg: linear-gradient(180deg, #f5b625, #e08e14);
+  --n20-daily-ico-ink: #3b2204;
+  --n20-daily-ico-radius: 50%;
+  --n20-daily-ico-border: 2px solid #a86c09;
+  --n20-daily-ico-shadow: 0 3px 0 #a86c09;
+  --n20-daily-btn-radius: 14px;
+  --n20-coinrow-radius: 14px;
+
+  --n20-board-card-bg: linear-gradient(180deg, #fffaf0, #fff1d7);
+  --n20-board-card-border: 2px solid #2e58c6;
+  --n20-board-card-shadow:
+    inset 0 0 0 2px #fffaf0,
+    inset 0 0 0 3.5px rgba(230, 69, 79, 0.32),
+    0 6px 0 rgba(46, 88, 198, 0.24),
+    0 16px 28px rgba(91, 42, 18, 0.16);
+  --n20-board-radius: 26px;
+  --n20-board-card-before:
+    radial-gradient(circle at 6px 6px, rgba(214, 53, 127, 0.55) 0 2.5px, transparent 2.9px) 0 5px / 18px 8px repeat-x,
+    radial-gradient(circle at 6px 6px, rgba(46, 88, 198, 0.5) 0 2.5px, transparent 2.9px) 0 calc(100% - 4px) / 22px 8px repeat-x;
+  --n20-board-card-before-opacity: 0.85;
+  --n20-board-bg: #fdf5e6;
+  --n20-board-border: 2px dashed rgba(230, 69, 79, 0.45);
+  --n20-board-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.5);
+  --n20-board-radius-inner: 16px;
+
+  --n20-cell-radius: 18%;
+  --n20-mono-radius: 15%;
+  --n20-cell-border: 2px solid rgba(42, 24, 32, 0.6);
+  --n20-cell-shadow:
+    inset 0 2px 0 rgba(255, 250, 235, 0.4),
+    inset 0 -4px 0 rgba(42, 24, 32, 0.16),
+    0 4px 0 rgba(42, 24, 32, 0.3),
+    0 7px 11px rgba(42, 24, 32, 0.18);
+  --n20-cell-light: #fff2d2;
+  --n20-cell-dark: #4a1b26;
+  --n20-cell-before: linear-gradient(180deg, rgba(255, 248, 228, 0.72), rgba(255, 248, 228, 0.06));
+  --n20-cell-before-opacity: 0.55;
+  --n20-cell-after: rgba(255, 248, 228, 0.34);
+  --n20-cell-after-opacity: 0.5;
+
+  --n20-line-halo: #fff8e8;
+  --n20-line-main: #22307a;
+  --n20-line-ok: #0d7c68;
+  --n20-line-bad: #b3313d;
+  --n20-notch-fill: #fff8e8;
+  --n20-notch-stroke: #2e58c6;
+  --n20-notch-dot: #2e58c6;
+  --n20-notch-end-fill: rgba(255, 248, 232, 0.66);
+  --n20-notch-end-stroke: #b02a6a;
+  --n20-notch-end-dot: #b02a6a;
+
+  --n20-panel-bg: rgba(255, 248, 232, 0.78);
+  --n20-panel-border: 2px solid rgba(230, 69, 79, 0.5);
+  --n20-panel-radius: 22px;
+  --n20-panel-shadow: 0 4px 0 rgba(230, 69, 79, 0.16);
+  --n20-tile-radius: 20px;
+  --n20-tile-border: 2px solid #fff8e8;
+  --n20-tile-shadow: 0 4px 0 rgba(46, 88, 198, 0.3), 0 8px 12px rgba(90, 40, 20, 0.14);
+  --n20-tile-light: #fff4d8;
+  --n20-tile-dark: #3b1b2a;
+  --n20-tile-before-opacity: 0.55;
+  --n20-tile-after-opacity: 0.45;
+  --n20-tile-font: "Bahnschrift", "Segoe UI", sans-serif;
+  --n20-tile-num-shadow: none;
+
+  --n20-overlay-bg: rgba(43, 22, 58, 0.62);
+  --n20-modal-bg: linear-gradient(180deg, #fffaf0, #fff0d6);
+  --n20-modal-border: 2.5px solid #2e58c6;
+  --n20-modal-ink: #2b2a55;
+  --n20-modal-soft: #684941;
+  --n20-modal-shadow:
+    inset 0 0 0 2px #fffaf0,
+    inset 0 0 0 4px rgba(214, 53, 127, 0.3),
+    0 8px 0 rgba(46, 88, 198, 0.38),
+    0 28px 56px rgba(50, 20, 40, 0.46);
+  --n20-modal-radius: 28px;
+  --n20-result-bg: linear-gradient(180deg, #f8c240, #e6961a);
+  --n20-result-ink: #3c2204;
+  --n20-result-border: 2px solid #fff6df;
+  --n20-result-shadow: 0 5px 0 #9f600a, 0 12px 20px rgba(80, 40, 5, 0.3);
+  --n20-result-radius: 50%;
+  --n20-toast-bg: #2e3a6a;
+  --n20-toast-ink: #fff7e2;
+  --n20-toast-border: 2px solid #f5b625;
+  --n20-toast-radius: 16px;
+  --n20-toast-bad-bg: #a62b35;
+  --n20-toast-ok-bg: #0d7c68;
+
+  --n20-tier-bg: #fffaf0;
+  --n20-tier-border: 2px solid rgba(230, 69, 79, 0.4);
+  --n20-tier-ink: #2c2a4e;
+  --n20-tier-soft: #6c5048;
+  --n20-tier-radius: 16px;
+  --n20-tier-done-bg: #e4f6ef;
+  --n20-tier-done-border: #12a58b;
+  --n20-tier-done-ink: #17453d;
+  --n20-tier-done-soft: #0d7c68;
+  --n20-tier-cur-bg: #fff2cc;
+  --n20-tier-cur-border: 2px solid #2e58c6;
+  --n20-tier-cur-shadow: 0 0 0 3px rgba(46, 88, 198, 0.2);
+  --n20-tier-lock-bg: rgba(255, 247, 228, 0.5);
+  --n20-tier-lock-border: 1.5px dashed rgba(108, 80, 72, 0.42);
+  --n20-tier-lock-border-color: rgba(108, 80, 72, 0.42);
+  --n20-lock-border-style: dashed;
+  --n20-preview-bg: rgba(46, 88, 198, 0.1);
+  --n20-preview-radius: 12px;
+  --n20-tabs-radius: 16px;
+  --n20-tab-radius: 12px;
+  --n20-task-done-bg: linear-gradient(180deg, #ecf9f3, #dff2e9);
+  --n20-task-done-border: #12a58b;
+  --n20-task-icon-bg: rgba(230, 69, 79, 0.15);
+  --n20-task-icon-ink: #b02a6a;
+  --n20-task-icon-border: rgba(176, 42, 106, 0.25);
+  --n20-task-title-font: "Bahnschrift", "Segoe UI", sans-serif;
+  --n20-task-title-tracking: 0.2px;
+}
+
+/* Заголовок — как разноцветная вывеска */
+:root[data-design="fiesta"] .home-title {
+  color: #2e58c6;
+}
+
+/* На игровом экране и экране заданий гирлянда не должна спорить с заголовком */
+:root[data-design="fiesta"] .phone.game::before,
+:root[data-design="fiesta"] .phone.tasks-screen::before {
+  background:
+    radial-gradient(60% 26% at 50% 0%, rgba(245, 182, 37, 0.34), rgba(245, 182, 37, 0) 72%),
+    radial-gradient(40% 20% at 94% 0%, rgba(214, 53, 127, 0.18), rgba(214, 53, 127, 0) 72%);
+}
+
+:root[data-design="fiesta"] .hero-art {
+  transform: rotate(1.3deg);
+}
+
+/* Конфетти на кнопке «Играть» */
+:root[data-design="fiesta"] .btn-play::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 44px;
+  height: 38px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 7px 8px, #f5b625 0 4px, transparent 4.5px),
+    radial-gradient(circle at 25px 6px, #12a58b 0 4.5px, transparent 5px),
+    radial-gradient(circle at 39px 14px, #e6454f 0 4px, transparent 4.5px),
+    radial-gradient(circle at 14px 24px, #d7357f 0 4.5px, transparent 5px),
+    radial-gradient(circle at 33px 29px, #f5b625 0 4px, transparent 4.5px),
+    radial-gradient(circle at 37px 8px, #fff8e6 0 2px, transparent 2.5px);
+  opacity: 0.95;
+}
+
+:root[data-design="fiesta"] .home-tagline {
+  padding-bottom: 8px;
+  border-bottom: 2px dashed rgba(176, 42, 106, 0.38);
+}
+
+:root[data-design="fiesta"] .task-tier i.on {
+  background: #e6454f;
+}

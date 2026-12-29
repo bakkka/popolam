@@ -329,6 +329,9 @@ export function tasksScreenMarkup(args: TasksScreenArgs): string {
   );
   const doneRecurring = activeRecurring.filter((challenge) => statuses[challenge.id]?.done).length;
   const pct = onceChallenges.length ? Math.round((onceDone / onceChallenges.length) * 100) : 0;
+  const ringR = 24;
+  const ringC = 2 * Math.PI * ringR;
+  const ringOffset = ringC * (1 - pct / 100);
 
   return `<div class="phone home tasks-screen" data-tab="${escapeHtml(activeTab)}">
     <header class="tasks-top">
@@ -337,8 +340,12 @@ export function tasksScreenMarkup(args: TasksScreenArgs): string {
         <h1 class="tasks-heading">Задания</h1>
         <div class="tasks-sub">Разовые: ${onceDone} из ${onceChallenges.length} · повторяемые сейчас: ${doneRecurring} из ${activeRecurring.length}</div>
       </div>
-      <div class="tasks-head-count" aria-label="Выполнено разовых заданий: ${onceDone} из ${onceChallenges.length}">
-        <b>${onceDone}</b><span>/${onceChallenges.length}</span>
+      <div class="tasks-ring" role="img" aria-label="Выполнено разовых заданий: ${onceDone} из ${onceChallenges.length}">
+        <svg viewBox="0 0 56 56" aria-hidden="true">
+          <circle class="tasks-ring-bg" cx="28" cy="28" r="${ringR}"/>
+          <circle class="tasks-ring-fg" cx="28" cy="28" r="${ringR}" stroke-dasharray="${ringC.toFixed(2)}" stroke-dashoffset="${ringOffset.toFixed(2)}" transform="rotate(-90 28 28)"/>
+        </svg>
+        <span><b>${onceDone}</b><small>/${onceChallenges.length}</small></span>
       </div>
     </header>
     <div class="tasks-overall" role="progressbar" aria-label="Общий прогресс разовых заданий" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>

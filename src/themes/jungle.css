@@ -1,0 +1,333 @@
+/* ============================================================================
+   <jungle> · «Тропические заросли» / short: «Джунгли»
+   Характер: влажный тропический лес, крупные листья, орхидея и банановый свет.
+   Палитра кубиков: R #e7594b · Y #f2c94c · T #1fa58b · B #4b7ad4
+   ========================================================================== */
+
+:root[data-design="jungle"] {
+  /* ????????????? ? ?????????????? UI-??????????? (???????, ???????, ????????? ???, ???????) */
+  --ink: #173d31;
+  --ink-2: #416455;
+  --serif: var(--n20-font-display);
+  --ui-panel: #fffdf2;
+  --ui-panel-2: #f1eedb;
+  --ui-border: rgba(45,106,86,.24);
+  --ui-accent: #136652;
+  --ui-accent-2: #e05372;
+  --ui-on-accent: #fffdf2;
+  --ui-shadow: rgba(8,35,25,.38);
+  --ui-chip: #fffdf2;
+  --ui-chip-ink: #173d31;
+
+  color-scheme: light;
+
+  --n20-r: #dc4b3d;
+  --n20-y: #f2c94c;
+  --n20-t: #147d6a;
+  --n20-b: #4b7ad4;
+  --n20-y-ink: #2c2406;
+  --n20-r-ink: #fffaf0;
+  --n20-t-ink: #fffaf0;
+  --n20-b-ink: #fffaf0;
+
+  --n20-font-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --n20-font-display: "Trebuchet MS", "Segoe UI", sans-serif;
+  --n20-font-ui: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --n20-display-weight: 800;
+  --n20-display-spacing: 0.2px;
+
+  --n20-ink: #173d31;
+  --n20-ink-2: #416455;
+  --n20-muted: #688475;
+  --n20-page-ink: #12382c;
+  --n20-page-soft: #355a4a;
+  --n20-accent: #e05372;
+  --n20-on-accent: #fffaf2;
+  --n20-accent-strong: #b03556;
+  --n20-link: #a52e4f;
+  --n20-ok: #187a62;
+  --n20-bad: #b8394a;
+  --n20-hint: #896214;
+  --n20-star-on: #e3a51f;
+  --n20-star-off: #d7d4bd;
+  --n20-star-filter: none;
+  --n20-overlay-bg: rgba(10, 40, 30, 0.6);
+
+  --n20-body-bg: #8fb59c;
+  --n20-page-bg:
+    radial-gradient(58% 34% at 10% 0%, rgba(242, 201, 76, 0.38), rgba(242, 201, 76, 0) 70%),
+    radial-gradient(54% 38% at 94% 14%, rgba(31, 165, 139, 0.22), rgba(31, 165, 139, 0) 72%),
+    radial-gradient(50% 34% at 8% 100%, rgba(31, 165, 139, 0.2), rgba(31, 165, 139, 0) 72%),
+    linear-gradient(165deg, #f3f6df 0%, #e9f0d4 54%, #d9e8ca 100%);
+  /* Крупные тропические листья в углах */
+  --n20-deco1-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190'%3E%3Cg fill='none' stroke='%231b6b55' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M18 172C34 120 84 70 160 28'/%3E%3Cpath d='M46 138C36 104 44 64 76 34C82 76 72 116 46 138Z' fill='%23258f75' stroke='none'/%3E%3Cpath d='M82 108C78 78 92 46 126 26C126 62 112 92 82 108Z' fill='%2337a58a' stroke='none'/%3E%3Cpath d='M58 126C86 130 118 122 144 102C126 136 94 148 58 126Z' fill='%231c7a64' stroke='none'/%3E%3Cpath d='M96 92C118 94 140 86 158 70C148 98 124 110 96 92Z' fill='%2346b59a' stroke='none'/%3E%3C/g%3E%3C/svg%3E") right -38px top 96px / 188px 188px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190'%3E%3Cg fill='none' stroke='%231b6b55' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M18 172C34 120 84 70 160 28'/%3E%3Cpath d='M46 138C36 104 44 64 76 34C82 76 72 116 46 138Z' fill='%23258f75' stroke='none'/%3E%3Cpath d='M82 108C78 78 92 46 126 26C126 62 112 92 82 108Z' fill='%2337a58a' stroke='none'/%3E%3Cpath d='M58 126C86 130 118 122 144 102C126 136 94 148 58 126Z' fill='%231c7a64' stroke='none'/%3E%3Cpath d='M96 92C118 94 140 86 158 70C148 98 124 110 96 92Z' fill='%2346b59a' stroke='none'/%3E%3C/g%3E%3C/svg%3E") left -52px bottom 84px / 170px 170px no-repeat;
+  --n20-deco1-opacity: 0.62;
+  --n20-deco2-bg:
+    radial-gradient(circle at 8px 8px, rgba(18, 56, 44, 0.1) 0 2px, transparent 2.4px) 0 0 / 29px 31px;
+  --n20-deco2-opacity: 0.5;
+
+  --n20-card-bg: linear-gradient(180deg, #fffdf2, #f7f4e2);
+  --n20-card-border: 1.5px solid rgba(45, 106, 86, 0.55);
+  --n20-card-border-color: rgba(45, 106, 86, 0.55);
+  --n20-card-shadow: 0 5px 0 rgba(45, 106, 86, 0.22), 0 14px 24px rgba(30, 70, 50, 0.14);
+  --n20-card-radius: 22px;
+  --n20-card-ink: #173d31;
+  --n20-card-soft: #416455;
+  --n20-card-muted: #688475;
+  --n20-card-done-bg: linear-gradient(180deg, #eef9f3, #ddf0e7);
+  --n20-card-done-border: #2d8a70;
+
+  --n20-inset-bg: rgba(31, 165, 139, 0.1);
+  --n20-inset-border: 1.5px solid rgba(45, 106, 86, 0.28);
+  --n20-inset-border-color: rgba(45, 106, 86, 0.28);
+  --n20-inset-radius: 13px;
+  --n20-inset-radius-lg: 16px;
+  --n20-track-bg: rgba(45, 106, 86, 0.16);
+  --n20-bar-bg: linear-gradient(90deg, #f2c94c, #46b59a);
+  --n20-bar-done-bg: linear-gradient(90deg, #46b59a, #187a62);
+
+  --n20-active-bg: linear-gradient(180deg, #bf3a5b, #a52f4e);
+  --n20-active-ink: #fffaf2;
+  --n20-active-border-color: #932c49;
+  --n20-active-shadow: 0 3px 0 #932c49;
+
+  --n20-chip-bg: #fffdf2;
+  --n20-chip-border: 1.5px solid #2d6a56;
+  --n20-chip-ink: #173d31;
+  --n20-chip-shadow: 0 3px 0 rgba(45, 106, 86, 0.24);
+  --n20-chip-radius: 999px;
+
+  --n20-pill-bg: #1b7a63;
+  --n20-pill-ink: #fffdf2;
+  --n20-pill-border: 1.5px solid #0f5544;
+  --n20-pill-radius: 999px;
+  --n20-pill-shadow: 0 3px 0 #0f5544;
+  --n20-pill-icon: #f2c94c;
+
+  --n20-btn-bg: linear-gradient(180deg, #146b57 0%, #0f5c4a 55%, #0a4a3b 100%);
+  --n20-btn-ink: #fffdf2;
+  --n20-btn-border: 2px solid #0c4b3c;
+  --n20-btn-shadow: 0 6px 0 #0c4b3c, 0 12px 20px rgba(15, 70, 55, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  --n20-btn-shadow-active: 0 2px 0 #0c4b3c, 0 5px 10px rgba(15, 70, 55, 0.26);
+  --n20-btn-radius: 22px;
+  --n20-btn-weight: 800;
+  --n20-play-radius: 26px;
+  --n20-play-pad: 0 70px 0 24px;
+  --n20-play-title-tracking: 0.3px;
+  --n20-play-ico-bg: linear-gradient(180deg, #f7d461, #edbd38);
+  --n20-play-ico-ink: #27320a;
+  --n20-play-ico-radius: 50%;
+  --n20-play-ico-border: 2px solid #a87e14;
+  --n20-play-ico-shadow: 0 3px 0 #a87e14, inset 0 1px 0 rgba(255, 255, 255, 0.45);
+
+  --n20-soft-bg: linear-gradient(180deg, #fffdf3, #f3f0dd);
+  --n20-soft-ink: #1b5a48;
+  --n20-soft-border: 2px solid #2d8a70;
+  --n20-soft-shadow: 0 5px 0 rgba(45, 138, 112, 0.4), inset 0 1px 0 #ffffff;
+  --n20-soft-shadow-active: 0 2px 0 rgba(45, 138, 112, 0.4);
+  --n20-soft-radius: 22px;
+
+  --n20-badge-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='14' fill='%23136b55'/%3E%3Cpath d='M7 36C7 19 20 8 38 7C38 25 26 37 7 36Z' fill='%232fa98c'/%3E%3Cpath d='M7 36C18 29 28 20 38 7' stroke='%23f2c94c' stroke-width='2.4' fill='none'/%3E%3Ccircle cx='21' cy='24' r='8' fill='%23fff3cf'/%3E%3Cpath d='M21 16a8 8 0 0 1 0 16z' fill='%23e05372'/%3E%3Cpath d='M21 14.5v19' stroke='%23136b55' stroke-width='2.2'/%3E%3C/svg%3E") center / cover no-repeat,
+    #136b55;
+  --n20-badge-border: 2px solid #fff8e4;
+  --n20-badge-radius: 15px;
+  --n20-badge-shadow: 0 4px 0 rgba(19, 107, 85, 0.35), 0 8px 14px rgba(20, 60, 40, 0.2);
+  --n20-brand-weight: 800;
+  --n20-brand-tracking: 2.4px;
+  --n20-title-weight: 800;
+  --n20-title-spacing: 0.2px;
+  --n20-title-shadow: 0 2px 0 #f7f4e2, 0 4px 0 rgba(45, 106, 86, 0.2);
+  --n20-page-title-shadow: none;
+
+  --n20-hero-bg:
+    radial-gradient(circle at 50% 47%, rgba(255, 253, 242, 0.96) 0 42%, rgba(255, 253, 242, 0.55) 43% 58%, rgba(31, 165, 139, 0.16) 70%, rgba(31, 165, 139, 0) 74%);
+  --n20-hero-border: 2px solid #2d8a70;
+  --n20-hero-shadow: 0 6px 0 rgba(45, 138, 112, 0.25), 0 14px 24px rgba(20, 70, 50, 0.16);
+  --n20-hero-radius: 30px;
+  --n20-hero-pad: 8px;
+  --n20-hero-disc: rgba(255, 250, 230, 0.62);
+  --n20-hero-ring: rgba(224, 83, 114, 0.55);
+  --n20-hero-dash: 2 7;
+
+  --n20-icon-bg: rgba(31, 165, 139, 0.15);
+  --n20-icon-ink: #187a63;
+  --n20-icon-radius: 12px;
+  --n20-icon2-bg: rgba(224, 83, 114, 0.15);
+  --n20-icon2-ink: #b03556;
+  --n20-iconbtn-bg: #fffdf3;
+  --n20-iconbtn-ink: #136b55;
+  --n20-iconbtn-border: 2px solid #2d6a56;
+  --n20-iconbtn-shadow: 0 3px 0 rgba(45, 106, 86, 0.28);
+  --n20-iconbtn-radius: 50%;
+  --n20-timer-bg: #136b55;
+  --n20-timer-ink: #fff8e6;
+  --n20-timer-border: 2px solid #0c4b3c;
+  --n20-timer-radius: 999px;
+  --n20-timer-shadow: 0 3px 0 #0c4b3c;
+  --n20-timer-font: "Trebuchet MS", "Segoe UI", sans-serif;
+  --n20-daily-ico-bg: linear-gradient(180deg, #f4cf5a, #e7b132);
+  --n20-daily-ico-ink: #27320a;
+  --n20-daily-ico-radius: 50%;
+  --n20-daily-ico-border: 2px solid #fffdf2;
+  --n20-daily-ico-shadow: 0 3px 0 #a87e14;
+  --n20-daily-btn-radius: 14px;
+  --n20-coinrow-radius: 999px;
+
+  --n20-board-card-bg: linear-gradient(180deg, #fffdf4, #f7f3e2);
+  --n20-board-card-border: 2px solid #2d6a56;
+  --n20-board-card-shadow: 0 6px 0 rgba(45, 106, 86, 0.25), 0 16px 28px rgba(20, 60, 45, 0.16), inset 0 0 0 3px #fffdf4;
+  --n20-board-radius: 28px;
+  --n20-board-card-before:
+    radial-gradient(62% 52% at 0% 0%, rgba(31, 165, 139, 0.2), rgba(31, 165, 139, 0) 72%),
+    radial-gradient(52% 48% at 100% 100%, rgba(242, 201, 76, 0.28), rgba(242, 201, 76, 0) 72%);
+  --n20-board-card-before-opacity: 1;
+  --n20-board-bg: #f8f3e4;
+  --n20-board-border: 1.5px dashed rgba(45, 106, 86, 0.42);
+  --n20-board-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.42);
+  --n20-board-radius-inner: 18px;
+
+  --n20-cell-radius: 26%;
+  --n20-mono-radius: 22%;
+  --n20-cell-border: 1.5px solid rgba(12, 50, 38, 0.46);
+  --n20-cell-shadow:
+    inset 0 3px 0 rgba(255, 253, 240, 0.38),
+    inset 0 -5px 0 rgba(12, 50, 38, 0.14),
+    0 5px 0 rgba(24, 70, 52, 0.28),
+    0 9px 14px rgba(24, 70, 52, 0.16);
+  --n20-cell-light: #fff5cf;
+  --n20-cell-dark: #143a2e;
+  --n20-cell-before: linear-gradient(180deg, rgba(255, 253, 236, 0.74), rgba(255, 253, 236, 0.08));
+  --n20-cell-before-opacity: 0.65;
+  --n20-cell-after: rgba(255, 253, 236, 0.36);
+  --n20-cell-after-opacity: 0.45;
+
+  --n20-line-halo: #fffdf2;
+  --n20-line-main: #134a3b;
+  --n20-line-ok: #146f59;
+  --n20-line-bad: #b8394a;
+  --n20-notch-fill: #fffdf2;
+  --n20-notch-stroke: #134a3b;
+  --n20-notch-dot: #134a3b;
+  --n20-notch-end-fill: rgba(255, 253, 242, 0.64);
+  --n20-notch-end-stroke: #e05372;
+  --n20-notch-end-dot: #e05372;
+
+  --n20-panel-bg: rgba(255, 253, 244, 0.78);
+  --n20-panel-border: 2px solid rgba(45, 106, 86, 0.36);
+  --n20-panel-radius: 24px;
+  --n20-panel-shadow: 0 4px 0 rgba(45, 106, 86, 0.14);
+  --n20-tile-radius: 22px;
+  --n20-tile-border: 2px solid #fffdf2;
+  --n20-tile-shadow: 0 4px 0 rgba(24, 70, 52, 0.26), 0 8px 12px rgba(24, 70, 52, 0.13);
+  --n20-tile-light: #fff5cf;
+  --n20-tile-dark: #143a2e;
+  --n20-tile-before-opacity: 0.6;
+  --n20-tile-after-opacity: 0.45;
+  --n20-tile-font: "Trebuchet MS", "Segoe UI", sans-serif;
+  --n20-tile-num-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+
+  --n20-overlay-bg: rgba(10, 40, 30, 0.6);
+  --n20-modal-bg: linear-gradient(180deg, #fffdf4, #f6f2df);
+  --n20-modal-border: 2px solid #2d6a56;
+  --n20-modal-ink: #173d31;
+  --n20-modal-soft: #416455;
+  --n20-modal-shadow: 0 8px 0 rgba(45, 106, 86, 0.28), 0 28px 56px rgba(10, 40, 30, 0.42), inset 0 0 0 3px #fffdf4;
+  --n20-modal-radius: 28px;
+  --n20-result-bg: linear-gradient(180deg, #2fa58c, #18755f);
+  --n20-result-ink: #fffdf2;
+  --n20-result-border: 2px solid #fffdf2;
+  --n20-result-shadow: 0 5px 0 #0c4b3c, 0 12px 20px rgba(15, 60, 45, 0.28);
+  --n20-toast-bg: #134a3b;
+  --n20-toast-ink: #fffdf2;
+  --n20-toast-border: 2px solid #f2c94c;
+  --n20-toast-radius: 16px;
+  --n20-toast-bad-bg: #9c3341;
+  --n20-toast-ok-bg: #136b55;
+
+  --n20-tier-bg: #fffdf4;
+  --n20-tier-border: 1.5px solid rgba(45, 106, 86, 0.3);
+  --n20-tier-ink: #173d31;
+  --n20-tier-soft: #486a5b;
+  --n20-tier-radius: 16px;
+  --n20-tier-done-bg: #e3f3ec;
+  --n20-tier-done-border: #2d8a70;
+  --n20-tier-done-ink: #123f32;
+  --n20-tier-done-soft: #187a63;
+  --n20-tier-cur-bg: #fff4cf;
+  --n20-tier-cur-border: 2px solid #e05372;
+  --n20-tier-cur-shadow: 0 0 0 3px rgba(224, 83, 114, 0.2);
+  --n20-tier-lock-bg: rgba(255, 253, 244, 0.5);
+  --n20-tier-lock-border: 1.5px dashed rgba(72, 106, 91, 0.42);
+  --n20-tier-lock-border-color: rgba(72, 106, 91, 0.42);
+  --n20-lock-border-style: dashed;
+  --n20-preview-bg: rgba(31, 165, 139, 0.12);
+  --n20-preview-radius: 13px;
+  --n20-tabs-radius: 16px;
+  --n20-tab-radius: 12px;
+  --n20-task-done-bg: linear-gradient(180deg, #eaf7f0, #dcefe6);
+  --n20-task-done-border: #2d8a70;
+  --n20-task-icon-bg: rgba(31, 165, 139, 0.15);
+  --n20-task-icon-ink: #187a63;
+  --n20-task-icon-border: rgba(24, 122, 99, 0.25);
+  --n20-task-title-font: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+:root[data-design="jungle"] .home-title {
+  color: #134a3b;
+}
+
+/* Листики на рамке героя */
+:root[data-design="jungle"] .hero-art {
+  position: relative;
+}
+
+:root[data-design="jungle"] .hero-art::before,
+:root[data-design="jungle"] .hero-art::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background: linear-gradient(135deg, #d7ef79, #62b98c);
+  border: 1.5px solid #1b6b55;
+}
+
+:root[data-design="jungle"] .hero-art::before {
+  right: 8px;
+  bottom: 10px;
+  width: 28px;
+  height: 16px;
+  border-radius: 100% 0 100% 0;
+  transform: rotate(-28deg);
+}
+
+:root[data-design="jungle"] .hero-art::after {
+  left: 8px;
+  top: 12px;
+  width: 22px;
+  height: 13px;
+  border-radius: 0 100% 0 100%;
+  background: linear-gradient(135deg, #f2c94c, #e05372);
+  transform: rotate(-22deg);
+}
+
+/* Тропический лист на кнопке «Играть» */
+:root[data-design="jungle"] .btn-play::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  width: 34px;
+  height: 20px;
+  transform: translateY(-50%) rotate(-20deg);
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(135deg, #d7ef79, #74c96c);
+  box-shadow: 8px 9px 0 -6px rgba(215, 239, 121, 0.6);
+  pointer-events: none;
+  opacity: 0.94;
+}
+
+:root[data-design="jungle"] .task-tier i.on {
+  background: #e05372;
+}

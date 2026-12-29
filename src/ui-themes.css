@@ -1,0 +1,258 @@
+/* ============================================================================
+   Семантические UI-переменные для «темных» экранов и модалок (Задания, Сундуки,
+   Испытание дня). Каждая тема оформления задаёт свою панель, акценты и тень,
+   поэтому эти экраны выглядят частью выбранного стиля, а не универсальной
+   кремовой вставкой.
+   ========================================================================== */
+
+:root {
+  --ui-panel: #fffaf2;
+  --ui-panel-2: #f4ecdf;
+  --ui-border: rgba(47, 76, 80, 0.16);
+  --ui-accent: #3f7b84;
+  --ui-accent-2: #e39a34;
+  --ui-on-accent: #fffaf2;
+  --ui-shadow: rgba(20, 40, 45, 0.35);
+  --ui-chip: rgba(255, 250, 242, 0.88);
+  --ui-chip-ink: #3d5558;
+}
+
+:root[data-design='clay'] {
+  --ui-panel: #fcf5e8;
+  --ui-panel-2: #f4e5cf;
+  --ui-border: rgba(163, 76, 46, 0.2);
+  --ui-accent: #a34c2e;
+  --ui-accent-2: #2f9c95;
+  --ui-on-accent: #fffaf2;
+  --ui-shadow: rgba(75, 46, 30, 0.35);
+  --ui-chip: rgba(252, 245, 232, 0.9);
+  --ui-chip-ink: #4b2e1e;
+}
+
+:root[data-design='sumi'] {
+  --ui-panel: #f8f1e2;
+  --ui-panel-2: #ede3d0;
+  --ui-border: rgba(37, 33, 28, 0.18);
+  --ui-accent: #c24732;
+  --ui-accent-2: #25211c;
+  --ui-on-accent: #fffaf2;
+  --ui-shadow: rgba(25, 20, 15, 0.35);
+  --ui-chip: rgba(248, 241, 226, 0.92);
+  --ui-chip-ink: #25211c;
+}
+
+:root[data-design='herbarium'] {
+  --ui-panel: #f7f1df;
+  --ui-panel-2: #e9e1c8;
+  --ui-border: rgba(62, 80, 62, 0.2);
+  --ui-accent: #3e503e;
+  --ui-accent-2: #c9a35f;
+  --ui-on-accent: #fffaf2;
+  --ui-shadow: rgba(42, 54, 36, 0.34);
+  --ui-chip: rgba(247, 241, 223, 0.92);
+  --ui-chip-ink: #33402f;
+}
+
+:root[data-design='bauhaus'] {
+  --ui-panel: #f5efe1;
+  --ui-panel-2: #e9dfca;
+  --ui-border: rgba(22, 19, 15, 0.2);
+  --ui-accent: #e33a24;
+  --ui-accent-2: #2b4fbe;
+  --ui-on-accent: #fffaf2;
+  --ui-shadow: rgba(22, 19, 15, 0.34);
+  --ui-chip: rgba(245, 239, 225, 0.94);
+  --ui-chip-ink: #16130f;
+}
+
+:root[data-design='crystals'] {
+  --ui-panel: #f7f4ff;
+  --ui-panel-2: #ece9fb;
+  --ui-border: rgba(75, 64, 130, 0.18);
+  --ui-accent: #2f9f8f;
+  --ui-accent-2: #7180f4;
+  --ui-on-accent: #fffaf2;
+  --ui-shadow: rgba(42, 32, 90, 0.32);
+  --ui-chip: rgba(247, 244, 255, 0.92);
+  --ui-chip-ink: #2e2a50;
+}
+
+:root[data-design='knit'] {
+  --ui-panel: #fbf2e5;
+  --ui-panel-2: #f0e0c9;
+  --ui-border: rgba(87, 50, 31, 0.18);
+  --ui-accent: #c56a4a;
+  --ui-accent-2: #d9a441;
+  --ui-on-accent: #fffaf2;
+  --ui-shadow: rgba(70, 40, 20, 0.32);
+  --ui-chip: rgba(251, 242, 229, 0.92);
+  --ui-chip-ink: #57321f;
+}
+
+:root[data-design='aquarium'] {
+  --ui-panel: #eef9fb;
+  --ui-panel-2: #d9eff4;
+  --ui-border: rgba(6, 58, 85, 0.16);
+  --ui-accent: #0f7f8c;
+  --ui-accent-2: #ff9f43;
+  --ui-on-accent: #fffaf2;
+  --ui-shadow: rgba(8, 52, 72, 0.3);
+  --ui-chip: rgba(238, 249, 251, 0.9);
+  --ui-chip-ink: #063a55;
+}
+
+:root[data-design='blueprint'] {
+  --ui-panel: #0b2f55;
+  --ui-panel-2: #123e6e;
+  --ui-border: rgba(107, 242, 221, 0.28);
+  --ui-accent: #6bf2dd;
+  --ui-accent-2: #ffd45c;
+  --ui-on-accent: #062033;
+  --ui-shadow: rgba(0, 10, 25, 0.55);
+  --ui-chip: rgba(12, 52, 92, 0.9);
+  --ui-chip-ink: #eaf6ff;
+}
+
+:root[data-design='toy'] {
+  --ui-panel: #fbf1df;
+  --ui-panel-2: #f2e1c5;
+  --ui-border: rgba(85, 53, 33, 0.18);
+  --ui-accent: #d6783e;
+  --ui-accent-2: #4f9d91;
+  --ui-on-accent: #fffaf2;
+  --ui-shadow: rgba(68, 44, 24, 0.3);
+  --ui-chip: rgba(251, 241, 223, 0.92);
+  --ui-chip-ink: #553521;
+}
+
+:root[data-design='graffiti'] {
+  --ui-panel: #f7f4e9;
+  --ui-panel-2: #ebe5d5;
+  --ui-border: rgba(17, 17, 17, 0.2);
+  --ui-accent: #c92b7a;
+  --ui-accent-2: #0f9f98;
+  --ui-on-accent: #fffaf2;
+  --ui-shadow: rgba(17, 17, 17, 0.35);
+  --ui-chip: rgba(247, 244, 233, 0.94);
+  --ui-chip-ink: #111111;
+}
+
+:root[data-design='cosmos'] {
+  --ui-panel: #101840;
+  --ui-panel-2: #0b1236;
+  --ui-border: rgba(118, 158, 255, 0.32);
+  --ui-accent: #4fe3ff;
+  --ui-accent-2: #ff5d8f;
+  --ui-on-accent: #0b0f2c;
+  --ui-shadow: rgba(0, 2, 20, 0.6);
+  --ui-chip: rgba(18, 26, 76, 0.9);
+  --ui-chip-ink: #eef3ff;
+}
+
+:root[data-design='steam'] {
+  --ui-panel: #241a12;
+  --ui-panel-2: #32241a;
+  --ui-border: rgba(233, 169, 58, 0.28);
+  --ui-accent: #e9a93a;
+  --ui-accent-2: #3f9c8f;
+  --ui-on-accent: #1d130b;
+  --ui-shadow: rgba(8, 5, 2, 0.6);
+  --ui-chip: rgba(42, 29, 20, 0.9);
+  --ui-chip-ink: #f3e3c3;
+}
+
+:root[data-design='origami'] {
+  --ui-panel: #faf5ea;
+  --ui-panel-2: #efe6d5;
+  --ui-border: rgba(46, 58, 78, 0.16);
+  --ui-accent: #e2604a;
+  --ui-accent-2: #5168a8;
+  --ui-on-accent: #fffaf2;
+  --ui-shadow: rgba(42, 48, 66, 0.3);
+  --ui-chip: rgba(250, 245, 234, 0.92);
+  --ui-chip-ink: #2e3a4e;
+}
+
+:root[data-design='winter'] {
+  --ui-panel: #143663;
+  --ui-panel-2: #0e294f;
+  --ui-border: rgba(143, 216, 240, 0.3);
+  --ui-accent: #ffd27a;
+  --ui-accent-2: #8fd8f0;
+  --ui-on-accent: #10284a;
+  --ui-shadow: rgba(0, 8, 22, 0.6);
+  --ui-chip: rgba(28, 68, 120, 0.9);
+  --ui-chip-ink: #f2f9ff;
+}
+
+:root[data-design='artdeco'] {
+  --ui-panel: #1a1714;
+  --ui-panel-2: #26211b;
+  --ui-border: rgba(212, 165, 72, 0.34);
+  --ui-accent: #d4a548;
+  --ui-accent-2: #1f8069;
+  --ui-on-accent: #141210;
+  --ui-shadow: rgba(5, 4, 2, 0.65);
+  --ui-chip: rgba(30, 26, 20, 0.92);
+  --ui-chip-ink: #f3e7c9;
+}
+
+:root[data-design='arcade'] {
+  --ui-panel: #141538;
+  --ui-panel-2: #0e0f2c;
+  --ui-border: rgba(255, 217, 61, 0.3);
+  --ui-accent: #ffd93d;
+  --ui-accent-2: #2ee6a6;
+  --ui-on-accent: #0b0f2e;
+  --ui-shadow: rgba(2, 3, 18, 0.65);
+  --ui-chip: rgba(24, 26, 70, 0.92);
+  --ui-chip-ink: #f4f7ff;
+}
+
+:root[data-design='neon'] {
+  --ui-panel: #170c33;
+  --ui-panel-2: #0f0726;
+  --ui-border: rgba(255, 60, 172, 0.34);
+  --ui-accent: #ff3cac;
+  --ui-accent-2: #00f0ff;
+  --ui-on-accent: #0a061c;
+  --ui-shadow: rgba(2, 0, 12, 0.7);
+  --ui-chip: rgba(26, 15, 56, 0.92);
+  --ui-chip-ink: #f6efff;
+}
+
+:root[data-design='seabreeze'] {
+  --ui-panel: #fbf8f0;
+  --ui-panel-2: #edf3f4;
+  --ui-border: rgba(30, 58, 102, 0.16);
+  --ui-accent: #1e6f95;
+  --ui-accent-2: #f8c650;
+  --ui-on-accent: #fffaf2;
+  --ui-shadow: rgba(20, 44, 74, 0.3);
+  --ui-chip: rgba(251, 248, 240, 0.92);
+  --ui-chip-ink: #1e3a66;
+}
+
+:root[data-design='collage'] {
+  --ui-panel: #f3ead9;
+  --ui-panel-2: #e6d6bc;
+  --ui-border: rgba(47, 42, 38, 0.2);
+  --ui-accent: #d9483b;
+  --ui-accent-2: #2f8f8a;
+  --ui-on-accent: #fffaf2;
+  --ui-shadow: rgba(46, 36, 24, 0.34);
+  --ui-chip: rgba(243, 234, 217, 0.94);
+  --ui-chip-ink: #2f2a26;
+}
+
+:root[data-design='confection'] {
+  --ui-panel: #fff6ee;
+  --ui-panel-2: #ffe9f0;
+  --ui-border: rgba(255, 111, 145, 0.28);
+  --ui-accent: #ff6f91;
+  --ui-accent-2: #4fd1c5;
+  --ui-on-accent: #4a2535;
+  --ui-shadow: rgba(94, 46, 64, 0.28);
+  --ui-chip: rgba(255, 246, 238, 0.94);
+  --ui-chip-ink: #5b3a4a;
+}

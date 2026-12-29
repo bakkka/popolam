@@ -1,0 +1,372 @@
+/* ============================================================================
+   <terminal> · «Фосфорный терминал» / short: «Терминал»
+   Характер: ЭЛТ-монитор с зелёным фосфором, сканлайны, моноширинный шрифт,
+   рамки-скобки и «печатающий» курсор. Тёмная тема.
+   Палитра кубиков: R #ff625a · Y #ffd447 · T #3bf0a5 · B #5aa7ff
+   ========================================================================== */
+
+:root[data-design="terminal"] {
+  /* ????????????? ? ?????????????? UI-??????????? (???????, ???????, ????????? ???, ???????) */
+  --ink: #d7ffe8;
+  --ink-2: #93d8b3;
+  --serif: var(--n20-font-display);
+  --ui-panel: #0a2018;
+  --ui-panel-2: #07160f;
+  --ui-border: rgba(85,240,163,.28);
+  --ui-accent: #55f0a3;
+  --ui-accent-2: #ffd447;
+  --ui-on-accent: #04110c;
+  --ui-shadow: rgba(0,0,0,.62);
+  --ui-chip: #0b2118;
+  --ui-chip-ink: #d7ffe8;
+
+  color-scheme: dark;
+
+  --n20-r: #ff625a;
+  --n20-y: #ffd447;
+  --n20-t: #3bf0a5;
+  --n20-b: #5aa7ff;
+  --n20-r-ink: #04110c;
+  --n20-y-ink: #04110c;
+  --n20-t-ink: #04110c;
+  --n20-b-ink: #04110c;
+
+  --n20-font-body: "Cascadia Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+  --n20-font-display: "Cascadia Mono", Consolas, "Courier New", monospace;
+  --n20-font-ui: "Cascadia Mono", Consolas, "Courier New", monospace;
+  --n20-display-weight: 700;
+  --n20-display-spacing: 0.6px;
+  --n20-display-transform: uppercase;
+
+  --n20-ink: #d7ffe8;
+  --n20-ink-2: #93d8b3;
+  --n20-muted: #6ea98a;
+  --n20-page-ink: #d7ffe8;
+  --n20-page-soft: #8ccba8;
+  --n20-page-accent: #67f3b0;
+  --n20-page-ok: #67f3b0;
+  --n20-page-bad: #ff7b72;
+  --n20-page-hint: #ffd447;
+  --n20-accent: #55f0a3;
+  --n20-on-accent: #04110c;
+  --n20-accent-strong: #67f3b0;
+  --n20-link: #67f3b0;
+  --n20-ok: #67f3b0;
+  --n20-bad: #ff7b72;
+  --n20-hint: #ffd447;
+  --n20-star-on: #ffd447;
+  --n20-star-off: #234234;
+  --n20-star-filter: none;
+  --n20-overlay-bg: rgba(1, 8, 5, 0.8);
+
+  --n20-body-bg: #020906;
+  --n20-page-bg:
+    radial-gradient(60% 32% at 50% 0%, rgba(59, 240, 165, 0.17), rgba(59, 240, 165, 0) 70%),
+    radial-gradient(50% 30% at 100% 100%, rgba(90, 167, 255, 0.1), rgba(90, 167, 255, 0) 70%),
+    #05110d;
+  /* Сканлайны ЭЛТ */
+  --n20-deco1-bg:
+    repeating-linear-gradient(180deg, rgba(59, 240, 165, 0.055) 0 1px, rgba(59, 240, 165, 0) 1px 4px) 0 0 / 100% 4px;
+  --n20-deco1-opacity: 1;
+  --n20-deco2-bg:
+    radial-gradient(55% 42% at 50% 38%, rgba(59, 240, 165, 0.07), rgba(59, 240, 165, 0) 72%);
+  --n20-deco2-opacity: 1;
+
+  --n20-card-bg: linear-gradient(180deg, #0a2018, #07160f);
+  --n20-card-border: 1.5px solid rgba(85, 240, 163, 0.46);
+  --n20-card-border-color: rgba(85, 240, 163, 0.46);
+  --n20-card-shadow: 0 0 0 1px rgba(85, 240, 163, 0.08), 0 10px 22px rgba(0, 0, 0, 0.42), inset 0 0 22px rgba(85, 240, 163, 0.04);
+  --n20-card-radius: 8px;
+  --n20-card-ink: #d7ffe8;
+  --n20-card-soft: #93d8b3;
+  --n20-card-muted: #6ea98a;
+  --n20-card-done-bg: linear-gradient(180deg, #0b261b, #081c14);
+  --n20-card-done-border: #67f3b0;
+
+  --n20-inset-bg: rgba(85, 240, 163, 0.07);
+  --n20-inset-border: 1px solid rgba(85, 240, 163, 0.24);
+  --n20-inset-border-color: rgba(85, 240, 163, 0.24);
+  --n20-inset-radius: 6px;
+  --n20-inset-radius-lg: 8px;
+  --n20-track-bg: rgba(85, 240, 163, 0.14);
+  --n20-bar-bg: linear-gradient(90deg, #2bd48d, #8dffcb);
+  --n20-bar-done-bg: linear-gradient(90deg, #2bd48d, #8dffcb);
+
+  --n20-active-bg: #67f3b0;
+  --n20-active-ink: #04110c;
+  --n20-active-border-color: #2da873;
+  --n20-active-shadow: 0 0 0 1px #2da873, 0 0 14px rgba(85, 240, 163, 0.28);
+  --n20-glow-bg: rgba(85, 240, 163, 0.12);
+  --n20-focus-ring: 0 0 0 2px rgba(85, 240, 163, 0.36);
+
+  --n20-chip-bg: #0b2118;
+  --n20-chip-border: 1.5px solid #3dbb87;
+  --n20-chip-ink: #c9ffe4;
+  --n20-chip-shadow: 0 0 0 1px rgba(61, 187, 135, 0.18);
+  --n20-chip-radius: 6px;
+
+  --n20-pill-bg: #55f0a3;
+  --n20-pill-ink: #04110c;
+  --n20-pill-border: 1.5px solid #55f0a3;
+  --n20-pill-radius: 6px;
+  --n20-pill-shadow: 0 0 14px rgba(85, 240, 163, 0.26);
+  --n20-pill-icon: #04110c;
+
+  --n20-btn-bg: linear-gradient(180deg, #7dffbe, #48e99a);
+  --n20-btn-ink: #04110c;
+  --n20-btn-border: 1.5px solid #2da873;
+  --n20-btn-shadow: 0 5px 0 #1a5f43, 0 0 22px rgba(85, 240, 163, 0.28);
+  --n20-btn-shadow-active: 0 2px 0 #1a5f43, 0 0 12px rgba(85, 240, 163, 0.24);
+  --n20-btn-radius: 6px;
+  --n20-btn-weight: 700;
+  --n20-btn-tracking: 0.8px;
+  --n20-btn-transform: uppercase;
+  --n20-play-radius: 6px;
+  --n20-play-pad: 0 62px 0 18px;
+  --n20-play-title-tracking: 1px;
+  --n20-play-title-transform: uppercase;
+  --n20-play-title-weight: 700;
+  --n20-play-ico-bg: #05110d;
+  --n20-play-ico-ink: #67f3b0;
+  --n20-play-ico-radius: 4px;
+  --n20-play-ico-border: 2px solid #55f0a3;
+  --n20-play-ico-shadow: 0 0 0 3px rgba(85, 240, 163, 0.16);
+
+  --n20-soft-bg: #0b2118;
+  --n20-soft-ink: #c9ffe4;
+  --n20-soft-border: 1.5px solid #3dbb87;
+  --n20-soft-shadow: 0 4px 0 #143d2d;
+  --n20-soft-shadow-active: 0 2px 0 #143d2d;
+  --n20-soft-radius: 6px;
+
+  --n20-badge-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect x='2' y='2' width='40' height='40' rx='6' fill='%2305120e' stroke='%2355f0a3' stroke-width='2'/%3E%3Cpath d='M9 14l7 6-7 6' fill='none' stroke='%2355f0a3' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19 28h13' stroke='%23ffd447' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='31' y='12' width='5' height='9' fill='%23ffd447'/%3E%3C/svg%3E") center / cover no-repeat,
+    #05120e;
+  --n20-badge-border: 1.5px solid #55f0a3;
+  --n20-badge-radius: 7px;
+  --n20-badge-shadow: 0 0 0 1px rgba(85, 240, 163, 0.2), 0 0 16px rgba(85, 240, 163, 0.22);
+  --n20-brand-weight: 700;
+  --n20-brand-tracking: 2.4px;
+  --n20-brand-transform: uppercase;
+  --n20-title-weight: 700;
+  --n20-title-spacing: 0.8px;
+  --n20-title-transform: uppercase;
+  --n20-title-shadow: 0 0 14px rgba(85, 240, 163, 0.45);
+  --n20-tagline-weight: 600;
+
+  --n20-hero-bg:
+    radial-gradient(circle at 50% 48%, rgba(85, 240, 163, 0.14) 0 42%, rgba(85, 240, 163, 0) 44%),
+    repeating-linear-gradient(0deg, rgba(85, 240, 163, 0.1) 0 1px, rgba(85, 240, 163, 0) 1px 14px),
+    repeating-linear-gradient(90deg, rgba(85, 240, 163, 0.1) 0 1px, rgba(85, 240, 163, 0) 1px 14px),
+    #07160f;
+  --n20-hero-border: 1.5px solid #55f0a3;
+  --n20-hero-shadow: 0 0 0 1px rgba(85, 240, 163, 0.2), 0 0 24px rgba(85, 240, 163, 0.16), inset 0 0 28px rgba(0, 0, 0, 0.5);
+  --n20-hero-radius: 8px;
+  --n20-hero-pad: 10px;
+  --n20-hero-disc: rgba(5, 17, 13, 0.78);
+  --n20-hero-ring: rgba(85, 240, 163, 0.62);
+  --n20-hero-dash: 2 5;
+
+  --n20-icon-bg: rgba(85, 240, 163, 0.12);
+  --n20-icon-ink: #67f3b0;
+  --n20-icon-radius: 6px;
+  --n20-icon2-bg: rgba(255, 212, 71, 0.12);
+  --n20-icon2-ink: #ffd447;
+  --n20-iconbtn-bg: #0b2118;
+  --n20-iconbtn-ink: #67f3b0;
+  --n20-iconbtn-border: 1.5px solid #3dbb87;
+  --n20-iconbtn-shadow: 0 3px 0 #123a2a;
+  --n20-iconbtn-radius: 6px;
+  --n20-timer-bg: #05110d;
+  --n20-timer-ink: #67f3b0;
+  --n20-timer-border: 1.5px solid #55f0a3;
+  --n20-timer-radius: 6px;
+  --n20-timer-shadow: 0 3px 0 #123a2a, 0 0 12px rgba(85, 240, 163, 0.18);
+  --n20-timer-font: "Cascadia Mono", Consolas, "Courier New", monospace;
+  --n20-timer-tracking: 0.4px;
+  --n20-daily-ico-bg: rgba(85, 240, 163, 0.14);
+  --n20-daily-ico-ink: #67f3b0;
+  --n20-daily-ico-radius: 6px;
+  --n20-daily-ico-border: 1.5px solid #55f0a3;
+  --n20-daily-ico-shadow: none;
+  --n20-daily-btn-bg: #55f0a3;
+  --n20-daily-btn-ink: #04110c;
+  --n20-daily-btn-border: 1.5px solid #2da873;
+  --n20-daily-btn-shadow: 0 4px 0 #1a5f43;
+  --n20-daily-btn-shadow-active: 0 2px 0 #1a5f43;
+  --n20-daily-btn-radius: 6px;
+  --n20-coinrow-radius: 6px;
+
+  --n20-board-card-bg: linear-gradient(180deg, #081a13, #06140f);
+  --n20-board-card-border: 1.5px solid #55f0a3;
+  --n20-board-card-shadow:
+    0 0 0 1px rgba(85, 240, 163, 0.2),
+    0 0 26px rgba(85, 240, 163, 0.14),
+    0 16px 30px rgba(0, 0, 0, 0.5);
+  --n20-board-radius: 8px;
+  --n20-board-pad: 16px;
+  --n20-board-card-before:
+    repeating-linear-gradient(180deg, rgba(85, 240, 163, 0.06) 0 1px, rgba(85, 240, 163, 0) 1px 4px) 0 0 / 100% 4px,
+    linear-gradient(#55f0a3, #55f0a3) 8px 8px / 14px 2px no-repeat,
+    linear-gradient(#55f0a3, #55f0a3) 8px 8px / 2px 14px no-repeat,
+    linear-gradient(#55f0a3, #55f0a3) calc(100% - 22px) calc(100% - 10px) / 14px 2px no-repeat,
+    linear-gradient(#55f0a3, #55f0a3) calc(100% - 10px) calc(100% - 22px) / 2px 14px no-repeat;
+  --n20-board-card-before-opacity: 0.6;
+  --n20-board-bg: #06140f;
+  --n20-board-border: 1.5px dashed rgba(85, 240, 163, 0.42);
+  --n20-board-shadow: inset 0 0 0 1px rgba(85, 240, 163, 0.14), inset 0 0 24px rgba(0, 0, 0, 0.45);
+  --n20-board-radius-inner: 4px;
+
+  --n20-cell-radius: 8%;
+  --n20-mono-radius: 6%;
+  --n20-cell-border: 1.5px solid rgba(5, 17, 13, 0.9);
+  --n20-cell-shadow:
+    0 0 0 1px rgba(215, 255, 232, 0.24),
+    inset 0 2px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.22),
+    0 4px 0 rgba(0, 0, 0, 0.5);
+  --n20-cell-light: #ffffff;
+  --n20-cell-dark: #04110c;
+  --n20-cell-before: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.04));
+  --n20-cell-before-opacity: 0.3;
+  --n20-cell-after-opacity: 0;
+
+  --n20-line-halo: #e9fff4;
+  --n20-line-main: #55f0a3;
+  --n20-line-ok: #55f0a3;
+  --n20-line-bad: #ff7b72;
+  --n20-notch-fill: #05110d;
+  --n20-notch-stroke: #67f3b0;
+  --n20-notch-dot: #67f3b0;
+  --n20-notch-end-fill: rgba(5, 17, 13, 0.8);
+  --n20-notch-end-stroke: #ffd447;
+  --n20-notch-end-dot: #ffd447;
+
+  --n20-panel-bg: rgba(8, 26, 19, 0.9);
+  --n20-panel-border: 1.5px solid rgba(85, 240, 163, 0.4);
+  --n20-panel-radius: 8px;
+  --n20-panel-shadow: 0 4px 0 rgba(0, 0, 0, 0.35), inset 0 0 18px rgba(85, 240, 163, 0.05);
+  --n20-tile-radius: 8px;
+  --n20-tile-border: 1.5px solid rgba(215, 255, 232, 0.35);
+  --n20-tile-shadow: 0 4px 0 #02100b;
+  --n20-tile-light: #ffffff;
+  --n20-tile-dark: #04110c;
+  --n20-tile-before-opacity: 0.28;
+  --n20-tile-after-opacity: 0;
+  --n20-tile-font: "Cascadia Mono", Consolas, "Courier New", monospace;
+  --n20-tile-num-shadow: none;
+  --n20-tile-num-weight: 700;
+
+  --n20-overlay-bg: rgba(1, 8, 5, 0.8);
+  --n20-modal-bg: linear-gradient(180deg, #0a2018, #06140f);
+  --n20-modal-border: 1.5px solid #55f0a3;
+  --n20-modal-ink: #d7ffe8;
+  --n20-modal-soft: #93d8b3;
+  --n20-modal-shadow: 0 0 0 1px rgba(85, 240, 163, 0.25), 0 0 30px rgba(85, 240, 163, 0.18), 0 28px 56px rgba(0, 0, 0, 0.6);
+  --n20-modal-radius: 10px;
+  --n20-modal-title-tracking: 0.8px;
+  --n20-modal-title-shadow: 0 0 12px rgba(85, 240, 163, 0.22);
+  --n20-result-bg: linear-gradient(180deg, #7dffbe, #48e99a);
+  --n20-result-ink: #04110c;
+  --n20-result-border: 1.5px solid #55f0a3;
+  --n20-result-shadow: 0 0 18px rgba(85, 240, 163, 0.25);
+  --n20-result-radius: 8px;
+  --n20-toast-bg: #0b2118;
+  --n20-toast-ink: #d7ffe8;
+  --n20-toast-border: 1.5px solid #55f0a3;
+  --n20-toast-radius: 6px;
+  --n20-toast-bad-bg: #4a1613;
+  --n20-toast-ok-bg: #0d3324;
+
+  --n20-tier-bg: rgba(85, 240, 163, 0.055);
+  --n20-tier-border: 1.5px solid rgba(85, 240, 163, 0.24);
+  --n20-tier-ink: #d7ffe8;
+  --n20-tier-soft: #93d8b3;
+  --n20-tier-radius: 6px;
+  --n20-tier-done-bg: rgba(85, 240, 163, 0.16);
+  --n20-tier-done-border: #67f3b0;
+  --n20-tier-done-ink: #d7ffe8;
+  --n20-tier-done-soft: #9df7ca;
+  --n20-tier-cur-bg: rgba(85, 240, 163, 0.14);
+  --n20-tier-cur-border: 2px solid #67f3b0;
+  --n20-tier-cur-shadow: 0 0 0 2px rgba(85, 240, 163, 0.22);
+  --n20-tier-lock-bg: transparent;
+  --n20-tier-lock-border: 1px dashed rgba(147, 216, 179, 0.36);
+  --n20-tier-lock-border-color: rgba(147, 216, 179, 0.36);
+  --n20-lock-border-style: dashed;
+  --n20-preview-bg: rgba(85, 240, 163, 0.08);
+  --n20-preview-radius: 4px;
+  --n20-tabs-radius: 6px;
+  --n20-tab-radius: 4px;
+  --n20-swatch-radius: 4px;
+  --n20-task-bg: linear-gradient(180deg, #0a2018, #07160f);
+  --n20-task-done-bg: linear-gradient(180deg, #0c281d, #081c14);
+  --n20-task-done-border: #55f0a3;
+  --n20-task-secret-bg: rgba(85, 240, 163, 0.04);
+  --n20-task-icon-bg: rgba(85, 240, 163, 0.12);
+  --n20-task-icon-ink: #67f3b0;
+  --n20-task-icon-border: rgba(85, 240, 163, 0.25);
+  --n20-task-icon-radius: 4px;
+  --n20-task-title-font: "Cascadia Mono", Consolas, "Courier New", monospace;
+  --n20-task-title-tracking: 0px;
+  --n20-task-check-bg: #55f0a3;
+}
+
+/* Неоновые плитки */
+:root[data-design="terminal"] .set-tile {
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--tc) 90%, #ffffff) 0%,
+    var(--tc) 50%,
+    color-mix(in srgb, var(--tc) 88%, #04110c) 100%
+  );
+  box-shadow: 0 4px 0 #02100b, 0 0 16px color-mix(in srgb, var(--tc) 32%, transparent);
+}
+
+:root[data-design="terminal"] .home-title {
+  color: #67f3b0;
+  letter-spacing: 0.8px;
+  margin-top: 8px;
+}
+
+:root[data-design="terminal"] .brand-name {
+  color: #67f3b0;
+}
+
+:root[data-design="terminal"] .modal-title {
+  color: #8cf7c4;
+}
+
+:root[data-design="terminal"] .toast.error {
+  color: #ffe5e2;
+  border-color: #ff7b72;
+}
+
+:root[data-design="terminal"] .toast.success {
+  color: #d7ffe8;
+}
+
+/* Курсор в конце командной строки «Играть» */
+:root[data-design="terminal"] .btn-play::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 13px;
+  height: 26px;
+  transform: translateY(-50%);
+  background: #1a5f43;
+  box-shadow: 0 0 10px rgba(26, 95, 67, 0.4);
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+:root[data-design="terminal"] .task-check,
+:root[data-design="terminal"] .collect-check,
+:root[data-design="terminal"] .tasks-new-badge {
+  border-radius: 4px;
+}
+
+:root[data-design="terminal"] .task-tier i.on {
+  background: #55f0a3;
+}

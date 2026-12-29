@@ -1,0 +1,1787 @@
+﻿/* ============================================================================
+ * «Пополам» — 20 новых стилей линии разреза (третья волна):
+ *   zipper, paws, road, brick, rope, magnet, equalizer, feather, phone,
+ *   thermometer, braid, beads, dna, vitrage, honey, garland, film, puzzle,
+ *   octopus, magma.
+ *
+ * Всё скоупнуто через .cut-layer[data-new-line20="<стиль>"] .nl20-layer —
+ * не влияет на встроенные стили, модули new-lines/lines-extra и .markers.
+ *
+ * Производительность:
+ *  * НИ ОДНОГО SVG-фильтра и ни одного CSS filter;
+ *  * анимируются только transform / opacity / stroke-dashoffset;
+ *  * бесконечные анимации висят только на постоянных/переиспользуемых узлах;
+ *  * состояние invalid меняет палитру через CSS-переменные (--n20-<код>-*)
+ *    и останавливает «живые» анимации, не перерисовывая геометрию.
+ * ========================================================================== */
+
+.nl20-layer,
+.nl20-layer * {
+  pointer-events: none;
+}
+
+/* Пока активен стиль третьей волны, встроенные слои скрыты, даже если код попытается
+ * вернуть им display. */
+.cut-layer[data-new-line20] .line-group,
+.cut-layer[data-new-line20] #segmentsLayer,
+.cut-layer[data-new-line20] #tipHandle {
+  display: none !important;
+}
+
+/* ============================================================================
+ *  Общие анимации и правила состояний
+ * ========================================================================== */
+
+@keyframes nl20Shake {
+  0% { transform: translate(0, 0); opacity: 1; }
+  50% { transform: translate(0.012px, -0.008px); opacity: 0.72; }
+  100% { transform: translate(-0.01px, 0.008px); opacity: 0.95; }
+}
+
+@keyframes nl20Flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+@keyframes nl20Twinkle {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.5); opacity: 0.35; }
+}
+
+@keyframes nl20Breath {
+  0%, 100% { transform: scale(0.93); opacity: 0.5; }
+  50% { transform: scale(1.07); opacity: 0.78; }
+}
+
+@keyframes nl20BreathSoft {
+  0%, 100% { transform: scale(0.96); }
+  50% { transform: scale(1.035); }
+}
+
+@keyframes nl20PopOut {
+  0% { transform: scale(1); opacity: 1; }
+  45% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+@keyframes nl20GeomWin {
+  0% { opacity: 1; transform: scale(1); }
+  30% { opacity: 1; transform: scale(1.02); }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+
+@keyframes nl20HandleWin {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  38% { transform: scale(1.28) rotate(10deg); opacity: 1; }
+  100% { transform: scale(0) rotate(40deg); opacity: 0; }
+}
+
+@keyframes nl20Burst {
+  0% { transform: translate(0, 0) scale(0.3) rotate(0deg); opacity: 0; }
+  22% { opacity: 1; }
+  70% { opacity: 0.95; }
+  100% {
+    transform: translate(calc(var(--dx, 0) * 1px), calc(var(--dy, 0) * 1px)) scale(1) rotate(calc(var(--rr, 0) * 1deg));
+    opacity: 0;
+  }
+}
+
+@keyframes nl20FlyOut {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+  30% { opacity: 1; }
+  100% {
+    transform: translate(calc(var(--rx, 0) * 1px), calc(var(--ry, 0) * 1px)) rotate(calc(var(--rr, 0) * 1deg)) scale(0.7);
+    opacity: 0;
+  }
+}
+
+/* --- normal: конфетти прячем --- */
+.nl20-layer .nl20-burst { visibility: hidden; }
+.nl20-layer .nl20-bp { opacity: 0; }
+
+/* --- invalid: геометрия и ручка дрожат --- */
+.cut-layer.invalid[data-new-line20] .nl20-layer .nl20-geom {
+  animation: nl20Shake 0.22s steps(2, end) infinite;
+}
+.cut-layer.invalid[data-new-line20] .nl20-layer .nl20-handle-art {
+  animation: nl20Shake 0.26s steps(2, end) infinite !important;
+}
+
+/* --- success: линия растворяется, ручка подпрыгивает и исчезает, летят частицы --- */
+.cut-layer.success[data-new-line20] .nl20-layer .nl20-geom {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20GeomWin 0.72s ease-in forwards;
+}
+.cut-layer.success[data-new-line20] .nl20-layer .nl20-handle-art {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20HandleWin 0.78s cubic-bezier(0.25, 0.8, 0.3, 1) 0.04s forwards;
+}
+.cut-layer.success[data-new-line20] .nl20-layer .nl20-burst { visibility: visible; }
+.cut-layer.success[data-new-line20] .nl20-layer .nl20-bp {
+  animation: nl20Burst 0.85s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 24ms);
+}
+
+/* Палитры по умолчанию для переменных с индексом (0..N): invalid-состояние
+ * переопределяет их на `.cut-layer.invalid[data-new-line20=...] .nl20-layer`. */
+.cut-layer[data-new-line20="zipper"] .nl20-layer { --n20-zip-t1: #ffe08a; --n20-zip-t2: #ffc94d; }
+.cut-layer[data-new-line20="brick"] .nl20-layer { --n20-brk-b0: #c96a45; --n20-brk-b1: #d67b52; --n20-brk-b2: #b85c3a; }
+.cut-layer[data-new-line20="equalizer"] .nl20-layer { --n20-eq-c0: #37e6ff; --n20-eq-c1: #9b7bff; --n20-eq-c2: #ff5db1; }
+.cut-layer[data-new-line20="dna"] .nl20-layer { --n20-dna-r0: #ff6b6b; --n20-dna-r1: #ffd43b; --n20-dna-r2: #38d6ff; --n20-dna-r3: #51e08a; }
+.cut-layer[data-new-line20="feather"] .nl20-layer { --n20-fth-b0: #2ec4b6; --n20-fth-b1: #4be3d0; --n20-fth-b2: #8fd16a; }
+.cut-layer[data-new-line20="vitrage"] .nl20-layer {
+  --n20-vit-a0: #e0485a; --n20-vit-b0: #f6b73c;
+  --n20-vit-a1: #2fb98a; --n20-vit-b1: #3f7fe0;
+  --n20-vit-a2: #8b5cf6; --n20-vit-b2: #ff7eb6;
+  --n20-vit-a3: #f6b73c; --n20-vit-b3: #2bb8c4;
+  --n20-vit-a4: #3f7fe0; --n20-vit-b4: #ffd166;
+  --n20-vit-p0: #e0485a; --n20-vit-p1: #f6b73c; --n20-vit-p2: #2fb98a; --n20-vit-p3: #3f7fe0; --n20-vit-p4: #8b5cf6;
+}
+.cut-layer[data-new-line20="honey"] .nl20-layer { --n20-hny-k0: #ffe27a; --n20-hny-k1: #ffb52e; }
+.cut-layer[data-new-line20="garland"] .nl20-layer {
+  --n20-grl-g0: #ff5d6c; --n20-grl-g1: #ffd84a; --n20-grl-g2: #38e8cf; --n20-grl-g3: #b08cff;
+  --n20-grl-b0: #d92b45; --n20-grl-b1: #e09a1a; --n20-grl-b2: #12a898; --n20-grl-b3: #6a48d8;
+}
+.cut-layer[data-new-line20="film"] .nl20-layer { --n20-flm-f0: #f6b24a; --n20-flm-f1: #4bb8c9; --n20-flm-f2: #e8667a; --n20-flm-f3: #8a78e8; }
+.cut-layer[data-new-line20="puzzle"] .nl20-layer { --n20-pzl-c0: #ff7a59; --n20-pzl-c1: #4cc9f0; --n20-pzl-c2: #ffd166; --n20-pzl-c3: #43c59e; --n20-pzl-c4: #9b7bff; }
+
+/* ============================================================================
+ *  1. ЗАСТЁЖКА — цветные тесёмки, золотые зубчики, бегунок с язычком
+ * ========================================================================== */
+
+.cut-layer[data-new-line20="zipper"] .nl20-zip-stitch { animation: nl20ZipStitch 1.4s linear infinite; }
+.cut-layer[data-new-line20="zipper"] .nl20-zip-stitch.s2 { animation-delay: -0.7s; }
+@keyframes nl20ZipStitch { to { stroke-dashoffset: -0.23; } }
+
+.cut-layer[data-new-line20="zipper"] .nl20-zip-slider {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20ZipSlider 2.2s ease-in-out infinite;
+}
+@keyframes nl20ZipSlider {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(-0.006px) rotate(-1.5deg); }
+}
+.cut-layer[data-new-line20="zipper"] .nl20-zip-pull {
+  transform-box: fill-box;
+  transform-origin: 95% 50%;
+  animation: nl20ZipPull 2.2s ease-in-out infinite;
+}
+@keyframes nl20ZipPull {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(-0.016px) rotate(-3deg); }
+}
+.cut-layer[data-new-line20="zipper"] .nl20-layer.is-drawing .nl20-zip-stitch { animation-duration: 0.55s; }
+.cut-layer[data-new-line20="zipper"] .nl20-layer.is-drawing .nl20-zip-pull { animation-duration: 0.9s; }
+
+.cut-layer.invalid[data-new-line20="zipper"] .nl20-layer {
+  --n20-zip-outline: #3a2e2c;
+  --n20-zip-tl0: #a9a6a2;
+  --n20-zip-tl1: #7f7c7a;
+  --n20-zip-tr0: #b3a49e;
+  --n20-zip-tr1: #8a7a76;
+  --n20-zip-t1: #c9bfae;
+  --n20-zip-t2: #b3a898;
+  --n20-zip-stitchC: #e2d9cc;
+  --n20-zip-m0: #e6ded0;
+  --n20-zip-m1: #bfb5a6;
+  --n20-zip-m2: #8f8577;
+  --n20-zip-shadow: rgba(20, 16, 14, 0.22);
+}
+.cut-layer.invalid[data-new-line20="zipper"] .nl20-zip-stitch { animation: none; opacity: 0.35; }
+.cut-layer.invalid[data-new-line20="zipper"] .nl20-zip-pull,
+.cut-layer.invalid[data-new-line20="zipper"] .nl20-zip-slider { animation: none; transform: translateX(0.02px) rotate(6deg); }
+
+.cut-layer.success[data-new-line20="zipper"] .nl20-zip-stitch { animation: none; opacity: 0; }
+.cut-layer.success[data-new-line20="zipper"] .nl20-zip-pull,
+.cut-layer.success[data-new-line20="zipper"] .nl20-zip-slider { animation: none; }
+.cut-layer.success[data-new-line20="zipper"] .nl20-zip-tooth {
+  animation: nl20FlyOut 0.68s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 3ms);
+}
+
+/* ============================================================================
+ *  2. ЛАПКИ — след из кошачьих лапок и рыжий кот-ручка
+ * ========================================================================== */
+
+.cut-layer[data-new-line20="paws"] .nl20-paw-print {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20PawPrint 2.8s ease-in-out infinite;
+}
+@keyframes nl20PawPrint {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.94; }
+  50% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+}
+.cut-layer[data-new-line20="paws"] .nl20-paw-cat {
+  transform-box: fill-box;
+  transform-origin: 50% 62%;
+  animation: nl20PawCat 2.6s ease-in-out infinite;
+}
+@keyframes nl20PawCat {
+  0%, 100% { transform: translateY(0) rotate(-3.5deg); }
+  50% { transform: translateY(-0.016px) rotate(3.5deg); }
+}
+.cut-layer[data-new-line20="paws"] .nl20-paw-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Breath 2.8s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="paws"] .nl20-paw-grump { display: none; }
+.cut-layer[data-new-line20="paws"] .nl20-layer.is-drawing .nl20-paw-print { animation-duration: 1.25s; }
+.cut-layer[data-new-line20="paws"] .nl20-layer.is-drawing .nl20-paw-cat { animation-duration: 1.1s; }
+
+.cut-layer.invalid[data-new-line20="paws"] .nl20-layer {
+  --n20-paw-outline: #3a2c24;
+  --n20-paw-pad: #a89a8c;
+  --n20-paw-toe: #b5a797;
+  --n20-paw-trail: #d9cfc2;
+  --n20-paw-badge: #bfb1a2;
+  --n20-paw-cream: #e6ddd0;
+  --n20-paw-f0: #b8aa9a;
+  --n20-paw-f1: #a39485;
+  --n20-paw-f2: #8e8072;
+  --n20-paw-ear: #c9b2ac;
+  --n20-paw-iris: #a9a99a;
+  --n20-paw-nose: #b08f8f;
+  --n20-paw-halo: #b8a898;
+  --n20-paw-stripe: #7a6a5c;
+  --n20-paw-pupil: #3a3028;
+}
+.cut-layer.invalid[data-new-line20="paws"] .nl20-paw-print { animation: none; transform: scale(0.92) rotate(10deg); opacity: 0.7; }
+.cut-layer.invalid[data-new-line20="paws"] .nl20-paw-cat { animation: none; transform: rotate(12deg) translateY(0.03px) scale(0.94); }
+.cut-layer.invalid[data-new-line20="paws"] .nl20-paw-halo { animation: none; opacity: 0.3; }
+.cut-layer.invalid[data-new-line20="paws"] .nl20-paw-face { display: none; }
+.cut-layer.invalid[data-new-line20="paws"] .nl20-paw-grump { display: block; }
+
+.cut-layer.success[data-new-line20="paws"] .nl20-paw-printg {
+  animation: nl20FlyOut 0.72s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 8ms);
+}
+.cut-layer.success[data-new-line20="paws"] .nl20-paw-print { animation: none; }
+.cut-layer.success[data-new-line20="paws"] .nl20-paw-cat { animation: none; }
+
+/* ============================================================================
+ *  3. ШОССЕ — асфальт с жёлтой разметкой, столбики и знак-ручка
+ * ========================================================================== */
+
+.cut-layer[data-new-line20="road"] .nl20-rd-flow { animation: nl20RdFlow 0.9s linear infinite; }
+@keyframes nl20RdFlow { to { stroke-dashoffset: -0.58; } }
+.cut-layer[data-new-line20="road"] .nl20-rd-sign {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20RdBob 1.4s ease-in-out infinite;
+}
+@keyframes nl20RdBob {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(0.014px) rotate(1.5deg); }
+}
+.cut-layer[data-new-line20="road"] .nl20-rd-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Breath 2.4s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="road"] .nl20-layer.is-drawing .nl20-rd-flow { animation-duration: 0.42s; }
+.cut-layer[data-new-line20="road"] .nl20-layer.is-drawing .nl20-rd-sign { animation-duration: 0.7s; }
+
+.cut-layer.invalid[data-new-line20="road"] .nl20-layer {
+  --n20-rd-outline: #2a2024;
+  --n20-rd-shadow: rgba(20, 12, 14, 0.24);
+  --n20-rd-a1: #5a4a4c;
+  --n20-rd-a2: #3a2e30;
+  --n20-rd-edge: #cfc2b8;
+  --n20-rd-yellow: #e0604a;
+  --n20-rd-post: #d9cfc4;
+  --n20-rd-postTop: #c9564a;
+  --n20-rd-glow: #ff8a6a;
+  --n20-rd-s1: #e0604a;
+  --n20-rd-s2: #9e2f2a;
+  --n20-rd-signRim: #e8ded2;
+}
+.cut-layer.invalid[data-new-line20="road"] .nl20-rd-flow { animation: none; opacity: 0.4; }
+.cut-layer.invalid[data-new-line20="road"] .nl20-rd-sign { animation: none; transform: rotate(18deg) translateY(0.02px); }
+.cut-layer.invalid[data-new-line20="road"] .nl20-rd-halo { animation: none; opacity: 0.3; }
+
+.cut-layer.success[data-new-line20="road"] .nl20-rd-flow { animation: none; opacity: 0; }
+.cut-layer.success[data-new-line20="road"] .nl20-rd-post {
+  animation: nl20FlyOut 0.68s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 26ms);
+}
+.cut-layer.success[data-new-line20="road"] .nl20-rd-sign {
+  animation: nl20RdGo 0.66s cubic-bezier(0.25, 0.8, 0.3, 1) forwards;
+}
+@keyframes nl20RdGo {
+  0% { transform: translateX(0) scale(1); opacity: 1; }
+  30% { transform: translateX(0.03px) scale(1.06); opacity: 1; }
+  100% { transform: translateX(0.5px) scale(0.7); opacity: 0; }
+}
+
+/* ============================================================================
+ *  4. КЛАДКА — кирпичная стена с раствором и мастерком-ручкой
+ * ========================================================================== */
+
+.cut-layer[data-new-line20="brick"] .nl20-brk-trowel {
+  transform-box: fill-box;
+  transform-origin: 42% 50%;
+  animation: nl20BrkTrowel 2.8s ease-in-out infinite;
+}
+@keyframes nl20BrkTrowel {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50% { transform: rotate(4deg) translateY(-0.006px); }
+}
+.cut-layer[data-new-line20="brick"] .nl20-layer.is-drawing .nl20-brk-trowel { animation-duration: 1.1s; }
+
+.cut-layer.invalid[data-new-line20="brick"] .nl20-layer {
+  --n20-brk-outline: #3a302c;
+  --n20-brk-b0: #b3a79c;
+  --n20-brk-b1: #c2b6aa;
+  --n20-brk-b2: #a3978c;
+  --n20-brk-mortar: #d9d0c4;
+  --n20-brk-hi: #efe8dd;
+  --n20-brk-w0: #b3a290;
+  --n20-brk-w1: #7d6f62;
+  --n20-brk-s1: #cfd2d4;
+  --n20-brk-s2: #8f9498;
+  --n20-brk-shadow: rgba(30, 24, 20, 0.22);
+}
+.cut-layer.invalid[data-new-line20="brick"] .nl20-brk-trowel { animation: none; transform: rotate(24deg) translateY(0.03px); }
+.cut-layer.invalid[data-new-line20="brick"] .nl20-brk-brick {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translateY(0.01px) rotate(3deg);
+  opacity: 0.92;
+}
+
+.cut-layer.success[data-new-line20="brick"] .nl20-brk-brick {
+  animation: nl20FlyOut 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 3ms);
+}
+.cut-layer.success[data-new-line20="brick"] .nl20-brk-trowel { animation: none; }
+
+/* ============================================================================
+ *  5. КАНАТ — витой пеньковый канат, узлы на изгибах, бухта-ручка
+ * ========================================================================== */
+
+.cut-layer[data-new-line20="rope"] .nl20-rop-flow { animation: nl20RopFlow 1.8s linear infinite; }
+@keyframes nl20RopFlow { to { stroke-dashoffset: -0.6; } }
+.cut-layer[data-new-line20="rope"] .nl20-rop-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20RopRing 3.2s ease-in-out infinite;
+}
+@keyframes nl20RopRing {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50% { transform: rotate(8deg) translateY(-0.008px); }
+}
+.cut-layer[data-new-line20="rope"] .nl20-rop-knot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20RopKnot 3s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.4s);
+}
+@keyframes nl20RopKnot {
+  0%, 100% { transform: scale(1) rotate(-2deg); }
+  50% { transform: scale(1.05) rotate(2deg); }
+}
+.cut-layer[data-new-line20="rope"] .nl20-rop-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Breath 2.9s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="rope"] .nl20-layer.is-drawing .nl20-rop-flow { animation-duration: 0.75s; }
+.cut-layer[data-new-line20="rope"] .nl20-layer.is-drawing .nl20-rop-ring { animation-duration: 1.4s; }
+
+.cut-layer.invalid[data-new-line20="rope"] .nl20-layer {
+  --n20-rop-outline: #3a342c;
+  --n20-rop-l1: #c9c0b2;
+  --n20-rop-l2: #b0a696;
+  --n20-rop-l3: #948a7c;
+  --n20-rop-dark: #7a7064;
+  --n20-rop-hi: #e6dfd4;
+  --n20-rop-halo: #c9c0b2;
+  --n20-rop-shadow: rgba(30, 26, 20, 0.22);
+}
+.cut-layer.invalid[data-new-line20="rope"] .nl20-rop-flow { animation: none; opacity: 0.3; }
+.cut-layer.invalid[data-new-line20="rope"] .nl20-rop-ring { animation: none; transform: rotate(18deg) translateY(0.02px); }
+.cut-layer.invalid[data-new-line20="rope"] .nl20-rop-knot { animation: none; transform: rotate(16deg) scale(0.92); }
+.cut-layer.invalid[data-new-line20="rope"] .nl20-rop-halo { animation: none; opacity: 0.3; }
+
+.cut-layer.success[data-new-line20="rope"] .nl20-rop-flow { animation: none; opacity: 0; }
+.cut-layer.success[data-new-line20="rope"] .nl20-rop-knot {
+  animation: nl20PopOut 0.5s ease-in both;
+  animation-delay: calc(var(--i, 0) * 26ms);
+}
+.cut-layer.success[data-new-line20="rope"] .nl20-rop-ring { animation: none; }
+
+/* ============================================================================
+ *  6. МАГНИТ — красно-синий магнит, силовые дуги, подкова-ручка
+ * ========================================================================== */
+
+.cut-layer[data-new-line20="magnet"] .nl20-mag-flow { animation: nl20MagFlow 1.5s linear infinite; }
+.cut-layer[data-new-line20="magnet"] .nl20-mag-flow.f2 { animation-delay: -0.75s; }
+@keyframes nl20MagFlow { to { stroke-dashoffset: -0.76; } }
+
+.cut-layer[data-new-line20="magnet"] .nl20-mag-fieldwrap {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20MagField 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.53s);
+}
+@keyframes nl20MagField {
+  0%, 100% { opacity: 0.55; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+.cut-layer[data-new-line20="magnet"] .nl20-mag-horse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20MagHorse 2.4s ease-in-out infinite;
+}
+@keyframes nl20MagHorse {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50% { transform: rotate(4deg) translateY(-0.006px); }
+}
+.cut-layer[data-new-line20="magnet"] .nl20-mag-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Twinkle 1.4s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="magnet"] .nl20-mag-spark.s2 { animation-delay: -0.7s; }
+.cut-layer[data-new-line20="magnet"] .nl20-mag-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Breath 2.4s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="magnet"] .nl20-layer.is-drawing .nl20-mag-flow { animation-duration: 0.6s; }
+.cut-layer[data-new-line20="magnet"] .nl20-layer.is-drawing .nl20-mag-fieldwrap { animation-duration: 1.2s; }
+
+.cut-layer.invalid[data-new-line20="magnet"] .nl20-layer {
+  --n20-mag-outline: #33303c;
+  --n20-mag-shadow: rgba(20, 18, 32, 0.22);
+  --n20-mag-r0: #b0a6ac;
+  --n20-mag-r1: #8f848c;
+  --n20-mag-r2: #6e636c;
+  --n20-mag-b0: #a6b0c2;
+  --n20-mag-b1: #7f8ba3;
+  --n20-mag-b2: #5d6a82;
+  --n20-mag-seam: #e0d8d2;
+  --n20-mag-glow: #c9b48a;
+  --n20-mag-st1: #cfcac6;
+  --n20-mag-st2: #96908c;
+}
+.cut-layer.invalid[data-new-line20="magnet"] .nl20-mag-flow { animation: none; opacity: 0.28; }
+.cut-layer.invalid[data-new-line20="magnet"] .nl20-mag-fieldwrap { animation: none; opacity: 0.25; }
+.cut-layer.invalid[data-new-line20="magnet"] .nl20-mag-horse { animation: none; transform: rotate(24deg) translateY(0.03px); }
+.cut-layer.invalid[data-new-line20="magnet"] .nl20-mag-spark { animation: none; opacity: 0.2; }
+.cut-layer.invalid[data-new-line20="magnet"] .nl20-mag-halo { animation: none; opacity: 0.3; }
+
+.cut-layer.success[data-new-line20="magnet"] .nl20-mag-flow { animation: none; opacity: 0; }
+.cut-layer.success[data-new-line20="magnet"] .nl20-mag-fieldwrap {
+  animation: nl20PopOut 0.5s ease-in both;
+  animation-delay: calc(var(--i, 0) * 12ms);
+}
+.cut-layer.success[data-new-line20="magnet"] .nl20-mag-horse { animation: nl20MagHorseWin 0.7s ease-in forwards; }
+@keyframes nl20MagHorseWin {
+  0% { transform: rotate(0deg) scale(1); opacity: 1; }
+  45% { transform: rotate(-160deg) scale(1.14); opacity: 1; }
+  100% { transform: rotate(-270deg) scale(0.2); opacity: 0; }
+}
+.cut-layer.success[data-new-line20="magnet"] .nl20-mag-spark { animation: nl20Flicker 0.2s steps(2, end) infinite; }
+
+/* ============================================================================
+ *  7. ЭКВАЛАЙЗЕР — неоновая звуковая волна из столбиков и пульсирующий значок
+ * ========================================================================== */
+
+.cut-layer[data-new-line20="equalizer"] .nl20-eq-flow { animation: nl20EqFlow 1.2s linear infinite; }
+@keyframes nl20EqFlow { to { stroke-dashoffset: -0.68; } }
+
+.cut-layer[data-new-line20="equalizer"] .nl20-eq-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20EqBounce 1.05s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * -0.29s);
+}
+@keyframes nl20EqBounce {
+  0% { transform: scaleY(0.8); }
+  100% { transform: scaleY(1.07); }
+}
+.cut-layer[data-new-line20="equalizer"] .nl20-eq-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Breath 2.4s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="equalizer"] .nl20-eq-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20EqPulse 1.9s ease-out infinite;
+}
+.cut-layer[data-new-line20="equalizer"] .nl20-eq-pulse.p2 { animation-delay: 0.95s; }
+@keyframes nl20EqPulse {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+.cut-layer[data-new-line20="equalizer"] .nl20-eq-glyph rect {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20EqGlyph 0.8s ease-in-out infinite alternate;
+}
+.cut-layer[data-new-line20="equalizer"] .nl20-eq-glyph .g0 { animation-duration: 0.84s; }
+.cut-layer[data-new-line20="equalizer"] .nl20-eq-glyph .g1 { animation-duration: 0.62s; animation-delay: -0.2s; }
+.cut-layer[data-new-line20="equalizer"] .nl20-eq-glyph .g2 { animation-duration: 0.76s; animation-delay: -0.4s; }
+@keyframes nl20EqGlyph {
+  0% { transform: scaleY(0.35); }
+  100% { transform: scaleY(1); }
+}
+.cut-layer[data-new-line20="equalizer"] .nl20-layer.is-drawing .nl20-eq-flow { animation-duration: 0.5s; }
+.cut-layer[data-new-line20="equalizer"] .nl20-layer.is-drawing .nl20-eq-bar { animation-duration: 0.55s; }
+
+.cut-layer.invalid[data-new-line20="equalizer"] .nl20-layer {
+  --n20-eq-outline: #2a2838;
+  --n20-eq-shadow: rgba(12, 10, 24, 0.24);
+  --n20-eq-c0: #8a8a9a;
+  --n20-eq-c1: #9a8fa8;
+  --n20-eq-c2: #a88f9c;
+  --n20-eq-flowC: #d9d4de;
+}
+.cut-layer.invalid[data-new-line20="equalizer"] .nl20-eq-flow { animation: none; opacity: 0.25; }
+.cut-layer.invalid[data-new-line20="equalizer"] .nl20-eq-bar { animation: none; transform: scaleY(0.45); opacity: 0.7; }
+.cut-layer.invalid[data-new-line20="equalizer"] .nl20-eq-pulse { animation: none; opacity: 0; }
+.cut-layer.invalid[data-new-line20="equalizer"] .nl20-eq-glyph rect { animation: none; transform: scaleY(0.3); }
+.cut-layer.invalid[data-new-line20="equalizer"] .nl20-eq-halo { animation: nl20Flicker 0.4s steps(2, end) infinite; opacity: 0.4; }
+
+.cut-layer.success[data-new-line20="equalizer"] .nl20-eq-flow { animation: none; opacity: 0; }
+.cut-layer.success[data-new-line20="equalizer"] .nl20-eq-bar {
+  animation: nl20FlyOut 0.68s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 3ms);
+}
+.cut-layer.success[data-new-line20="equalizer"] .nl20-eq-glyph rect { animation: none; }
+.cut-layer.success[data-new-line20="equalizer"] .nl20-eq-pulse { animation: none; opacity: 0; }
+
+/* ============================================================================
+ *  8. ПЕРО — павлинье перо: пух-бородки, глазки и радужный глазок-ручка
+ * ========================================================================== */
+
+.cut-layer[data-new-line20="feather"] .nl20-fth-flow { animation: nl20FthFlow 1.6s linear infinite; }
+@keyframes nl20FthFlow { to { stroke-dashoffset: -0.56; } }
+
+.cut-layer[data-new-line20="feather"] .nl20-fth-barb { transform-origin: 0 0; }
+.cut-layer[data-new-line20="feather"] .nl20-fth-barbg {
+  transform-origin: 0 0;
+  animation: nl20FthSway 3.1s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.31s);
+}
+@keyframes nl20FthSway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1.8deg); }
+}
+.cut-layer[data-new-line20="feather"] .nl20-fth-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20FthEye 2.8s ease-in-out infinite;
+}
+@keyframes nl20FthEye {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+.cut-layer[data-new-line20="feather"] .nl20-fth-fan {
+  transform-box: fill-box;
+  transform-origin: 50% 72%;
+  animation: nl20FthFan 3.2s ease-in-out infinite;
+}
+@keyframes nl20FthFan {
+  0%, 100% { transform: rotate(-4deg) scale(1); }
+  50% { transform: rotate(4deg) scale(1.035); }
+}
+.cut-layer[data-new-line20="feather"] .nl20-fth-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Breath 2.8s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="feather"] .nl20-fth-tw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Twinkle 1.8s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="feather"] .nl20-layer.is-drawing .nl20-fth-flow { animation-duration: 0.8s; }
+.cut-layer[data-new-line20="feather"] .nl20-layer.is-drawing .nl20-fth-barbg { animation-duration: 1.4s; }
+.cut-layer[data-new-line20="feather"] .nl20-layer.is-drawing .nl20-fth-eye { animation-duration: 1.3s; }
+
+.cut-layer.invalid[data-new-line20="feather"] .nl20-layer {
+  --n20-fth-outline: #2a3436;
+  --n20-fth-sh0: #d9ddd8;
+  --n20-fth-sh1: #b9bdb2;
+  --n20-fth-b0: #7f8f8c;
+  --n20-fth-b1: #8b9a96;
+  --n20-fth-b2: #93998a;
+  --n20-fth-g0: #d9d0b4;
+  --n20-fth-g1: #b8aa82;
+  --n20-fth-g2: #8f835e;
+  --n20-fth-t0: #a9b8b4;
+  --n20-fth-t1: #7f908f;
+  --n20-fth-t2: #56696c;
+  --n20-fth-u0: #9a9ab8;
+  --n20-fth-u1: #6f7194;
+  --n20-fth-u2: #484b6e;
+  --n20-fth-eyeC: #2a2c3a;
+  --n20-fth-halo: #9fb0ac;
+  --n20-fth-hi: #c9d2cc;
+  --n20-fth-shadow: rgba(20, 32, 34, 0.2);
+}
+.cut-layer.invalid[data-new-line20="feather"] .nl20-fth-flow { animation: none; opacity: 0.28; }
+.cut-layer.invalid[data-new-line20="feather"] .nl20-fth-barbg { animation: none; }
+.cut-layer.invalid[data-new-line20="feather"] .nl20-fth-barb { transform: rotate(var(--droop, 0deg)); opacity: 0.55; }
+.cut-layer.invalid[data-new-line20="feather"] .nl20-fth-eye { animation: none; opacity: 0.25; }
+.cut-layer.invalid[data-new-line20="feather"] .nl20-fth-fan { animation: none; transform: rotate(14deg) translateY(0.03px) scale(0.94); }
+.cut-layer.invalid[data-new-line20="feather"] .nl20-fth-halo { animation: none; opacity: 0.3; }
+.cut-layer.invalid[data-new-line20="feather"] .nl20-fth-tw { animation: none; opacity: 0.2; }
+
+.cut-layer.success[data-new-line20="feather"] .nl20-fth-flow { animation: none; opacity: 0; }
+.cut-layer.success[data-new-line20="feather"] .nl20-fth-barbg {
+  animation: nl20FlyOut 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 2ms);
+}
+.cut-layer.success[data-new-line20="feather"] .nl20-fth-eyeg {
+  animation: nl20FlyOut 0.68s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 30ms);
+}
+.cut-layer.success[data-new-line20="feather"] .nl20-fth-fan { animation: none; }
+
+/* ============================================================================
+ *  9. ТЕЛЕФОН — алый шнур-пружинка с петлями и винтажная трубка-ручка
+ * ========================================================================== */
+
+.cut-layer[data-new-line20="phone"] .nl20-phn-flow { animation: nl20PhnFlow 1s linear infinite; }
+@keyframes nl20PhnFlow { to { stroke-dashoffset: -0.5; } }
+
+.cut-layer[data-new-line20="phone"] .nl20-phn-handset {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20PhnSwing 2.6s ease-in-out infinite;
+}
+@keyframes nl20PhnSwing {
+  0%, 100% { transform: rotate(-5deg) translateY(0.004px); }
+  50% { transform: rotate(5deg) translateY(-0.006px); }
+}
+.cut-layer[data-new-line20="phone"] .nl20-phn-rings .r1 {
+  animation: nl20PhnRing 1.6s ease-out infinite;
+}
+.cut-layer[data-new-line20="phone"] .nl20-phn-rings .r2 {
+  animation: nl20PhnRing 1.6s ease-out 0.35s infinite;
+}
+@keyframes nl20PhnRing {
+  0% { opacity: 0; transform: scale(0.85); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.1) translateX(0.03px); }
+}
+.cut-layer[data-new-line20="phone"] .nl20-phn-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Breath 2.8s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="phone"] .nl20-layer.is-drawing .nl20-phn-flow { animation-duration: 0.45s; }
+.cut-layer[data-new-line20="phone"] .nl20-layer.is-drawing .nl20-phn-handset { animation-duration: 1.2s; }
+
+.cut-layer.invalid[data-new-line20="phone"] .nl20-layer {
+  --n20-phn-outline: #3a2e2c;
+  --n20-phn-c0: #b5a29c;
+  --n20-phn-c1: #8f7f7c;
+  --n20-phn-c2: #6e6260;
+  --n20-phn-b0: #b5a29c;
+  --n20-phn-b1: #8f7f7c;
+  --n20-phn-b2: #6e6260;
+  --n20-phn-cup: #c4b2aa;
+  --n20-phn-jack: #e0d6cc;
+  --n20-phn-hi: #e6dcd4;
+  --n20-phn-halo: #c4b0a4;
+  --n20-phn-ringC: #c9a98a;
+  --n20-phn-shadow: rgba(30, 22, 20, 0.2);
+}
+.cut-layer.invalid[data-new-line20="phone"] .nl20-phn-flow { animation: none; opacity: 0.28; }
+.cut-layer.invalid[data-new-line20="phone"] .nl20-phn-handset { animation: none; transform: rotate(22deg) translateY(0.03px) scale(0.94); }
+.cut-layer.invalid[data-new-line20="phone"] .nl20-phn-rings { display: none; }
+.cut-layer.invalid[data-new-line20="phone"] .nl20-phn-halo { animation: none; opacity: 0.3; }
+
+.cut-layer.success[data-new-line20="phone"] .nl20-phn-flow { animation: none; opacity: 0; }
+.cut-layer.success[data-new-line20="phone"] .nl20-phn-rings .r1,
+.cut-layer.success[data-new-line20="phone"] .nl20-phn-rings .r2 { animation-duration: 0.4s; }
+.cut-layer.success[data-new-line20="phone"] .nl20-phn-handset { animation: nl20PhnWin 0.74s cubic-bezier(0.25, 0.8, 0.3, 1) forwards; }
+@keyframes nl20PhnWin {
+  0% { transform: rotate(0deg) scale(1); opacity: 1; }
+  40% { transform: rotate(-180deg) scale(1.14) translateY(-0.02px); opacity: 1; }
+  100% { transform: rotate(-320deg) scale(0.2); opacity: 0; }
+}
+
+/* ============================================================================
+ *  10. ТЕРМОМЕТР — стеклянная трубка с ртутью и делениями; солнце/снежинка
+ * ========================================================================== */
+
+.cut-layer[data-new-line20="thermometer"] .nl20-trm-flow { animation: nl20TrmFlow 1.4s linear infinite; }
+@keyframes nl20TrmFlow { to { stroke-dashoffset: -0.54; } }
+
+.cut-layer[data-new-line20="thermometer"] .nl20-trm-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20TrmSpin 9s linear infinite;
+}
+@keyframes nl20TrmSpin { to { transform: rotate(360deg); } }
+.cut-layer[data-new-line20="thermometer"] .nl20-trm-sun {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20TrmSun 2.6s ease-in-out infinite;
+}
+@keyframes nl20TrmSun {
+  0%, 100% { transform: scale(0.97); }
+  50% { transform: scale(1.05); }
+}
+.cut-layer[data-new-line20="thermometer"] .nl20-trm-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Breath 2.6s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="thermometer"] .nl20-trm-snow {
+  display: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.cut-layer[data-new-line20="thermometer"] .nl20-layer.is-drawing .nl20-trm-flow { animation-duration: 0.55s; }
+.cut-layer[data-new-line20="thermometer"] .nl20-layer.is-drawing .nl20-trm-rays { animation-duration: 3.5s; }
+
+.cut-layer.invalid[data-new-line20="thermometer"] .nl20-layer {
+  --n20-trm-outline: #1d2a3a;
+  --n20-trm-g0: #f4faff;
+  --n20-trm-g1: #dff0fb;
+  --n20-trm-g2: #c0dcf0;
+  --n20-trm-m0: #9ecbff;
+  --n20-trm-m1: #4d9bea;
+  --n20-trm-m2: #2a6fc4;
+  --n20-trm-mercD: #143a66;
+  --n20-trm-hi: #d6ecff;
+  --n20-trm-glow: #6aa8ff;
+  --n20-trm-tick: #23425e;
+  --n20-trm-halo1: #bfe3ff;
+  --n20-trm-halo2: #7fb4ff;
+  --n20-trm-sunS: #1c3f6e;
+  --n20-trm-shadow: rgba(16, 30, 50, 0.2);
+}
+.cut-layer.invalid[data-new-line20="thermometer"] .nl20-trm-flow { animation: none; opacity: 0.25; }
+.cut-layer.invalid[data-new-line20="thermometer"] .nl20-trm-sun { display: none; }
+.cut-layer.invalid[data-new-line20="thermometer"] .nl20-trm-snow {
+  display: block;
+  animation: nl20TrmSpin 14s linear infinite reverse;
+}
+.cut-layer.invalid[data-new-line20="thermometer"] .nl20-trm-halo { animation: nl20Breath 3.4s ease-in-out infinite; }
+
+.cut-layer.success[data-new-line20="thermometer"] .nl20-trm-flow { animation: none; opacity: 0; }
+.cut-layer.success[data-new-line20="thermometer"] .nl20-trm-rays { animation-duration: 1.1s; }
+.cut-layer.success[data-new-line20="thermometer"] .nl20-trm-sun { animation: nl20TrmSunWin 0.7s cubic-bezier(0.25, 0.8, 0.3, 1) forwards; }
+@keyframes nl20TrmSunWin {
+  0% { transform: rotate(0deg) scale(1); opacity: 1; }
+  40% { transform: rotate(120deg) scale(1.22); opacity: 1; }
+  100% { transform: rotate(260deg) scale(0.2); opacity: 0; }
+}
+
+/* ============================================================================
+ *  11. КОСА — три пряди, алые резинки на изгибах и бант-ручка
+ * ========================================================================== */
+
+.cut-layer[data-new-line20="braid"] .nl20-brd-flow { animation: nl20BrdFlow 1.5s linear infinite; }
+.cut-layer[data-new-line20="braid"] .nl20-brd-flow.f2 { animation-delay: -0.5s; }
+.cut-layer[data-new-line20="braid"] .nl20-brd-flow.f3 { animation-delay: -1s; }
+@keyframes nl20BrdFlow { to { stroke-dashoffset: -0.48; } }
+
+.cut-layer[data-new-line20="braid"] .nl20-brd-bow {
+  transform-box: fill-box;
+  transform-origin: 50% 20%;
+  animation: nl20BrdBow 2.8s ease-in-out infinite;
+}
+@keyframes nl20BrdBow {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(6deg) translateY(-0.004px); }
+}
+.cut-layer[data-new-line20="braid"] .nl20-brd-tie {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20BrdTie 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.3s);
+}
+@keyframes nl20BrdTie {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.09); }
+}
+.cut-layer[data-new-line20="braid"] .nl20-brd-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Breath 2.8s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="braid"] .nl20-layer.is-drawing .nl20-brd-flow { animation-duration: 0.72s; }
+.cut-layer[data-new-line20="braid"] .nl20-layer.is-drawing .nl20-brd-bow { animation-duration: 1.2s; }
+
+.cut-layer.invalid[data-new-line20="braid"] .nl20-layer {
+  --n20-brd-outline: #3a322c;
+  --n20-brd-c1: #b3a68c;
+  --n20-brd-c2: #9a8c74;
+  --n20-brd-c3: #80725e;
+  --n20-brd-hi: #d9d0b8;
+  --n20-brd-b0: #b3a6a0;
+  --n20-brd-b1: #8f807c;
+  --n20-brd-b2: #6e5f5c;
+  --n20-brd-tie: #9a7a70;
+  --n20-brd-halo: #c9b89a;
+  --n20-brd-shadow: rgba(30, 24, 16, 0.22);
+}
+.cut-layer.invalid[data-new-line20="braid"] .nl20-brd-flow { animation: none; opacity: 0.25; }
+.cut-layer.invalid[data-new-line20="braid"] .nl20-brd-tie { animation: none; transform: scale(0.9); }
+.cut-layer.invalid[data-new-line20="braid"] .nl20-brd-bow { animation: none; transform: rotate(26deg) translateY(0.035px) scale(0.92); }
+.cut-layer.invalid[data-new-line20="braid"] .nl20-brd-halo { animation: none; opacity: 0.3; }
+
+.cut-layer.success[data-new-line20="braid"] .nl20-brd-flow { animation: none; opacity: 0; }
+.cut-layer.success[data-new-line20="braid"] .nl20-brd-tie {
+  animation: nl20PopOut 0.5s ease-in both;
+  animation-delay: calc(var(--i, 0) * 26ms);
+}
+.cut-layer.success[data-new-line20="braid"] .nl20-brd-bow { animation: none; }
+
+/* ============================================================================
+ *  12. БУСЫ — жемчужная нить с бусинами и золотым кулоном-ручкой
+ * ========================================================================== */
+
+.cut-layer[data-new-line20="beads"] .nl20-bd-flow { animation: nl20BdFlow 1.9s linear infinite; }
+@keyframes nl20BdFlow { to { stroke-dashoffset: -0.44; } }
+
+.cut-layer[data-new-line20="beads"] .nl20-bd-bead {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20BdBead 2.6s ease-in-out infinite;
+}
+@keyframes nl20BdBead {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+.cut-layer[data-new-line20="beads"] .nl20-bd-pendant {
+  transform-box: fill-box;
+  transform-origin: 50% 12%;
+  animation: nl20BdPend 3s ease-in-out infinite;
+}
+@keyframes nl20BdPend {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+.cut-layer[data-new-line20="beads"] .nl20-bd-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Breath 2.9s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="beads"] .nl20-bd-tw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Twinkle 1.8s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="beads"] .nl20-layer.is-drawing .nl20-bd-flow { animation-duration: 0.8s; }
+.cut-layer[data-new-line20="beads"] .nl20-layer.is-drawing .nl20-bd-pendant { animation-duration: 1.35s; }
+
+.cut-layer.invalid[data-new-line20="beads"] .nl20-layer {
+  --n20-bd-outline: #332f3c;
+  --n20-bd-p0: #e6e3ea;
+  --n20-bd-p1: #cfcbd6;
+  --n20-bd-p2: #a8a2b4;
+  --n20-bd-g0: #e6e0cf;
+  --n20-bd-g1: #c4b79c;
+  --n20-bd-g2: #978a70;
+  --n20-bd-g3: #6e6458;
+  --n20-bd-j0: #e6e0ea;
+  --n20-bd-j1: #b7a8c0;
+  --n20-bd-j2: #8f7fa0;
+  --n20-bd-j3: #625478;
+  --n20-bd-c1: #a89cb0;
+  --n20-bd-c2: #97a8b4;
+  --n20-bd-c3: #9a94b8;
+  --n20-bd-thread: #8f8496;
+  --n20-bd-hi: #d9d2de;
+  --n20-bd-halo: #b8aec2;
+}
+.cut-layer.invalid[data-new-line20="beads"] .nl20-bd-flow { animation: none; opacity: 0.3; }
+.cut-layer.invalid[data-new-line20="beads"] .nl20-bd-bead {
+  animation: none;
+  transform: scale(0.92);
+  opacity: 0.7;
+}
+.cut-layer.invalid[data-new-line20="beads"] .nl20-bd-pendant { animation: none; transform: rotate(24deg) translateY(0.03px); }
+.cut-layer.invalid[data-new-line20="beads"] .nl20-bd-halo { animation: none; opacity: 0.3; }
+.cut-layer.invalid[data-new-line20="beads"] .nl20-bd-tw { animation: none; opacity: 0.2; }
+
+.cut-layer.success[data-new-line20="beads"] .nl20-bd-flow { animation: none; opacity: 0; }
+.cut-layer.success[data-new-line20="beads"] .nl20-bd-beadg {
+  animation: nl20FlyOut 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 7ms);
+}
+.cut-layer.success[data-new-line20="beads"] .nl20-bd-pendant { animation: none; }
+
+/* ============================================================================
+ *  13. ДНК — двойная спираль с цветными перемычками и капсулой-ручкой
+ * ========================================================================== */
+
+.cut-layer[data-new-line20="dna"] .nl20-dna-flow { animation: nl20DnaFlow 1.25s linear infinite; }
+.cut-layer[data-new-line20="dna"] .nl20-dna-flow.f2 { animation-delay: -0.45s; }
+@keyframes nl20DnaFlow { to { stroke-dashoffset: -0.52; } }
+
+.cut-layer[data-new-line20="dna"] .nl20-dna-rung {
+  animation: nl20DnaPulse 2.1s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.17s);
+}
+@keyframes nl20DnaPulse {
+  0%, 100% { opacity: 0.78; }
+  50% { opacity: 1; }
+}
+.cut-layer[data-new-line20="dna"] .nl20-dna-orbitwrap {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20DnaOrbit 6s linear infinite;
+}
+@keyframes nl20DnaOrbit { to { transform: rotate(360deg); } }
+.cut-layer[data-new-line20="dna"] .nl20-dna-med {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20BreathSoft 2.8s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="dna"] .nl20-dna-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Breath 2.6s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="dna"] .nl20-layer.is-drawing .nl20-dna-flow { animation-duration: 0.5s; }
+.cut-layer[data-new-line20="dna"] .nl20-layer.is-drawing .nl20-dna-orbitwrap { animation-duration: 2.4s; }
+
+.cut-layer.invalid[data-new-line20="dna"] .nl20-layer {
+  --n20-dna-outline: #262a3c;
+  --n20-dna-s1: #8f8f9c;
+  --n20-dna-s2: #7d7d94;
+  --n20-dna-s3: #6e6a8c;
+  --n20-dna-orb0: #d9d9e2;
+  --n20-dna-orb1: #4a4a66;
+  --n20-dna-halo: #8f90a8;
+  --n20-dna-hi: #d9d9e2;
+  --n20-dna-r0: #b0a4a8;
+  --n20-dna-r1: #b8ae9a;
+  --n20-dna-r2: #9aa8b8;
+  --n20-dna-r3: #9fb0a4;
+}
+.cut-layer.invalid[data-new-line20="dna"] .nl20-dna-flow { animation: none; opacity: 0.25; }
+.cut-layer.invalid[data-new-line20="dna"] .nl20-dna-rung { animation: none; opacity: 0.45; }
+.cut-layer.invalid[data-new-line20="dna"] .nl20-dna-orbitwrap { animation: none; opacity: 0.5; }
+.cut-layer.invalid[data-new-line20="dna"] .nl20-dna-med { animation: none; transform: rotate(20deg) scale(0.94); }
+.cut-layer.invalid[data-new-line20="dna"] .nl20-dna-halo { animation: none; opacity: 0.3; }
+
+.cut-layer.success[data-new-line20="dna"] .nl20-dna-flow { animation: none; opacity: 0; }
+.cut-layer.success[data-new-line20="dna"] .nl20-dna-rung {
+  animation: nl20FlyOut 0.68s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 2ms);
+}
+.cut-layer.success[data-new-line20="dna"] .nl20-dna-orbitwrap { animation: nl20DnaOrbit 0.7s linear infinite; }
+.cut-layer.success[data-new-line20="dna"] .nl20-dna-med { animation: none; }
+
+/* ============================================================================
+ *  14. ВИТРАЖ — цветные стёкла в свинцовой оправе, розетки и роза-ручка
+ * ========================================================================== */
+
+.cut-layer[data-new-line20="vitrage"] .nl20-vit-flow { animation: nl20VitFlow 2s linear infinite; }
+@keyframes nl20VitFlow { to { stroke-dashoffset: -0.92; } }
+
+.cut-layer[data-new-line20="vitrage"] .nl20-vit-rose {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20VitRose 3.4s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.35s);
+}
+@keyframes nl20VitRose {
+  0%, 100% { transform: rotate(-12deg) scale(1); }
+  50% { transform: rotate(12deg) scale(1.04); }
+}
+.cut-layer[data-new-line20="vitrage"] .nl20-vit-rosebig {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20VitSpin 16s linear infinite;
+}
+@keyframes nl20VitSpin { to { transform: rotate(360deg); } }
+.cut-layer[data-new-line20="vitrage"] .nl20-vit-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Breath 2.7s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="vitrage"] .nl20-vit-tw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Twinkle 2s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="vitrage"] .nl20-layer.is-drawing .nl20-vit-flow { animation-duration: 0.8s; }
+.cut-layer[data-new-line20="vitrage"] .nl20-layer.is-drawing .nl20-vit-rosebig { animation-duration: 5s; }
+
+.cut-layer.invalid[data-new-line20="vitrage"] .nl20-layer {
+  --n20-vit-lead: #2a2830;
+  --n20-vit-lead2: #3a3842;
+  --n20-vit-shadow: rgba(14, 12, 22, 0.26);
+  --n20-vit-a0: #9a8890;
+  --n20-vit-b0: #a89a96;
+  --n20-vit-a1: #87938f;
+  --n20-vit-b1: #8a97a8;
+  --n20-vit-a2: #948ca8;
+  --n20-vit-b2: #a397b0;
+  --n20-vit-a3: #b0a48c;
+  --n20-vit-b3: #8f9ea0;
+  --n20-vit-a4: #8c98b0;
+  --n20-vit-b4: #b0a88f;
+  --n20-vit-p0: #9a8890;
+  --n20-vit-p1: #a89a96;
+  --n20-vit-p2: #87938f;
+  --n20-vit-p3: #8a97a8;
+  --n20-vit-p4: #948ca8;
+  --n20-vit-c0: #d9d4cc;
+  --n20-vit-g0: #e0dccf;
+  --n20-vit-g1: #c4b79c;
+  --n20-vit-g2: #978a70;
+  --n20-vit-halo: #b8b0a8;
+  --n20-vit-hi: #e6e0d4;
+}
+.cut-layer.invalid[data-new-line20="vitrage"] .nl20-vit-flow { animation: none; opacity: 0.2; }
+.cut-layer.invalid[data-new-line20="vitrage"] .nl20-vit-rose { animation: none; opacity: 0.55; }
+.cut-layer.invalid[data-new-line20="vitrage"] .nl20-vit-rosebig { animation: none; transform: rotate(24deg) scale(0.92); }
+.cut-layer.invalid[data-new-line20="vitrage"] .nl20-vit-halo { animation: none; opacity: 0.3; }
+.cut-layer.invalid[data-new-line20="vitrage"] .nl20-vit-tw { animation: none; opacity: 0.2; }
+
+.cut-layer.success[data-new-line20="vitrage"] .nl20-vit-flow { animation: none; opacity: 0; }
+.cut-layer.success[data-new-line20="vitrage"] .nl20-vit-pane {
+  animation: nl20FlyOut 0.68s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 5ms);
+}
+.cut-layer.success[data-new-line20="vitrage"] .nl20-vit-rose {
+  animation: nl20PopOut 0.5s ease-in both;
+  animation-delay: calc(var(--i, 0) * 26ms);
+}
+.cut-layer.success[data-new-line20="vitrage"] .nl20-vit-rosebig { animation: nl20VitSpin 0.9s linear infinite; }
+
+/* ============================================================================
+ *  15. МЁД — золотые соты, капли мёда и горшочек с ложкой-ручкой
+ * ========================================================================== */
+
+.cut-layer[data-new-line20="honey"] .nl20-hny-flow { animation: nl20HnyFlow 1.7s linear infinite; }
+@keyframes nl20HnyFlow { to { stroke-dashoffset: -1; } }
+
+.cut-layer[data-new-line20="honey"] .nl20-hny-drip {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20HnyDrip 2.4s ease-in-out infinite;
+}
+@keyframes nl20HnyDrip {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+.cut-layer[data-new-line20="honey"] .nl20-hny-pot {
+  transform-box: fill-box;
+  transform-origin: 50% 75%;
+  animation: nl20HnyPot 3s ease-in-out infinite;
+}
+@keyframes nl20HnyPot {
+  0%, 100% { transform: rotate(-3.5deg) translateY(0); }
+  50% { transform: rotate(3.5deg) translateY(-0.004px); }
+}
+.cut-layer[data-new-line20="honey"] .nl20-hny-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Breath 2.8s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="honey"] .nl20-layer.is-drawing .nl20-hny-flow { animation-duration: 0.7s; }
+.cut-layer[data-new-line20="honey"] .nl20-layer.is-drawing .nl20-hny-pot { animation-duration: 1.3s; }
+
+.cut-layer.invalid[data-new-line20="honey"] .nl20-layer {
+  --n20-hny-outline: #3a332c;
+  --n20-hny-shadow: rgba(34, 26, 14, 0.22);
+  --n20-hny-glow: #c9b88a;
+  --n20-hny-bd0: #b3a88f;
+  --n20-hny-bd1: #8f8470;
+  --n20-hny-k0: #c2b69c;
+  --n20-hny-k1: #b0a48c;
+  --n20-hny-cellS: #7a6e5c;
+  --n20-hny-hi: #e6dcc2;
+  --n20-hny-drip: #b8a680;
+  --n20-hny-p0: #c9bb9a;
+  --n20-hny-p1: #ac9f82;
+  --n20-hny-p2: #877b64;
+  --n20-hny-r0: #d9cfb6;
+  --n20-hny-r1: #b3a688;
+  --n20-hny-w0: #b8ab98;
+  --n20-hny-w1: #82766a;
+  --n20-hny-d0: #d9cfb6;
+  --n20-hny-d1: #b3a688;
+  --n20-hny-halo: #c2b48f;
+}
+.cut-layer.invalid[data-new-line20="honey"] .nl20-hny-flow { animation: none; opacity: 0.25; }
+.cut-layer.invalid[data-new-line20="honey"] .nl20-hny-drip { animation: none; opacity: 0.6; }
+.cut-layer.invalid[data-new-line20="honey"] .nl20-hny-pot { animation: none; transform: rotate(14deg) translateY(0.03px) scale(0.94); }
+.cut-layer.invalid[data-new-line20="honey"] .nl20-hny-halo { animation: none; opacity: 0.3; }
+
+.cut-layer.success[data-new-line20="honey"] .nl20-hny-flow { animation: none; opacity: 0; }
+.cut-layer.success[data-new-line20="honey"] .nl20-hny-hexg {
+  animation: nl20FlyOut 0.68s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 2ms);
+}
+.cut-layer.success[data-new-line20="honey"] .nl20-hny-dripg {
+  animation: nl20FlyOut 0.68s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 24ms);
+}
+.cut-layer.success[data-new-line20="honey"] .nl20-hny-pot { animation: none; }
+
+/* ============================================================================
+ *  16. ПАЗЛ — разноцветные детали с выступами, угловые «звёздочки», герой-ручка
+ * ========================================================================== */
+
+.cut-layer[data-new-line20="puzzle"] .nl20-pzl-piece {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20PzlPiece 2.9s ease-in-out infinite;
+}
+@keyframes nl20PzlPiece {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.045) rotate(1.5deg); }
+}
+.cut-layer[data-new-line20="puzzle"] .nl20-pzl-corner {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20PzlCorner 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.3s);
+}
+@keyframes nl20PzlCorner {
+  0%, 100% { transform: rotate(-8deg) scale(1); }
+  50% { transform: rotate(8deg) scale(1.04); }
+}
+.cut-layer[data-new-line20="puzzle"] .nl20-pzl-hero {
+  transform-box: fill-box;
+  transform-origin: 50% 65%;
+  animation: nl20PzlHero 2.8s ease-in-out infinite;
+}
+@keyframes nl20PzlHero {
+  0%, 100% { transform: rotate(-5deg) translateY(0); }
+  50% { transform: rotate(5deg) translateY(-0.006px); }
+}
+.cut-layer[data-new-line20="puzzle"] .nl20-pzl-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Breath 2.8s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="puzzle"] .nl20-pzl-tw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Twinkle 1.9s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="puzzle"] .nl20-layer.is-drawing .nl20-pzl-piece { animation-duration: 1.2s; }
+.cut-layer[data-new-line20="puzzle"] .nl20-layer.is-drawing .nl20-pzl-hero { animation-duration: 1.2s; }
+
+.cut-layer.invalid[data-new-line20="puzzle"] .nl20-layer {
+  --n20-pzl-outline: #2f2b38;
+  --n20-pzl-shadow: rgba(20, 16, 30, 0.22);
+  --n20-pzl-rail: #3a3544;
+  --n20-pzl-c0: #b5a29c;
+  --n20-pzl-c1: #a3a8b8;
+  --n20-pzl-c2: #c4b99c;
+  --n20-pzl-c3: #9aada4;
+  --n20-pzl-c4: #a8a0c2;
+  --n20-pzl-h0: #c4b2a8;
+  --n20-pzl-h1: #b09a92;
+  --n20-pzl-h2: #8a7770;
+  --n20-pzl-halo: #b8aa9c;
+}
+.cut-layer.invalid[data-new-line20="puzzle"] .nl20-pzl-piece {
+  animation: none;
+  transform: rotate(9deg) scale(0.93) translateY(0.01px);
+  opacity: 0.82;
+}
+.cut-layer.invalid[data-new-line20="puzzle"] .nl20-pzl-corner { animation: none; transform: rotate(18deg) scale(0.92); }
+.cut-layer.invalid[data-new-line20="puzzle"] .nl20-pzl-hero { animation: none; transform: rotate(20deg) translateY(0.03px) scale(0.93); }
+.cut-layer.invalid[data-new-line20="puzzle"] .nl20-pzl-halo { animation: none; opacity: 0.3; }
+.cut-layer.invalid[data-new-line20="puzzle"] .nl20-pzl-tw { animation: none; opacity: 0.2; }
+
+.cut-layer.success[data-new-line20="puzzle"] .nl20-pzl-pieceg {
+  animation: nl20FlyOut 0.68s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 5ms);
+}
+.cut-layer.success[data-new-line20="puzzle"] .nl20-pzl-corner {
+  animation: nl20PopOut 0.5s ease-in both;
+  animation-delay: calc(var(--i, 0) * 24ms);
+}
+.cut-layer.success[data-new-line20="puzzle"] .nl20-pzl-hero { animation: none; }
+
+/* ============================================================================
+ *  17. ГИРЛЯНДА — разноцветные лампочки на проводе и золотая звезда-ручка
+ * ========================================================================== */
+
+.cut-layer[data-new-line20="garland"] .nl20-grl-flow { animation: nl20GrlFlow 1.4s linear infinite; }
+@keyframes nl20GrlFlow { to { stroke-dashoffset: -0.64; } }
+
+.cut-layer[data-new-line20="garland"] .nl20-grl-bulb {
+  transform-box: fill-box;
+  transform-origin: 50% 15%;
+  animation: nl20GrlTwinkle 2.2s ease-in-out infinite;
+}
+@keyframes nl20GrlTwinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.74; transform: scale(0.95); }
+}
+.cut-layer[data-new-line20="garland"] .nl20-grl-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20GrlGlow 2.2s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.41s);
+}
+@keyframes nl20GrlGlow {
+  0%, 100% { opacity: 0.18; transform: scale(0.86); }
+  50% { opacity: 0.44; transform: scale(1.14); }
+}
+.cut-layer[data-new-line20="garland"] .nl20-grl-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20GrlStar 3.2s ease-in-out infinite;
+}
+@keyframes nl20GrlStar {
+  0%, 100% { transform: rotate(-7deg) scale(1); }
+  50% { transform: rotate(7deg) scale(1.04); }
+}
+.cut-layer[data-new-line20="garland"] .nl20-grl-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Breath 2.6s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="garland"] .nl20-grl-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20GrlPulse 2s ease-out infinite;
+}
+@keyframes nl20GrlPulse {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+.cut-layer[data-new-line20="garland"] .nl20-grl-tw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Twinkle 1.7s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="garland"] .nl20-grl-tw.t2 { animation-delay: -0.8s; }
+.cut-layer[data-new-line20="garland"] .nl20-grl-orb {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Twinkle 2.1s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="garland"] .nl20-layer.is-drawing .nl20-grl-flow { animation-duration: 0.62s; }
+.cut-layer[data-new-line20="garland"] .nl20-layer.is-drawing .nl20-grl-bulb { animation-duration: 0.95s; }
+.cut-layer[data-new-line20="garland"] .nl20-layer.is-drawing .nl20-grl-star { animation-duration: 1.3s; }
+
+.cut-layer.invalid[data-new-line20="garland"] .nl20-layer {
+  --n20-grl-outline: #2a3034;
+  --n20-grl-shadow: rgba(14, 20, 24, 0.22);
+  --n20-grl-w0: #8f9a9a;
+  --n20-grl-w1: #6a7676;
+  --n20-grl-sock: #8f8378;
+  --n20-grl-hi: #d9d4c8;
+  --n20-grl-g0: #a89a9c;
+  --n20-grl-b0: #7a6f72;
+  --n20-grl-g1: #b8ad98;
+  --n20-grl-b1: #8a8170;
+  --n20-grl-g2: #9aa8a4;
+  --n20-grl-b2: #727e7c;
+  --n20-grl-g3: #a8a2b0;
+  --n20-grl-b3: #7b7686;
+  --n20-grl-s0: #d9d2be;
+  --n20-grl-s1: #bdb29a;
+  --n20-grl-s2: #978c76;
+  --n20-grl-starS: #4a4038;
+  --n20-grl-halo: #bfb49a;
+}
+.cut-layer.invalid[data-new-line20="garland"] .nl20-grl-flow { animation: none; opacity: 0.28; }
+.cut-layer.invalid[data-new-line20="garland"] .nl20-grl-bulb { animation: none; opacity: 0.55; }
+.cut-layer.invalid[data-new-line20="garland"] .nl20-grl-star { animation: none; transform: rotate(22deg) translateY(0.03px) scale(0.92); }
+.cut-layer.invalid[data-new-line20="garland"] .nl20-grl-pulse { animation: none; opacity: 0; }
+.cut-layer.invalid[data-new-line20="garland"] .nl20-grl-halo { animation: none; opacity: 0.3; }
+.cut-layer.invalid[data-new-line20="garland"] .nl20-grl-tw,
+.cut-layer.invalid[data-new-line20="garland"] .nl20-grl-orb { animation: none; opacity: 0.25; }
+
+.cut-layer.success[data-new-line20="garland"] .nl20-grl-flow { animation: none; opacity: 0; }
+.cut-layer.success[data-new-line20="garland"] .nl20-grl-bulbg {
+  animation: nl20FlyOut 0.68s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 6ms);
+}
+.cut-layer.success[data-new-line20="garland"] .nl20-grl-star { animation: nl20GrlStarWin 0.66s cubic-bezier(0.25, 0.8, 0.3, 1) forwards; }
+@keyframes nl20GrlStarWin {
+  0% { transform: rotate(0deg) scale(1); opacity: 1; }
+  40% { transform: rotate(90deg) scale(1.25); opacity: 1; }
+  100% { transform: rotate(200deg) scale(0.2); opacity: 0; }
+}
+.cut-layer.success[data-new-line20="garland"] .nl20-grl-pulse { animation: none; opacity: 0; }
+
+/* ============================================================================
+ *  18. КИНОПЛЁНКА — кадры и перфорация на чёрной ленте, хлопушка-ручка
+ * ========================================================================== */
+
+.cut-layer[data-new-line20="film"] .nl20-flm-flow { animation: nl20FlmFlow 1.8s linear infinite; }
+@keyframes nl20FlmFlow { to { stroke-dashoffset: -0.92; } }
+
+.cut-layer[data-new-line20="film"] .nl20-flm-clap {
+  transform-box: fill-box;
+  transform-origin: 50% 80%;
+  animation: nl20FlmBob 3.2s ease-in-out infinite;
+}
+@keyframes nl20FlmBob {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+.cut-layer[data-new-line20="film"] .nl20-flm-top {
+  transform-box: fill-box;
+  transform-origin: 4% 100%;
+  animation: nl20FlmClap 3.2s ease-in-out infinite;
+}
+@keyframes nl20FlmClap {
+  0%, 52%, 74%, 90%, 100% { transform: rotate(0deg); }
+  62% { transform: rotate(-17deg); }
+  82% { transform: rotate(-8deg); }
+}
+.cut-layer[data-new-line20="film"] .nl20-flm-glint { animation: nl20FlmGlint 2.4s ease-in-out infinite; }
+@keyframes nl20FlmGlint {
+  0%, 100% { opacity: 0.22; }
+  50% { opacity: 0.6; }
+}
+.cut-layer[data-new-line20="film"] .nl20-flm-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Breath 2.8s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="film"] .nl20-layer.is-drawing .nl20-flm-flow { animation-duration: 0.75s; }
+.cut-layer[data-new-line20="film"] .nl20-layer.is-drawing .nl20-flm-clap { animation-duration: 1.5s; }
+
+.cut-layer.invalid[data-new-line20="film"] .nl20-layer {
+  --n20-flm-outline: #1f1d26;
+  --n20-flm-shadow: rgba(10, 8, 16, 0.28);
+  --n20-flm-body: #615e6a;
+  --n20-flm-hole: #cfc8bc;
+  --n20-flm-hi: #d9d0bc;
+  --n20-flm-chalk: #d9d2c4;
+  --n20-flm-sun: #e6dfd4;
+  --n20-flm-hill: #2a2830;
+  --n20-flm-f0: #b0a48c;
+  --n20-flm-f1: #939ea8;
+  --n20-flm-f2: #b09a9a;
+  --n20-flm-f3: #9c96b0;
+  --n20-flm-frameS: #a3977a;
+  --n20-flm-bd0: #55515c;
+  --n20-flm-bd1: #2c2932;
+  --n20-flm-halo: #bdb299;
+}
+.cut-layer.invalid[data-new-line20="film"] .nl20-flm-flow { animation: none; opacity: 0.25; }
+.cut-layer.invalid[data-new-line20="film"] .nl20-flm-top { animation: none; transform: rotate(-28deg); }
+.cut-layer.invalid[data-new-line20="film"] .nl20-flm-clap { animation: none; transform: rotate(6deg) translateY(0.02px); }
+.cut-layer.invalid[data-new-line20="film"] .nl20-flm-glint { animation: none; opacity: 0.15; }
+.cut-layer.invalid[data-new-line20="film"] .nl20-flm-halo { animation: none; opacity: 0.3; }
+
+.cut-layer.success[data-new-line20="film"] .nl20-flm-flow { animation: none; opacity: 0; }
+.cut-layer.success[data-new-line20="film"] .nl20-flm-frame {
+  animation: nl20FlyOut 0.68s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 8ms);
+}
+.cut-layer.success[data-new-line20="film"] .nl20-flm-hole {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20PopOut 0.5s ease-in both;
+  animation-delay: calc(var(--i, 0) * 2ms);
+}
+.cut-layer.success[data-new-line20="film"] .nl20-flm-clap { animation: none; }
+.cut-layer.success[data-new-line20="film"] .nl20-flm-top { animation: nl20PopOut 0.5s ease-in both; }
+
+/* ============================================================================
+ *  19. ОСЬМИНОГ — фиолетовое щупальце с присосками и весёлый осьминог-ручка
+ * ========================================================================== */
+
+.cut-layer[data-new-line20="octopus"] .nl20-oct-flow { animation: nl20OctFlow 1.6s linear infinite; }
+@keyframes nl20OctFlow { to { stroke-dashoffset: -0.76; } }
+
+.cut-layer[data-new-line20="octopus"] .nl20-oct-suck {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20OctSuck 2.4s ease-in-out infinite;
+}
+@keyframes nl20OctSuck {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+.cut-layer[data-new-line20="octopus"] .nl20-oct-head {
+  transform-box: fill-box;
+  transform-origin: 50% 62%;
+  animation: nl20OctBob 2.8s ease-in-out infinite;
+}
+@keyframes nl20OctBob {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-0.012px) rotate(4deg); }
+}
+.cut-layer[data-new-line20="octopus"] .nl20-oct-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20OctBlink 4.2s ease-in-out infinite;
+}
+@keyframes nl20OctBlink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  94% { transform: scaleY(0.1); }
+}
+.cut-layer[data-new-line20="octopus"] .nl20-oct-bub {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20OctBub 2.6s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="octopus"] .nl20-oct-bub.b2 { animation-delay: -1.2s; }
+@keyframes nl20OctBub {
+  0% { transform: translateY(0) scale(0.9); opacity: 0.9; }
+  100% { transform: translateY(-0.07px) scale(1.2); opacity: 0; }
+}
+.cut-layer[data-new-line20="octopus"] .nl20-oct-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Breath 2.8s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="octopus"] .nl20-oct-sad { display: none; }
+.cut-layer[data-new-line20="octopus"] .nl20-layer.is-drawing .nl20-oct-flow { animation-duration: 0.65s; }
+.cut-layer[data-new-line20="octopus"] .nl20-layer.is-drawing .nl20-oct-head { animation-duration: 1.2s; }
+
+.cut-layer.invalid[data-new-line20="octopus"] .nl20-layer {
+  --n20-oct-outline: #2f2a3c;
+  --n20-oct-shadow: rgba(20, 14, 30, 0.24);
+  --n20-oct-b0: #a09ab2;
+  --n20-oct-b1: #8a84a0;
+  --n20-oct-b2: #6e6888;
+  --n20-oct-belly: #a89ab0;
+  --n20-oct-hi: #d2ccdc;
+  --n20-oct-suck1: #dcd6e0;
+  --n20-oct-suck2: #a89cb2;
+  --n20-oct-h0: #c2bcd0;
+  --n20-oct-h1: #9a94b0;
+  --n20-oct-h2: #6e688a;
+  --n20-oct-cheek: #b9a4b0;
+  --n20-oct-halo: #a89cb8;
+}
+.cut-layer.invalid[data-new-line20="octopus"] .nl20-oct-flow { animation: none; opacity: 0.3; }
+.cut-layer.invalid[data-new-line20="octopus"] .nl20-oct-suck { animation: none; transform: scale(0.9); opacity: 0.6; }
+.cut-layer.invalid[data-new-line20="octopus"] .nl20-oct-head { animation: none; transform: rotate(14deg) translateY(0.03px) scale(0.94); }
+.cut-layer.invalid[data-new-line20="octopus"] .nl20-oct-face { display: none; }
+.cut-layer.invalid[data-new-line20="octopus"] .nl20-oct-sad { display: block; }
+.cut-layer.invalid[data-new-line20="octopus"] .nl20-oct-eyes { animation: none; }
+.cut-layer.invalid[data-new-line20="octopus"] .nl20-oct-bub { animation: none; opacity: 0.2; }
+.cut-layer.invalid[data-new-line20="octopus"] .nl20-oct-halo { animation: none; opacity: 0.3; }
+
+.cut-layer.success[data-new-line20="octopus"] .nl20-oct-flow { animation: none; opacity: 0; }
+.cut-layer.success[data-new-line20="octopus"] .nl20-oct-suckg {
+  animation: nl20FlyOut 0.68s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 4ms);
+}
+.cut-layer.success[data-new-line20="octopus"] .nl20-oct-head { animation: nl20OctWin 0.75s cubic-bezier(0.25, 0.8, 0.3, 1) forwards; }
+@keyframes nl20OctWin {
+  0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+  40% { transform: translateY(-0.12px) rotate(-8deg) scale(1.1); opacity: 1; }
+  100% { transform: translateY(0.06px) rotate(10deg) scale(0.2); opacity: 0; }
+}
+.cut-layer.success[data-new-line20="octopus"] .nl20-oct-eyes { animation: none; }
+.cut-layer.success[data-new-line20="octopus"] .nl20-oct-bub { animation: none; opacity: 0; }
+
+/* ============================================================================
+ *  20. МАГМА — тёмная корка с раскалёнными трещинами, искры и вулкан-ручка
+ * ========================================================================== */
+
+.cut-layer[data-new-line20="magma"] .nl20-mgm-flow { animation: nl20MgmFlow 1.2s linear infinite; }
+@keyframes nl20MgmFlow { to { stroke-dashoffset: -0.68; } }
+
+.cut-layer[data-new-line20="magma"] .nl20-mgm-crack {
+  animation: nl20MgmCrack 1.8s ease-in-out infinite;
+}
+@keyframes nl20MgmCrack {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.cut-layer[data-new-line20="magma"] .nl20-mgm-ember {
+  animation: nl20MgmEmber 2.2s ease-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.47s);
+}
+@keyframes nl20MgmEmber {
+  0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 0; }
+  25% { opacity: 1; }
+  100% {
+    transform: translate(calc(var(--tx, 0) * 1px), calc(var(--ty, -0.12) * 1px)) scale(1.15) rotate(50deg);
+    opacity: 0;
+  }
+}
+.cut-layer[data-new-line20="magma"] .nl20-mgm-volc {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: nl20MgmVolc 2.4s ease-in-out infinite;
+}
+@keyframes nl20MgmVolc {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-0.01px) rotate(1.5deg); }
+}
+.cut-layer[data-new-line20="magma"] .nl20-mgm-smoke circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20MgmSmoke 2.6s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="magma"] .nl20-mgm-smoke .sm1 { animation-delay: -0.4s; }
+.cut-layer[data-new-line20="magma"] .nl20-mgm-smoke .sm2 { animation-delay: -0.95s; }
+.cut-layer[data-new-line20="magma"] .nl20-mgm-smoke .sm3 { animation-delay: -1.35s; }
+@keyframes nl20MgmSmoke {
+  0% { transform: translateY(0.01px) scale(0.85); opacity: 0.35; }
+  50% { transform: translateY(-0.03px) scale(1.05); opacity: 0.9; }
+  100% { transform: translateY(-0.06px) scale(1.2); opacity: 0.35; }
+}
+.cut-layer[data-new-line20="magma"] .nl20-mgm-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Twinkle 1.2s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="magma"] .nl20-mgm-spark.sp2 { animation-delay: -0.6s; }
+.cut-layer[data-new-line20="magma"] .nl20-mgm-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nl20Breath 2.2s ease-in-out infinite;
+}
+.cut-layer[data-new-line20="magma"] .nl20-layer.is-drawing .nl20-mgm-flow { animation-duration: 0.5s; }
+.cut-layer[data-new-line20="magma"] .nl20-layer.is-drawing .nl20-mgm-volc { animation-duration: 1.1s; }
+.cut-layer[data-new-line20="magma"] .nl20-layer.is-drawing .nl20-mgm-ember { animation-duration: 0.9s; }
+
+.cut-layer.invalid[data-new-line20="magma"] .nl20-layer {
+  --n20-mgm-outline: #1e1c20;
+  --n20-mgm-shadow: rgba(10, 10, 14, 0.3);
+  --n20-mgm-c0: #454246;
+  --n20-mgm-c1: #37353a;
+  --n20-mgm-c2: #2c2a2f;
+  --n20-mgm-c3: #201f23;
+  --n20-mgm-l0: #9aa4b2;
+  --n20-mgm-l1: #6f7b8c;
+  --n20-mgm-l2: #4a5566;
+  --n20-mgm-lava: #6f7b8c;
+  --n20-mgm-lavaD: #3a4352;
+  --n20-mgm-hot: #c9d4e2;
+  --n20-mgm-rock: #3a3a40;
+  --n20-mgm-rockHi: #6a6d78;
+  --n20-mgm-smoke: #8f929c;
+  --n20-mgm-glow: #6f88a8;
+  --n20-mgm-emberC: #a9b6c8;
+  --n20-mgm-crackC: #8fa0b8;
+  --n20-mgm-v0: #454246;
+  --n20-mgm-v1: #201f23;
+  --n20-mgm-halo: #8fa0b8;
+}
+.cut-layer.invalid[data-new-line20="magma"] .nl20-mgm-flow { animation: none; opacity: 0.3; }
+.cut-layer.invalid[data-new-line20="magma"] .nl20-mgm-crack { animation: none; opacity: 0.35; }
+.cut-layer.invalid[data-new-line20="magma"] .nl20-mgm-ember { animation: none; opacity: 0; }
+.cut-layer.invalid[data-new-line20="magma"] .nl20-mgm-volc { animation: none; transform: rotate(9deg) translateY(0.03px) scale(0.94); }
+.cut-layer.invalid[data-new-line20="magma"] .nl20-mgm-smoke circle { animation: none; opacity: 0.5; }
+.cut-layer.invalid[data-new-line20="magma"] .nl20-mgm-spark { animation: none; opacity: 0.2; }
+.cut-layer.invalid[data-new-line20="magma"] .nl20-mgm-halo { animation: none; opacity: 0.25; }
+
+.cut-layer.success[data-new-line20="magma"] .nl20-mgm-flow { animation: none; opacity: 0; }
+.cut-layer.success[data-new-line20="magma"] .nl20-mgm-crack { animation: none; opacity: 0; }
+.cut-layer.success[data-new-line20="magma"] .nl20-mgm-ember {
+  animation: nl20PopOut 0.5s ease-in both;
+  animation-delay: calc(var(--i, 0) * 14ms);
+}
+.cut-layer.success[data-new-line20="magma"] .nl20-mgm-volc { animation: nl20MgmWin 0.76s cubic-bezier(0.25, 0.8, 0.3, 1) forwards; }
+@keyframes nl20MgmWin {
+  0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+  35% { transform: translateY(-0.06px) rotate(-5deg) scale(1.08); opacity: 1; }
+  100% { transform: translateY(0.05px) rotate(6deg) scale(0.2); opacity: 0; }
+}
+.cut-layer.success[data-new-line20="magma"] .nl20-mgm-smoke circle { animation: nl20PopOut 0.5s ease-in both; }
+
+/* ============================================================================
+ *  Доступность: уважаем «уменьшить движение»
+ * ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cut-layer[data-new-line20] .nl20-layer,
+  .cut-layer[data-new-line20] .nl20-layer * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .cut-layer[data-new-line20] .nl20-layer .nl20-zip-stitch,
+  .cut-layer[data-new-line20] .nl20-layer .nl20-rd-flow,
+  .cut-layer[data-new-line20] .nl20-layer .nl20-rop-flow,
+  .cut-layer[data-new-line20] .nl20-layer .nl20-mag-flow,
+  .cut-layer[data-new-line20] .nl20-layer .nl20-eq-flow,
+  .cut-layer[data-new-line20] .nl20-layer .nl20-fth-flow,
+  .cut-layer[data-new-line20] .nl20-layer .nl20-phn-flow,
+  .cut-layer[data-new-line20] .nl20-layer .nl20-trm-flow,
+  .cut-layer[data-new-line20] .nl20-layer .nl20-brd-flow,
+  .cut-layer[data-new-line20] .nl20-layer .nl20-bd-flow,
+  .cut-layer[data-new-line20] .nl20-layer .nl20-dna-flow,
+  .cut-layer[data-new-line20] .nl20-layer .nl20-vit-flow,
+  .cut-layer[data-new-line20] .nl20-layer .nl20-hny-flow,
+  .cut-layer[data-new-line20] .nl20-layer .nl20-grl-flow,
+  .cut-layer[data-new-line20] .nl20-layer .nl20-flm-flow,
+  .cut-layer[data-new-line20] .nl20-layer .nl20-oct-flow,
+  .cut-layer[data-new-line20] .nl20-layer .nl20-mgm-flow {
+    animation: none !important;
+  }
+}
+
+/* ============================================================================
+ *  Образцы (свотчи) для окна «Стили и линии» и результатов сундуков.
+ *  Разметка: <span class="line-swatch line-${id}"></span>.
+ * ========================================================================== */
+
+.line-swatch.line-zipper {
+  height: 7px;
+  background: linear-gradient(90deg, #2fa3ad 0 42%, #f6c453 42% 58%, #ef6a5b 58%);
+  box-shadow: 0 0 0 1.5px #2a1a16;
+}
+
+.line-swatch.line-paws {
+  height: 7px;
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 5px 50%, #ff9f4a 0 2.6px, transparent 3px),
+    radial-gradient(circle at 14px 50%, #ffb45c 0 2.6px, transparent 3px),
+    radial-gradient(circle at 23px 50%, #ff9f4a 0 2.6px, transparent 3px),
+    radial-gradient(circle at 32px 50%, #ffb45c 0 2.6px, transparent 3px);
+  background-repeat: no-repeat;
+}
+
+.line-swatch.line-road {
+  height: 9px;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(90deg, #ffd23f 0 5px, transparent 5px 9px) center / 100% 2px no-repeat,
+    linear-gradient(180deg, #566270, #343d48);
+  box-shadow: 0 0 0 1.5px #161a20;
+}
+
+.line-swatch.line-brick {
+  height: 9px;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 12px, #efe2c8 12px 14px),
+    repeating-linear-gradient(180deg, #c96a45 0 4px, #efe2c8 4px 4.5px, #d67b52 4.5px 8.5px);
+  box-shadow: 0 0 0 1.5px #3a211c;
+}
+
+.line-swatch.line-rope {
+  height: 7px;
+  background: repeating-linear-gradient(115deg, #d8ae69 0 3px, #9a6b34 3px 4.5px);
+  box-shadow: 0 0 0 1.5px #3a2817;
+}
+
+.line-swatch.line-magnet {
+  height: 6px;
+  background: linear-gradient(90deg, #e63946 0 46%, #fff6ea 46% 54%, #2f6fed 54%);
+  box-shadow: 0 0 0 1.5px #1b1b3a;
+}
+
+.line-swatch.line-equalizer {
+  height: 11px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, #37e6ff 0 3px, transparent 3px 5px, #ff5db1 5px 8px, transparent 8px 10px, #9b7bff 10px 13px, transparent 13px 15px);
+  box-shadow: 0 0 0 1.5px #141026, 0 0 6px rgba(55, 230, 255, 0.6);
+}
+
+.line-swatch.line-feather {
+  height: 7px;
+  background: linear-gradient(90deg, #0c3a3e 0 7%, #2ec4b6 7% 46%, #8fd16a 46% 64%, #f6c343 64% 82%, #0c3a3e 82% 88%, #2ec4b6 88%);
+  box-shadow: 0 0 0 1.5px #0c3a3e;
+}
+
+.line-swatch.line-phone {
+  height: 9px;
+  background:
+    repeating-radial-gradient(circle at 5px 50%, #e04843 0 1.5px, #3a1216 2.5px 3px, transparent 3.5px 5px) 0 0 / 9px 100%,
+    linear-gradient(180deg, transparent 0 30%, #e04843 30% 70%, transparent 70%);
+  box-shadow: 0 0 0 1.5px #3a1216;
+  border-radius: 5px;
+}
+
+.line-swatch.line-thermometer {
+  height: 8px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #f4fbff 0 27%, #ff4d4a 27% 73%, #f4fbff 73%);
+  box-shadow: 0 0 0 1.5px #1d2a3a;
+}
+
+.line-swatch.line-braid {
+  height: 8px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(60deg, #f2c35b 0 4px, #d9963d 4px 8px, #b56b32 8px 12px);
+  box-shadow: 0 0 0 1.5px #3a2418;
+}
+
+.line-swatch.line-beads {
+  height: 9px;
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 5px 50%, #fff6e6 0 2.4px, #c9a89a 2.8px 3.6px, transparent 4px),
+    radial-gradient(circle at 14px 50%, #f26d8d 0 2.8px, #2c2434 3.2px 4px, transparent 4.4px),
+    radial-gradient(circle at 23px 50%, #f6c453 0 2.4px, #c98a24 2.8px 3.6px, transparent 4px),
+    radial-gradient(circle at 32px 50%, #2fb8c9 0 2.8px, #2c2434 3.2px 4px, transparent 4.4px);
+  background-repeat: no-repeat;
+}
+
+.line-swatch.line-dna {
+  height: 9px;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 2px, #ffd43b 2px 3.5px, transparent 3.5px 7px),
+    linear-gradient(90deg, #2dd4bf, #4f8df7 55%, #a06bff);
+  box-shadow: 0 0 0 1.5px #161a3a;
+}
+
+.line-swatch.line-vitrage {
+  height: 9px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #1b1926 0 7%, #e0485a 7% 27%, #f6b73c 27% 47%, #2fb98a 47% 67%, #3f7fe0 67% 88%, #8b5cf6 88% 93%, #1b1926 93%);
+  box-shadow: 0 0 0 1.5px #1b1926;
+}
+
+.line-swatch.line-honey {
+  height: 9px;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(60deg, #ffc23d 0 4px, #ffe08a 4px 7px, #8a4f0c 7px 8.5px),
+    #ffc23d;
+  box-shadow: 0 0 0 1.5px #3a2308;
+}
+
+.line-swatch.line-garland {
+  height: 8px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ff5d6c 0 18%, #16242a 18% 28%, #ffd15c 28% 48%, #16242a 48% 58%, #3fe0c5 58% 78%, #16242a 78% 88%, #a78bfa 88%);
+  box-shadow: 0 0 0 1.5px #16242a, 0 0 7px rgba(255, 209, 92, 0.7);
+}
+
+.line-swatch.line-film {
+  height: 10px;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 2px, #f7ecd0 2px 4px, transparent 4px 6px) top / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 2px, #f7ecd0 2px 4px, transparent 4px 6px) bottom / 100% 2px no-repeat,
+    linear-gradient(90deg, #2b2735 0 14%, #f6b24a 14% 44%, #2b2735 44% 56%, #4bb8c9 56% 86%, #2b2735 86%);
+  box-shadow: 0 0 0 1.5px #0e0c14;
+}
+
+.line-swatch.line-puzzle {
+  height: 10px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #ff7a59 0 30%, #2a2338 30% 35%, #4cc9f0 35% 63%, #2a2338 63% 68%, #ffd166 68%);
+  box-shadow: 0 0 0 1.5px #2a2338;
+}
+
+.line-swatch.line-octopus {
+  height: 9px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #8a5ce6 0 52%, #f27ab0 52% 82%, #26124d 82%);
+  box-shadow: 0 0 0 1.5px #26124d;
+}
+
+.line-swatch.line-magma {
+  height: 8px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #3b2d30 0 28%, #ff7a1a 28% 72%, #2a1f22 72%);
+  box-shadow: 0 0 0 1.5px #160f11, 0 0 8px rgba(255, 122, 26, 0.7);
+}
+

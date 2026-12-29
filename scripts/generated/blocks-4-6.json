@@ -1,0 +1,2981 @@
+{
+ "mode": "blocks",
+ "seed": 20261230,
+ "generatedAt": "2026-12-29T13:15:32.782Z",
+ "levels": [
+  {
+   "id": 0,
+   "size": 4,
+   "orientation": "v",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T"
+   ],
+   "rows": [
+    "YRRR",
+    "YRTY",
+    "RRTT",
+    "RRTY"
+   ],
+   "start": [
+    1,
+    0
+   ],
+   "end": [
+    3,
+    4
+   ],
+   "solution": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "blocks": [
+    [
+     0,
+     4
+    ],
+    [
+     10,
+     11
+    ]
+   ],
+   "meta": {
+    "attempts": 245,
+    "steps": 10,
+    "turns": 6,
+    "counts": {
+     "R": 4,
+     "Y": 2,
+     "T": 2
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 2,
+    "blockShapes": [
+     "2x1",
+     "1x2"
+    ]
+   },
+   "tag": "4-3c-422-1x2"
+  },
+  {
+   "id": 0,
+   "size": 4,
+   "orientation": "h",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T"
+   ],
+   "rows": [
+    "YYRR",
+    "YTTR",
+    "YTRY",
+    "YTRR"
+   ],
+   "start": [
+    0,
+    1
+   ],
+   "end": [
+    4,
+    3
+   ],
+   "solution": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "blocks": [
+    [
+     4,
+     8,
+     12
+    ],
+    [
+     5,
+     9
+    ]
+   ],
+   "meta": {
+    "attempts": 11,
+    "steps": 10,
+    "turns": 6,
+    "counts": {
+     "R": 3,
+     "Y": 3,
+     "T": 2
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 2,
+    "blockShapes": [
+     "3x1",
+     "2x1"
+    ]
+   },
+   "tag": "4-3c-two-blocks"
+  },
+  {
+   "id": 0,
+   "size": 4,
+   "orientation": "v",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "BYRR",
+    "RBTB",
+    "RYTT",
+    "YYTB"
+   ],
+   "start": [
+    1,
+    0
+   ],
+   "end": [
+    3,
+    4
+   ],
+   "solution": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "blocks": [
+    [
+     10,
+     11
+    ]
+   ],
+   "meta": {
+    "attempts": 163,
+    "steps": 10,
+    "turns": 6,
+    "counts": {
+     "R": 2,
+     "Y": 2,
+     "T": 2,
+     "B": 2
+    },
+    "baseSolutions": 1,
+    "loadBearing": false,
+    "anchorBlocks": 1,
+    "blockShapes": [
+     "1x2"
+    ]
+   },
+   "tag": "4-4c-anchor-1x2"
+  },
+  {
+   "id": 0,
+   "size": 4,
+   "orientation": "h",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "TTRB",
+    "RYBB",
+    "TYYR",
+    "TRYB"
+   ],
+   "start": [
+    0,
+    1
+   ],
+   "end": [
+    4,
+    3
+   ],
+   "solution": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "blocks": [
+    [
+     10,
+     14
+    ]
+   ],
+   "meta": {
+    "attempts": 181,
+    "steps": 10,
+    "turns": 6,
+    "counts": {
+     "R": 2,
+     "Y": 2,
+     "T": 2,
+     "B": 2
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 1,
+    "blockShapes": [
+     "2x1"
+    ]
+   },
+   "tag": "4-4c-hard-load"
+  },
+  {
+   "id": 0,
+   "size": 4,
+   "orientation": "h",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "TYYT",
+    "BRRB",
+    "TTRR",
+    "YYBB"
+   ],
+   "start": [
+    0,
+    2
+   ],
+   "end": [
+    4,
+    3
+   ],
+   "solution": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "blocks": [
+    [
+     5,
+     6
+    ]
+   ],
+   "meta": {
+    "attempts": 1,
+    "steps": 9,
+    "turns": 6,
+    "counts": {
+     "R": 2,
+     "Y": 2,
+     "T": 2,
+     "B": 2
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 1,
+    "blockShapes": [
+     "1x2"
+    ]
+   },
+   "tag": "4-4c-load-2x1"
+  },
+  {
+   "id": 0,
+   "size": 4,
+   "orientation": "v",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "RBRR",
+    "YBBB",
+    "TYYT",
+    "TYRT"
+   ],
+   "start": [
+    1,
+    0
+   ],
+   "end": [
+    3,
+    4
+   ],
+   "solution": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "blocks": [
+    [
+     11,
+     15
+    ],
+    [
+     8,
+     12
+    ]
+   ],
+   "meta": {
+    "attempts": 104,
+    "steps": 10,
+    "turns": 6,
+    "counts": {
+     "R": 2,
+     "Y": 2,
+     "T": 2,
+     "B": 2
+    },
+    "baseSolutions": 1,
+    "loadBearing": false,
+    "anchorBlocks": 2,
+    "blockShapes": [
+     "2x1",
+     "2x1"
+    ]
+   },
+   "tag": "4-4c-two-anchors"
+  },
+  {
+   "id": 0,
+   "size": 4,
+   "orientation": "v",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T"
+   ],
+   "rows": [
+    "RRYY",
+    "RTTY",
+    "RRRT",
+    "YYYT"
+   ],
+   "start": [
+    1,
+    0
+   ],
+   "end": [
+    3,
+    4
+   ],
+   "solution": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "blocks": [
+    [
+     0,
+     4,
+     8
+    ]
+   ],
+   "meta": {
+    "attempts": 330,
+    "steps": 10,
+    "turns": 6,
+    "counts": {
+     "R": 3,
+     "Y": 3,
+     "T": 2
+    },
+    "baseSolutions": 1,
+    "loadBearing": false,
+    "anchorBlocks": 1,
+    "blockShapes": [
+     "3x1"
+    ]
+   },
+   "tag": "4-anchor-1x3"
+  },
+  {
+   "id": 0,
+   "size": 4,
+   "orientation": "h",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T"
+   ],
+   "rows": [
+    "YTRR",
+    "TTTR",
+    "RYYY",
+    "YRRY"
+   ],
+   "start": [
+    0,
+    1
+   ],
+   "end": [
+    4,
+    3
+   ],
+   "solution": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "blocks": [
+    [
+     1,
+     5
+    ]
+   ],
+   "meta": {
+    "attempts": 1376,
+    "steps": 10,
+    "turns": 6,
+    "counts": {
+     "R": 3,
+     "Y": 3,
+     "T": 2
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 1,
+    "blockShapes": [
+     "2x1"
+    ]
+   },
+   "tag": "4-load-1x2-3c"
+  },
+  {
+   "id": 0,
+   "size": 6,
+   "orientation": "v",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T"
+   ],
+   "rows": [
+    "YTYTYY",
+    "TTRRRY",
+    "YTTRRT",
+    "YYRYYT",
+    "YTRRRR",
+    "YRRRRT"
+   ],
+   "start": [
+    3,
+    0
+   ],
+   "end": [
+    2,
+    6
+   ],
+   "solution": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "blocks": [
+    [
+     33,
+     34
+    ],
+    [
+     26,
+     32
+    ]
+   ],
+   "meta": {
+    "attempts": 118,
+    "steps": 15,
+    "turns": 10,
+    "counts": {
+     "R": 7,
+     "Y": 6,
+     "T": 5
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 0,
+    "blockShapes": [
+     "1x2",
+     "2x1"
+    ]
+   },
+   "tag": "6-3c-765-two"
+  },
+  {
+   "id": 0,
+   "size": 6,
+   "orientation": "h",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T"
+   ],
+   "rows": [
+    "RRRRRR",
+    "YTTYYR",
+    "YTTTYY",
+    "YTTRYY",
+    "YRRRYT",
+    "YYRRRY"
+   ],
+   "start": [
+    0,
+    3
+   ],
+   "end": [
+    6,
+    4
+   ],
+   "solution": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ]
+   ],
+   "blocks": [
+    [
+     7,
+     13,
+     8,
+     14
+    ],
+    [
+     16,
+     22,
+     28
+    ]
+   ],
+   "meta": {
+    "attempts": 655,
+    "steps": 15,
+    "turns": 8,
+    "counts": {
+     "R": 7,
+     "Y": 7,
+     "T": 4
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 1,
+    "blockShapes": [
+     "2x2",
+     "3x1"
+    ]
+   },
+   "tag": "6-3c-774-anchor"
+  },
+  {
+   "id": 0,
+   "size": 6,
+   "orientation": "v",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T"
+   ],
+   "rows": [
+    "RRRRRY",
+    "RTTTYY",
+    "RTTRYY",
+    "RYRTYY",
+    "YYYTRR",
+    "YYYTRR"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    4,
+    6
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "blocks": [
+    [
+     7,
+     8,
+     13,
+     14
+    ],
+    [
+     10,
+     16,
+     22
+    ]
+   ],
+   "meta": {
+    "attempts": 170,
+    "steps": 16,
+    "turns": 10,
+    "counts": {
+     "R": 7,
+     "Y": 7,
+     "T": 4
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 1,
+    "blockShapes": [
+     "2x2",
+     "3x1"
+    ]
+   },
+   "tag": "6-3c-774-anchor-v"
+  },
+  {
+   "id": 0,
+   "size": 6,
+   "orientation": "v",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T"
+   ],
+   "rows": [
+    "RRRYYY",
+    "YYRRYY",
+    "YYYRYR",
+    "TTRRTR",
+    "TTYTTT",
+    "RRRRRR"
+   ],
+   "start": [
+    3,
+    0
+   ],
+   "end": [
+    5,
+    6
+   ],
+   "solution": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "blocks": [
+    [
+     18,
+     19,
+     24,
+     25
+    ],
+    [
+     30,
+     31,
+     32
+    ]
+   ],
+   "meta": {
+    "attempts": 292,
+    "steps": 12,
+    "turns": 10,
+    "counts": {
+     "R": 8,
+     "Y": 6,
+     "T": 4
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 1,
+    "blockShapes": [
+     "2x2",
+     "1x3"
+    ]
+   },
+   "tag": "6-3c-864-anchor"
+  },
+  {
+   "id": 0,
+   "size": 6,
+   "orientation": "h",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T"
+   ],
+   "rows": [
+    "RRRRRR",
+    "TTTRRR",
+    "TYRRYY",
+    "RYYRRR",
+    "TTYYYR",
+    "TTYYYY"
+   ],
+   "start": [
+    0,
+    3
+   ],
+   "end": [
+    6,
+    3
+   ],
+   "solution": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     3
+    ]
+   ],
+   "blocks": [
+    [
+     27,
+     33,
+     28,
+     34
+    ],
+    [
+     24,
+     30,
+     25,
+     31
+    ],
+    [
+     4,
+     10,
+     5,
+     11
+    ]
+   ],
+   "meta": {
+    "attempts": 65,
+    "steps": 16,
+    "turns": 12,
+    "counts": {
+     "R": 8,
+     "Y": 6,
+     "T": 4
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 1,
+    "blockShapes": [
+     "2x2",
+     "2x2",
+     "2x2"
+    ]
+   },
+   "tag": "6-3c-864-h-three"
+  },
+  {
+   "id": 0,
+   "size": 6,
+   "orientation": "h",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T"
+   ],
+   "rows": [
+    "YRRRYY",
+    "RYRRRY",
+    "RRTRRY",
+    "RRTTYY",
+    "RTTTYY",
+    "RRRRYY"
+   ],
+   "start": [
+    0,
+    2
+   ],
+   "end": [
+    6,
+    4
+   ],
+   "solution": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ]
+   ],
+   "blocks": [
+    [
+     12,
+     18,
+     13,
+     19
+    ],
+    [
+     25,
+     26,
+     27
+    ]
+   ],
+   "meta": {
+    "attempts": 104,
+    "steps": 12,
+    "turns": 8,
+    "counts": {
+     "R": 9,
+     "Y": 6,
+     "T": 3
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 1,
+    "blockShapes": [
+     "2x2",
+     "1x3"
+    ]
+   },
+   "tag": "6-3c-963-3x1"
+  },
+  {
+   "id": 0,
+   "size": 6,
+   "orientation": "h",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "RRRTTT",
+    "RRRBTT",
+    "TYBBTT",
+    "YYRBRY",
+    "RYRBYY",
+    "RRBBBY"
+   ],
+   "start": [
+    0,
+    4
+   ],
+   "end": [
+    6,
+    1
+   ],
+   "solution": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "blocks": [
+    [
+     10,
+     16,
+     11,
+     17
+    ],
+    [
+     27,
+     33
+    ]
+   ],
+   "meta": {
+    "attempts": 81,
+    "steps": 13,
+    "turns": 8,
+    "counts": {
+     "R": 6,
+     "Y": 4,
+     "T": 4,
+     "B": 4
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 1,
+    "blockShapes": [
+     "2x2",
+     "2x1"
+    ]
+   },
+   "tag": "6-4c-2x2-1x2"
+  },
+  {
+   "id": 0,
+   "size": 6,
+   "orientation": "v",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "RRYYBB",
+    "TTYYBB",
+    "TRYRRY",
+    "BTTTRR",
+    "BBTTRR",
+    "BYYYYR"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    1,
+    6
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ]
+   ],
+   "blocks": [
+    [
+     20,
+     21,
+     26,
+     27
+    ],
+    [
+     4,
+     5,
+     10,
+     11
+    ]
+   ],
+   "meta": {
+    "attempts": 140,
+    "steps": 11,
+    "turns": 6,
+    "counts": {
+     "R": 5,
+     "Y": 5,
+     "T": 4,
+     "B": 4
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 2,
+    "blockShapes": [
+     "2x2",
+     "2x2"
+    ]
+   },
+   "tag": "6-4c-2x2-anchor"
+  },
+  {
+   "id": 0,
+   "size": 6,
+   "orientation": "v",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "RRRRRY",
+    "RYTRBY",
+    "YTTRBY",
+    "TTYRBY",
+    "TYYBRY",
+    "TTBBRR"
+   ],
+   "start": [
+    3,
+    0
+   ],
+   "end": [
+    4,
+    6
+   ],
+   "solution": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "blocks": [
+    [
+     10,
+     16,
+     22
+    ],
+    [
+     28,
+     34
+    ]
+   ],
+   "meta": {
+    "attempts": 33,
+    "steps": 15,
+    "turns": 10,
+    "counts": {
+     "R": 6,
+     "Y": 5,
+     "T": 4,
+     "B": 3
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 1,
+    "blockShapes": [
+     "3x1",
+     "2x1"
+    ]
+   },
+   "tag": "6-4c-3x1-2x1"
+  },
+  {
+   "id": 0,
+   "size": 6,
+   "orientation": "v",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "RYRRBB",
+    "YYYTRR",
+    "RYRTRR",
+    "TYYYYY",
+    "BBTTTB",
+    "BBRTTB"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    3,
+    6
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "blocks": [
+    [
+     24,
+     25,
+     30,
+     31
+    ],
+    [
+     27,
+     28,
+     33,
+     34
+    ],
+    [
+     19,
+     20
+    ]
+   ],
+   "meta": {
+    "attempts": 118,
+    "steps": 13,
+    "turns": 8,
+    "counts": {
+     "R": 5,
+     "Y": 5,
+     "T": 4,
+     "B": 4
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 2,
+    "blockShapes": [
+     "2x2",
+     "2x2",
+     "1x2"
+    ]
+   },
+   "tag": "6-4c-5544-three-hard"
+  },
+  {
+   "id": 0,
+   "size": 6,
+   "orientation": "h",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "TRRYYR",
+    "TTYRTT",
+    "TBBBYT",
+    "YYBBYT",
+    "YRBRBY",
+    "RRBRRY"
+   ],
+   "start": [
+    0,
+    3
+   ],
+   "end": [
+    6,
+    1
+   ],
+   "solution": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "blocks": [
+    [
+     14,
+     20,
+     15,
+     21
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     17,
+     23
+    ]
+   ],
+   "meta": {
+    "attempts": 160,
+    "steps": 16,
+    "turns": 12,
+    "counts": {
+     "R": 5,
+     "Y": 5,
+     "T": 4,
+     "B": 4
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 1,
+    "blockShapes": [
+     "2x2",
+     "1x2",
+     "2x1"
+    ]
+   },
+   "tag": "6-4c-5544-wiggle"
+  },
+  {
+   "id": 0,
+   "size": 6,
+   "orientation": "v",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "YRRRRR",
+    "YBRYRB",
+    "YRYYYB",
+    "TRBBTT",
+    "TTBBTT",
+    "TRRRYB"
+   ],
+   "start": [
+    2,
+    0
+   ],
+   "end": [
+    5,
+    6
+   ],
+   "solution": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "blocks": [
+    [
+     22,
+     23,
+     28,
+     29
+    ],
+    [
+     20,
+     21,
+     26,
+     27
+    ]
+   ],
+   "meta": {
+    "attempts": 12,
+    "steps": 11,
+    "turns": 8,
+    "counts": {
+     "R": 6,
+     "Y": 4,
+     "T": 4,
+     "B": 4
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 2,
+    "blockShapes": [
+     "2x2",
+     "2x2"
+    ]
+   },
+   "tag": "6-4c-6444-uniquebase"
+  },
+  {
+   "id": 0,
+   "size": 6,
+   "orientation": "h",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "RRRRRR",
+    "YYBBBY",
+    "YYTTTR",
+    "YYYTTT",
+    "BBRYYT",
+    "BRRRRT"
+   ],
+   "start": [
+    0,
+    2
+   ],
+   "end": [
+    6,
+    1
+   ],
+   "solution": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "blocks": [
+    [
+     8,
+     9,
+     10
+    ],
+    [
+     12,
+     18,
+     13,
+     19
+    ],
+    [
+     22,
+     23
+    ]
+   ],
+   "meta": {
+    "attempts": 67,
+    "steps": 15,
+    "turns": 10,
+    "counts": {
+     "R": 6,
+     "Y": 5,
+     "T": 4,
+     "B": 3
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 1,
+    "blockShapes": [
+     "1x3",
+     "2x2",
+     "1x2"
+    ]
+   },
+   "tag": "6-4c-6543-big"
+  },
+  {
+   "id": 0,
+   "size": 6,
+   "orientation": "v",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "BRRRRR",
+    "BYYRRT",
+    "BTYRTT",
+    "YTTRRT",
+    "YYTBBY",
+    "YYRYBR"
+   ],
+   "start": [
+    3,
+    0
+   ],
+   "end": [
+    3,
+    6
+   ],
+   "solution": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "blocks": [
+    [
+     0,
+     6,
+     12
+    ],
+    [
+     16,
+     17
+    ]
+   ],
+   "meta": {
+    "attempts": 634,
+    "steps": 16,
+    "turns": 12,
+    "counts": {
+     "R": 6,
+     "Y": 5,
+     "T": 4,
+     "B": 3
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 1,
+    "blockShapes": [
+     "3x1",
+     "1x2"
+    ]
+   },
+   "tag": "6-4c-6543-v-hard"
+  },
+  {
+   "id": 0,
+   "size": 6,
+   "orientation": "v",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "RRTTTY",
+    "RBBTRY",
+    "TRYRYY",
+    "TYYRRY",
+    "TYBBYR",
+    "TRRRRR"
+   ],
+   "start": [
+    2,
+    0
+   ],
+   "end": [
+    5,
+    6
+   ],
+   "solution": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "blocks": [
+    [
+     32,
+     33
+    ],
+    [
+     26,
+     27
+    ]
+   ],
+   "meta": {
+    "attempts": 272,
+    "steps": 13,
+    "turns": 8,
+    "counts": {
+     "R": 7,
+     "Y": 5,
+     "T": 4,
+     "B": 2
+    },
+    "baseSolutions": 1,
+    "loadBearing": false,
+    "anchorBlocks": 1,
+    "blockShapes": [
+     "1x2",
+     "1x2"
+    ]
+   },
+   "tag": "6-4c-7542-uniquebase"
+  },
+  {
+   "id": 0,
+   "size": 6,
+   "orientation": "h",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "RRRRBB",
+    "RRRRRB",
+    "RRRTYT",
+    "YYYBYY",
+    "RYRTYB",
+    "RRBTTT"
+   ],
+   "start": [
+    0,
+    3
+   ],
+   "end": [
+    6,
+    4
+   ],
+   "solution": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ]
+   ],
+   "blocks": [
+    [
+     33,
+     34,
+     35
+    ],
+    [
+     16,
+     22
+    ],
+    [
+     3,
+     9
+    ]
+   ],
+   "meta": {
+    "attempts": 496,
+    "steps": 15,
+    "turns": 10,
+    "counts": {
+     "R": 8,
+     "Y": 4,
+     "T": 3,
+     "B": 3
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 1,
+    "blockShapes": [
+     "1x3",
+     "2x1",
+     "2x1"
+    ]
+   },
+   "tag": "6-4c-8433-h-hard"
+  },
+  {
+   "id": 0,
+   "size": 6,
+   "orientation": "v",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "BYRRRR",
+    "RRYTTR",
+    "RRRRTB",
+    "BRTYYB",
+    "RRTYYB",
+    "BRTYYR"
+   ],
+   "start": [
+    2,
+    0
+   ],
+   "end": [
+    3,
+    6
+   ],
+   "solution": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "blocks": [
+    [
+     27,
+     28,
+     33,
+     34
+    ],
+    [
+     20,
+     26,
+     32
+    ]
+   ],
+   "meta": {
+    "attempts": 240,
+    "steps": 13,
+    "turns": 8,
+    "counts": {
+     "R": 8,
+     "Y": 4,
+     "T": 3,
+     "B": 3
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 2,
+    "blockShapes": [
+     "2x2",
+     "3x1"
+    ]
+   },
+   "tag": "6-4c-8433-two-anchors"
+  },
+  {
+   "id": 0,
+   "size": 6,
+   "orientation": "h",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "RRRTTR",
+    "RRYTTR",
+    "RBBRTY",
+    "RYYYTR",
+    "RYRRTT",
+    "YYYYBB"
+   ],
+   "start": [
+    0,
+    2
+   ],
+   "end": [
+    6,
+    2
+   ],
+   "solution": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "blocks": [
+    [
+     3,
+     9,
+     4,
+     10
+    ],
+    [
+     30,
+     31
+    ],
+    [
+     34,
+     35
+    ]
+   ],
+   "meta": {
+    "attempts": 120,
+    "steps": 14,
+    "turns": 8,
+    "counts": {
+     "R": 7,
+     "Y": 5,
+     "T": 4,
+     "B": 2
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 2,
+    "blockShapes": [
+     "2x2",
+     "1x2",
+     "1x2"
+    ]
+   },
+   "tag": "6-4c-three-shapes"
+  }
+ ]
+}

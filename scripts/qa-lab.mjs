@@ -33,6 +33,7 @@ const designs = [
   'seabreeze',
   'collage',
   'confection',
+  'noir','fiesta','picnic','jungle','opart','gzhel','mail','stadium','chalkboard','rosemaling','provence','zellige','chess','terminal','pirates','shadow','fireflies','tiki','cinema','vitrage',
 ];
 
 const browser = await chromium.launch({
@@ -89,8 +90,8 @@ for (const design of designs) {
   if (design === 'classic') {
     console.log('collection:', JSON.stringify({ text: homeInfo.collectionText, labPickers: homeInfo.hasLabPickers }));
     if (
-      !homeInfo.collectionText.includes('21 из 21 стилей') ||
-      !homeInfo.collectionText.includes('21 из 21 линий') ||
+      !homeInfo.collectionText.includes('41 из 41 стилей') ||
+      !homeInfo.collectionText.includes('41 из 41 линий') ||
       homeInfo.hasLabPickers
     ) {
       console.log('collection state mismatch!');

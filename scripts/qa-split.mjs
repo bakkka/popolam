@@ -307,7 +307,7 @@ function checkCellMotion(tag, info) {
   check(`${tag}: cells stay inside board-card`, info.cells.every(inCard));
 }
 
-// 1) Режим по умолчанию — «Тёмный канал» вдоль разреза (4-й вариант)
+// 1) Оформление победы по умолчанию — «Контур» вокруг сжатой группы
 const samples = [
   { idx: 0, tag: 'L1 4×4' },
   { idx: 1, tag: 'L2 4×4' },
@@ -326,19 +326,17 @@ for (const s of samples) {
   const tag = s.tag;
   check(`${tag}: fireworks layer appears at victory`, hadFx);
   check(
-    `${tag}: channel groove + light edges, no outline/background`,
-    info.hasChannel &&
-      info.groove &&
-      info.edge &&
-      info.groove.stroke === '#0a141f' &&
-      info.edge.stroke === '#fff6e4' &&
-      info.edge.width > info.groove.width &&
-      info.outlineGroups.length === 0 &&
+    `${tag}: outline groups wrap both halves, no channel/background`,
+    !info.hasChannel &&
+      info.outlineGroups.length === 2 &&
+      info.outlineGroups.every((g) => g.outlineFill === 'currentColor' && Number(g.outlineOpacity) >= 0.6 && g.anim.includes('splitPlateIn')) &&
+      info.masks === 2 &&
+      info.clips === 0 &&
       info.backgroundFills === 0 &&
-      info.masks === 0,
-    JSON.stringify({ groove: info.groove, edge: info.edge, outline: info.outlineGroups.length, masks: info.masks }),
+      JSON.stringify(info.padCounts) === JSON.stringify([(lvl.size * lvl.size) / 2, (lvl.size * lvl.size) / 2]) &&
+      JSON.stringify(info.cutCounts) === JSON.stringify(info.padCounts),
+    JSON.stringify({ outlines: info.outlineGroups.length, masks: info.masks, clips: info.clips, pad: info.padCounts, cut: info.cutCounts, channel: info.hasChannel, fills: info.backgroundFills }),
   );
-  check(`${tag}: channel entrance animation declared`, info.channelAnim.includes('splitPlateIn'), info.channelAnim);
   checkCellMotion(tag, info);
   await page.waitForSelector('.result-modal', { timeout: 4000 });
   const modalText = (await page.locator('.result-modal').innerText()).replace(/\s+/g, ' ');
@@ -380,48 +378,30 @@ for (const s of [
   await context.close();
 }
 
-// 3) Выбор оформления победы в меню «Уровни»
+// 3) Переключателя оформления победы больше нет: «Тёмный канал» убран
 {
   const { context, page, errors } = await openContext();
   await page.waitForSelector('#btnCollection');
   await page.click('#btnLevels');
   await page.waitForSelector('.levels-modal');
   await page.waitForTimeout(100);
-  const btns = await page.locator('.win-style-btn').count();
-  check('levels modal has win style selector with 2 options', btns === 2, String(btns));
-  check(
-    'default win style is channel',
-    (await page.locator('.win-style-btn.active').getAttribute('data-win-style')) === 'channel',
-  );
-  await page.click('.win-style-btn[data-win-style="outline"]');
-  await page.waitForTimeout(100);
-  check(
-    'choosing outline saves setting and updates active',
-    (await page.locator('.win-style-btn.active').getAttribute('data-win-style')) === 'outline' &&
-      JSON.parse(await page.evaluate(() => localStorage.getItem('popolam.settings.v1'))).winStyle === 'outline',
-  );
-  await page.screenshot({ path: 'qa/split-winstyle-modal.png' });
-  await page.click('.win-style-btn[data-win-style="channel"]');
-  await page.waitForTimeout(100);
-  check(
-    'choosing channel saves setting and updates active',
-    (await page.locator('.win-style-btn.active').getAttribute('data-win-style')) === 'channel' &&
-      JSON.parse(await page.evaluate(() => localStorage.getItem('popolam.settings.v1'))).winStyle === 'channel',
-  );
-  check('no errors in selector scenario', errors.length === 0, errors.join('; '));
+  check('levels modal has no win-style selector', (await page.locator('.win-style-btn').count()) === 0 && (await page.locator('.win-style-row').count()) === 0);
+  check('levels modal still has test-mode button and levels grid', (await page.locator('#btnTestMode').count()) === 1 && (await page.locator('.level-btn').count()) >= 190);
+  await page.screenshot({ path: 'qa/split-levels-modal-no-winstyle.png' });
+  check('no errors in levels modal scenario', errors.length === 0, errors.join('; '));
   await context.close();
 }
 
-// 4) Темы: канал и контур читаемы в разных темах, ошибок нет
+// 4) Темы: «Контур» читаем в разных темах, ошибок нет
 for (const design of ['classic', 'neon', 'cosmos', 'confection', 'winter', 'aquarium', 'graffiti']) {
   const { context, page, errors } = await openContext({ design });
   await openLevel(page, 0);
   await solveAndWait(page, LEVELS[0]);
   const info = await splitInfo(page, LEVELS[0]);
   check(
-    `${design}: channel mode renders in theme`,
-    info.hasChannel && info.groove?.stroke === '#0a141f' && info.edge?.stroke === '#fff6e4',
-    JSON.stringify({ groove: info.groove, edge: info.edge }),
+    `${design}: outline renders in theme`,
+    !info.hasChannel && info.outlineGroups.length === 2 && info.outlineGroups.every((g) => g.outlineFill === 'currentColor') && info.masks === 2,
+    JSON.stringify({ channel: info.hasChannel, outlines: info.outlineGroups.length, masks: info.masks }),
   );
   check(`${design}: no errors`, errors.length === 0, errors.join('; '));
   await context.close();

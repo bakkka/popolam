@@ -97,7 +97,7 @@ async function dragSolution(page, lvl) {
 {
   const { context, page, errors } = await openHome();
   const homeText = (await page.locator('.collection-card').innerText()).replace(/\s+/g, ' ');
-  check('fresh home counts 2/21 styles & 3/21 lines', homeText.includes('2 из 21 стилей') && homeText.includes('3 из 21 линий'), homeText);
+  check('fresh home counts 2/21 styles & 3/21 lines', homeText.includes('2 из 41 стилей') && homeText.includes('3 из 41 линий'), homeText);
   check('next reward is dashed on level 3', homeText.includes('Пунктир') && homeText.includes('3-м уровне'), homeText);
   check('no test lab pickers on home', (await page.locator('.pick-row').count()) === 0 && (await page.locator('#btnIdeas').count()) === 0);
   check('fixed motion is soft', (await page.evaluate(() => document.documentElement.dataset.motion)) === 'soft');
@@ -107,11 +107,11 @@ async function dragSolution(page, lvl) {
   await page.click('#btnCloseLevels');
 
   const { styles, lines } = await collectionState(page);
-  check('21 styles visible, 19 locked', styles.items === 21 && styles.locked === 19, JSON.stringify({ items: styles.items, locked: styles.locked }));
+  check('41 styles visible, 39 locked', styles.items === 41 && styles.locked === 39, JSON.stringify({ items: styles.items, locked: styles.locked }));
   check('initial styles unlocked', JSON.stringify(styles.unlocked.sort()) === JSON.stringify(['aquarium', 'classic']), JSON.stringify(styles.unlocked));
   check('style lock conditions shown', styles.lockedTexts.clay.includes('5-м уровне') && styles.lockedTexts.sumi.includes('5 уровней без подсказок') && styles.lockedTexts.graffiti.includes('24 звезды'), JSON.stringify(styles.lockedTexts));
   check('new style lock conditions shown', styles.lockedTexts.cosmos.includes('45-м уровне') && styles.lockedTexts.origami.includes('12 уровней без подсказок') && styles.lockedTexts.artdeco.includes('90 звёзд'), JSON.stringify(styles.lockedTexts));
-  check('21 lines visible, 18 locked', lines.items === 21 && lines.locked === 18, JSON.stringify({ items: lines.items, locked: lines.locked }));
+  check('41 lines visible, 38 locked', lines.items === 41 && lines.locked === 38, JSON.stringify({ items: lines.items, locked: lines.locked }));
   check('initial lines unlocked', JSON.stringify(lines.unlocked.sort()) === JSON.stringify(['classic', 'glow', 'ribbon']), JSON.stringify(lines.unlocked));
   check('line lock conditions shown', lines.lockedTexts.dashed.includes('3-м уровне') && lines.lockedTexts.water.includes('40-м уровне') && lines.lockedTexts.laser.includes('45-м уровне') && lines.lockedTexts.circuit.includes('128-м уровне'), JSON.stringify(lines.lockedTexts));
 
@@ -171,7 +171,7 @@ async function dragSolution(page, lvl) {
   await page.click('#btnCloseLevels');
   await page.waitForSelector('#btnCollection');
   const homeText = (await page.locator('.collection-card').innerText()).replace(/\s+/g, ' ');
-  check('home shows 4/21 lines after level 3', homeText.includes('4 из 21 линий'), homeText);
+  check('home shows 4/21 lines after level 3', homeText.includes('4 из 41 линий'), homeText);
   check('next reward becomes clay on level 5', homeText.includes('Глина') && homeText.includes('5-м уровне'), homeText);
   await page.click('#btnCollection');
   await page.waitForSelector('.collection-modal');
@@ -188,12 +188,12 @@ async function dragSolution(page, lvl) {
   for (let i = 1; i <= 8; i++) completed8[String(i)] = { timeMs: 1000, hints: 0, stars: 3 };
   const { context, page } = await openHome({ progress: { completed: completed8 } });
   const text = (await page.locator('.collection-card').innerText()).replace(/\s+/g, ' ');
-  check('8 perfect levels unlock 5 styles & 5 lines', text.includes('5 из 21 стилей') && text.includes('5 из 21 линий'), text);
+  check('8 perfect levels unlock 6 styles & 6 lines', text.includes('6 из 41 стилей') && text.includes('6 из 41 линий'), text);
   const { styles, lines } = await collectionState(page);
-  for (const id of ['classic', 'aquarium', 'clay', 'sumi', 'graffiti']) {
+  for (const id of ['classic', 'aquarium', 'clay', 'sumi', 'picnic', 'graffiti']) {
     check(`style ${id} unlocked by challenge/level`, styles.unlocked.includes(id), JSON.stringify(styles.unlocked));
   }
-  for (const id of ['ribbon', 'classic', 'glow', 'dashed', 'thread']) {
+  for (const id of ['ribbon', 'classic', 'glow', 'dashed', 'thread', 'zipper']) {
     check(`line ${id} unlocked by level`, lines.unlocked.includes(id), JSON.stringify(lines.unlocked));
   }
   await context.close();
@@ -205,12 +205,12 @@ async function dragSolution(page, lvl) {
     LEVELS.map((l) => [String(l.id), { timeMs: 1000, hints: 0, stars: 3 }]),
   );
   const { context, page, errors } = await openHome({ progress: { completed: completedAll } });
-  check('levels file has 195 levels', LEVELS.length === 195, String(LEVELS.length));
+  check('levels file has 258 levels', LEVELS.length === 258, String(LEVELS.length));
   const homeText = (await page.locator('.collection-card').innerText()).replace(/\s+/g, ' ');
-  check('full progress home shows 21/21 and 21/21', homeText.includes('21 из 21 стилей') && homeText.includes('21 из 21 линий'), homeText);
+  check('full progress home shows 41/41 and 41/41', homeText.includes('41 из 41 стилей') && homeText.includes('41 из 41 линий'), homeText);
   const { styles, lines } = await collectionState(page);
-  check('all 21 styles unlocked', styles.items === 21 && styles.locked === 0, JSON.stringify({ items: styles.items, locked: styles.locked }));
-  check('all 21 lines unlocked', lines.items === 21 && lines.locked === 0, JSON.stringify({ items: lines.items, locked: lines.locked }));
+  check('all 41 styles unlocked', styles.items === 41 && styles.locked === 0, JSON.stringify({ items: styles.items, locked: styles.locked }));
+  check('all 41 lines unlocked', lines.items === 41 && lines.locked === 0, JSON.stringify({ items: lines.items, locked: lines.locked }));
   await page.click('.ctab[data-tab="styles"]');
   await page.waitForTimeout(60);
   await page.click('.collect-item[data-id="neon"]');
@@ -225,7 +225,7 @@ async function dragSolution(page, lvl) {
   await page.click('#btnLevels');
   await page.waitForSelector('.levels-modal');
   const last = page.locator('.level-btn[data-level="189"]');
-  check('level 190 visible in list', (await last.count()) === 1 && (await page.locator('.level-btn').count()) === 195);
+  check('level 190 visible in list', (await last.count()) === 1 && (await page.locator('.level-btn').count()) === 258);
   await last.click();
   await page.waitForSelector('#boardWrap');
   await page.waitForTimeout(200);

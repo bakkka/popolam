@@ -1,0 +1,1316 @@
+{
+ "mode": "classic",
+ "size": 8,
+ "seed": 20261233,
+ "generatedAt": "2026-12-29T13:15:08.974Z",
+ "levels": [
+  {
+   "id": 0,
+   "size": 8,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "YBBBBTTT",
+    "BRRRYYYT",
+    "BYYTYYBT",
+    "BTYTRBYT",
+    "YTTBBBYR",
+    "YBTRBBYR",
+    "YBBRBBYR",
+    "BYYYYRRR"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    4,
+    8
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "meta": {
+    "steps": 12,
+    "turns": 6,
+    "counts": {
+     "R": 6,
+     "Y": 10,
+     "T": 6,
+     "B": 10
+    }
+   },
+   "bucket": "entry"
+  },
+  {
+   "id": 0,
+   "size": 8,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "BYYYBBBY",
+    "YYRRYBBB",
+    "YTRRYBTB",
+    "YTBRRTTB",
+    "YBBTBYYB",
+    "RBBBYYYT",
+    "RYBBYYYT",
+    "RRRRTTTT"
+   ],
+   "start": [
+    0,
+    4
+   ],
+   "end": [
+    8,
+    4
+   ],
+   "solution": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     4
+    ]
+   ],
+   "meta": {
+    "steps": 12,
+    "turns": 6,
+    "counts": {
+     "R": 6,
+     "Y": 10,
+     "T": 6,
+     "B": 10
+    }
+   },
+   "bucket": "entry"
+  },
+  {
+   "id": 0,
+   "size": 8,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "TYYYYBBB",
+    "YYYBTTYB",
+    "YTRBTTTB",
+    "YTBBTTTB",
+    "TTRBBTYR",
+    "TYRYYYYR",
+    "TRRRYYYR",
+    "YTTTTRRR"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    4,
+    8
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "meta": {
+    "steps": 12,
+    "turns": 6,
+    "counts": {
+     "R": 6,
+     "Y": 10,
+     "T": 10,
+     "B": 6
+    }
+   },
+   "bucket": "entry"
+  },
+  {
+   "id": 0,
+   "size": 8,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "YRRRYYYR",
+    "RTRBRYYY",
+    "RTBBBRYY",
+    "RTYBYTTY",
+    "RYYBRRRY",
+    "TYYTRRRB",
+    "TYYYRRRB",
+    "TTTTBBBB"
+   ],
+   "start": [
+    0,
+    4
+   ],
+   "end": [
+    8,
+    4
+   ],
+   "solution": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     4
+    ]
+   ],
+   "meta": {
+    "steps": 16,
+    "turns": 8,
+    "counts": {
+     "R": 10,
+     "Y": 10,
+     "T": 6,
+     "B": 6
+    }
+   },
+   "bucket": "medium"
+  },
+  {
+   "id": 0,
+   "size": 8,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "TBBBBYYY",
+    "BYYYTTBY",
+    "BYTTTTTY",
+    "BBRRTTBY",
+    "TBRRYBBR",
+    "TBTTRBBR",
+    "TRTYBBBR",
+    "BTTTTRRR"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    4,
+    8
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "meta": {
+    "steps": 14,
+    "turns": 8,
+    "counts": {
+     "R": 6,
+     "Y": 6,
+     "T": 10,
+     "B": 10
+    }
+   },
+   "bucket": "medium"
+  },
+  {
+   "id": 0,
+   "size": 8,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "BRRRBBBR",
+    "RRRBBBRB",
+    "RTTTTYTB",
+    "RTBBYYYB",
+    "RRRRBYBB",
+    "YRRRBYBT",
+    "YRRRBBBT",
+    "YYYYTTTT"
+   ],
+   "start": [
+    0,
+    4
+   ],
+   "end": [
+    8,
+    4
+   ],
+   "solution": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     4
+    ]
+   ],
+   "meta": {
+    "steps": 14,
+    "turns": 8,
+    "counts": {
+     "R": 10,
+     "Y": 6,
+     "T": 6,
+     "B": 10
+    }
+   },
+   "bucket": "medium"
+  },
+  {
+   "id": 0,
+   "size": 8,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "RYYYYTTT",
+    "YYBBYYYT",
+    "YYBBRYYT",
+    "YRTRRRRT",
+    "RRTRTRRB",
+    "RRTTBRYB",
+    "RYTBYYYB",
+    "YRRRRBBB"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    4,
+    8
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "meta": {
+    "steps": 14,
+    "turns": 8,
+    "counts": {
+     "R": 10,
+     "Y": 10,
+     "T": 6,
+     "B": 6
+    }
+   },
+   "bucket": "medium"
+  },
+  {
+   "id": 0,
+   "size": 8,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "TYYYTTTY",
+    "YTTTBBBT",
+    "YBYYBTBT",
+    "YRYRTTRT",
+    "YTRRTTTT",
+    "RYRYYYYB",
+    "RTTYYYYB",
+    "RRRRBBBB"
+   ],
+   "start": [
+    0,
+    4
+   ],
+   "end": [
+    8,
+    4
+   ],
+   "solution": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     4
+    ]
+   ],
+   "meta": {
+    "steps": 16,
+    "turns": 10,
+    "counts": {
+     "R": 6,
+     "Y": 10,
+     "T": 10,
+     "B": 6
+    }
+   },
+   "bucket": "hard"
+  },
+  {
+   "id": 0,
+   "size": 8,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "BYYYYTTT",
+    "YYYRBYBT",
+    "YYBRRYYT",
+    "YBBRRYYT",
+    "BTTBRYYR",
+    "BTBBBYBR",
+    "BTTTBYBR",
+    "YBBBBRRR"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    4,
+    8
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "meta": {
+    "steps": 16,
+    "turns": 10,
+    "counts": {
+     "R": 6,
+     "Y": 10,
+     "T": 6,
+     "B": 10
+    }
+   },
+   "bucket": "hard"
+  },
+  {
+   "id": 0,
+   "size": 8,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "YBBBYYYB",
+    "BRRTBBBY",
+    "BRYYRRRY",
+    "BTYYBTTY",
+    "BBBYBBBY",
+    "RYTTBBYT",
+    "RYYYBYYT",
+    "RRRRTTTT"
+   ],
+   "start": [
+    0,
+    4
+   ],
+   "end": [
+    8,
+    4
+   ],
+   "solution": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     4
+    ]
+   ],
+   "meta": {
+    "steps": 20,
+    "turns": 10,
+    "counts": {
+     "R": 6,
+     "Y": 10,
+     "T": 6,
+     "B": 10
+    }
+   },
+   "bucket": "hard"
+  },
+  {
+   "id": 0,
+   "size": 8,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "BTTTTYYY",
+    "TYBRBTTY",
+    "TBRBBYTY",
+    "TBRRYYTY",
+    "BRBBBYTR",
+    "BTRBBBTR",
+    "BTTYTTTR",
+    "TBBBBRRR"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    4,
+    8
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "meta": {
+    "steps": 22,
+    "turns": 14,
+    "counts": {
+     "R": 6,
+     "Y": 6,
+     "T": 10,
+     "B": 10
+    }
+   },
+   "bucket": "expert"
+  },
+  {
+   "id": 0,
+   "size": 8,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "YRRRYYYR",
+    "RTRTYYYY",
+    "RTBYBRRY",
+    "RTRRBTTY",
+    "RRRBBYYY",
+    "BYRRBYYT",
+    "BYRRRYYT",
+    "BBBBTTTT"
+   ],
+   "start": [
+    0,
+    4
+   ],
+   "end": [
+    8,
+    4
+   ],
+   "solution": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     4
+    ]
+   ],
+   "meta": {
+    "steps": 18,
+    "turns": 12,
+    "counts": {
+     "R": 10,
+     "Y": 10,
+     "T": 6,
+     "B": 6
+    }
+   },
+   "bucket": "expert"
+  }
+ ]
+}

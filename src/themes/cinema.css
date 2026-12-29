@@ -1,0 +1,333 @@
+/* ============================================================================
+   <cinema> · «Киносеанс» / short: «Кино»
+   Характер: бархатный бордовый зал, золотые лампочки маркизы, кремовые
+   билеты с перфорацией и киноплёнка. Тёмная страница + светлые билеты.
+   Палитра кубиков: R #d8535a · Y #f2c14e · T #2f9f94 · B #4c6fba
+   ========================================================================== */
+
+:root[data-design="cinema"] {
+  /* ????????????? ? ?????????????? UI-??????????? (???????, ???????, ????????? ???, ???????) */
+  --ink: #3b1b24;
+  --ink-2: #6a4550;
+  --serif: var(--n20-font-display);
+  --ui-panel: #fff6e2;
+  --ui-panel-2: #f5e4c6;
+  --ui-border: rgba(90,35,50,.22);
+  --ui-accent: #a82f3c;
+  --ui-accent-2: #b9862c;
+  --ui-on-accent: #fff4de;
+  --ui-shadow: rgba(0,0,0,.50);
+  --ui-chip: #fff6e2;
+  --ui-chip-ink: #3b1b24;
+
+  color-scheme: dark;
+
+  --n20-r: #d8535a;
+  --n20-y: #f2c14e;
+  --n20-t: #1f7f76;
+  --n20-b: #4663b8;
+  --n20-y-ink: #2c2005;
+  --n20-r-ink: #fff4de;
+  --n20-t-ink: #fff4de;
+  --n20-b-ink: #fff4de;
+
+  --n20-font-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --n20-font-display: "Bahnschrift", "Arial Narrow", "Segoe UI", sans-serif;
+  --n20-font-ui: "Bahnschrift", "Segoe UI", sans-serif;
+  --n20-display-weight: 800;
+  --n20-display-spacing: 1.2px;
+  --n20-display-transform: uppercase;
+
+  /* Текст на бархатной странице */
+  --n20-page-ink: #fff2dc;
+  --n20-page-soft: #ead1c0;
+  --n20-page-accent: #f2c14e;
+  --n20-page-ok: #9de3c8;
+  --n20-page-bad: #ff9d95;
+  --n20-page-hint: #f2c14e;
+  --n20-page-title-shadow: 0 2px 0 #6f1b25, 0 4px 0 rgba(0, 0, 0, 0.3);
+
+  /* Текст на кремовых билетах */
+  --n20-ink: #3b1b24;
+  --n20-ink-2: #6a4550;
+  --n20-muted: #92737c;
+  --n20-accent: #a82f3c;
+  --n20-on-accent: #fff4de;
+  --n20-accent-strong: #a82f3c;
+  --n20-link: #a82f3c;
+  --n20-ok: #2b7d6c;
+  --n20-bad: #b5353e;
+  --n20-hint: #88611a;
+  --n20-star-on: #d9a12e;
+  --n20-star-off: #dfceb3;
+  --n20-star-filter: none;
+  --n20-overlay-bg: rgba(16, 5, 10, 0.72);
+
+  --n20-body-bg: #16060d;
+  --n20-page-bg:
+    radial-gradient(52% 30% at 50% 0%, rgba(242, 193, 78, 0.24), rgba(242, 193, 78, 0) 70%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 2px, rgba(255, 255, 255, 0) 2px 22px, rgba(0, 0, 0, 0.16) 22px 46px, rgba(0, 0, 0, 0) 46px 70px),
+    linear-gradient(180deg, #3a1421 0%, #2a0d18 55%, #200912 100%);
+  /* Лампочки маркизы сверху и снизу */
+  --n20-deco1-bg:
+    radial-gradient(circle at 10px 10px, #ffe6a2 0 3.2px, rgba(242, 193, 78, 0.35) 3.6px 6px, rgba(242, 193, 78, 0) 6.4px) 0 0 / 28px 16px repeat-x,
+    radial-gradient(circle at 10px 10px, #ffe6a2 0 3.2px, rgba(242, 193, 78, 0.35) 3.6px 6px, rgba(242, 193, 78, 0) 6.4px) 0 100% / 28px 16px repeat-x;
+  --n20-deco1-opacity: 1;
+  --n20-deco2-bg:
+    radial-gradient(circle at 3px 3px, rgba(255, 230, 162, 0.22) 0 1.4px, rgba(255, 230, 162, 0) 1.8px) 0 0 / 42px 38px;
+  --n20-deco2-opacity: 0.45;
+
+  --n20-card-bg: linear-gradient(180deg, #fff6e2, #f6e7c9);
+  --n20-card-border: 2px dashed #8b3a42;
+  --n20-card-border-color: #8b3a42;
+  --n20-card-shadow: 0 5px 0 rgba(0, 0, 0, 0.28), 0 14px 24px rgba(0, 0, 0, 0.28);
+  --n20-card-radius: 12px;
+  --n20-card-ink: #3b1b24;
+  --n20-card-soft: #6a4550;
+  --n20-card-muted: #92737c;
+  --n20-card-done-bg: linear-gradient(180deg, #f2f7ea, #e4efdf);
+  --n20-card-done-border: #2b7d6c;
+
+  --n20-inset-bg: rgba(90, 35, 50, 0.07);
+  --n20-inset-border: 1.5px solid rgba(90, 35, 50, 0.2);
+  --n20-inset-border-color: rgba(90, 35, 50, 0.2);
+  --n20-inset-radius: 8px;
+  --n20-inset-radius-lg: 10px;
+  --n20-track-bg: rgba(90, 35, 50, 0.15);
+  --n20-bar-bg: linear-gradient(90deg, #d8535a, #f2c14e);
+  --n20-bar-done-bg: linear-gradient(90deg, #2f9f94, #2b7d6c);
+
+  --n20-active-bg: linear-gradient(180deg, #c23d47, #9e2530);
+  --n20-active-ink: #fff4de;
+  --n20-active-border-color: #7c222b;
+  --n20-active-shadow: 0 3px 0 #7c222b;
+  --n20-glow-bg: rgba(216, 83, 90, 0.14);
+  --n20-focus-ring: 0 0 0 3px rgba(216, 83, 90, 0.2);
+
+  --n20-chip-bg: #fff6e2;
+  --n20-chip-border: 1.5px solid #8b3a42;
+  --n20-chip-ink: #3b1b24;
+  --n20-chip-shadow: 0 3px 0 rgba(90, 35, 50, 0.18);
+  --n20-chip-radius: 999px;
+
+  --n20-pill-bg: #a82f3c;
+  --n20-pill-ink: #fff4de;
+  --n20-pill-border: 1.5px solid #6f1b25;
+  --n20-pill-radius: 999px;
+  --n20-pill-shadow: 0 3px 0 #6f1b25;
+  --n20-pill-icon: #f2c14e;
+
+  --n20-btn-bg: linear-gradient(180deg, #c23d47 0%, #ad2f3a 52%, #8f222c 100%);
+  --n20-btn-ink: #fff4de;
+  --n20-btn-border: 2px solid #7c222b;
+  --n20-btn-shadow: 0 6px 0 #7c222b, 0 12px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --n20-btn-shadow-active: 0 2px 0 #7c222b, 0 5px 10px rgba(0, 0, 0, 0.26);
+  --n20-btn-radius: 12px;
+  --n20-btn-weight: 800;
+  --n20-btn-tracking: 1px;
+  --n20-btn-transform: uppercase;
+  --n20-play-radius: 14px;
+  --n20-play-pad: 0 68px 0 22px;
+  --n20-play-title-tracking: 1.4px;
+  --n20-play-title-transform: uppercase;
+  --n20-play-title-weight: 700;
+  --n20-play-ico-bg: linear-gradient(180deg, #f8d474, #f2c14e);
+  --n20-play-ico-ink: #3b1b24;
+  --n20-play-ico-radius: 50%;
+  --n20-play-ico-border: 2px solid #9b6f22;
+  --n20-play-ico-shadow: 0 3px 0 #9b6f22;
+  --n20-play-sub-opacity: 0.84;
+
+  --n20-soft-bg: linear-gradient(180deg, #fff6e2, #f3e2c2);
+  --n20-soft-ink: #8b2f3a;
+  --n20-soft-border: 2px solid #8b3a42;
+  --n20-soft-shadow: 0 5px 0 rgba(90, 35, 50, 0.25), inset 0 1px 0 #ffffff;
+  --n20-soft-shadow-active: 0 2px 0 rgba(90, 35, 50, 0.25);
+  --n20-soft-radius: 12px;
+
+  --n20-badge-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='11' fill='%233a1421' stroke='%23f2c14e' stroke-width='2'/%3E%3Cpath d='M10 12h24v8c-3 0-3 4 0 4v8H10v-8c3 0 3-4 0-4z' fill='%23fff4de'/%3E%3Cpath d='M16 16l2.4 4.8 5.3.8-3.8 3.7.9 5.2-4.8-2.5-4.8 2.5.9-5.2-3.8-3.7 5.3-.8z' fill='%23d8535a' transform='translate(6 1)'/%3E%3Cpath d='M31 16v13' stroke='%23f2c14e' stroke-width='2' stroke-dasharray='2 2.6'/%3E%3C/svg%3E") center / cover no-repeat,
+    #3a1421;
+  --n20-badge-border: 2px solid #f2c14e;
+  --n20-badge-radius: 12px;
+  --n20-badge-shadow: 0 4px 0 rgba(0, 0, 0, 0.3), 0 0 14px rgba(242, 193, 78, 0.2);
+  --n20-brand-weight: 800;
+  --n20-brand-tracking: 2.8px;
+  --n20-brand-transform: uppercase;
+  --n20-title-weight: 800;
+  --n20-title-spacing: 1.2px;
+  --n20-title-transform: uppercase;
+  --n20-title-shadow: 0 2px 0 #6f1b25, 0 4px 0 rgba(0, 0, 0, 0.3);
+  --n20-page-title-shadow: 0 0 16px rgba(242, 193, 78, 0.25);
+
+  --n20-hero-bg:
+    radial-gradient(circle at 50% 46%, rgba(255, 244, 222, 0.95) 0 40%, rgba(255, 244, 222, 0) 42%),
+    repeating-conic-gradient(from -90deg at 50% 50%, rgba(242, 193, 78, 0.2) 0 12deg, rgba(255, 255, 255, 0.08) 12deg 24deg, rgba(216, 83, 90, 0.18) 24deg 36deg);
+  --n20-hero-border: 2px solid #f2c14e;
+  --n20-hero-shadow: 0 6px 0 rgba(0, 0, 0, 0.3), 0 0 28px rgba(242, 193, 78, 0.18);
+  --n20-hero-radius: 26px;
+  --n20-hero-pad: 10px;
+  --n20-hero-disc: rgba(255, 246, 226, 0.82);
+  --n20-hero-ring: rgba(168, 47, 60, 0.5);
+  --n20-hero-dash: 3 6;
+
+  --n20-icon-bg: rgba(216, 83, 90, 0.12);
+  --n20-icon-ink: #a82f3c;
+  --n20-icon-radius: 12px;
+  --n20-icon2-bg: rgba(242, 193, 78, 0.25);
+  --n20-icon2-ink: #85601a;
+  --n20-iconbtn-bg: #fff6e2;
+  --n20-iconbtn-ink: #a82f3c;
+  --n20-iconbtn-border: 2px solid #8b3a42;
+  --n20-iconbtn-shadow: 0 3px 0 rgba(0, 0, 0, 0.26);
+  --n20-iconbtn-radius: 50%;
+  --n20-timer-bg: #fff6e2;
+  --n20-timer-ink: #a82f3c;
+  --n20-timer-border: 2px solid #8b3a42;
+  --n20-timer-radius: 999px;
+  --n20-timer-shadow: 0 3px 0 rgba(0, 0, 0, 0.26);
+  --n20-timer-font: "Bahnschrift", "Segoe UI", sans-serif;
+  --n20-timer-tracking: 0.5px;
+  --n20-daily-ico-bg: linear-gradient(180deg, #f8d474, #f2c14e);
+  --n20-daily-ico-ink: #3b1b24;
+  --n20-daily-ico-radius: 50%;
+  --n20-daily-ico-border: 2px solid #9b6f22;
+  --n20-daily-ico-shadow: 0 3px 0 #9b6f22;
+  --n20-daily-btn-radius: 12px;
+  --n20-coinrow-radius: 999px;
+
+  --n20-board-card-bg: linear-gradient(180deg, #fff6e2, #f4e3c3);
+  --n20-board-card-border: 2px dashed #8b3a42;
+  --n20-board-card-shadow: 0 6px 0 rgba(0, 0, 0, 0.3), 0 16px 28px rgba(0, 0, 0, 0.34);
+  --n20-board-radius: 16px;
+  --n20-board-pad: 16px;
+  --n20-board-card-before:
+    radial-gradient(circle at 5px 5px, rgba(59, 27, 36, 0.55) 0 2.4px, rgba(59, 27, 36, 0) 2.8px) 0 5px / 16px 9px repeat-x,
+    radial-gradient(circle at 5px 5px, rgba(59, 27, 36, 0.55) 0 2.4px, rgba(59, 27, 36, 0) 2.8px) 8px calc(100% - 4px) / 16px 9px repeat-x;
+  --n20-board-card-before-opacity: 0.7;
+  --n20-board-bg: #fbf0dc;
+  --n20-board-border: 1.5px solid rgba(139, 58, 66, 0.4);
+  --n20-board-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.4);
+  --n20-board-radius-inner: 8px;
+
+  --n20-cell-radius: 16%;
+  --n20-mono-radius: 13%;
+  --n20-cell-border: 1.5px solid rgba(50, 25, 25, 0.55);
+  --n20-cell-shadow:
+    inset 0 2px 0 rgba(255, 248, 230, 0.42),
+    inset 0 -4px 0 rgba(50, 25, 25, 0.15),
+    0 4px 0 rgba(50, 25, 25, 0.26),
+    0 7px 10px rgba(50, 25, 25, 0.15);
+  --n20-cell-light: #fff4dc;
+  --n20-cell-dark: #2a1018;
+  --n20-cell-before: linear-gradient(180deg, rgba(255, 248, 230, 0.66), rgba(255, 248, 230, 0.06));
+  --n20-cell-before-opacity: 0.5;
+  --n20-cell-after: rgba(255, 248, 230, 0.3);
+  --n20-cell-after-opacity: 0.4;
+
+  --n20-line-halo: #fff6e2;
+  --n20-line-main: #3b1b24;
+  --n20-line-ok: #2b7d6c;
+  --n20-line-bad: #b5353e;
+  --n20-notch-fill: #fff6e2;
+  --n20-notch-stroke: #a82f3c;
+  --n20-notch-dot: #a82f3c;
+  --n20-notch-end-fill: rgba(255, 246, 226, 0.7);
+  --n20-notch-end-stroke: #a82f3c;
+  --n20-notch-end-dot: #a82f3c;
+
+  --n20-panel-bg: rgba(255, 246, 226, 0.88);
+  --n20-panel-border: 2px dashed #8b3a42;
+  --n20-panel-radius: 16px;
+  --n20-panel-shadow: 0 4px 0 rgba(0, 0, 0, 0.22);
+  --n20-tile-radius: 14px;
+  --n20-tile-border: 2px solid #fff6e2;
+  --n20-tile-shadow: 0 4px 0 rgba(90, 35, 50, 0.24), 0 8px 12px rgba(50, 25, 25, 0.13);
+  --n20-tile-light: #fff4dc;
+  --n20-tile-dark: #2a1018;
+  --n20-tile-light: #f5e4c6;
+  --n20-tile-dark: #2a1018;
+  --n20-tile-before-opacity: 0.5;
+  --n20-tile-after-opacity: 0.4;
+  --n20-tile-font: "Bahnschrift", "Segoe UI", sans-serif;
+  --n20-tile-num-shadow: none;
+
+  --n20-overlay-bg: rgba(16, 5, 10, 0.72);
+  --n20-modal-bg: linear-gradient(180deg, #fff6e2, #f3e2c2);
+  --n20-modal-border: 2.5px dashed #8b3a42;
+  --n20-modal-ink: #3b1b24;
+  --n20-modal-soft: #6a4550;
+  --n20-modal-shadow: inset 0 0 0 3px rgba(255, 246, 226, 0.6), 0 8px 0 rgba(0, 0, 0, 0.34), 0 28px 56px rgba(0, 0, 0, 0.5);
+  --n20-modal-radius: 18px;
+  --n20-result-bg: linear-gradient(180deg, #c23d47, #9e2530);
+  --n20-result-ink: #fff4de;
+  --n20-result-border: 2px solid #f2c14e;
+  --n20-result-shadow: 0 5px 0 #7c222b, 0 12px 20px rgba(0, 0, 0, 0.28);
+  --n20-result-radius: 12px;
+  --n20-toast-bg: #fff6e2;
+  --n20-toast-ink: #3b1b24;
+  --n20-toast-border: 2px solid #8b3a42;
+  --n20-toast-radius: 10px;
+  --n20-toast-bad-bg: #a82f3c;
+  --n20-toast-ok-bg: #2b7d6c;
+
+  --n20-tier-bg: #fff6e2;
+  --n20-tier-border: 1.5px solid rgba(90, 35, 50, 0.24);
+  --n20-tier-ink: #3b1b24;
+  --n20-tier-soft: #6a4550;
+  --n20-tier-radius: 12px;
+  --n20-tier-done-bg: #edf5ec;
+  --n20-tier-done-border: #2f9f94;
+  --n20-tier-done-ink: #1f4f48;
+  --n20-tier-done-soft: #2b7d6c;
+  --n20-tier-cur-bg: #fbe7b7;
+  --n20-tier-cur-border: 2px solid #a82f3c;
+  --n20-tier-cur-shadow: 0 0 0 3px rgba(216, 83, 90, 0.18);
+  --n20-tier-lock-bg: rgba(255, 246, 226, 0.5);
+  --n20-tier-lock-border: 1.5px dashed rgba(106, 69, 80, 0.4);
+  --n20-tier-lock-border-color: rgba(106, 69, 80, 0.4);
+  --n20-lock-border-style: dashed;
+  --n20-preview-bg: rgba(90, 35, 50, 0.07);
+  --n20-preview-radius: 8px;
+  --n20-tabs-radius: 12px;
+  --n20-tab-radius: 8px;
+  --n20-task-bg: linear-gradient(180deg, #fff6e2, #f6e8cc);
+  --n20-task-done-bg: linear-gradient(180deg, #eff7ee, #e2f0e6);
+  --n20-task-done-border: #2f9f94;
+  --n20-task-icon-bg: rgba(168, 47, 60, 0.12);
+  --n20-task-icon-ink: #a82f3c;
+  --n20-task-icon-border: rgba(168, 47, 60, 0.22);
+  --n20-task-title-font: "Bahnschrift", "Segoe UI", sans-serif;
+  --n20-task-title-tracking: 0.2px;
+}
+
+:root[data-design="cinema"] .home-title {
+  color: #f8d474;
+}
+
+:root[data-design="cinema"] .brand-name {
+  color: #f8d474;
+}
+
+:root[data-design="cinema"] .toast.error,
+:root[data-design="cinema"] .toast.success {
+  color: #fff4de;
+}
+
+/* Киноплёнка-звезда на кнопке «Играть» */
+:root[data-design="cinema"] .btn-play::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 38px;
+  height: 38px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='14' fill='%23f2c14e' stroke='%233b1b24' stroke-width='2'/%3E%3Ccircle cx='20' cy='20' r='4' fill='%233b1b24'/%3E%3Ccircle cx='20' cy='11' r='3' fill='%233b1b24'/%3E%3Ccircle cx='20' cy='29' r='3' fill='%233b1b24'/%3E%3Ccircle cx='11' cy='20' r='3' fill='%233b1b24'/%3E%3Ccircle cx='29' cy='20' r='3' fill='%233b1b24'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0.96;
+}
+
+:root[data-design="cinema"] .task-tier i.on {
+  background: #d8535a;
+}

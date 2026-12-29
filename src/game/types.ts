@@ -28,6 +28,10 @@ export interface Level {
   start: Point;
   end: Point;
   solution: Point[];
+  /** Номер главы (см. src/game/chapters.ts); 1..8. */
+  chapter?: number;
+  /** Оценка сложности 1..10 (для списка уровней и баланса). */
+  difficulty?: number;
   /** Только для mode === 'blocks': массивы индексов клеток (r * size + c). */
   blocks?: number[][];
   meta?: LevelMeta;
@@ -38,6 +42,14 @@ export interface LevelsFile {
   seed: number;
   generatedAt: string;
   levels: Level[];
+}
+
+export interface ChapterDef {
+  id: number;
+  title: string;
+  subtitle: string;
+  /** Короткая метка для чипа в шапке уровня. */
+  short: string;
 }
 
 export interface LevelResult {
@@ -81,6 +93,8 @@ export interface CoinLedgerEntry {
 export interface LevelRewardRecord {
   stars: number;
   coins: number;
+  /** Уровень пройден с подсказкой: монеты не начислены, чистый повтор оплачивается полностью. */
+  hinted?: boolean;
 }
 
 /** Учёт награды за задание/испытание (идемпотентность). */

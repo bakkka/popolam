@@ -60,7 +60,9 @@ function hydrateLevel(base: Record<string, any>, raw: unknown): Record<string, a
         : Math.max(0, Math.floor(num(raw.bestHints))),
     profiles,
     styleMask: num(raw.styleMask) >>> 0,
+    styleMaskHi: num(raw.styleMaskHi) >>> 0,
     lineMask: num(raw.lineMask) >>> 0,
+    lineMaskHi: num(raw.lineMaskHi) >>> 0,
     winMask: num(raw.winMask) >>> 0,
     firstTryDone: Boolean(raw.firstTryDone),
   };
@@ -73,12 +75,17 @@ function hydrateDays(raw: unknown): Record<string, Array<{ ts: number; timeMs: n
     if (!Array.isArray(entries)) continue;
     const clean = entries
       .filter((e) => isRecord(e) && typeof e.ts === 'number' && Number.isFinite(e.ts))
-      .map((e) => ({
-        ts: num(e.ts),
-        timeMs: Math.max(0, num(e.timeMs)),
-        mask: num(e.mask) >>> 0,
-        size: num(e.size) === 6 ? 6 : 4,
-      }));
+      .map((e) => {
+        // Размер поля: 4×4, 6×6 и 8×8 (различается в окне поиска по размеру).
+        const rawSize = num(e.size);
+        const size = rawSize === 8 ? 8 : rawSize === 6 ? 6 : 4;
+        return {
+          ts: num(e.ts),
+          timeMs: Math.max(0, num(e.timeMs)),
+          mask: num(e.mask) >>> 0,
+          size,
+        };
+      });
     if (clean.length) out[dateKey] = clean;
   }
   return out;

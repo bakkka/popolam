@@ -214,6 +214,83 @@ const REPEAT_TOTAL = catalog.filter((c) => c.recurrence !== 'once').length;
   await context.close();
 }
 
+// 3b) Подсказки: максимум 2 на уровень, монеты за уровень с подсказкой не начисляются, чистый повтор платит полностью
+{
+  const { context, page, errors } = await openPage();
+  await openFirstLevel(page);
+  const lvl = levels.find((l) => l.id === 1);
+  const box = await page.locator('#boardWrap').boundingBox();
+  const n = lvl.size;
+  const pt = ([x, y]) => [box.x + (x / n) * box.width, box.y + (y / n) * box.height];
+  // одна подсказка, затем доливаем остаток решения вручную
+  await page.click('#btnHint');
+  await page.waitForTimeout(150);
+  const sol = lvl.solution;
+  await page.mouse.move(...pt(sol[1]));
+  await page.mouse.down();
+  for (let i = 2; i < sol.length; i++) {
+    await page.mouse.move(...pt(sol[i]), { steps: 4 });
+    await page.waitForTimeout(16);
+  }
+  await page.mouse.up();
+  await page.waitForSelector('#boardWrap.solved', { timeout: 5000 });
+  await page.waitForSelector('.result-modal', { timeout: 6000 });
+  await page.waitForTimeout(100);
+  const coinInfo = await page.evaluate(() => {
+    const el = document.querySelector('#resultCoins');
+    return el ? { kind: el.dataset.kind, award: el.dataset.award, text: el.innerText.replace(/\s+/g, ' ') } : null;
+  });
+  check('hinted solve gives 0 level coins with explanation', coinInfo && coinInfo.kind === 'hint' && coinInfo.award === '0' && coinInfo.text.includes('0 монет') && coinInfo.text.toLowerCase().includes('подсказк'), JSON.stringify(coinInfo));
+  const p1 = await readProgress(page);
+  check('hinted solve marks levelRewards as hinted (unpaid)', p1.levelRewards?.['1']?.hinted === true && p1.levelRewards['1'].coins === 0, JSON.stringify(p1.levelRewards?.['1']));
+  check('no level coin ledger entry for hinted solve', !(p1.coinLedger || []).some((e) => e.ref === '1' && (e.reason === 'level-first' || e.reason === 'level-improve')), JSON.stringify(p1.coinLedger));
+  check('level is still completed with 2 stars', p1.completed?.['1']?.stars === 2 && p1.completed?.['1']?.hints === 1);
+
+  // Чистый повтор после подсказанного прохождения платит полную награду 30
+  await page.click('#btnReplay');
+  await page.waitForSelector('#boardWrap');
+  await page.waitForTimeout(180);
+  await page.mouse.move(...pt(sol[0]));
+  await page.mouse.down();
+  for (let i = 1; i < sol.length; i++) {
+    await page.mouse.move(...pt(sol[i]), { steps: 4 });
+    await page.waitForTimeout(16);
+  }
+  await page.mouse.up();
+  await page.waitForSelector('#boardWrap.solved', { timeout: 5000 });
+  await page.waitForSelector('.result-modal', { timeout: 6000 });
+  await page.waitForTimeout(100);
+  const coinInfo2 = await page.evaluate(() => {
+    const el = document.querySelector('#resultCoins');
+    return el ? { kind: el.dataset.kind, award: el.dataset.award, text: el.innerText.replace(/\s+/g, ' ') } : null;
+  });
+  check('clean replay after hinted level pays full 30 coins', coinInfo2 && coinInfo2.kind === 'first' && coinInfo2.award === '30', JSON.stringify(coinInfo2));
+  const p2 = await readProgress(page);
+  check('levelRewards updated to paid 3-star result', p2.levelRewards?.['1']?.stars === 3 && p2.levelRewards['1'].coins === 30 && p2.levelRewards['1'].hinted !== true, JSON.stringify(p2.levelRewards?.['1']));
+  check('no errors in hinted coin scenario', errors.length === 0, errors.join('; '));
+  await context.close();
+}
+{
+  const { context, page, errors } = await openPage();
+  await openFirstLevel(page);
+  await page.click('#btnHint');
+  await page.waitForTimeout(140);
+  const afterFirst = await page.evaluate(() => {
+    const b = document.querySelector('#btnHint');
+    return { disabled: b.disabled, text: b.innerText.replace(/\s+/g, ' ') };
+  });
+  check('after first hint button is still available', !afterFirst.disabled && afterFirst.text.includes('Подсказка'), JSON.stringify(afterFirst));
+  await page.click('#btnHint');
+  await page.waitForTimeout(180);
+  const afterSecond = await page.evaluate(() => {
+    const b = document.querySelector('#btnHint');
+    return { disabled: b.disabled, text: b.innerText.replace(/\s+/g, ' '), cls: b.className, solved: Boolean(document.querySelector('#boardWrap.solved')) };
+  });
+  check('hints capped at 2 per level: button disabled, label 2/2, no auto-solve', afterSecond.disabled && afterSecond.cls.includes('hints-exhausted') && afterSecond.text.includes('2/2') && !afterSecond.solved, JSON.stringify(afterSecond));
+  check('no errors in hint cap scenario', errors.length === 0, errors.join('; '));
+  await context.close();
+}
+
 // 4) Тестовый режим: победа не меняет completed и статистику заданий
 {
   const { context, page, errors } = await openPage();

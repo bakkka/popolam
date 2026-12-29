@@ -19,15 +19,22 @@ export const DESIGN_STYLES = [
   'classic', 'clay', 'sumi', 'herbarium', 'bauhaus', 'crystals', 'knit', 'aquarium',
   'blueprint', 'toy', 'graffiti', 'cosmos', 'steam', 'origami', 'winter', 'artdeco',
   'arcade', 'neon', 'seabreeze', 'collage', 'confection',
+  // new20
+  'noir', 'fiesta', 'picnic', 'jungle', 'opart', 'gzhel', 'mail', 'stadium', 'chalkboard', 'rosemaling',
+  'provence', 'zellige', 'chess', 'terminal', 'pirates', 'shadow', 'fireflies', 'tiki', 'cinema', 'vitrage',
 ];
 
 export const LINE_STYLES = [
   'classic', 'ribbon', 'thread', 'dashed', 'bolt', 'chain', 'chalk', 'snake',
   'train', 'water', 'glow', 'laser', 'rainbow', 'aurora', 'vine', 'soap',
   'crystal', 'candy', 'piano', 'metro', 'circuit',
+  // третья волна (new-lines-20.ts)
+  'zipper', 'paws', 'road', 'brick', 'rope', 'magnet', 'equalizer', 'feather',
+  'phone', 'thermometer', 'braid', 'beads', 'dna', 'vitrage', 'honey',
+  'garland', 'film', 'puzzle', 'octopus', 'magma',
 ];
 
-export const WIN_STYLES = ['channel', 'outline'];
+export const WIN_STYLES = ['outline'];
 
 // Биты профиля засчитанного решения. Флаги независимы, но условия с flags_all требуют,
 // чтобы все перечисленные флаги относились к ОДНОМУ засчитанному решению.

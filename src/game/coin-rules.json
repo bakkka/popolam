@@ -14,7 +14,8 @@
     },
     "sizeMultiplier": {
       "4": 1,
-      "6": 2
+      "6": 2,
+      "8": 4
     },
     "defaultSizeMultiplier": 1,
     "repeatWithoutImprovement": 0,

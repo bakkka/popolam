@@ -1,0 +1,318 @@
+/* ============================================================================
+   <zellige> · «Марракеш» / short: «Марракеш»
+   Характер: зеллидж — марокканская мозаика из восьмиконечных звёзд, тёплый
+   песчаник, кобальт, шафран, терракота и изумруд; стрельчатые арки карточек.
+   Палитра кубиков: R #d55a3f · Y #f0b63a · T #1fa58a · B #2c56b4
+   ========================================================================== */
+
+:root[data-design="zellige"] {
+  /* ????????????? ? ?????????????? UI-??????????? (???????, ???????, ????????? ???, ???????) */
+  --ink: #2b2a45;
+  --ink-2: #5c566a;
+  --serif: var(--n20-font-display);
+  --ui-panel: #fffaf0;
+  --ui-panel-2: #f9ecd3;
+  --ui-border: rgba(44,86,180,.24);
+  --ui-accent: #2549a0;
+  --ui-accent-2: #c0861f;
+  --ui-on-accent: #fff8e8;
+  --ui-shadow: rgba(45,25,12,.38);
+  --ui-chip: #fffaf0;
+  --ui-chip-ink: #2b2a45;
+
+  color-scheme: light;
+
+  --n20-r: #d55a3f;
+  --n20-y: #f0b63a;
+  --n20-t: #1fa58a;
+  --n20-b: #2c56b4;
+  --n20-r-ink: #2b0c05;
+  --n20-y-ink: #332406;
+  --n20-t-ink: #05231f;
+  --n20-b-ink: #fff8e8;
+
+  --n20-font-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --n20-font-display: Georgia, "Times New Roman", serif;
+  --n20-font-ui: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --n20-display-weight: 700;
+  --n20-display-spacing: 0.4px;
+
+  --n20-ink: #2b2a45;
+  --n20-ink-2: #5c566a;
+  --n20-muted: #857d8e;
+  --n20-page-ink: #2a2540;
+  --n20-page-soft: #5a5268;
+  --n20-accent: #2c56b4;
+  --n20-on-accent: #fff8e8;
+  --n20-accent-strong: #2549a0;
+  --n20-link: #2549a0;
+  --n20-ok: #0f7f6a;
+  --n20-bad: #b23f2e;
+  --n20-hint: #895a10;
+  --n20-star-on: #d99a1f;
+  --n20-star-off: #ded1bb;
+  --n20-star-filter: none;
+  --n20-overlay-bg: rgba(25, 20, 45, 0.56);
+
+  --n20-body-bg: #d8bd91;
+  --n20-page-bg:
+    radial-gradient(52% 28% at 50% 0%, rgba(255, 252, 242, 0.78), rgba(255, 252, 242, 0) 70%),
+    linear-gradient(170deg, #f9edd7 0%, #f2e0c2 54%, #e8d1ab 100%);
+  /* Мозаичный бордюр сверху и снизу + цветные отсветы */
+  --n20-deco1-bg:
+    repeating-linear-gradient(90deg, #2c56b4 0 14px, #f0b63a 14px 22px, #fff8e8 22px 26px, #d55a3f 26px 40px, #1fa58a 40px 48px, #fff8e8 48px 52px) 0 0 / 100% 8px no-repeat,
+    repeating-linear-gradient(90deg, #1fa58a 0 14px, #fff8e8 14px 18px, #d55a3f 18px 32px, #f0b63a 32px 40px, #2c56b4 40px 52px) 0 100% / 100% 8px no-repeat,
+    radial-gradient(44% 24% at 4% 8%, rgba(31, 165, 138, 0.16), rgba(31, 165, 138, 0) 72%),
+    radial-gradient(42% 24% at 96% 22%, rgba(240, 182, 58, 0.28), rgba(240, 182, 58, 0) 72%);
+  --n20-deco1-opacity: 1;
+  /* Плитка зеллидж по всему фону (очень деликатно) */
+  --n20-deco2-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%232c56b4' stroke-width='2' opacity='.6'%3E%3Crect x='20' y='20' width='32' height='32' rx='2'/%3E%3Crect x='20' y='20' width='32' height='32' rx='2' transform='rotate(45 36 36)'/%3E%3Cpath d='M36 0v10M36 62v10M0 36h10M62 36h10'/%3E%3C/g%3E%3Cpath d='M36 29l7 7-7 7-7-7z' fill='%23f0b63a' opacity='.85'/%3E%3Ccircle cx='36' cy='36' r='3.5' fill='%231fa58a' opacity='.9'/%3E%3Ccircle cx='6' cy='6' r='2.5' fill='%23d55a3f' opacity='.75'/%3E%3Ccircle cx='66' cy='66' r='2.5' fill='%23d55a3f' opacity='.75'/%3E%3C/svg%3E") 0 0 / 76px 76px repeat;
+  --n20-deco2-opacity: 0.3;
+
+  --n20-card-bg: linear-gradient(180deg, #fffaf0, #fdf1dc);
+  --n20-card-border: 2px solid #2c56b4;
+  --n20-card-border-color: #2c56b4;
+  --n20-card-shadow:
+    inset 0 0 0 3px #fffaf0,
+    inset 0 0 0 4px rgba(240, 182, 58, 0.5),
+    0 5px 0 rgba(44, 86, 180, 0.22),
+    0 14px 24px rgba(90, 50, 20, 0.14);
+  --n20-card-radius: 26px 26px 14px 14px;
+  --n20-card-ink: #2b2a45;
+  --n20-card-soft: #5c566a;
+  --n20-card-muted: #857d8e;
+  --n20-card-done-bg: linear-gradient(180deg, #ecf9f3, #d9f0e7);
+  --n20-card-done-border: #1fa58a;
+
+  --n20-inset-bg: rgba(44, 86, 180, 0.08);
+  --n20-inset-border: 1.5px solid rgba(44, 86, 180, 0.22);
+  --n20-inset-border-color: rgba(44, 86, 180, 0.22);
+  --n20-inset-radius: 12px;
+  --n20-inset-radius-lg: 14px;
+  --n20-track-bg: rgba(44, 86, 180, 0.15);
+  --n20-bar-bg: linear-gradient(90deg, #f0b63a, #1fa58a);
+  --n20-bar-done-bg: linear-gradient(90deg, #1fa58a, #0f7f6a);
+
+  --n20-active-bg: linear-gradient(180deg, #3363c8, #2549a0);
+  --n20-active-ink: #fff8e8;
+  --n20-active-border-color: #19377c;
+  --n20-active-shadow: 0 3px 0 #19377c;
+
+  --n20-chip-bg: #fffaf0;
+  --n20-chip-border: 1.5px solid #2c56b4;
+  --n20-chip-ink: #2b2a45;
+  --n20-chip-shadow: 0 3px 0 rgba(44, 86, 180, 0.2);
+  --n20-chip-radius: 999px;
+
+  --n20-pill-bg: #2549a0;
+  --n20-pill-ink: #fff8e8;
+  --n20-pill-border: 1.5px solid #19377c;
+  --n20-pill-radius: 999px;
+  --n20-pill-shadow: 0 3px 0 #19377c;
+  --n20-pill-icon: #f0b63a;
+
+  --n20-btn-bg: linear-gradient(180deg, #3566cc 0%, #2c56b4 55%, #224599 100%);
+  --n20-btn-ink: #fff8e8;
+  --n20-btn-border: 2px solid #182f70;
+  --n20-btn-shadow: 0 6px 0 #182f70, 0 12px 20px rgba(30, 60, 150, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --n20-btn-shadow-active: 0 2px 0 #182f70, 0 5px 10px rgba(30, 60, 150, 0.24);
+  --n20-btn-radius: 16px;
+  --n20-btn-weight: 700;
+  --n20-btn-tracking: 0.3px;
+  --n20-play-radius: 20px;
+  --n20-play-pad: 0 68px 0 24px;
+  --n20-play-title-tracking: 0.3px;
+  --n20-play-ico-bg: linear-gradient(180deg, #f6c754, #eaa92e);
+  --n20-play-ico-ink: #332406;
+  --n20-play-ico-radius: 50%;
+  --n20-play-ico-border: 2px solid #a97414;
+  --n20-play-ico-shadow: 0 3px 0 #a97414, inset 0 1px 0 rgba(255, 255, 255, 0.42);
+
+  --n20-soft-bg: linear-gradient(180deg, #fffaf0, #f8e9cf);
+  --n20-soft-ink: #2549a0;
+  --n20-soft-border: 2px solid #2c56b4;
+  --n20-soft-shadow: 0 5px 0 rgba(44, 86, 180, 0.24), inset 0 1px 0 #ffffff;
+  --n20-soft-shadow-active: 0 2px 0 rgba(44, 86, 180, 0.24);
+  --n20-soft-radius: 16px;
+
+  --n20-badge-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%232c56b4'/%3E%3Crect x='11' y='11' width='22' height='22' rx='2' fill='%23fff8e8'/%3E%3Crect x='11' y='11' width='22' height='22' rx='2' fill='%23f0b63a' transform='rotate(45 22 22)'/%3E%3Ccircle cx='22' cy='22' r='7' fill='%232c56b4'/%3E%3Cpath d='M22 15a7 7 0 0 1 0 14z' fill='%23d55a3f'/%3E%3Cpath d='M22 13.5v17' stroke='%23fff8e8' stroke-width='2.4'/%3E%3Ccircle cx='22' cy='22' r='2' fill='%231fa58a'/%3E%3C/svg%3E") center / cover no-repeat,
+    #2c56b4;
+  --n20-badge-border: 2px solid #fff8e8;
+  --n20-badge-radius: 12px;
+  --n20-badge-shadow: 0 4px 0 rgba(44, 86, 180, 0.24), 0 8px 14px rgba(90, 50, 20, 0.16);
+  --n20-brand-weight: 700;
+  --n20-brand-tracking: 2.4px;
+  --n20-title-weight: 700;
+  --n20-title-spacing: 0.4px;
+  --n20-title-shadow: 0 2px 0 #fffaf0, 0 4px 0 rgba(240, 182, 58, 0.5);
+  --n20-page-title-shadow: none;
+
+  --n20-hero-bg:
+    radial-gradient(circle at 50% 48%, rgba(255, 250, 240, 0.96) 0 42%, rgba(255, 250, 240, 0) 44%),
+    repeating-conic-gradient(from 22.5deg at 50% 50%, rgba(44, 86, 180, 0.16) 0 15deg, rgba(255, 250, 240, 0.35) 15deg 30deg, rgba(240, 182, 58, 0.24) 30deg 45deg, rgba(255, 250, 240, 0.35) 45deg 60deg);
+  --n20-hero-border: 2px solid #2c56b4;
+  --n20-hero-shadow: 0 6px 0 rgba(44, 86, 180, 0.2), 0 14px 24px rgba(90, 50, 20, 0.15);
+  --n20-hero-radius: 84px 84px 24px 24px;
+  --n20-hero-pad: 12px;
+  --n20-hero-disc: rgba(255, 250, 240, 0.76);
+  --n20-hero-ring: rgba(213, 90, 63, 0.56);
+  --n20-hero-dash: 3 6;
+
+  --n20-icon-bg: rgba(44, 86, 180, 0.11);
+  --n20-icon-ink: #2549a0;
+  --n20-icon-radius: 12px;
+  --n20-icon2-bg: rgba(213, 90, 63, 0.14);
+  --n20-icon2-ink: #b2452f;
+  --n20-iconbtn-bg: #fffaf0;
+  --n20-iconbtn-ink: #2549a0;
+  --n20-iconbtn-border: 2px solid #2c56b4;
+  --n20-iconbtn-shadow: 0 3px 0 rgba(44, 86, 180, 0.22);
+  --n20-iconbtn-radius: 50%;
+  --n20-timer-bg: #2549a0;
+  --n20-timer-ink: #fff8e8;
+  --n20-timer-border: 2px solid #19377c;
+  --n20-timer-radius: 12px;
+  --n20-timer-shadow: 0 3px 0 #19377c;
+  --n20-daily-ico-bg: linear-gradient(180deg, #f3c453, #e5a028);
+  --n20-daily-ico-ink: #332406;
+  --n20-daily-ico-radius: 50%;
+  --n20-daily-ico-border: 2px solid #fff8e8;
+  --n20-daily-ico-shadow: 0 3px 0 #a97414;
+  --n20-daily-btn-radius: 12px;
+  --n20-coinrow-radius: 12px;
+
+  --n20-board-card-bg: linear-gradient(180deg, #fffaf0, #fbeed7);
+  --n20-board-card-border: 2px solid #2c56b4;
+  --n20-board-card-shadow:
+    inset 0 0 0 3px #fffaf0,
+    inset 0 0 0 4px rgba(240, 182, 58, 0.45),
+    0 6px 0 rgba(44, 86, 180, 0.22),
+    0 16px 28px rgba(90, 50, 20, 0.15);
+  --n20-board-radius: 34px 34px 22px 22px;
+  --n20-board-pad: 15px;
+  --n20-board-card-before:
+    radial-gradient(circle at 5px 5px, rgba(44, 86, 180, 0.5) 0 2.4px, rgba(44, 86, 180, 0) 2.8px) 0 5px / 18px 9px repeat-x,
+    radial-gradient(circle at 5px 5px, rgba(240, 182, 58, 0.78) 0 2.4px, rgba(240, 182, 58, 0) 2.8px) 9px calc(100% - 4px) / 18px 9px repeat-x;
+  --n20-board-card-before-opacity: 0.85;
+  --n20-board-bg: #fdf5e5;
+  --n20-board-border: 1.5px dashed rgba(44, 86, 180, 0.42);
+  --n20-board-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.45);
+  --n20-board-radius-inner: 20px 20px 14px 14px;
+
+  --n20-cell-radius: 20%;
+  --n20-mono-radius: 16%;
+  --n20-cell-border: 2px solid rgba(30, 25, 45, 0.55);
+  --n20-cell-shadow:
+    inset 0 2px 0 rgba(255, 250, 235, 0.4),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.14),
+    0 4px 0 rgba(40, 30, 20, 0.24),
+    0 7px 10px rgba(50, 35, 20, 0.14);
+  --n20-cell-light: #fff5df;
+  --n20-cell-dark: #3a1b15;
+  --n20-cell-before: linear-gradient(180deg, rgba(255, 250, 232, 0.62), rgba(255, 250, 232, 0.06));
+  --n20-cell-before-opacity: 0.45;
+  --n20-cell-after: rgba(255, 250, 232, 0.28);
+  --n20-cell-after-opacity: 0.35;
+
+  --n20-line-halo: #fff8e8;
+  --n20-line-main: #22305e;
+  --n20-line-ok: #0f7f6a;
+  --n20-line-bad: #b23f2e;
+  --n20-notch-fill: #fff8e8;
+  --n20-notch-stroke: #2c56b4;
+  --n20-notch-dot: #2c56b4;
+  --n20-notch-end-fill: rgba(255, 248, 232, 0.68);
+  --n20-notch-end-stroke: #d55a3f;
+  --n20-notch-end-dot: #d55a3f;
+
+  --n20-panel-bg: rgba(255, 250, 240, 0.84);
+  --n20-panel-border: 2px solid rgba(44, 86, 180, 0.32);
+  --n20-panel-radius: 20px 20px 14px 14px;
+  --n20-panel-shadow: 0 4px 0 rgba(44, 86, 180, 0.12);
+  --n20-tile-radius: 14px;
+  --n20-tile-border: 2px solid #fff8e8;
+  --n20-tile-shadow: 0 4px 0 rgba(44, 86, 180, 0.24), 0 8px 12px rgba(90, 50, 20, 0.12);
+  --n20-tile-light: #fff5df;
+  --n20-tile-dark: #3a1b15;
+  --n20-tile-before-opacity: 0.45;
+  --n20-tile-after-opacity: 0.34;
+  --n20-tile-font: Georgia, "Times New Roman", serif;
+  --n20-tile-num-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+
+  --n20-overlay-bg: rgba(25, 20, 45, 0.56);
+  --n20-modal-bg: linear-gradient(180deg, #fffaf0, #fbeed7);
+  --n20-modal-border: 2px solid #2c56b4;
+  --n20-modal-ink: #2b2a45;
+  --n20-modal-soft: #5c566a;
+  --n20-modal-shadow:
+    inset 0 0 0 3px #fffaf0,
+    inset 0 0 0 4.5px rgba(240, 182, 58, 0.45),
+    0 8px 0 rgba(44, 86, 180, 0.26),
+    0 28px 56px rgba(45, 25, 15, 0.4);
+  --n20-modal-radius: 28px 28px 18px 18px;
+  --n20-result-bg: linear-gradient(180deg, #3566cc, #224599);
+  --n20-result-ink: #fff8e8;
+  --n20-result-border: 2px solid #fff8e8;
+  --n20-result-shadow: 0 5px 0 #182f70, 0 12px 20px rgba(25, 50, 130, 0.26);
+  --n20-toast-bg: #2b2a45;
+  --n20-toast-ink: #fff8e8;
+  --n20-toast-border: 2px solid #f0b63a;
+  --n20-toast-radius: 14px;
+  --n20-toast-bad-bg: #a43a2c;
+  --n20-toast-ok-bg: #0f7f6a;
+
+  --n20-tier-bg: #fffaf0;
+  --n20-tier-border: 1.5px solid rgba(44, 86, 180, 0.28);
+  --n20-tier-ink: #2b2a45;
+  --n20-tier-soft: #5c566a;
+  --n20-tier-radius: 14px;
+  --n20-tier-done-bg: #e6f5ee;
+  --n20-tier-done-border: #1fa58a;
+  --n20-tier-done-ink: #124d42;
+  --n20-tier-done-soft: #0f7f6a;
+  --n20-tier-cur-bg: #fff1cd;
+  --n20-tier-cur-border: 2px solid #d55a3f;
+  --n20-tier-cur-shadow: 0 0 0 3px rgba(213, 90, 63, 0.18);
+  --n20-tier-lock-bg: rgba(255, 250, 240, 0.5);
+  --n20-tier-lock-border: 1.5px dashed rgba(92, 86, 106, 0.4);
+  --n20-tier-lock-border-color: rgba(92, 86, 106, 0.4);
+  --n20-lock-border-style: dashed;
+  --n20-preview-bg: rgba(44, 86, 180, 0.08);
+  --n20-preview-radius: 10px;
+  --n20-tabs-radius: 14px;
+  --n20-tab-radius: 10px;
+  --n20-task-done-bg: linear-gradient(180deg, #ebf8f2, #dbf0e7);
+  --n20-task-done-border: #1fa58a;
+  --n20-task-icon-bg: rgba(213, 90, 63, 0.14);
+  --n20-task-icon-ink: #b2452f;
+  --n20-task-icon-border: rgba(178, 69, 47, 0.22);
+  --n20-task-title-font: Georgia, "Times New Roman", serif;
+}
+
+:root[data-design="zellige"] .home-title {
+  color: #2549a0;
+}
+
+:root[data-design="zellige"] .brand-name {
+  color: #2549a0;
+}
+
+/* Звезда зеллидж на кнопке «Играть» */
+:root[data-design="zellige"] .btn-play::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Crect x='9' y='9' width='22' height='22' rx='2' fill='%23f0b63a'/%3E%3Crect x='9' y='9' width='22' height='22' rx='2' fill='%23f0b63a' opacity='.82' transform='rotate(45 20 20)'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%232c56b4'/%3E%3Cpath d='M20 14a6 6 0 0 1 0 12z' fill='%23d55a3f'/%3E%3Cpath d='M20 13v14' stroke='%23fff8e8' stroke-width='1.8'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0.96;
+}
+
+:root[data-design="zellige"] .task-tier i.on {
+  background: #d55a3f;
+}

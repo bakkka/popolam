@@ -1,0 +1,305 @@
+/* ============================================================================
+   <gzhel> · «Гжельский фарфор» / short: «Гжель»
+   Характер: белоснежный фарфор, кобальтовая кистевая роспись, золотой ободок.
+   Палитра кубиков: R #cf5563 · Y #e6b24a · T #3b9da6 · B #2d58b8
+   ========================================================================== */
+
+:root[data-design="gzhel"] {
+  /* ????????????? ? ?????????????? UI-??????????? (???????, ???????, ????????? ???, ???????) */
+  --ink: #1f355c;
+  --ink-2: #4c5f80;
+  --serif: var(--n20-font-display);
+  --ui-panel: #ffffff;
+  --ui-panel-2: #edf4ff;
+  --ui-border: rgba(45,88,184,.24);
+  --ui-accent: #2d58b8;
+  --ui-accent-2: #2b8a93;
+  --ui-on-accent: #fffdf8;
+  --ui-shadow: rgba(15,40,90,.36);
+  --ui-chip: #f7fbff;
+  --ui-chip-ink: #1f355c;
+
+  color-scheme: light;
+
+  --n20-r: #cf5563;
+  --n20-y: #e6b24a;
+  --n20-t: #2a7f89;
+  --n20-b: #2f4fbd;
+  --n20-y-ink: #3a2806;
+  --n20-r-ink: #fffdf8;
+  --n20-t-ink: #fffdf8;
+  --n20-b-ink: #fffdf8;
+
+  --n20-font-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --n20-font-display: Georgia, "Times New Roman", serif;
+  --n20-font-ui: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --n20-display-weight: 700;
+  --n20-display-spacing: 0.4px;
+
+  --n20-ink: #1f355c;
+  --n20-ink-2: #4c5f80;
+  --n20-muted: #73819a;
+  --n20-page-ink: #1d355f;
+  --n20-page-soft: #4a6187;
+  --n20-accent: #2d58b8;
+  --n20-on-accent: #fffdf8;
+  --n20-accent-strong: #1f4aa6;
+  --n20-link: #1f4aa6;
+  --n20-ok: #2b7f7f;
+  --n20-bad: #b23a4a;
+  --n20-hint: #8a5e12;
+  --n20-star-on: #d6a233;
+  --n20-star-off: #d5deec;
+  --n20-star-filter: none;
+  --n20-overlay-bg: rgba(20, 40, 80, 0.5);
+
+  --n20-body-bg: #c7d6ec;
+  --n20-page-bg:
+    radial-gradient(62% 32% at 50% 0%, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(48% 30% at 96% 88%, rgba(59, 157, 166, 0.16), rgba(59, 157, 166, 0) 72%),
+    linear-gradient(170deg, #f9fcff 0%, #eef5fe 55%, #e2edfb 100%);
+  /* Кобальтовый цветочный завиток в углах */
+  --n20-deco1-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190' fill='none'%3E%3Cpath d='M18 168C52 120 84 88 132 44' stroke='%232d58b8' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M50 132C26 112 26 82 48 66C54 92 58 112 50 132Z' fill='%232d58b8' opacity='.8'/%3E%3Cpath d='M88 96C112 108 140 100 154 74C128 72 104 78 88 96Z' fill='%233b9da6' opacity='.85'/%3E%3Cpath d='M118 58C88 46 70 24 76 4C102 12 120 34 118 58Z' fill='%232d58b8' opacity='.85'/%3E%3Cpath d='M130 42C132 22 150 8 172 10C170 32 154 46 130 42Z' fill='%232d58b8' opacity='.9'/%3E%3Ccircle cx='76' cy='100' r='8' fill='%232d58b8' opacity='.78'/%3E%3Ccircle cx='104' cy='70' r='6' fill='%232d58b8' opacity='.68'/%3E%3Ccircle cx='152' cy='58' r='5' fill='%232d58b8' opacity='.62'/%3E%3Ccircle cx='40' cy='152' r='6' fill='%233b9da6' opacity='.85'/%3E%3Ccircle cx='62' cy='150' r='4' fill='%232d58b8' opacity='.62'/%3E%3C/svg%3E") right -30px top 44px / 190px 190px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190' fill='none'%3E%3Cpath d='M18 168C52 120 84 88 132 44' stroke='%232d58b8' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M50 132C26 112 26 82 48 66C54 92 58 112 50 132Z' fill='%232d58b8' opacity='.8'/%3E%3Cpath d='M88 96C112 108 140 100 154 74C128 72 104 78 88 96Z' fill='%233b9da6' opacity='.85'/%3E%3Cpath d='M118 58C88 46 70 24 76 4C102 12 120 34 118 58Z' fill='%232d58b8' opacity='.85'/%3E%3Cpath d='M130 42C132 22 150 8 172 10C170 32 154 46 130 42Z' fill='%232d58b8' opacity='.9'/%3E%3Ccircle cx='76' cy='100' r='8' fill='%232d58b8' opacity='.78'/%3E%3Ccircle cx='104' cy='70' r='6' fill='%232d58b8' opacity='.68'/%3E%3Ccircle cx='152' cy='58' r='5' fill='%232d58b8' opacity='.62'/%3E%3Ccircle cx='40' cy='152' r='6' fill='%233b9da6' opacity='.85'/%3E%3Ccircle cx='62' cy='150' r='4' fill='%232d58b8' opacity='.62'/%3E%3C/svg%3E") left -42px bottom 90px / 168px 168px no-repeat;
+  --n20-deco1-opacity: 0.5;
+  --n20-deco2-bg:
+    radial-gradient(circle at 7px 7px, rgba(45, 88, 184, 0.12) 0 1.8px, rgba(45, 88, 184, 0) 2.2px) 0 0 / 28px 28px;
+  --n20-deco2-opacity: 0.5;
+
+  --n20-card-bg: linear-gradient(180deg, #ffffff, #f4f8ff);
+  --n20-card-border: 1.5px solid rgba(45, 88, 184, 0.4);
+  --n20-card-border-color: rgba(45, 88, 184, 0.4);
+  --n20-card-shadow: 0 5px 0 rgba(45, 88, 184, 0.15), 0 16px 28px rgba(40, 80, 140, 0.14), inset 0 0 0 3px #ffffff;
+  --n20-card-radius: 24px;
+  --n20-card-ink: #1f355c;
+  --n20-card-soft: #4c5f80;
+  --n20-card-muted: #73819a;
+  --n20-card-done-bg: linear-gradient(180deg, #f2fbfd, #e3f3f7);
+  --n20-card-done-border: #3b9da6;
+
+  --n20-inset-bg: rgba(45, 88, 184, 0.07);
+  --n20-inset-border: 1.5px solid rgba(45, 88, 184, 0.22);
+  --n20-inset-border-color: rgba(45, 88, 184, 0.22);
+  --n20-inset-radius: 14px;
+  --n20-inset-radius-lg: 18px;
+  --n20-track-bg: rgba(45, 88, 184, 0.14);
+  --n20-bar-bg: linear-gradient(90deg, #2d58b8, #3b9da6);
+  --n20-bar-done-bg: linear-gradient(90deg, #2d58b8, #3b9da6);
+
+  --n20-active-bg: linear-gradient(180deg, #3a6ad2, #2146a1);
+  --n20-active-ink: #fffdf8;
+  --n20-active-border-color: #17337f;
+  --n20-active-shadow: 0 3px 0 #17337f;
+
+  --n20-chip-bg: #f8fbff;
+  --n20-chip-border: 1.5px solid rgba(45, 88, 184, 0.42);
+  --n20-chip-ink: #1f355c;
+  --n20-chip-shadow: 0 3px 0 rgba(45, 88, 184, 0.16);
+  --n20-chip-radius: 999px;
+
+  --n20-pill-bg: #2d58b8;
+  --n20-pill-ink: #fffdf8;
+  --n20-pill-border: 1.5px solid #17337f;
+  --n20-pill-radius: 999px;
+  --n20-pill-shadow: 0 3px 0 #17337f;
+  --n20-pill-icon: #e6b24a;
+
+  --n20-btn-bg: linear-gradient(180deg, #3a6bd2 0%, #2d58b8 55%, #21449b 100%);
+  --n20-btn-ink: #fffdf8;
+  --n20-btn-border: 1.5px solid #15327a;
+  --n20-btn-shadow: 0 6px 0 #15327a, 0 14px 22px rgba(33, 68, 155, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --n20-btn-shadow-active: 0 2px 0 #15327a, 0 5px 10px rgba(33, 68, 155, 0.24);
+  --n20-btn-radius: 22px;
+  --n20-btn-weight: 800;
+  --n20-btn-tracking: 0.3px;
+  --n20-play-radius: 26px;
+  --n20-play-pad: 0 68px 0 24px;
+  --n20-play-title-font: Georgia, "Times New Roman", serif;
+  --n20-play-title-tracking: 0.4px;
+  --n20-play-title-weight: 700;
+  --n20-play-ico-bg: linear-gradient(180deg, #ffffff, #eaf2ff);
+  --n20-play-ico-ink: #1f4aa6;
+  --n20-play-ico-radius: 50%;
+  --n20-play-ico-border: 1.5px solid #2d58b8;
+  --n20-play-ico-shadow: 0 3px 0 rgba(45, 88, 184, 0.3);
+
+  --n20-soft-bg: linear-gradient(180deg, #ffffff, #edf4fe);
+  --n20-soft-ink: #1f4aa6;
+  --n20-soft-border: 1.5px solid #2d58b8;
+  --n20-soft-shadow: 0 5px 0 rgba(45, 88, 184, 0.25), inset 0 1px 0 #ffffff;
+  --n20-soft-shadow-active: 0 2px 0 rgba(45, 88, 184, 0.25);
+  --n20-soft-radius: 22px;
+
+  --n20-badge-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='13' fill='%23f7fbff' stroke='%232d58b8' stroke-width='2'/%3E%3Cpath d='M22 34C16 28 16 20 22 13C28 20 28 28 22 34Z' fill='%232d58b8'/%3E%3Cpath d='M22 34C14 32 8 26 8 17C15 18 20 24 22 34Z' fill='%233b9da6'/%3E%3Cpath d='M22 34C30 32 36 26 36 17C29 18 24 24 22 34Z' fill='%232d58b8'/%3E%3Cpath d='M11 34C16 26 28 26 33 34' stroke='%23e6b24a' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='35' r='3' fill='%23e6b24a'/%3E%3C/svg%3E") center / cover no-repeat,
+    #f7fbff;
+  --n20-badge-border: 1.5px solid #2d58b8;
+  --n20-badge-radius: 14px;
+  --n20-badge-shadow: 0 4px 0 rgba(45, 88, 184, 0.2), 0 8px 14px rgba(40, 80, 140, 0.14);
+  --n20-brand-weight: 700;
+  --n20-brand-tracking: 3px;
+  --n20-title-weight: 700;
+  --n20-title-spacing: 0.5px;
+  --n20-title-shadow: 0 2px 0 #ffffff, 0 4px 0 rgba(45, 88, 184, 0.18);
+  --n20-page-title-shadow: none;
+
+  --n20-hero-bg:
+    radial-gradient(circle at 50% 47%, #ffffff 0 44%, rgba(255, 255, 255, 0) 45%),
+    repeating-radial-gradient(circle at 50% 50%, rgba(45, 88, 184, 0.16) 0 2px, rgba(255, 255, 255, 0) 2px 14px),
+    linear-gradient(180deg, #f8fbff, #e6f0ff);
+  --n20-hero-border: 1.5px solid rgba(45, 88, 184, 0.46);
+  --n20-hero-shadow: 0 6px 0 rgba(45, 88, 184, 0.16), 0 14px 24px rgba(40, 80, 140, 0.15);
+  --n20-hero-radius: 28px;
+  --n20-hero-pad: 10px;
+  --n20-hero-disc: rgba(255, 255, 255, 0.76);
+  --n20-hero-ring: rgba(45, 88, 184, 0.42);
+  --n20-hero-dash: 2 7;
+
+  --n20-icon-bg: rgba(45, 88, 184, 0.1);
+  --n20-icon-ink: #1f4aa6;
+  --n20-icon-radius: 14px;
+  --n20-icon2-bg: rgba(230, 178, 74, 0.2);
+  --n20-icon2-ink: #8a5e12;
+  --n20-iconbtn-bg: #f8fbff;
+  --n20-iconbtn-ink: #1f4aa6;
+  --n20-iconbtn-border: 1.5px solid #2d58b8;
+  --n20-iconbtn-shadow: 0 3px 0 rgba(45, 88, 184, 0.24);
+  --n20-iconbtn-radius: 50%;
+  --n20-timer-bg: #ffffff;
+  --n20-timer-ink: #1f4aa6;
+  --n20-timer-border: 1.5px solid #2d58b8;
+  --n20-timer-radius: 999px;
+  --n20-timer-shadow: 0 3px 0 rgba(45, 88, 184, 0.22);
+  --n20-daily-ico-bg: linear-gradient(180deg, #4a78d6, #2650ac);
+  --n20-daily-ico-ink: #fffdf8;
+  --n20-daily-ico-radius: 50%;
+  --n20-daily-ico-border: 2px solid #ffffff;
+  --n20-daily-ico-shadow: 0 3px 0 #17337f;
+  --n20-daily-btn-radius: 14px;
+  --n20-coinrow-radius: 999px;
+
+  --n20-board-card-bg: linear-gradient(180deg, #ffffff, #f2f7ff);
+  --n20-board-card-border: 1.5px solid #2d58b8;
+  --n20-board-card-shadow: 0 6px 0 rgba(45, 88, 184, 0.22), 0 16px 28px rgba(40, 80, 140, 0.16), inset 0 0 0 3px #ffffff;
+  --n20-board-radius: 30px;
+  --n20-board-card-before:
+    radial-gradient(circle at 6px 6px, rgba(45, 88, 184, 0.28) 0 2px, rgba(45, 88, 184, 0) 2.4px) 0 4px / 18px 9px repeat-x,
+    radial-gradient(circle at 6px 6px, rgba(59, 157, 166, 0.32) 0 2px, rgba(59, 157, 166, 0) 2.4px) 0 calc(100% - 4px) / 18px 9px repeat-x;
+  --n20-board-card-before-opacity: 0.85;
+  --n20-board-bg: #f8fbff;
+  --n20-board-border: 1.5px dashed rgba(45, 88, 184, 0.36);
+  --n20-board-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.65);
+  --n20-board-radius-inner: 20px;
+
+  --n20-cell-radius: 30%;
+  --n20-mono-radius: 26%;
+  --n20-cell-border: 1.5px solid rgba(24, 42, 88, 0.42);
+  --n20-cell-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -5px 0 rgba(20, 40, 90, 0.13),
+    0 4px 0 rgba(45, 88, 184, 0.26),
+    0 8px 14px rgba(40, 80, 140, 0.16);
+  --n20-cell-light: #ffffff;
+  --n20-cell-dark: #1a2a52;
+  --n20-cell-before: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.12));
+  --n20-cell-before-opacity: 0.78;
+  --n20-cell-after: rgba(255, 255, 255, 0.62);
+  --n20-cell-after-opacity: 0.65;
+
+  --n20-line-halo: #ffffff;
+  --n20-line-main: #1f4aa6;
+  --n20-line-ok: #2b7f7f;
+  --n20-line-bad: #b23a4a;
+  --n20-notch-fill: #ffffff;
+  --n20-notch-stroke: #2d58b8;
+  --n20-notch-dot: #2d58b8;
+  --n20-notch-end-fill: rgba(255, 255, 255, 0.72);
+  --n20-notch-end-stroke: #2d58b8;
+  --n20-notch-end-dot: #2d58b8;
+
+  --n20-panel-bg: rgba(255, 255, 255, 0.82);
+  --n20-panel-border: 1.5px solid rgba(45, 88, 184, 0.34);
+  --n20-panel-radius: 26px;
+  --n20-panel-shadow: 0 4px 0 rgba(45, 88, 184, 0.13);
+  --n20-tile-radius: 22px;
+  --n20-tile-border: 2px solid #ffffff;
+  --n20-tile-shadow: 0 4px 0 rgba(45, 88, 184, 0.22), 0 8px 12px rgba(40, 80, 140, 0.12);
+  --n20-tile-light: #ffffff;
+  --n20-tile-dark: #1a2a52;
+  --n20-tile-before-opacity: 0.78;
+  --n20-tile-after-opacity: 0.55;
+  --n20-tile-font: Georgia, "Times New Roman", serif;
+  --n20-tile-num-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+
+  --n20-overlay-bg: rgba(20, 40, 80, 0.5);
+  --n20-modal-bg: linear-gradient(180deg, #ffffff, #edf4ff);
+  --n20-modal-border: 2px solid #2d58b8;
+  --n20-modal-ink: #1f355c;
+  --n20-modal-soft: #4c5f80;
+  --n20-modal-shadow: 0 8px 0 rgba(45, 88, 184, 0.24), 0 28px 56px rgba(20, 45, 100, 0.36), inset 0 0 0 3px #ffffff;
+  --n20-modal-radius: 28px;
+  --n20-result-bg: linear-gradient(180deg, #4577d8, #2650ac);
+  --n20-result-ink: #fffdf8;
+  --n20-result-border: 2px solid #ffffff;
+  --n20-result-shadow: 0 5px 0 #17337f, 0 12px 20px rgba(25, 55, 120, 0.26);
+  --n20-toast-bg: #1f355c;
+  --n20-toast-ink: #fffdf8;
+  --n20-toast-border: 1.5px solid #e6b24a;
+  --n20-toast-radius: 16px;
+  --n20-toast-bad-bg: #9e3341;
+  --n20-toast-ok-bg: #256f76;
+
+  --n20-tier-bg: #f8fbff;
+  --n20-tier-border: 1.5px solid rgba(45, 88, 184, 0.26);
+  --n20-tier-ink: #1f355c;
+  --n20-tier-soft: #4c5f80;
+  --n20-tier-radius: 16px;
+  --n20-tier-done-bg: #e7f4fb;
+  --n20-tier-done-border: #3b9da6;
+  --n20-tier-done-ink: #173c55;
+  --n20-tier-done-soft: #2b7f7f;
+  --n20-tier-cur-bg: #e8f1ff;
+  --n20-tier-cur-border: 2px solid #2d58b8;
+  --n20-tier-cur-shadow: 0 0 0 3px rgba(45, 88, 184, 0.16);
+  --n20-tier-lock-bg: rgba(248, 251, 255, 0.55);
+  --n20-tier-lock-border: 1px dashed rgba(76, 95, 128, 0.38);
+  --n20-tier-lock-border-color: rgba(76, 95, 128, 0.38);
+  --n20-lock-border-style: dashed;
+  --n20-preview-bg: rgba(45, 88, 184, 0.08);
+  --n20-preview-radius: 12px;
+  --n20-tabs-radius: 16px;
+  --n20-tab-radius: 12px;
+  --n20-task-done-bg: linear-gradient(180deg, #eef9fc, #e0f1f6);
+  --n20-task-done-border: #3b9da6;
+  --n20-task-icon-bg: rgba(45, 88, 184, 0.11);
+  --n20-task-icon-ink: #1f4aa6;
+  --n20-task-icon-border: rgba(45, 88, 184, 0.22);
+  --n20-task-title-font: Georgia, "Times New Roman", serif;
+}
+
+:root[data-design="gzhel"] .home-title {
+  color: #1f4aa6;
+  font-style: italic;
+}
+
+:root[data-design="gzhel"] .brand-name {
+  color: #1f4aa6;
+}
+
+/* Кобальтовый цветок на кнопке «Играть» */
+:root[data-design="gzhel"] .btn-play::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 38px;
+  height: 38px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23d8e6ff' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M20 34C14 26 14 18 20 10C26 18 26 26 20 34Z'/%3E%3Cpath d='M20 34C11 31 6 24 6 15C14 17 18 24 20 34Z'/%3E%3Cpath d='M20 34C29 31 34 24 34 15C26 17 22 24 20 34Z'/%3E%3C/g%3E%3Ccircle cx='20' cy='34' r='2.6' fill='%23e6b24a'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:root[data-design="gzhel"] .task-tier i.on {
+  background: #3b9da6;
+}

@@ -40,21 +40,21 @@ async function homeCounts(page) {
 {
   const { context, page, errors } = await openHome();
   check('normal home has no test-mode chip', (await page.locator('#btnTestOff').count()) === 0);
-  check('normal home starts at 2/21 styles & 3/21 lines', (await homeCounts(page)).includes('2 из 21 стилей') && (await homeCounts(page)).includes('3 из 21 линий'));
+  check('normal home starts at 2/41 styles & 3/41 lines', (await homeCounts(page)).includes('2 из 41 стилей') && (await homeCounts(page)).includes('3 из 41 линий'));
 
   await page.click('#btnLevels');
   await page.waitForSelector('.levels-modal');
   await page.waitForTimeout(120);
   check('test-mode button exists in levels modal', (await page.locator('#btnTestMode').count()) === 1);
   check('test-mode button text explains unlock', (await page.locator('#btnTestMode').innerText()).includes('Открыть все уровни, стили и линии'));
-  check('normal levels: 194 locked of 195', (await page.locator('.level-btn').count()) === 195 && (await page.locator('.level-btn.locked').count()) === 194);
+  check('normal levels: 257 locked of 258', (await page.locator('.level-btn').count()) === 258 && (await page.locator('.level-btn.locked').count()) === 257);
   await page.screenshot({ path: 'qa/testmode-levels-off-390.png' });
 
   // Нажимаем кнопку — включается тестовый режим
   await page.click('#btnTestMode');
   await page.waitForSelector('.levels-modal');
   await page.waitForTimeout(150);
-  check('after click: 0 locked levels of 195', (await page.locator('.level-btn').count()) === 195 && (await page.locator('.level-btn.locked').count()) === 0);
+  check('after click: 0 locked levels of 258', (await page.locator('.level-btn').count()) === 258 && (await page.locator('.level-btn.locked').count()) === 0);
   check('test-mode button is active and offers exit', (await page.locator('#btnTestMode.active').count()) === 1 && (await page.locator('#btnTestMode').textContent()).includes('Выйти'));
   check('test mode persisted in progress', (await page.evaluate(() => JSON.parse(localStorage.getItem('popolam.progress.v1') || '{}').demoUnlockAll)) === true);
   await page.screenshot({ path: 'qa/testmode-levels-on-390.png' });
@@ -71,7 +71,7 @@ async function homeCounts(page) {
   // На главной есть индикатор тестового режима и счётчики 21/21
   check('home shows test-mode chip', (await page.locator('#btnTestOff').count()) === 1);
   const onText = await homeCounts(page);
-  check('test mode home shows 21/21 styles & 21/21 lines', onText.includes('21 из 21 стилей') && onText.includes('21 из 21 линий'), onText);
+  check('test mode home shows 41/41 styles & 41/41 lines', onText.includes('41 из 41 стилей') && onText.includes('41 из 41 линий'), onText);
   const chipBox = await page.locator('#btnTestOff').boundingBox();
   check('test-mode chip fits 390 viewport', Boolean(chipBox) && chipBox.x >= 0 && chipBox.x + chipBox.width <= 390, JSON.stringify(chipBox));
   await page.screenshot({ path: 'qa/testmode-home-on-390.png' });
@@ -80,12 +80,12 @@ async function homeCounts(page) {
   await page.click('#btnCollection');
   await page.waitForSelector('.collection-modal');
   await page.waitForTimeout(120);
-  check('collection in test mode: 21 styles, 0 locked', (await page.locator('.collect-item').count()) === 21 && (await page.locator('.collect-item.locked').count()) === 0);
+  check('collection in test mode: 41 styles, 0 locked', (await page.locator('.collect-item').count()) === 41 && (await page.locator('.collect-item.locked').count()) === 0);
   check('collection note mentions test mode', (await page.locator('.collection-note').innerText()).includes('Тестовый режим'));
   await page.click('.collect-item[data-id="graffiti"]');
   await page.click('.ctab[data-tab="lines"]');
   await page.waitForTimeout(80);
-  check('collection lines in test mode: 21 lines, 0 locked', (await page.locator('.collect-item').count()) === 21 && (await page.locator('.collect-item.locked').count()) === 0);
+  check('collection lines in test mode: 41 lines, 0 locked', (await page.locator('.collect-item').count()) === 41 && (await page.locator('.collect-item.locked').count()) === 0);
   await page.click('.collect-item[data-id="circuit"]');
   await page.click('#btnCollectionClose');
   await page.waitForSelector('#btnPlay');
@@ -100,7 +100,7 @@ async function homeCounts(page) {
   await page.waitForTimeout(120);
   check('after reload: test mode chip still shown', (await page.locator('#btnTestOff').count()) === 1);
   check('after reload: graffiti style still applied', (await page.evaluate(() => document.documentElement.dataset.design)) === 'graffiti');
-  check('after reload: home still 21/21', (await homeCounts(page)).includes('21 из 21 стилей'));
+  check('after reload: home still 21/21', (await homeCounts(page)).includes('41 из 41 стилей'));
 
   // Выход из тестового режима с главной: замки возвращаются, недоступный выбор откатывается
   await page.click('#btnTestOff');
@@ -108,7 +108,7 @@ async function homeCounts(page) {
   await page.waitForTimeout(150);
   check('after exit: no test-mode chip', (await page.locator('#btnTestOff').count()) === 0);
   const offText = await homeCounts(page);
-  check('after exit: home back to 2/21 styles & 3/21 lines', offText.includes('2 из 21 стилей') && offText.includes('3 из 21 линий'), offText);
+  check('after exit: home back to 2/41 styles & 3/41 lines', offText.includes('2 из 41 стилей') && offText.includes('3 из 41 линий'), offText);
   const afterExit = await page.evaluate(() => ({
     design: document.documentElement.dataset.design,
     saved: JSON.parse(localStorage.getItem('popolam.settings.v1')),
@@ -119,7 +119,7 @@ async function homeCounts(page) {
   await page.click('#btnLevels');
   await page.waitForSelector('.levels-modal');
   await page.waitForTimeout(120);
-  check('after exit: levels locked again (194 of 195)', (await page.locator('.level-btn.locked').count()) === 194);
+  check('after exit: levels locked again (257 of 258)', (await page.locator('.level-btn.locked').count()) === 257);
   await page.click('#btnCloseLevels');
   await page.waitForSelector('#btnPlay');
   check('no errors in 390 scenario', errors.length === 0, errors.join('; '));

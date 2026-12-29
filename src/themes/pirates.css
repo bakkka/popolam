@@ -1,0 +1,318 @@
+/* ============================================================================
+   <pirates> · «Пиратская карта» / short: «Карта»
+   Характер: старая пергаментная карта с компасной розой, пунктирным маршрутом,
+   сургучной печатью и чернилами цвета индиго.
+   Палитра кубиков: R #c64b3f · Y #d9a441 · T #3f9188 · B #405e94
+   ========================================================================== */
+
+:root[data-design="pirates"] {
+  /* ????????????? ? ?????????????? UI-??????????? (???????, ???????, ????????? ???, ???????) */
+  --ink: #3d2c1c;
+  --ink-2: #6a5238;
+  --serif: var(--n20-font-display);
+  --ui-panel: #f9edd4;
+  --ui-panel-2: #f0debb;
+  --ui-border: rgba(90,65,35,.28);
+  --ui-accent: #8d2c22;
+  --ui-accent-2: #a57622;
+  --ui-on-accent: #fff8e8;
+  --ui-shadow: rgba(30,18,8,.42);
+  --ui-chip: #f9edd4;
+  --ui-chip-ink: #3d2c1c;
+
+  color-scheme: light;
+
+  --n20-r: #c64b3f;
+  --n20-y: #d9a441;
+  --n20-t: #3f9188;
+  --n20-b: #3a4d9e;
+  --n20-y-ink: #2e2206;
+  --n20-r-ink: #fff8e8;
+  --n20-t-ink: #06231f;
+  --n20-b-ink: #fff8e8;
+
+  --n20-font-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --n20-font-display: Georgia, "Times New Roman", serif;
+  --n20-font-ui: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --n20-display-weight: 700;
+  --n20-display-spacing: 0.4px;
+
+  --n20-ink: #3d2c1c;
+  --n20-ink-2: #6a5238;
+  --n20-muted: #8c7456;
+  --n20-page-ink: #372818;
+  --n20-page-soft: #654d33;
+  --n20-accent: #9b3328;
+  --n20-on-accent: #fff8e8;
+  --n20-accent-strong: #8d2c22;
+  --n20-link: #8d2c22;
+  --n20-ok: #2f6f62;
+  --n20-bad: #a5342a;
+  --n20-hint: #7c5318;
+  --n20-star-on: #c8912c;
+  --n20-star-off: #d8c6a6;
+  --n20-star-filter: none;
+  --n20-overlay-bg: rgba(35, 22, 10, 0.62);
+
+  --n20-body-bg: #c2a678;
+  --n20-page-bg:
+    radial-gradient(42% 30% at 14% 8%, rgba(126, 86, 46, 0.22), rgba(126, 86, 46, 0) 70%),
+    radial-gradient(38% 30% at 92% 92%, rgba(126, 86, 46, 0.25), rgba(126, 86, 46, 0) 72%),
+    radial-gradient(50% 30% at 50% 0%, rgba(255, 250, 232, 0.7), rgba(255, 250, 232, 0) 70%),
+    linear-gradient(165deg, #f2e2c2 0%, #ead5ae 55%, #dfc394 100%);
+  /* Компасные розы в углах */
+  --n20-deco1-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150' fill='none'%3E%3Ccircle cx='75' cy='75' r='58' stroke='%237a5a32' stroke-width='2' stroke-dasharray='4 5'/%3E%3Ccircle cx='75' cy='75' r='44' stroke='%237a5a32' stroke-width='1.5'/%3E%3Cpath d='M75 8l10 57 57 10-57 10-10 57-10-57-57-10 57-10z' fill='%23f7e9cc' stroke='%237a5a32' stroke-width='2'/%3E%3Cpath d='M75 8l10 57-10 10z' fill='%23c64b3f'/%3E%3Cpath d='M75 142l-10-57 10-10z' fill='%23405e94'/%3E%3Cpath d='M8 75l57-10 10 10z' fill='%233f9188'/%3E%3Cpath d='M142 75l-57 10-10-10z' fill='%23d9a441'/%3E%3Ccircle cx='75' cy='75' r='7' fill='%23f7e9cc' stroke='%237a5a32' stroke-width='2'/%3E%3C/svg%3E") right -28px top 44px / 160px 160px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150' fill='none'%3E%3Ccircle cx='75' cy='75' r='58' stroke='%237a5a32' stroke-width='2' stroke-dasharray='4 5'/%3E%3Ccircle cx='75' cy='75' r='44' stroke='%237a5a32' stroke-width='1.5'/%3E%3Cpath d='M75 8l10 57 57 10-57 10-10 57-10-57-57-10 57-10z' fill='%23f7e9cc' stroke='%237a5a32' stroke-width='2'/%3E%3Cpath d='M75 8l10 57-10 10z' fill='%23c64b3f'/%3E%3Cpath d='M75 142l-10-57 10-10z' fill='%23405e94'/%3E%3Cpath d='M8 75l57-10 10 10z' fill='%233f9188'/%3E%3Cpath d='M142 75l-57 10-10-10z' fill='%23d9a441'/%3E%3Ccircle cx='75' cy='75' r='7' fill='%23f7e9cc' stroke='%237a5a32' stroke-width='2'/%3E%3C/svg%3E") left -34px bottom 96px / 150px 150px no-repeat;
+  --n20-deco1-opacity: 0.6;
+  --n20-deco2-bg:
+    radial-gradient(circle at 3px 3px, rgba(90, 60, 30, 0.12) 0 1px, rgba(90, 60, 30, 0) 1.4px) 0 0 / 23px 27px;
+  --n20-deco2-opacity: 0.55;
+
+  --n20-card-bg: linear-gradient(180deg, #f9edd4, #efdcb8);
+  --n20-card-border: 1.5px solid #7a5a32;
+  --n20-card-border-color: #7a5a32;
+  --n20-card-shadow:
+    inset 0 0 0 3px rgba(255, 248, 230, 0.55),
+    inset 0 0 0 4px rgba(122, 90, 50, 0.28),
+    0 5px 0 rgba(90, 60, 30, 0.22),
+    0 14px 24px rgba(60, 35, 10, 0.18);
+  --n20-card-radius: 12px;
+  --n20-card-ink: #3d2c1c;
+  --n20-card-soft: #6a5238;
+  --n20-card-muted: #8c7456;
+  --n20-card-done-bg: linear-gradient(180deg, #eef2e0, #e0ead8);
+  --n20-card-done-border: #3f9188;
+
+  --n20-inset-bg: rgba(122, 90, 50, 0.1);
+  --n20-inset-border: 1.5px solid rgba(122, 90, 50, 0.28);
+  --n20-inset-border-color: rgba(122, 90, 50, 0.28);
+  --n20-inset-radius: 8px;
+  --n20-inset-radius-lg: 10px;
+  --n20-track-bg: rgba(122, 90, 50, 0.2);
+  --n20-bar-bg: linear-gradient(90deg, #d9a441, #c64b3f);
+  --n20-bar-done-bg: linear-gradient(90deg, #5fa79e, #2f6f62);
+
+  --n20-active-bg: linear-gradient(180deg, #b94436, #8f2e24);
+  --n20-active-ink: #fff8e8;
+  --n20-active-border-color: #6c211a;
+  --n20-active-shadow: 0 3px 0 #6c211a;
+
+  --n20-chip-bg: #f9edd4;
+  --n20-chip-border: 1.5px solid #7a5a32;
+  --n20-chip-ink: #3d2c1c;
+  --n20-chip-shadow: 0 3px 0 rgba(90, 60, 30, 0.2);
+  --n20-chip-radius: 8px;
+
+  --n20-pill-bg: #405e94;
+  --n20-pill-ink: #fff8e8;
+  --n20-pill-border: 1.5px solid #2a4070;
+  --n20-pill-radius: 8px;
+  --n20-pill-shadow: 0 3px 0 #2a4070;
+  --n20-pill-icon: #d9a441;
+
+  --n20-btn-bg: linear-gradient(180deg, #b54537 0%, #9d352a 55%, #83281f 100%);
+  --n20-btn-ink: #fff8e8;
+  --n20-btn-border: 2px solid #611d17;
+  --n20-btn-shadow: 0 6px 0 #611d17, 0 12px 20px rgba(80, 30, 15, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  --n20-btn-shadow-active: 0 2px 0 #611d17, 0 5px 10px rgba(80, 30, 15, 0.24);
+  --n20-btn-radius: 12px;
+  --n20-btn-weight: 700;
+  --n20-btn-tracking: 0.3px;
+  --n20-play-radius: 14px;
+  --n20-play-pad: 0 64px 0 22px;
+  --n20-play-title-tracking: 0.3px;
+  --n20-play-ico-bg: linear-gradient(180deg, #f1c45f, #d9a441);
+  --n20-play-ico-ink: #3a2806;
+  --n20-play-ico-radius: 50%;
+  --n20-play-ico-border: 2px solid #8f6a22;
+  --n20-play-ico-shadow: 0 3px 0 #8f6a22, inset 0 1px 0 rgba(255, 255, 255, 0.42);
+
+  --n20-soft-bg: linear-gradient(180deg, #f9edd4, #eddab4);
+  --n20-soft-ink: #405e94;
+  --n20-soft-border: 2px solid #405e94;
+  --n20-soft-shadow: 0 5px 0 rgba(64, 94, 148, 0.25), inset 0 1px 0 #fff8e8;
+  --n20-soft-shadow-active: 0 2px 0 rgba(64, 94, 148, 0.25);
+  --n20-soft-radius: 12px;
+
+  --n20-badge-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='9' fill='%23f7e9cc' stroke='%237a5a32' stroke-width='2'/%3E%3Ccircle cx='22' cy='22' r='14' fill='none' stroke='%237a5a32' stroke-width='1.6' stroke-dasharray='3 3'/%3E%3Cpath d='M22 6l4 12 12 4-12 4-4 12-4-12-12-4 12-4z' fill='%23d9a441' stroke='%237a5a32' stroke-width='1.5'/%3E%3Cpath d='M22 6l4 12-4 4z' fill='%23c64b3f'/%3E%3Cpath d='M22 38l-4-12 4-4z' fill='%23405e94'/%3E%3Ccircle cx='22' cy='22' r='3.4' fill='%23fff8e8' stroke='%237a5a32' stroke-width='1.5'/%3E%3C/svg%3E") center / cover no-repeat,
+    #f7e9cc;
+  --n20-badge-border: 2px solid #7a5a32;
+  --n20-badge-radius: 10px;
+  --n20-badge-shadow: 0 4px 0 rgba(90, 60, 30, 0.22), 0 8px 14px rgba(60, 35, 10, 0.16);
+  --n20-brand-weight: 700;
+  --n20-brand-tracking: 2.6px;
+  --n20-title-weight: 700;
+  --n20-title-spacing: 0.4px;
+  --n20-title-shadow: 0 2px 0 #f9edd4, 0 4px 0 rgba(122, 90, 50, 0.25);
+  --n20-page-title-shadow: none;
+
+  --n20-hero-bg:
+    radial-gradient(circle at 50% 48%, rgba(255, 248, 232, 0.94) 0 43%, rgba(255, 248, 232, 0) 45%),
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(122, 90, 50, 0.16) 0 7.5deg, rgba(122, 90, 50, 0) 7.5deg 15deg, rgba(122, 90, 50, 0.08) 15deg 22.5deg, rgba(122, 90, 50, 0) 22.5deg 30deg);
+  --n20-hero-border: 2px solid #7a5a32;
+  --n20-hero-shadow: 0 6px 0 rgba(90, 60, 30, 0.22), 0 14px 24px rgba(60, 35, 10, 0.18);
+  --n20-hero-radius: 50%;
+  --n20-hero-pad: 13px;
+  --n20-hero-disc: rgba(255, 248, 232, 0.74);
+  --n20-hero-ring: rgba(155, 51, 40, 0.55);
+  --n20-hero-dash: 3 6;
+
+  --n20-icon-bg: rgba(122, 90, 50, 0.12);
+  --n20-icon-ink: #8d2c22;
+  --n20-icon-radius: 8px;
+  --n20-icon2-bg: rgba(64, 94, 148, 0.13);
+  --n20-icon2-ink: #405e94;
+  --n20-iconbtn-bg: #f9edd4;
+  --n20-iconbtn-ink: #6a4a24;
+  --n20-iconbtn-border: 2px solid #7a5a32;
+  --n20-iconbtn-shadow: 0 3px 0 rgba(90, 60, 30, 0.22);
+  --n20-iconbtn-radius: 10px;
+  --n20-timer-bg: #f9edd4;
+  --n20-timer-ink: #8d2c22;
+  --n20-timer-border: 2px solid #7a5a32;
+  --n20-timer-radius: 8px;
+  --n20-timer-shadow: 0 3px 0 rgba(90, 60, 30, 0.22);
+  --n20-timer-font: "Courier New", Consolas, monospace;
+  --n20-daily-ico-bg: linear-gradient(180deg, #f1c45f, #d9a441);
+  --n20-daily-ico-ink: #3a2806;
+  --n20-daily-ico-radius: 50%;
+  --n20-daily-ico-border: 2px solid #8f6a22;
+  --n20-daily-ico-shadow: 0 3px 0 #8f6a22;
+  --n20-daily-btn-radius: 10px;
+  --n20-coinrow-radius: 8px;
+
+  --n20-board-card-bg: linear-gradient(180deg, #f9edd4, #eedab3);
+  --n20-board-card-border: 2px solid #7a5a32;
+  --n20-board-card-shadow:
+    inset 0 0 0 3px rgba(255, 248, 230, 0.5),
+    inset 0 0 0 4.5px rgba(122, 90, 50, 0.3),
+    0 6px 0 rgba(90, 60, 30, 0.24),
+    0 16px 28px rgba(60, 35, 10, 0.2);
+  --n20-board-radius: 16px;
+  --n20-board-pad: 16px;
+  --n20-board-card-before:
+    repeating-linear-gradient(90deg, rgba(122, 90, 50, 0.5) 0 8px, rgba(122, 90, 50, 0) 8px 14px) 14px 6px / calc(100% - 28px) 2px no-repeat,
+    repeating-linear-gradient(90deg, rgba(122, 90, 50, 0.5) 0 8px, rgba(122, 90, 50, 0) 8px 14px) 14px calc(100% - 8px) / calc(100% - 28px) 2px no-repeat;
+  --n20-board-card-before-opacity: 0.8;
+  --n20-board-bg: #f5e6c8;
+  --n20-board-border: 1.5px dashed rgba(122, 90, 50, 0.48);
+  --n20-board-shadow: inset 0 0 20px rgba(122, 90, 50, 0.12);
+  --n20-board-radius-inner: 8px;
+
+  --n20-cell-radius: 18%;
+  --n20-mono-radius: 15%;
+  --n20-cell-border: 1.5px solid rgba(50, 35, 18, 0.55);
+  --n20-cell-shadow:
+    inset 0 2px 0 rgba(255, 248, 232, 0.42),
+    inset 0 -4px 0 rgba(50, 35, 18, 0.16),
+    0 4px 0 rgba(60, 40, 20, 0.26),
+    0 7px 10px rgba(60, 40, 20, 0.15);
+  --n20-cell-light: #fff3d8;
+  --n20-cell-dark: #2a1a0e;
+  --n20-cell-before: linear-gradient(180deg, rgba(255, 248, 232, 0.64), rgba(255, 248, 232, 0.06));
+  --n20-cell-before-opacity: 0.48;
+  --n20-cell-after: rgba(255, 248, 232, 0.3);
+  --n20-cell-after-opacity: 0.35;
+
+  --n20-line-halo: #fff8e8;
+  --n20-line-main: #3a2a1a;
+  --n20-line-ok: #2f6f62;
+  --n20-line-bad: #a5342a;
+  --n20-notch-fill: #fff8e8;
+  --n20-notch-stroke: #8d2c22;
+  --n20-notch-dot: #8d2c22;
+  --n20-notch-end-fill: rgba(255, 248, 232, 0.66);
+  --n20-notch-end-stroke: #405e94;
+  --n20-notch-end-dot: #405e94;
+
+  --n20-panel-bg: rgba(249, 237, 212, 0.86);
+  --n20-panel-border: 2px solid rgba(122, 90, 50, 0.42);
+  --n20-panel-radius: 12px;
+  --n20-panel-shadow: 0 4px 0 rgba(90, 60, 30, 0.16);
+  --n20-tile-radius: 12px;
+  --n20-tile-border: 2px solid #f9edd4;
+  --n20-tile-shadow: 0 4px 0 rgba(90, 60, 30, 0.25), 0 8px 12px rgba(60, 40, 20, 0.13);
+  --n20-tile-light: #fff3d8;
+  --n20-tile-dark: #2a1a0e;
+  --n20-tile-before-opacity: 0.48;
+  --n20-tile-after-opacity: 0.34;
+  --n20-tile-font: Georgia, "Times New Roman", serif;
+  --n20-tile-num-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+
+  --n20-overlay-bg: rgba(35, 22, 10, 0.62);
+  --n20-modal-bg: linear-gradient(180deg, #f9edd4, #efdcb8);
+  --n20-modal-border: 2px solid #7a5a32;
+  --n20-modal-ink: #3d2c1c;
+  --n20-modal-soft: #6a5238;
+  --n20-modal-shadow:
+    inset 0 0 0 3px rgba(255, 248, 230, 0.5),
+    inset 0 0 0 4.5px rgba(122, 90, 50, 0.28),
+    0 8px 0 rgba(60, 40, 20, 0.28),
+    0 28px 56px rgba(25, 15, 8, 0.45);
+  --n20-modal-radius: 18px;
+  --n20-result-bg: linear-gradient(180deg, #b54537, #83281f);
+  --n20-result-ink: #fff8e8;
+  --n20-result-border: 2px solid #d9a441;
+  --n20-result-shadow: 0 5px 0 #611d17, 0 12px 20px rgba(70, 25, 12, 0.26);
+  --n20-toast-bg: #3d2c1c;
+  --n20-toast-ink: #fff8e8;
+  --n20-toast-border: 2px solid #d9a441;
+  --n20-toast-radius: 10px;
+  --n20-toast-bad-bg: #8f2e25;
+  --n20-toast-ok-bg: #2f6f62;
+
+  --n20-tier-bg: #f9edd4;
+  --n20-tier-border: 1.5px solid rgba(122, 90, 50, 0.3);
+  --n20-tier-ink: #3d2c1c;
+  --n20-tier-soft: #6a5238;
+  --n20-tier-radius: 10px;
+  --n20-tier-done-bg: #e9efdf;
+  --n20-tier-done-border: #3f9188;
+  --n20-tier-done-ink: #23463f;
+  --n20-tier-done-soft: #2f6f62;
+  --n20-tier-cur-bg: #f9e6bd;
+  --n20-tier-cur-border: 2px solid #9b3328;
+  --n20-tier-cur-shadow: 0 0 0 3px rgba(155, 51, 40, 0.18);
+  --n20-tier-lock-bg: rgba(249, 237, 212, 0.5);
+  --n20-tier-lock-border: 1.5px dashed rgba(106, 82, 56, 0.4);
+  --n20-tier-lock-border-color: rgba(106, 82, 56, 0.4);
+  --n20-lock-border-style: dashed;
+  --n20-preview-bg: rgba(122, 90, 50, 0.1);
+  --n20-preview-radius: 8px;
+  --n20-tabs-radius: 10px;
+  --n20-tab-radius: 8px;
+  --n20-task-done-bg: linear-gradient(180deg, #eef4e4, #e1ecda);
+  --n20-task-done-border: #3f9188;
+  --n20-task-icon-bg: rgba(155, 51, 40, 0.13);
+  --n20-task-icon-ink: #8d2c22;
+  --n20-task-icon-border: rgba(141, 44, 34, 0.22);
+  --n20-task-title-font: Georgia, "Times New Roman", serif;
+}
+
+:root[data-design="pirates"] .home-title {
+  color: #8d2c22;
+}
+
+:root[data-design="pirates"] .brand-name {
+  color: #8d2c22;
+}
+
+/* Компасная роза на кнопке «Играть» */
+:root[data-design="pirates"] .btn-play::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 38px;
+  height: 38px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M20 3l4.5 12.5L37 20l-12.5 4.5L20 37l-4.5-12.5L3 20l12.5-4.5z' fill='%23f3cf7d' stroke='%23fff8e8' stroke-width='1.6'/%3E%3Cpath d='M20 3l4.5 12.5-4.5 4.5z' fill='%23fff8e8'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%239b3328'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0.96;
+}
+
+:root[data-design="pirates"] .task-tier i.on {
+  background: #9b3328;
+}

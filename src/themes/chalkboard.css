@@ -1,0 +1,353 @@
+/* ============================================================================
+   <chalkboard> · «Школьная доска» / short: «Доска»
+   Характер: зелёная грифельная доска в деревянной раме, цветные мелки и
+   тетрадные листы в клетку/линейку. Тёмная страница + светлые бумажные карточки.
+   Палитра кубиков: R #f08a7f · Y #f5dc72 · T #6fd2bd · B #8fa9f0
+   ========================================================================== */
+
+:root[data-design="chalkboard"] {
+  /* ????????????? ? ?????????????? UI-??????????? (???????, ???????, ????????? ???, ???????) */
+  --ink: #25332e;
+  --ink-2: #52605a;
+  --serif: var(--n20-font-display);
+  --ui-panel: #fffdf5;
+  --ui-panel-2: #f4eedf;
+  --ui-border: rgba(37,51,46,.20);
+  --ui-accent: #a5362f;
+  --ui-accent-2: #2b7c68;
+  --ui-on-accent: #fffaf0;
+  --ui-shadow: rgba(0,0,0,.42);
+  --ui-chip: #fffdf5;
+  --ui-chip-ink: #25332e;
+
+  color-scheme: dark;
+
+  --n20-r: #f08a7f;
+  --n20-y: #f5dc72;
+  --n20-t: #6fd2bd;
+  --n20-b: #8fa9f0;
+  --n20-y-ink: #3a3006;
+  --n20-r-ink: #3a1612;
+  --n20-t-ink: #0e332c;
+  --n20-b-ink: #121f42;
+
+  --n20-font-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --n20-font-display: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  --n20-font-ui: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --n20-display-weight: 700;
+  --n20-display-spacing: 0px;
+
+  /* Текст на доске (страница) */
+  --n20-page-ink: #f5f0df;
+  --n20-page-soft: #c9d6cc;
+  --n20-page-accent: #f5dc72;
+  --n20-page-ok: #9fe1c3;
+  --n20-page-bad: #ffaaa0;
+  --n20-page-hint: #f5dc72;
+  --n20-page-title-shadow: 0 2px 0 rgba(0, 0, 0, 0.24);
+
+  /* Текст на бумаге (карточки, модалки) */
+  --n20-ink: #25332e;
+  --n20-ink-2: #52605a;
+  --n20-muted: #7c8781;
+  --n20-accent: #d9584e;
+  --n20-on-accent: #fffaf0;
+  --n20-accent-strong: #b23f37;
+  --n20-link: #b23f37;
+  --n20-ok: #2b7c68;
+  --n20-bad: #b23f37;
+  --n20-hint: #895c10;
+  --n20-star-on: #dba326;
+  --n20-star-off: #d9d0ba;
+  --n20-star-filter: none;
+  --n20-overlay-bg: rgba(8, 22, 18, 0.64);
+
+  --n20-body-bg: #102a24;
+  --n20-page-bg:
+    radial-gradient(62% 32% at 18% 0%, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(52% 32% at 90% 100%, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(168deg, #28554a 0%, #1f453c 55%, #183830 100%);
+  /* Деревянная рама сверху и снизу */
+  --n20-deco1-bg:
+    linear-gradient(180deg, #bd8a58 0 7px, #8c5e39 7px 10px, rgba(0, 0, 0, 0) 10px) top / 100% 10px no-repeat,
+    linear-gradient(0deg, #bd8a58 0 7px, #8c5e39 7px 10px, rgba(0, 0, 0, 0) 10px) bottom / 100% 10px no-repeat;
+  --n20-deco1-opacity: 1;
+  /* Меловые каракули на доске */
+  --n20-deco2-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='150' viewBox='0 0 180 150' fill='none' stroke='%23f5f0df' stroke-opacity='.24' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 124l28-64 26 48 20-70 24 86'/%3E%3Cpath d='M128 30c8-14 26-10 26 4 0 10-12 14-18 24'/%3E%3Ccircle cx='146' cy='76' r='3' fill='%23f5f0df' stroke='none'/%3E%3Cpath d='M112 120h44M128 108l6 24M146 108l6 24'/%3E%3C/svg%3E") right 8px top 98px / 160px 134px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140' fill='none' stroke='%23f5dc72' stroke-opacity='.2' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='70' cy='70' r='34'/%3E%3Cpath d='M70 20v100M20 70h100'/%3E%3Cpath d='M30 34l18 18M110 34L92 52M30 106l18-18M110 106L92 88'/%3E%3C/svg%3E") left 4px bottom 112px / 128px 128px no-repeat;
+  --n20-deco2-opacity: 0.9;
+
+  --n20-card-bg:
+    repeating-linear-gradient(180deg, rgba(37, 51, 46, 0) 0 27px, rgba(92, 130, 165, 0.1) 27px 28px) 0 0 / 100% 28px,
+    linear-gradient(90deg, rgba(37, 51, 46, 0) 0 7px, rgba(217, 88, 78, 0.3) 7px 8.5px, rgba(37, 51, 46, 0) 8.5px 100%),
+    linear-gradient(180deg, #fffdf5, #f7f1e2);
+  --n20-card-border: 1.5px solid #d9cfb8;
+  --n20-card-border-color: #d9cfb8;
+  --n20-card-shadow: 3px 4px 0 rgba(0, 0, 0, 0.3), 0 13px 22px rgba(0, 0, 0, 0.26);
+  --n20-card-radius: 9px;
+  --n20-card-ink: #25332e;
+  --n20-card-soft: #52605a;
+  --n20-card-muted: #7c8781;
+  --n20-card-done-bg:
+    repeating-linear-gradient(180deg, rgba(37, 51, 46, 0) 0 27px, rgba(43, 124, 104, 0.1) 27px 28px) 0 0 / 100% 28px,
+    linear-gradient(180deg, #f0f8f2, #e1f0e6);
+  --n20-card-done-border: #2b7c68;
+
+  --n20-inset-bg: rgba(37, 51, 46, 0.07);
+  --n20-inset-border: 1.5px solid rgba(37, 51, 46, 0.18);
+  --n20-inset-border-color: rgba(37, 51, 46, 0.18);
+  --n20-inset-radius: 8px;
+  --n20-inset-radius-lg: 10px;
+  --n20-track-bg: rgba(37, 51, 46, 0.14);
+  --n20-bar-bg: linear-gradient(90deg, #e98a63, #d9584e);
+  --n20-bar-done-bg: linear-gradient(90deg, #4fae91, #2b7c68);
+
+  --n20-active-bg: linear-gradient(180deg, #f5dc72, #e7bf45);
+  --n20-active-ink: #3a2c05;
+  --n20-active-border-color: #a27e16;
+  --n20-active-shadow: 0 3px 0 #a27e16;
+  --n20-glow-bg: #fff3c9;
+  --n20-focus-ring: 0 0 0 3px rgba(217, 88, 78, 0.22);
+
+  --n20-chip-bg: #fffdf5;
+  --n20-chip-border: 1.5px solid #3d4a44;
+  --n20-chip-ink: #25332e;
+  --n20-chip-shadow: 0 3px 0 rgba(0, 0, 0, 0.24);
+  --n20-chip-radius: 8px;
+
+  --n20-pill-bg: #25332e;
+  --n20-pill-ink: #f7f2e2;
+  --n20-pill-border: 1.5px solid #17211d;
+  --n20-pill-radius: 8px;
+  --n20-pill-shadow: 0 3px 0 rgba(0, 0, 0, 0.28);
+  --n20-pill-icon: #f5dc72;
+
+  --n20-btn-bg: linear-gradient(180deg, #c44a41 0%, #b03a33 52%, #8f2f29 100%);
+  --n20-btn-ink: #fffaf0;
+  --n20-btn-border: 2px solid #8f2f29;
+  --n20-btn-shadow: 0 6px 0 #8f2f29, 0 12px 20px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  --n20-btn-shadow-active: 0 2px 0 #8f2f29, 0 5px 10px rgba(0, 0, 0, 0.24);
+  --n20-btn-radius: 10px;
+  --n20-btn-weight: 800;
+  --n20-btn-tracking: 0.2px;
+  --n20-play-radius: 12px;
+  --n20-play-pad: 0 24px;
+  --n20-play-title-font: "Segoe Print", "Comic Sans MS", cursive;
+  --n20-play-title-weight: 700;
+  --n20-play-title-tracking: 0px;
+  --n20-play-ico-bg: #fffdf2;
+  --n20-play-ico-ink: #b23f37;
+  --n20-play-ico-radius: 50%;
+  --n20-play-ico-border: 2px solid #25332e;
+  --n20-play-ico-shadow: 2px 3px 0 rgba(0, 0, 0, 0.3);
+
+  --n20-soft-bg: linear-gradient(180deg, #fffdf5, #f3ecdb);
+  --n20-soft-ink: #25332e;
+  --n20-soft-border: 2px solid #3d4a44;
+  --n20-soft-shadow: 0 5px 0 rgba(37, 51, 46, 0.32), inset 0 1px 0 #ffffff;
+  --n20-soft-shadow-active: 0 2px 0 rgba(37, 51, 46, 0.32);
+  --n20-soft-radius: 10px;
+
+  --n20-badge-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect x='3' y='3' width='38' height='38' rx='4' fill='%23b98554'/%3E%3Crect x='7' y='7' width='30' height='30' rx='2' fill='%23214b40'/%3E%3Ccircle cx='22' cy='22' r='9' fill='none' stroke='%23f5dc72' stroke-width='2.2' stroke-dasharray='42 15'/%3E%3Cpath d='M22 13a9 9 0 0 1 0 18z' fill='%23ef857a'/%3E%3Cpath d='M22 10v24' stroke='%23fffdf5' stroke-width='2.8' stroke-linecap='round'/%3E%3Ccircle cx='11' cy='11' r='2' fill='%238fa9f0'/%3E%3Ccircle cx='33' cy='33' r='2' fill='%236fd2bd'/%3E%3C/svg%3E") center / cover no-repeat,
+    #214b40;
+  --n20-badge-border: 2px solid #fffdf5;
+  --n20-badge-radius: 9px;
+  --n20-badge-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+  --n20-brand-weight: 700;
+  --n20-brand-tracking: 2px;
+  --n20-title-weight: 700;
+  --n20-title-spacing: 0px;
+  --n20-title-shadow: 0 2px 0 rgba(0, 0, 0, 0.26);
+  --n20-tagline-weight: 600;
+
+  --n20-hero-bg: radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.09) 0 44%, rgba(255, 255, 255, 0) 45%);
+  --n20-hero-border: 2.5px dashed rgba(245, 240, 223, 0.58);
+  --n20-hero-shadow: 0 0 0 6px rgba(255, 255, 255, 0.045), inset 0 0 0 4px rgba(255, 255, 255, 0.04);
+  --n20-hero-radius: 30px;
+  --n20-hero-pad: 11px;
+  --n20-hero-disc: rgba(255, 255, 255, 0.07);
+  --n20-hero-ring: rgba(245, 220, 114, 0.75);
+  --n20-hero-dash: 3 8;
+
+  --n20-icon-bg: rgba(217, 88, 78, 0.14);
+  --n20-icon-ink: #b23f37;
+  --n20-icon-radius: 8px;
+  --n20-icon2-bg: rgba(43, 124, 104, 0.14);
+  --n20-icon2-ink: #2b7c68;
+  --n20-iconbtn-bg: #fffdf5;
+  --n20-iconbtn-ink: #25332e;
+  --n20-iconbtn-border: 2px solid #d9cfb8;
+  --n20-iconbtn-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+  --n20-iconbtn-radius: 9px;
+  --n20-timer-bg: #f5dc72;
+  --n20-timer-ink: #3a2c05;
+  --n20-timer-border: 2px solid #a27e16;
+  --n20-timer-radius: 8px;
+  --n20-timer-shadow: 0 3px 0 #a27e16;
+  --n20-timer-font: "Segoe Print", "Comic Sans MS", cursive;
+  --n20-daily-ico-bg: linear-gradient(180deg, #f5dc72, #e7bf45);
+  --n20-daily-ico-ink: #3a2c05;
+  --n20-daily-ico-radius: 50%;
+  --n20-daily-ico-border: 2px solid #a27e16;
+  --n20-daily-ico-shadow: 0 3px 0 #a27e16;
+  --n20-daily-btn-radius: 8px;
+  --n20-coinrow-radius: 8px;
+
+  --n20-board-card-bg: linear-gradient(180deg, #fffdf5, #f6f0e0);
+  --n20-board-card-border: 2px solid #d9cfb8;
+  --n20-board-card-shadow: 4px 5px 0 rgba(0, 0, 0, 0.34), 0 16px 28px rgba(0, 0, 0, 0.3);
+  --n20-board-radius: 12px;
+  --n20-board-pad: 16px;
+  --n20-board-bg:
+    linear-gradient(90deg, rgba(92, 130, 165, 0.09) 1px, rgba(92, 130, 165, 0) 1px) 0 0 / 22px 22px,
+    linear-gradient(180deg, rgba(92, 130, 165, 0.09) 1px, rgba(92, 130, 165, 0) 1px) 0 0 / 22px 22px,
+    #fffdf7;
+  --n20-board-border: 1.5px solid #cfc5ad;
+  --n20-board-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.55);
+  --n20-board-radius-inner: 8px;
+
+  --n20-cell-radius: 16%;
+  --n20-mono-radius: 13%;
+  --n20-cell-border: 1.5px solid rgba(37, 51, 46, 0.42);
+  --n20-cell-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.1),
+    0 4px 0 rgba(37, 51, 46, 0.24),
+    0 7px 10px rgba(37, 51, 46, 0.13);
+  --n20-cell-light: #fffdf2;
+  --n20-cell-dark: #2c3a35;
+  --n20-cell-before: linear-gradient(180deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.06));
+  --n20-cell-before-opacity: 0.55;
+  --n20-cell-after: rgba(255, 255, 255, 0.32);
+  --n20-cell-after-opacity: 0.45;
+
+  --n20-line-halo: #fffdf5;
+  --n20-line-main: #25332e;
+  --n20-line-ok: #2b7c68;
+  --n20-line-bad: #b23f37;
+  --n20-notch-fill: #fffdf5;
+  --n20-notch-stroke: #25332e;
+  --n20-notch-dot: #25332e;
+  --n20-notch-end-fill: rgba(255, 253, 245, 0.68);
+  --n20-notch-end-stroke: #b23f37;
+  --n20-notch-end-dot: #b23f37;
+
+  --n20-panel-bg: rgba(255, 253, 245, 0.94);
+  --n20-panel-border: 2px dashed #a89c84;
+  --n20-panel-radius: 12px;
+  --n20-panel-shadow: 3px 4px 0 rgba(0, 0, 0, 0.25);
+  --n20-tile-radius: 12px;
+  --n20-tile-border: 1.5px solid rgba(37, 51, 46, 0.45);
+  --n20-tile-shadow: 0 4px 0 rgba(37, 51, 46, 0.26);
+  --n20-tile-light: #fffdf2;
+  --n20-tile-dark: #2c3a35;
+  --n20-tile-before-opacity: 0.5;
+  --n20-tile-after-opacity: 0.42;
+  --n20-tile-font: "Segoe Print", "Comic Sans MS", cursive;
+  --n20-tile-num-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+  --n20-tile-num-weight: 700;
+
+  --n20-overlay-bg: rgba(8, 22, 18, 0.64);
+  --n20-modal-bg:
+    repeating-linear-gradient(180deg, rgba(37, 51, 46, 0) 0 29px, rgba(92, 130, 165, 0.09) 29px 30px) 0 0 / 100% 30px,
+    linear-gradient(90deg, rgba(37, 51, 46, 0) 0 8px, rgba(217, 88, 78, 0.28) 8px 9.5px, rgba(37, 51, 46, 0) 9.5px 100%),
+    linear-gradient(180deg, #fffdf5, #f6f0e0);
+  --n20-modal-border: 2px solid #d9cfb8;
+  --n20-modal-ink: #25332e;
+  --n20-modal-soft: #52605a;
+  --n20-modal-shadow: 5px 6px 0 rgba(0, 0, 0, 0.36), 0 28px 56px rgba(0, 0, 0, 0.42);
+  --n20-modal-radius: 12px;
+  --n20-result-bg: linear-gradient(180deg, #d45a51, #b23f37);
+  --n20-result-ink: #fffdf5;
+  --n20-result-border: 2px solid #8f2f29;
+  --n20-result-shadow: 0 5px 0 #8f2f29, 0 12px 20px rgba(0, 0, 0, 0.26);
+  --n20-result-radius: 12px;
+  --n20-toast-bg: #fffdf5;
+  --n20-toast-ink: #25332e;
+  --n20-toast-border: 2px solid #25332e;
+  --n20-toast-radius: 8px;
+  --n20-toast-bad-bg: #a83a32;
+  --n20-toast-ok-bg: #2b7c68;
+
+  --n20-tier-bg: #f8f3e7;
+  --n20-tier-border: 1.5px solid rgba(37, 51, 46, 0.24);
+  --n20-tier-ink: #25332e;
+  --n20-tier-soft: #52605a;
+  --n20-tier-radius: 10px;
+  --n20-tier-done-bg: #e4f2e9;
+  --n20-tier-done-border: #2b7c68;
+  --n20-tier-done-ink: #1e4f42;
+  --n20-tier-done-soft: #2b7c68;
+  --n20-tier-cur-bg: #fff3c9;
+  --n20-tier-cur-border: 2px solid #d9584e;
+  --n20-tier-cur-shadow: 0 0 0 3px rgba(217, 88, 78, 0.18);
+  --n20-tier-lock-bg: rgba(248, 243, 231, 0.5);
+  --n20-tier-lock-border: 1.5px dashed rgba(82, 96, 90, 0.4);
+  --n20-tier-lock-border-color: rgba(82, 96, 90, 0.4);
+  --n20-lock-border-style: dashed;
+  --n20-preview-bg: rgba(37, 51, 46, 0.07);
+  --n20-preview-radius: 8px;
+  --n20-tabs-radius: 10px;
+  --n20-tab-radius: 8px;
+  --n20-task-bg: linear-gradient(180deg, #fffdf5, #f7f1e2);
+  --n20-task-done-bg: linear-gradient(180deg, #eef8f1, #e1f0e6);
+  --n20-task-done-border: #2b7c68;
+  --n20-task-icon-bg: rgba(217, 88, 78, 0.14);
+  --n20-task-icon-ink: #b23f37;
+  --n20-task-icon-border: rgba(178, 63, 55, 0.22);
+  --n20-task-icon-radius: 8px;
+  --n20-task-title-font: "Segoe Print", "Comic Sans MS", cursive;
+  --n20-task-title-tracking: 0px;
+}
+
+/* Меловые пастельные клетки и плитки — ярче, чем обычное смешение с белым */
+:root[data-design="chalkboard"] .cell {
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--cell-c) 94%, #ffffff) 0%,
+    var(--cell-c) 55%,
+    color-mix(in srgb, var(--cell-c) 92%, var(--n20-cell-dark)) 100%
+  );
+}
+
+:root[data-design="chalkboard"] .set-tile {
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--tc) 92%, #fffdf2) 0%,
+    var(--tc) 55%,
+    color-mix(in srgb, var(--tc) 92%, var(--n20-tile-dark)) 100%
+  );
+}
+
+:root[data-design="chalkboard"] .home-title {
+  color: #fffdf5;
+}
+
+:root[data-design="chalkboard"] .toast.error,
+:root[data-design="chalkboard"] .toast.success {
+  color: #fffdf5;
+}
+
+/* Мелкая звёздочка на кнопке «Играть» */
+:root[data-design="chalkboard"] .btn-play::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 36px;
+  height: 36px;
+  transform: translateY(-50%) rotate(-7deg);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M20 4l4.6 10.4L35.5 16l-8.5 7.4L29.4 34.6 20 28.6 10.6 34.6l2.4-11.2L4.5 16l10.9-1.6z' fill='none' stroke='%23fffdf5' stroke-width='2.8' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0.9;
+}
+
+:root[data-design="chalkboard"] .btn-play {
+  padding-right: 64px;
+}
+
+:root[data-design="chalkboard"] .task-tier i.on {
+  background: #d9584e;
+}

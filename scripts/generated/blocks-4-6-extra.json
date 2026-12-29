@@ -1,0 +1,106 @@
+{
+ "mode": "blocks",
+ "seed": 20261230,
+ "generatedAt": "2026-12-29T13:15:40.446Z",
+ "levels": [
+  {
+   "id": 0,
+   "size": 4,
+   "orientation": "v",
+   "mode": "blocks",
+   "colors": [
+    "R",
+    "Y",
+    "T"
+   ],
+   "rows": [
+    "YRRR",
+    "YRTY",
+    "RRTT",
+    "RRTY"
+   ],
+   "start": [
+    1,
+    0
+   ],
+   "end": [
+    3,
+    4
+   ],
+   "solution": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "blocks": [
+    [
+     0,
+     4
+    ],
+    [
+     10,
+     11
+    ]
+   ],
+   "meta": {
+    "attempts": 245,
+    "steps": 10,
+    "turns": 6,
+    "counts": {
+     "R": 4,
+     "Y": 2,
+     "T": 2
+    },
+    "baseSolutions": "2+",
+    "loadBearing": true,
+    "anchorBlocks": 2,
+    "blockShapes": [
+     "2x1",
+     "1x2"
+    ]
+   },
+   "tag": "4-3c-422-1x2"
+  }
+ ]
+}

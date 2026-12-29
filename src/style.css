@@ -2342,8 +2342,11 @@ button {
   opacity: 0.95;
 }
 
-.btn-hint-small.full-solution {
-  background: linear-gradient(180deg, #f6b24a, #e0861f);
+.btn-hint-small.hints-exhausted {
+  background: linear-gradient(180deg, #e9dfcf, #d8c8ae);
+  color: #7c6a52;
+  box-shadow: 0 4px 0 #b9a88e, 0 8px 12px rgba(89, 70, 40, 0.12), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  cursor: default;
 }
 
 @media (orientation: landscape) and (max-height: 560px) {
@@ -2528,3 +2531,283 @@ button {
   color: #6f7c77;
   text-align: center;
 }
+
+/* ===== «Испытание дня»: динамично под выбранный стиль ===== */
+.daily-card {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--ui-panel) 88%, transparent), color-mix(in srgb, var(--ui-panel-2) 86%, transparent));
+  border: 1px solid var(--ui-border);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--ui-shadow) 30%, transparent), inset 0 1px 0 color-mix(in srgb, #fff 26%, transparent);
+}
+
+.daily-ico {
+  background: linear-gradient(180deg, var(--ui-accent), color-mix(in srgb, var(--ui-accent) 76%, #000 24%));
+  color: var(--ui-on-accent);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--ui-accent) 60%, #000 40%);
+}
+
+.daily-copy b {
+  color: var(--ink);
+}
+
+.daily-copy small {
+  color: color-mix(in srgb, var(--ink) 66%, transparent);
+}
+
+.daily-btn {
+  background: linear-gradient(180deg, var(--ui-accent), color-mix(in srgb, var(--ui-accent) 78%, #000 22%));
+  color: var(--ui-on-accent);
+  border-color: color-mix(in srgb, var(--ui-accent) 55%, #fff 30%);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--ui-accent) 58%, #000 42%), 0 8px 12px color-mix(in srgb, var(--ui-shadow) 40%, transparent);
+}
+
+.daily-card.done {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--ui-panel) 86%, transparent), color-mix(in srgb, var(--ui-accent-2) 16%, var(--ui-panel-2)));
+  border-color: color-mix(in srgb, var(--ui-accent-2) 42%, var(--ui-border));
+}
+
+.daily-card.done .daily-copy b {
+  color: var(--ink);
+}
+
+.daily-card.done .daily-copy small {
+  color: color-mix(in srgb, var(--ui-accent-2) 42%, var(--ink));
+}
+
+.daily-interlude {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ui-panel) 96%, transparent), color-mix(in srgb, var(--ui-panel-2) 96%, transparent));
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  box-shadow: 0 18px 40px var(--ui-shadow), inset 0 2px 0 color-mix(in srgb, #fff 22%, transparent);
+}
+
+.daily-interlude b {
+  color: var(--ink);
+}
+
+.daily-interlude span {
+  color: color-mix(in srgb, var(--ink) 66%, transparent);
+}
+
+.result-badge.daily {
+  background: linear-gradient(180deg, var(--ui-accent), color-mix(in srgb, var(--ui-accent) 76%, #000 24%));
+  color: var(--ui-on-accent);
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--ui-accent) 58%, #000 42%), 0 14px 22px color-mix(in srgb, var(--ui-shadow) 45%, transparent);
+}
+
+.daily-total-ico,
+.daily-total b {
+  color: var(--ui-accent);
+}
+
+.daily-note {
+  color: color-mix(in srgb, var(--ink) 68%, transparent);
+}
+
+
+/* ===== Главы, шкала сложности и поле 8×8 (из PopolamLevelsWork) ===== */
+.levels-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: rgba(244, 236, 223, 0.72);
+  color: #7c7466;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.levels-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.levels-legend .mode-dot {
+  margin-left: 0;
+}
+
+.levels-legend .big-dot {
+  margin-left: 0;
+}
+
+.levels-legend .lvl-diff {
+  margin-top: 0;
+}
+
+/* Круглая метка «большое поле 8×8» */
+.big-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 4px;
+  border-radius: 50%;
+  background: #7a5cd6;
+  opacity: 0.8;
+  vertical-align: middle;
+  flex: none;
+}
+
+.levels-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.chapter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chapter-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 14.5px;
+  color: #33484c;
+}
+
+.chapter-title b {
+  font-weight: 900;
+  letter-spacing: 0.1px;
+}
+
+.chapter-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 7px;
+  display: inline-grid;
+  place-items: center;
+  background: #3f7b84;
+  color: #fffaf0;
+  font-size: 11px;
+  font-weight: 900;
+  flex: none;
+}
+
+.chapter-progress {
+  font-size: 11px;
+  font-weight: 800;
+  color: #86948f;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+.chapter-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #9a8d79;
+}
+
+.chapter-block .levels-grid {
+  margin-top: 7px;
+}
+
+.lvl-diff {
+  display: inline-flex;
+  gap: 2px;
+  height: 4px;
+  align-items: center;
+  margin-top: 1px;
+}
+
+.lvl-diff i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e39a3b;
+  display: block;
+}
+
+.lvl-diff i.off {
+  background: rgba(120, 110, 95, 0.22);
+}
+
+.level-btn.locked .lvl-diff {
+  display: none;
+}
+
+/* Поле 8×8 в списке: акцентный фон и цвет размера */
+.level-btn.size-8:not(.completed):not(.current) {
+  background: linear-gradient(180deg, #f5f0ff, #ebe3fb);
+}
+
+.level-btn.size-8 .lvl-sub {
+  color: #7357bd;
+}
+
+.level-btn.size-8.completed {
+  background: linear-gradient(180deg, #eaf0fb, #dbe4f7);
+  border-color: #c3d0ee;
+}
+
+.level-btn.size-8.completed .lvl-sub {
+  color: #5d4aa3;
+}
+
+.level-btn.size-8.locked {
+  background: rgba(240, 235, 248, 0.6);
+}
+
+/* ===== Поле 8×8: компактные зазоры, тени и символы ===== */
+.board-wrap[data-n="8"] {
+  --gap: clamp(3px, 1.15vw, 5px);
+}
+
+.board-wrap[data-n="8"] .cell {
+  border-radius: 22%;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.12),
+    inset 0 -7px 9px rgba(0, 0, 0, 0.09),
+    0 2px 0 rgba(42, 66, 70, 0.2),
+    0 4px 7px rgba(42, 76, 80, 0.16);
+}
+
+.board-wrap[data-n="8"] .cell::before {
+  left: 14%;
+  top: 9%;
+  width: 40%;
+  height: 14%;
+}
+
+.board-wrap[data-n="8"] .cell::after {
+  width: 11%;
+  height: 11%;
+}
+
+.board-wrap[data-n="8"] .cell-glyph {
+  width: 52%;
+  height: 52%;
+}
+
+.board-wrap[data-n="8"] .cell.monolith .cell-glyph {
+  width: calc(52% / var(--pc, 1));
+}
+
+.board-wrap[data-n="8"] .notch-end {
+  stroke-width: 0.045;
+}
+
+/* «Бегунок» подсказки/рисования на 8×8 крупнее в единицах сетки */
+.board-wrap[data-n="8"] .tip-pulse {
+  r: 0.4;
+}
+
+.board-wrap[data-n="8"] .tip-body {
+  r: 0.27;
+}
+
+.board-wrap[data-n="8"] .tip-core {
+  r: 0.08;
+}
+

@@ -91,6 +91,7 @@ function sanitizeLevelRewards(raw: unknown): Record<string, LevelRewardRecord> {
     out[key] = {
       stars: clampStars(value.stars, 1),
       coins: nonNegInt(value.coins, 0),
+      ...(value.hinted === true ? { hinted: true } : {}),
     };
   }
   return out;

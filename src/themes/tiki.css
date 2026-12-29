@@ -1,0 +1,328 @@
+/* ============================================================================
+   <tiki> · «Тики-бар» / short: «Тики»
+   Характер: тиковый бар середины века: тёмный тик и бамбук, резные маски,
+   тёплый ромовый свет, нефрит и коралл. Тёмная тема.
+   Палитра кубиков: R #e8614c · Y #f4b23e · T #2fa58f · B #4e7dc9
+   ========================================================================== */
+
+:root[data-design="tiki"] {
+  /* ????????????? ? ?????????????? UI-??????????? (???????, ???????, ????????? ???, ???????) */
+  --ink: #f9ead5;
+  --ink-2: #dcc4a6;
+  --serif: var(--n20-font-display);
+  --ui-panel: #36251c;
+  --ui-panel-2: #281a13;
+  --ui-border: rgba(244,178,62,.28);
+  --ui-accent: #f4b23e;
+  --ui-accent-2: #e8614c;
+  --ui-on-accent: #2a1608;
+  --ui-shadow: rgba(0,0,0,.60);
+  --ui-chip: #3f2c21;
+  --ui-chip-ink: #f9ead5;
+
+  color-scheme: dark;
+
+  --n20-r: #e8614c;
+  --n20-y: #f4b23e;
+  --n20-t: #2fa58f;
+  --n20-b: #4e7dc9;
+  --n20-r-ink: #2c0a05;
+  --n20-y-ink: #2c1c04;
+  --n20-t-ink: #06211c;
+  --n20-b-ink: #0a1634;
+
+  --n20-font-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --n20-font-display: "Trebuchet MS", "Segoe UI", sans-serif;
+  --n20-font-ui: "Trebuchet MS", "Segoe UI", sans-serif;
+  --n20-display-weight: 800;
+  --n20-display-spacing: 0.4px;
+
+  --n20-ink: #f9ead5;
+  --n20-ink-2: #dcc4a6;
+  --n20-muted: #b29a7e;
+  --n20-page-ink: #f9ead5;
+  --n20-page-soft: #dcc4a6;
+  --n20-page-accent: #f6bd55;
+  --n20-page-ok: #78e0c2;
+  --n20-page-bad: #ff9b88;
+  --n20-page-hint: #f4b23e;
+  --n20-page-title-shadow: 0 2px 0 rgba(0, 0, 0, 0.3), 0 0 16px rgba(244, 178, 62, 0.25);
+  --n20-accent: #f4b23e;
+  --n20-on-accent: #2a1608;
+  --n20-accent-strong: #f8bd55;
+  --n20-link: #f8bd55;
+  --n20-ok: #78e0c2;
+  --n20-bad: #ff8f7d;
+  --n20-hint: #f4b23e;
+  --n20-star-on: #f8bd55;
+  --n20-star-off: #3b2a20;
+  --n20-star-filter: none;
+  --n20-overlay-bg: rgba(12, 6, 3, 0.74);
+
+  --n20-body-bg: #120a07;
+  --n20-page-bg:
+    radial-gradient(55% 32% at 50% 0%, rgba(244, 178, 62, 0.24), rgba(244, 178, 62, 0) 70%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0 2px, rgba(0, 0, 0, 0) 2px 26px),
+    repeating-linear-gradient(90deg, rgba(244, 178, 62, 0.06) 0 24px, rgba(0, 0, 0, 0.12) 24px 26px),
+    linear-gradient(180deg, #2a1a13 0%, #20130e 55%, #170d09 100%);
+  /* Резные маски тики в углах */
+  --n20-deco1-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='160' viewBox='0 0 140 160' fill='none'%3E%3Cpath d='M22 140V52C22 24 46 6 78 6C110 6 128 28 128 56V140H22Z' fill='%233a2418' stroke='%23f4b23e' stroke-width='3'/%3E%3Cpath d='M40 54h28v14H40zM86 54h28v14H86z' fill='%23f4b23e'/%3E%3Cpath d='M48 61h12v8H48zM94 61h12v8H94z' fill='%2320130e'/%3E%3Cpath d='M70 70l-14 30h28z' fill='%23e8614c' stroke='%23f4b23e' stroke-width='2'/%3E%3Cpath d='M42 116h70v18H42z' fill='%2320130e' stroke='%23f4b23e' stroke-width='2.5'/%3E%3Cpath d='M50 116v18M66 116v18M82 116v18M98 116v18' stroke='%23f4b23e' stroke-width='2.4'/%3E%3Cpath d='M12 84l-12-6M132 84l12-6M8 104l-8 2M136 104l8 2' stroke='%23f4b23e' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") right -24px top 52px / 136px 156px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='160' viewBox='0 0 140 160' fill='none'%3E%3Cpath d='M22 140V52C22 24 46 6 78 6C110 6 128 28 128 56V140H22Z' fill='%233a2418' stroke='%23f4b23e' stroke-width='3'/%3E%3Cpath d='M40 54h28v14H40zM86 54h28v14H86z' fill='%23f4b23e'/%3E%3Cpath d='M48 61h12v8H48zM94 61h12v8H94z' fill='%2320130e'/%3E%3Cpath d='M70 70l-14 30h28z' fill='%23e8614c' stroke='%23f4b23e' stroke-width='2'/%3E%3Cpath d='M42 116h70v18H42z' fill='%2320130e' stroke='%23f4b23e' stroke-width='2.5'/%3E%3Cpath d='M50 116v18M66 116v18M82 116v18M98 116v18' stroke='%23f4b23e' stroke-width='2.4'/%3E%3C/svg%3E") left -32px bottom 110px / 128px 148px no-repeat;
+  --n20-deco1-opacity: 0.26;
+  --n20-deco2-bg:
+    radial-gradient(circle at 3px 3px, rgba(244, 178, 62, 0.14) 0 1.4px, rgba(244, 178, 62, 0) 1.8px) 0 0 / 36px 38px;
+  --n20-deco2-opacity: 0.45;
+
+  --n20-card-bg: linear-gradient(180deg, #36251c, #281a13);
+  --n20-card-border: 1.5px solid rgba(244, 178, 62, 0.4);
+  --n20-card-border-color: rgba(244, 178, 62, 0.4);
+  --n20-card-shadow: 0 5px 0 rgba(0, 0, 0, 0.3), 0 14px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 225, 180, 0.09);
+  --n20-card-radius: 18px;
+  --n20-card-ink: #f9ead5;
+  --n20-card-soft: #dcc4a6;
+  --n20-card-muted: #b29a7e;
+  --n20-card-done-bg: linear-gradient(180deg, #2c3a30, #1f2b23);
+  --n20-card-done-border: #78e0c2;
+
+  --n20-inset-bg: rgba(244, 178, 62, 0.09);
+  --n20-inset-border: 1px solid rgba(244, 178, 62, 0.24);
+  --n20-inset-border-color: rgba(244, 178, 62, 0.24);
+  --n20-inset-radius: 12px;
+  --n20-inset-radius-lg: 14px;
+  --n20-track-bg: rgba(244, 178, 62, 0.15);
+  --n20-bar-bg: linear-gradient(90deg, #e8614c, #f4b23e);
+  --n20-bar-done-bg: linear-gradient(90deg, #78e0c2, #2fa58f);
+
+  --n20-active-bg: linear-gradient(180deg, #f5a36b, #e46a46);
+  --n20-active-ink: #2a1308;
+  --n20-active-border-color: #8a3a1e;
+  --n20-active-shadow: 0 3px 0 #8a3a1e;
+  --n20-glow-bg: rgba(232, 97, 76, 0.14);
+  --n20-focus-ring: 0 0 0 2px rgba(232, 97, 76, 0.3);
+
+  --n20-chip-bg: rgba(40, 26, 19, 0.9);
+  --n20-chip-border: 1.5px solid rgba(244, 178, 62, 0.4);
+  --n20-chip-ink: #f9ead5;
+  --n20-chip-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+  --n20-chip-radius: 999px;
+
+  --n20-pill-bg: #f4b23e;
+  --n20-pill-ink: #2a1608;
+  --n20-pill-border: 1.5px solid #a9741a;
+  --n20-pill-radius: 999px;
+  --n20-pill-shadow: 0 3px 0 #7a5010;
+  --n20-pill-icon: #2a1608;
+
+  --n20-btn-bg: linear-gradient(180deg, #f6a26c 0%, #ec8052 55%, #df6643 100%);
+  --n20-btn-ink: #2a1308;
+  --n20-btn-border: 2px solid #7a2a17;
+  --n20-btn-shadow: 0 6px 0 #7a2a17, 0 12px 20px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  --n20-btn-shadow-active: 0 2px 0 #7a2a17, 0 5px 10px rgba(0, 0, 0, 0.3);
+  --n20-btn-radius: 16px;
+  --n20-btn-weight: 800;
+  --n20-btn-tracking: 0.4px;
+  --n20-play-radius: 20px;
+  --n20-play-pad: 0 64px 0 22px;
+  --n20-play-title-tracking: 0.4px;
+  --n20-play-ico-bg: linear-gradient(180deg, #3cbfa8, #208b78);
+  --n20-play-ico-ink: #fff8ea;
+  --n20-play-ico-radius: 50%;
+  --n20-play-ico-border: 2px solid #125a4e;
+  --n20-play-ico-shadow: 0 3px 0 #0f4a40, inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  --n20-play-sub-opacity: 0.86;
+
+  --n20-soft-bg: linear-gradient(180deg, #36251c, #281a13);
+  --n20-soft-ink: #f9ead5;
+  --n20-soft-border: 2px solid rgba(244, 178, 62, 0.5);
+  --n20-soft-shadow: 0 5px 0 rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 225, 180, 0.09);
+  --n20-soft-shadow-active: 0 2px 0 rgba(0, 0, 0, 0.3);
+  --n20-soft-radius: 16px;
+
+  --n20-badge-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='12' fill='%232c1c14' stroke='%23f4b23e' stroke-width='2'/%3E%3Cpath d='M11 37V19C11 11 16 6 22 6s11 5 11 13v18z' fill='%23402a1c'/%3E%3Cpath d='M14 19h6v4h-6zM24 19h6v4h-6z' fill='%23f4b23e'/%3E%3Cpath d='M22 22l-4 8h8z' fill='%23e8614c'/%3E%3Cpath d='M15 34h14v3H15z' fill='%23f4b23e'/%3E%3Cpath d='M18 34v3M22 34v3M26 34v3' stroke='%232c1c14' stroke-width='1.3'/%3E%3C/svg%3E") center / cover no-repeat,
+    #2c1c14;
+  --n20-badge-border: 2px solid #f4b23e;
+  --n20-badge-radius: 13px;
+  --n20-badge-shadow: 0 4px 0 rgba(0, 0, 0, 0.3), 0 0 14px rgba(244, 178, 62, 0.16);
+  --n20-brand-weight: 800;
+  --n20-brand-tracking: 2.6px;
+  --n20-title-weight: 800;
+  --n20-title-spacing: 0.4px;
+  --n20-title-shadow: 0 2px 0 rgba(0, 0, 0, 0.3), 0 0 16px rgba(244, 178, 62, 0.25);
+  --n20-page-title-shadow: 0 0 16px rgba(244, 178, 62, 0.24);
+
+  --n20-hero-bg:
+    radial-gradient(circle at 50% 44%, rgba(255, 235, 190, 0.95) 0 42%, rgba(244, 178, 62, 0.38) 60%, rgba(244, 178, 62, 0) 76%),
+    linear-gradient(180deg, #3a2318, #24150f);
+  --n20-hero-border: 2px solid #f4b23e;
+  --n20-hero-shadow: 0 6px 0 rgba(0, 0, 0, 0.32), 0 0 28px rgba(244, 178, 62, 0.18), inset 0 0 24px rgba(0, 0, 0, 0.3);
+  --n20-hero-radius: 30px 30px 18px 18px;
+  --n20-hero-pad: 11px;
+  --n20-hero-disc: rgba(255, 236, 195, 0.78);
+  --n20-hero-ring: rgba(140, 60, 15, 0.48);
+  --n20-hero-dash: 3 6;
+
+  --n20-icon-bg: rgba(244, 178, 62, 0.14);
+  --n20-icon-ink: #f8bd55;
+  --n20-icon-radius: 12px;
+  --n20-icon2-bg: rgba(47, 165, 143, 0.18);
+  --n20-icon2-ink: #78e0c2;
+  --n20-iconbtn-bg: #36251c;
+  --n20-iconbtn-ink: #f8bd55;
+  --n20-iconbtn-border: 1.5px solid rgba(244, 178, 62, 0.55);
+  --n20-iconbtn-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+  --n20-iconbtn-radius: 50%;
+  --n20-timer-bg: #36251c;
+  --n20-timer-ink: #78e0c2;
+  --n20-timer-border: 1.5px solid rgba(120, 224, 194, 0.5);
+  --n20-timer-radius: 999px;
+  --n20-timer-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+  --n20-timer-font: "Trebuchet MS", "Segoe UI", sans-serif;
+  --n20-daily-ico-bg: #e8614c;
+  --n20-daily-ico-ink: #fff8ea;
+  --n20-daily-ico-radius: 50%;
+  --n20-daily-ico-border: 2px solid #f4b23e;
+  --n20-daily-ico-shadow: 0 3px 0 #7a2a17;
+  --n20-daily-btn-bg: linear-gradient(180deg, #f6a26c, #e46a46);
+  --n20-daily-btn-ink: #2a1308;
+  --n20-daily-btn-border: 2px solid #8a3a1e;
+  --n20-daily-btn-shadow: 0 4px 0 #8a3a1e;
+  --n20-daily-btn-shadow-active: 0 2px 0 #8a3a1e;
+  --n20-daily-btn-radius: 12px;
+  --n20-coinrow-radius: 999px;
+
+  --n20-board-card-bg: linear-gradient(180deg, #36251c, #271912);
+  --n20-board-card-border: 2px solid #f4b23e;
+  --n20-board-card-shadow: 0 6px 0 rgba(0, 0, 0, 0.32), 0 0 28px rgba(244, 178, 62, 0.12), 0 16px 28px rgba(0, 0, 0, 0.4);
+  --n20-board-radius: 26px;
+  --n20-board-pad: 15px;
+  --n20-board-card-before:
+    radial-gradient(circle at 5px 5px, rgba(244, 178, 62, 0.7) 0 2.2px, rgba(244, 178, 62, 0) 2.6px) 0 5px / 20px 9px repeat-x,
+    radial-gradient(circle at 5px 5px, rgba(120, 224, 194, 0.6) 0 2.2px, rgba(120, 224, 194, 0) 2.6px) 10px calc(100% - 5px) / 20px 9px repeat-x;
+  --n20-board-card-before-opacity: 0.85;
+  --n20-board-bg: #1c110c;
+  --n20-board-border: 1.5px dashed rgba(244, 178, 62, 0.36);
+  --n20-board-shadow: inset 0 0 24px rgba(0, 0, 0, 0.42);
+  --n20-board-radius-inner: 14px;
+
+  --n20-cell-radius: 22%;
+  --n20-mono-radius: 18%;
+  --n20-cell-border: 1.5px solid rgba(10, 6, 3, 0.72);
+  --n20-cell-shadow:
+    0 0 0 1px rgba(255, 225, 170, 0.2),
+    inset 0 3px 0 rgba(255, 240, 210, 0.3),
+    inset 0 -5px 0 rgba(0, 0, 0, 0.24),
+    0 4px 0 rgba(0, 0, 0, 0.4);
+  --n20-cell-light: #fff0cf;
+  --n20-cell-dark: #1d100b;
+  --n20-cell-before: linear-gradient(180deg, rgba(255, 240, 210, 0.64), rgba(255, 240, 210, 0.06));
+  --n20-cell-before-opacity: 0.52;
+  --n20-cell-after: rgba(255, 240, 210, 0.3);
+  --n20-cell-after-opacity: 0.35;
+
+  --n20-line-halo: #1b100b;
+  --n20-line-main: #f4b23e;
+  --n20-line-ok: #78e0c2;
+  --n20-line-bad: #ff8f7d;
+  --n20-notch-fill: #f4b23e;
+  --n20-notch-stroke: #1b100b;
+  --n20-notch-dot: #1b100b;
+  --n20-notch-end-fill: rgba(244, 178, 62, 0.84);
+  --n20-notch-end-stroke: #1b100b;
+  --n20-notch-end-dot: #1b100b;
+
+  --n20-panel-bg: rgba(40, 26, 19, 0.92);
+  --n20-panel-border: 1.5px solid rgba(244, 178, 62, 0.4);
+  --n20-panel-radius: 24px;
+  --n20-panel-shadow: 0 4px 0 rgba(0, 0, 0, 0.3), inset 0 0 18px rgba(244, 178, 62, 0.05);
+  --n20-tile-radius: 18px;
+  --n20-tile-border: 1.5px solid rgba(255, 235, 200, 0.28);
+  --n20-tile-shadow: 0 4px 0 rgba(0, 0, 0, 0.38), 0 0 14px rgba(244, 178, 62, 0.07);
+  --n20-tile-light: #fff0cf;
+  --n20-tile-dark: #1d100b;
+  --n20-tile-before-opacity: 0.48;
+  --n20-tile-after-opacity: 0.34;
+  --n20-tile-font: "Trebuchet MS", "Segoe UI", sans-serif;
+  --n20-tile-num-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+
+  --n20-overlay-bg: rgba(12, 6, 3, 0.74);
+  --n20-modal-bg: linear-gradient(180deg, #36251c, #251710);
+  --n20-modal-border: 2px solid #f4b23e;
+  --n20-modal-ink: #f9ead5;
+  --n20-modal-soft: #dcc4a6;
+  --n20-modal-shadow: 0 8px 0 rgba(0, 0, 0, 0.34), 0 0 32px rgba(244, 178, 62, 0.14), 0 28px 56px rgba(0, 0, 0, 0.55);
+  --n20-modal-radius: 24px;
+  --n20-modal-title-shadow: 0 0 14px rgba(244, 178, 62, 0.2);
+  --n20-result-bg: linear-gradient(180deg, #f39560, #d95642);
+  --n20-result-ink: #2a1308;
+  --n20-result-border: 2px solid #f4b23e;
+  --n20-result-shadow: 0 5px 0 #7a2a17, 0 12px 20px rgba(0, 0, 0, 0.34);
+  --n20-toast-bg: #36251c;
+  --n20-toast-ink: #f9ead5;
+  --n20-toast-border: 2px solid #f4b23e;
+  --n20-toast-radius: 14px;
+  --n20-toast-bad-bg: #5a1f20;
+  --n20-toast-ok-bg: #1b4a40;
+
+  --n20-tier-bg: rgba(244, 178, 62, 0.06);
+  --n20-tier-border: 1.5px solid rgba(244, 178, 62, 0.26);
+  --n20-tier-ink: #f9ead5;
+  --n20-tier-soft: #dcc4a6;
+  --n20-tier-radius: 14px;
+  --n20-tier-done-bg: rgba(120, 224, 194, 0.12);
+  --n20-tier-done-border: #78e0c2;
+  --n20-tier-done-ink: #f9ead5;
+  --n20-tier-done-soft: #b8f5e2;
+  --n20-tier-cur-bg: rgba(232, 97, 76, 0.16);
+  --n20-tier-cur-border: 2px solid #f4b23e;
+  --n20-tier-cur-shadow: 0 0 0 2px rgba(244, 178, 62, 0.18);
+  --n20-tier-lock-bg: transparent;
+  --n20-tier-lock-border: 1px dashed rgba(244, 178, 62, 0.28);
+  --n20-tier-lock-border-color: rgba(244, 178, 62, 0.28);
+  --n20-lock-border-style: dashed;
+  --n20-preview-bg: rgba(244, 178, 62, 0.08);
+  --n20-preview-radius: 11px;
+  --n20-tabs-radius: 14px;
+  --n20-tab-radius: 10px;
+  --n20-swatch-radius: 8px;
+  --n20-task-bg: linear-gradient(180deg, #36251c, #281a13);
+  --n20-task-done-bg: linear-gradient(180deg, #263a32, #1b2b25);
+  --n20-task-done-border: #78e0c2;
+  --n20-task-secret-bg: rgba(244, 178, 62, 0.05);
+  --n20-task-icon-bg: rgba(244, 178, 62, 0.14);
+  --n20-task-icon-ink: #f8bd55;
+  --n20-task-icon-border: rgba(244, 178, 62, 0.26);
+  --n20-task-title-font: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+:root[data-design="tiki"] .home-title {
+  color: #f8bd55;
+}
+
+:root[data-design="tiki"] .brand-name {
+  color: #f8bd55;
+}
+
+/* Резная маска тики на кнопке «Играть» */
+:root[data-design="tiki"] .btn-play::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 36px;
+  height: 40px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='40' viewBox='0 0 38 40'%3E%3Cpath d='M8 36V17C8 9 13 4 19 4s11 5 11 13v19z' fill='%232c1c14' stroke='%23f4b23e' stroke-width='2'/%3E%3Cpath d='M11 17h6v4h-6zM21 17h6v4h-6z' fill='%23f4b23e'/%3E%3Cpath d='M19 20l-4 8h8z' fill='%23e8614c'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0.95;
+}
+
+:root[data-design="tiki"] .task-check,
+:root[data-design="tiki"] .collect-check {
+  color: #2a1608;
+}
+
+:root[data-design="tiki"] .task-tier i.on {
+  background: #f4b23e;
+}
