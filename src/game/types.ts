@@ -1,6 +1,7 @@
 import type { ChallengeStats, TasksUiState } from './challenges/types';
 
-export type ColorKey = 'R' | 'Y' | 'T' | 'B';
+/** Цвета клеток: R — красный, Y — жёлтый, T — бирюзовый, B — синий, P — фиолетовый (пятый цвет). */
+export type ColorKey = 'R' | 'Y' | 'T' | 'B' | 'P';
 
 export type Point = [number, number];
 
@@ -34,6 +35,8 @@ export interface Level {
   difficulty?: number;
   /** Только для mode === 'blocks': массивы индексов клеток (r * size + c). */
   blocks?: number[][];
+  /** Особый уровень без фона и рамки поля с самого старта. */
+  noBg?: boolean;
   meta?: LevelMeta;
 }
 
@@ -114,6 +117,8 @@ export interface ProgressMeta {
   statsStartedAt: number;
   migratedFromV1At?: number;
   v1Imported: boolean;
+  /** Версия порядка уровней (id): 2 — прогрессия 4×4 → 6×6 → 8×8. */
+  levelOrder?: number;
 }
 
 export interface Progress {

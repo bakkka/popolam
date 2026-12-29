@@ -1257,3 +1257,7 @@
     inset 0 1.5px 0 rgba(255, 255, 255, 0.85),
     0 2px 0 rgba(189, 144, 106, 0.55);
 }
+
+/* ---------- Пятый цвет: фиолетовый (P) — глазурь-инжир ---------- */
+:root[data-design="clay"] .cell[data-color="p"] { --c: #9166b8; }
+:root[data-design="clay"] .set-tile.c-p { --c: #9166b8; --c-lo: #7b52a1; --c-hi: #a883cc; --c-deep: rgba(58, 34, 84, 0.4); --c-num: #fffaf2; }

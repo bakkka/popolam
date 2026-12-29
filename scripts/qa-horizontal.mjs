@@ -36,7 +36,7 @@ for (const v of variants) {
       'popolam.settings.v1',
       JSON.stringify({ designStyle: 'classic', lineStyle: 'ribbon', panelStyle: 'set', sound: true }),
     );
-    localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true }));
+    localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true, meta: { levelOrder: 2 } }));
   });
   await page.goto('http://localhost:5173/', { waitUntil: 'networkidle' });
   await page.click('#btnLevels');

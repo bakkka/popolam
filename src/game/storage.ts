@@ -13,6 +13,7 @@ import {
   serializeTracker,
 } from './challenges/tracker';
 import type { ChallengeStats, TasksUiState } from './challenges/types';
+import { LEGACY_LEVEL_ID_MAP, LEVEL_ORDER_VERSION } from './level-migration';
 
 /**
  * Ключ намеренно оставлен прежним: старые сохранения читаются и мигрируют
@@ -178,6 +179,60 @@ function pruneStaleChallengePeriods(progress: Progress, nowMs: number): void {
   }
 }
 
+/** Старый id уровня → новый id (порядок 4×4 → 6×6 → 8×8); неизвестные id остаются как есть. */
+function mapLevelId(id: number): number {
+  return LEGACY_LEVEL_ID_MAP[id] ?? id;
+}
+
+function remapLevelKeyed<T>(record: Record<string, T>): Record<string, T> {
+  const out: Record<string, T> = {};
+  for (const [key, value] of Object.entries(record)) {
+    const oldId = Number(key);
+    const mapped = Number.isInteger(oldId) && oldId > 0 ? String(mapLevelId(oldId)) : key;
+    out[mapped] = value;
+  }
+  return out;
+}
+
+/** Переносит ключи уровней в сохранённой статистике заданий (levels + recentEvents) на новый порядок. */
+function remapStatsLevelIds(stats: Record<string, any>): void {
+  if (isRecord(stats.levels)) {
+    const remapped: Record<string, any> = {};
+    for (const [key, raw] of Object.entries(stats.levels)) {
+      const oldId = Number(key);
+      const newId = Number.isInteger(oldId) && oldId > 0 ? mapLevelId(oldId) : oldId;
+      if (isRecord(raw)) raw.id = newId;
+      remapped[String(newId)] = raw;
+    }
+    stats.levels = remapped;
+  }
+  if (Array.isArray(stats.recentEvents)) {
+    for (const event of stats.recentEvents) {
+      if (!isRecord(event)) continue;
+      const oldId = Number(event.levelId);
+      if (Number.isInteger(oldId) && oldId > 0) event.levelId = mapLevelId(oldId);
+      if (isRecord(event.meta)) {
+        const metaOld = Number(event.meta.id);
+        if (Number.isInteger(metaOld) && metaOld > 0) event.meta.id = mapLevelId(metaOld);
+      }
+    }
+  }
+}
+
+/** Переносит ссылки на уровни в леджере монет (награды за уровень). */
+function remapLedgerLevelRefs(entries: CoinLedgerEntry[]): CoinLedgerEntry[] {
+  for (const entry of entries) {
+    if ((entry.reason === 'level-first' || entry.reason === 'level-improve') && entry.ref) {
+      const refId = Number(entry.ref);
+      if (Number.isInteger(refId) && refId > 0) entry.ref = String(mapLevelId(refId));
+    }
+    if (entry.meta && typeof entry.meta.levelId === 'number') {
+      entry.meta.levelId = mapLevelId(entry.meta.levelId);
+    }
+  }
+  return entries;
+}
+
 function freshProgress(now: number): Progress {
   const tracker = createEmptyTracker();
   return {
@@ -189,6 +244,7 @@ function freshProgress(now: number): Progress {
       statsStartedAt: now,
       migratedFromV1At: now,
       v1Imported: false,
+      levelOrder: LEVEL_ORDER_VERSION,
     },
     stats: serializeTracker(tracker),
     tasksUi: { seenCompletions: [] },
@@ -207,12 +263,21 @@ export function loadProgress(): Progress {
     const parsed: unknown = JSON.parse(raw);
     if (!isRecord(parsed)) return freshProgress(now);
 
-    const completed = cleanCompleted(parsed.completed);
+    const savedMeta = isRecord(parsed.meta) ? parsed.meta : null;
+    // Сохранения до пересортировки уровней (нет метки levelOrder) хранят старые id —
+    // переносим их на новую прогрессию 4×4 → 6×6 → 8×8, чтобы прогресс остался на тех же полях.
+    const needsLevelRemap = savedMeta?.levelOrder !== LEVEL_ORDER_VERSION;
+    const rawCompleted = cleanCompleted(parsed.completed);
+    const completed = needsLevelRemap ? remapLevelKeyed(rawCompleted) : rawCompleted;
     const demo = Boolean(parsed.demoUnlockAll);
+    const rawRewards = sanitizeLevelRewards(parsed.levelRewards);
+    const levelRewards = needsLevelRemap ? remapLevelKeyed(rawRewards) : rawRewards;
+    const coinLedger = sanitizeLedger(parsed.coinLedger);
+    if (needsLevelRemap) remapLedgerLevelRefs(coinLedger);
     const coinFields = {
       coins: nonNegInt(parsed.coins, 0),
-      coinLedger: sanitizeLedger(parsed.coinLedger),
-      levelRewards: seedLevelRewards(sanitizeLevelRewards(parsed.levelRewards), completed),
+      coinLedger,
+      levelRewards: seedLevelRewards(levelRewards, completed),
       challengeRewards: sanitizeChallengeRewards(parsed.challengeRewards),
     };
 
@@ -220,6 +285,8 @@ export function loadProgress(): Progress {
     let progress: Progress;
     if (parsed.version === 2 && isRecord(parsed.stats)) {
       const metaRaw = isRecord(parsed.meta) ? parsed.meta : {};
+      const stats = parsed.stats as ChallengeStats;
+      if (needsLevelRemap) remapStatsLevelIds(stats as unknown as Record<string, any>);
       progress = {
         version: 2,
         completed,
@@ -235,8 +302,9 @@ export function loadProgress(): Progress {
               ? metaRaw.migratedFromV1At
               : undefined,
           v1Imported: Boolean(metaRaw.v1Imported),
+          levelOrder: LEVEL_ORDER_VERSION,
         },
-        stats: parsed.stats as ChallengeStats,
+        stats,
         tasksUi: cleanTasksUi(parsed.tasksUi),
         ...coinFields,
         ...(daily ? { daily } : {}),
@@ -255,6 +323,7 @@ export function loadProgress(): Progress {
           statsStartedAt: now,
           migratedFromV1At: now,
           v1Imported: trusted,
+          levelOrder: LEVEL_ORDER_VERSION,
         },
         stats: serializeTracker(tracker),
         tasksUi: { seenCompletions: [] },
@@ -263,6 +332,8 @@ export function loadProgress(): Progress {
       };
     }
     pruneStaleChallengePeriods(progress, now);
+    // Если переносили старые id — сразу фиксируем новую версию, чтобы не переносить повторно.
+    if (needsLevelRemap) saveProgress(progress);
     return progress;
   } catch {
     return freshProgress(now);

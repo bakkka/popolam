@@ -965,3 +965,7 @@
 :root[data-design="toy"] .toast.error {
   background: rgba(172, 70, 52, 0.97);
 }
+
+/* ---------- Пятый цвет: фиолетовый (P) — сливовая краска ---------- */
+:root[data-design="toy"] .cell[data-color="p"] { --c: #9a72d0; }
+:root[data-design="toy"] .set-tile.c-p { --c: #9a72d0; --c-lo: #835bb8; --c-hi: #b294de; --c-deep: rgba(62, 42, 104, 0.36); --c-num: #fffaf2; }

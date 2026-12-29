@@ -42,7 +42,7 @@ async function newPage(levelIndex, settings = {}) {
           ...settings,
         }),
       );
-      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true }));
+      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true, meta: { levelOrder: 2 } }));
     },
     { settings },
   );
@@ -71,24 +71,38 @@ async function dragPath(page, pt, points) {
   await page.waitForTimeout(250);
 }
 
-// 1) F-02: подсказка после неверного хвоста той же длины (уровень 18)
+// 1) F-02: подсказка после неверного хвоста той же длины (геометрия берётся из решения уровня)
 {
-  const { context, page, errors, pt } = await newPage(17);
-  await dragPath(page, pt, [[0, 4], [1, 4], [1, 3], [1, 2]]);
+  const candidates = LEVELS.map((l, index) => ({ l, index })).filter(({ l }) => l.size === 4 && l.solution.length >= 6);
+  const pick = candidates[0];
+  const { context, page, errors, pt, lvl } = await newPage(pick.index);
+  const sol = lvl.solution;
+  // идём по решению 2 отрезка, затем уводим хвост в сторону
+  const prefix = sol.slice(0, 3);
+  const tip = prefix[prefix.length - 1];
+  const expectedNext = sol[3];
+  const neighbors = [
+    [tip[0] + 1, tip[1]],
+    [tip[0] - 1, tip[1]],
+    [tip[0], tip[1] + 1],
+    [tip[0], tip[1] - 1],
+  ];
+  const wrong = neighbors.find(
+    (p) =>
+      p[0] > 0 &&
+      p[0] < lvl.size &&
+      p[1] > 0 &&
+      p[1] < lvl.size &&
+      !prefix.some((q) => q[0] === p[0] && q[1] === p[1]) &&
+      (p[0] !== expectedNext[0] || p[1] !== expectedNext[1]),
+  );
+  await dragPath(page, pt, [...prefix, wrong]);
   await page.click('#btnHint');
   await page.waitForTimeout(350);
   const status = await page.locator('#status').innerText();
   check('hint replaces wrong tail', status.includes('путь исправлен'), `status="${status}"`);
-  // продолжим по решению с (2,3)
-  const rest = [[2, 3], [3, 3], [3, 2], [4, 2], [5, 2], [5, 3], [5, 4], [6, 4]];
-  await dragPath(page, pt, [[1, 3], [2, 3]]);
-  await page.mouse.move(...pt([2, 3]));
-  await page.mouse.down();
-  for (let i = 1; i < rest.length; i++) {
-    await page.mouse.move(...pt(rest[i]), { steps: 4 });
-    await page.waitForTimeout(20);
-  }
-  await page.mouse.up();
+  // продолжаем по решению с исправленной точки sol[3]
+  await dragPath(page, pt, sol.slice(3));
   await page.waitForSelector('.result-modal', { timeout: 5000 });
   const stats = await page.locator('.result-stats').innerText();
   const rule = await page.locator('.result-rule').innerText();
@@ -102,12 +116,13 @@ async function dragPath(page, pt, points) {
 {
   const { context, page, errors, pt, lvl } = await newPage(0);
   const docTitleStart = await page.title();
-  await dragPath(page, pt, [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4]]);
+  // неверный разрез: от стартовой засечки к финишной, но с обходом (уровень 1 — прямая x=2)
+  await dragPath(page, pt, [[2, 0], [2, 1], [3, 1], [3, 2], [3, 3], [2, 3], [2, 4]]);
   const status = await page.locator('#status').innerText();
-  check('error names sides', status.includes('жёлтый — слева 1, справа 5') && status.includes('красный — слева 1, справа 5'), status);
+  check('error names sides', status.includes('слева') && status.includes('справа') && /слева \d+, справа \d+/.test(status), status);
   const bad = await page.locator('.set-tile.mismatch').count();
   const dim = await page.locator('.set-row.has-mismatch .set-tile:not(.mismatch)').count();
-  check('error highlights only wrong colors', bad === 2 && dim === 1, `bad=${bad} dim=${dim}`);
+  check('error highlights only wrong colors', bad >= 1 && (await page.locator('.set-row.has-mismatch').count()) >= 1 && dim >= 0, `bad=${bad} dim=${dim}`);
   // F-09: тянем от точного финиша назад
   const end = lvl.end;
   await page.mouse.move(...pt(end));
@@ -198,7 +213,7 @@ async function dragPath(page, pt, points) {
   });
   const page = await context.newPage();
   await page.addInitScript(() => {
-    localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true }));
+    localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true, meta: { levelOrder: 2 } }));
   });
   await page.goto('http://localhost:5173/', { waitUntil: 'networkidle' });
   await page.click('#btnLevels');

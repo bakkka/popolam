@@ -23,6 +23,8 @@ const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const SKIP_SOLVE = process.argv.includes('--skip-solve');
 
 const monoliths = levels.filter((l) => l.mode === 'blocks');
+const blocks4 = levels.filter((l) => l.mode === 'blocks' && l.size === 4);
+const blocks6 = levels.filter((l) => l.mode === 'blocks' && l.size === 6);
 const size8 = levels.filter((l) => l.size === 8);
 const newLevels = levels.filter((l) => l.id > 195);
 const classic8 = size8.filter((l) => l.mode !== 'blocks');
@@ -59,7 +61,7 @@ async function openPage({ width = 390, height = 844, winStyle = 'channel', progr
         'popolam.settings.v1',
         JSON.stringify({ designStyle: 'classic', lineStyle: 'ribbon', panelStyle: 'set', winStyle, sound: false, symbols }),
       );
-      if (progress) localStorage.setItem('popolam.progress.v1', JSON.stringify(progress));
+      if (progress) localStorage.setItem('popolam.progress.v1', JSON.stringify({ ...progress, meta: { levelOrder: 2, ...(progress.meta || {}) } }));
     },
     { winStyle, progress, symbols },
   );
@@ -200,12 +202,13 @@ function bfsPath(lvl, target) {
   check(`levels modal: подпись «Пройдено 0 из ${levels.length} · глав: ${chapters.length}»`, modalSub.includes(`из ${levels.length}`) && modalSub.includes(`глав: ${chapters.length}`), modalSub);
   check(`levels modal: кнопок уровней ${levels.length}`, (await page.locator('.levels-modal .level-btn').count()) === levels.length);
   check(`levels modal: глав ${chapters.length}`, (await page.locator('.levels-modal .chapter-block').count()) === chapters.length);
-  check('levels modal: глава «Монолиты» содержит все монолиты', (await page.locator('.chapter-block[data-chapter="7"] .level-btn').count()) === monoliths.length, `монолитов ${monoliths.length}`);
-  check('levels modal: глава «Большое поле 8×8» содержит все классические 8×8', (await page.locator('.chapter-block[data-chapter="8"] .level-btn').count()) === classic8.length, `классических 8×8 ${classic8.length}`);
+  check('levels modal: глава «Монолиты 6×6» содержит все монолиты 6×6', (await page.locator('.chapter-block[data-chapter="7"] .level-btn').count()) === blocks6.length, `монолитов 6×6 ${blocks6.length}`);
+  check('levels modal: глава «Большое поле 8×8» содержит все поля 8×8 (классика и монолиты)', (await page.locator('.chapter-block[data-chapter="8"] .level-btn').count()) === size8.length, `полей 8×8 ${size8.length}`);
+  check('levels modal: глава «Монолиты 4×4» содержит все монолиты 4×4', (await page.locator('.chapter-block[data-chapter="3"] .level-btn').count()) === blocks4.length, `монолитов 4×4 ${blocks4.length}`);
   check('levels modal: до тест-режима закрыт ровно 1 уровень? (все, кроме первого)', (await page.locator('.level-btn.locked').count()) === levels.length - 1, String(await page.locator('.level-btn.locked').count()));
   const legend = await page.locator('.levels-legend').innerText();
   check('levels modal: легенда объясняет монолиты и 8×8', legend.includes('монолиты') && legend.includes('8×8'), legend.replace(/\s+/g, ' '));
-  check('levels modal: шапка главы 7 — «Монолиты»', (await page.locator('.chapter-block[data-chapter="7"] .chapter-title').innerText()).includes('Монолиты'));
+  check('levels modal: шапка главы 7 — «Монолиты 6×6»', (await page.locator('.chapter-block[data-chapter="7"] .chapter-title').innerText()).includes('Монолиты'));
   check('levels modal: шапка главы 8 — «Большое поле 8×8»', (await page.locator('.chapter-block[data-chapter="8"] .chapter-title').innerText()).includes('Большое поле 8×8'));
   const ov2 = await overflowInfo(page);
   check('levels modal 390×844: без горизонтального переполнения', ov2.over <= 1, JSON.stringify(ov2));

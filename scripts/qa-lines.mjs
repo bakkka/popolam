@@ -55,7 +55,7 @@ for (const style of [
   await page.addInitScript(
     ({ style, completedAll }) => {
       localStorage.setItem('popolam.settings.v1', JSON.stringify({ lineStyle: style, sound: true }));
-      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: completedAll }));
+      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: completedAll, meta: { levelOrder: 2 } }));
     },
     { style, completedAll },
   );

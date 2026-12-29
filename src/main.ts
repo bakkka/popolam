@@ -136,50 +136,50 @@ import {
 
 const DATA = levelsJson as unknown as LevelsFile;
 const LEVELS: Level[] = DATA.levels;
-const COLOR_ORDER: ColorKey[] = ['R', 'Y', 'T', 'B'];
-/** Палитра кубиков в герое главного экрана под выбранный дизайн. */
+const COLOR_ORDER: ColorKey[] = ['R', 'Y', 'T', 'B', 'P'];
+/** Палитра кубиков в герое главного экрана под выбранный дизайн (P — пятый цвет стиля). */
 const HERO_PALETTES: Record<DesignStyleId, Record<ColorKey, string>> = {
-  classic: { Y: '#f2b94c', R: '#ee6b5c', T: '#3f98a4', B: '#4f75c4' },
-  clay: { Y: '#f6c552', R: '#ec8a6e', T: '#5fc1b3', B: '#7e97db' },
-  sumi: { Y: '#e2b454', R: '#dc6d55', T: '#72b09c', B: '#6984b3' },
-  herbarium: { Y: '#e9bd58', R: '#d97763', T: '#7fb3a0', B: '#768ebc' },
-  bauhaus: { Y: '#f2b705', R: '#e33a24', T: '#1d8e86', B: '#2b4fbe' },
-  crystals: { Y: '#f4bd41', R: '#e85f76', T: '#34c6a8', B: '#7180f4' },
-  knit: { Y: '#efbf5b', R: '#df8069', T: '#7cb8ae', B: '#879fd1' },
-  aquarium: { Y: '#ffd569', R: '#ff917c', T: '#5fe9d2', B: '#9b8cf8' },
-  blueprint: { Y: '#ffd45c', R: '#ff887a', T: '#6bf2dd', B: '#9ab6ff' },
-  toy: { Y: '#f8cb5e', R: '#f0826a', T: '#72c2b0', B: '#85a8e6' },
-  graffiti: { Y: '#e8f74a', R: '#ff539c', T: '#4be9dc', B: '#a07bff' },
-  cosmos: { Y: '#ffd166', R: '#ff5d8f', T: '#39d9c8', B: '#8b7bff' },
-  steam: { Y: '#e9a93a', R: '#c8563a', T: '#2f9a8d', B: '#3f6aa6' },
-  origami: { Y: '#f0c05a', R: '#e2604a', T: '#5fa894', B: '#5168a8' },
-  winter: { Y: '#ffd166', R: '#e2546b', T: '#4fc6d6', B: '#6c8fe0' },
-  artdeco: { Y: '#d9a441', R: '#b03552', T: '#1f8069', B: '#2f5596' },
-  arcade: { Y: '#ffd93d', R: '#ff5a5f', T: '#2ee6a6', B: '#4d8dff' },
-  neon: { Y: '#d4ff3a', R: '#ff3cac', T: '#00e5ff', B: '#9a6bff' },
-  seabreeze: { Y: '#f8c650', R: '#f0705f', T: '#2bb3bf', B: '#2f66b0' },
-  collage: { Y: '#f0b545', R: '#e8564a', T: '#2f9e98', B: '#4166b4' },
-  confection: { Y: '#ffd166', R: '#ff6f91', T: '#4fd1c5', B: '#8fb8ff' },
-  noir: { Y: '#e3b24d', R: '#c94f4b', T: '#427f6c', B: '#3d56a8' },
-  fiesta: { Y: '#f5b625', R: '#e6454f', T: '#0e8a75', B: '#2e58c6' },
-  picnic: { Y: '#f2c64b', R: '#d44e48', T: '#3b8763', B: '#4478b1' },
-  jungle: { Y: '#f2c94c', R: '#dc4b3d', T: '#147d6a', B: '#4b7ad4' },
-  opart: { Y: '#ffd12e', R: '#ff4f47', T: '#1fb8aa', B: '#3f6dff' },
-  gzhel: { Y: '#e6b24a', R: '#cf5563', T: '#2a7f89', B: '#2f4fbd' },
-  mail: { Y: '#e8b84a', R: '#d34b45', T: '#2f7f74', B: '#30469f' },
-  stadium: { Y: '#f5c93f', R: '#d9443b', T: '#147a52', B: '#3f74d6' },
-  chalkboard: { Y: '#f5dc72', R: '#f08a7f', T: '#6fd2bd', B: '#8fa9f0' },
-  rosemaling: { Y: '#e2ad4e', R: '#c54b43', T: '#357d6e', B: '#3452a6' },
-  provence: { Y: '#ebc052', R: '#d06d75', T: '#79a88a', B: '#7f7cc9' },
-  zellige: { Y: '#f0b63a', R: '#d55a3f', T: '#1fa58a', B: '#2c56b4' },
-  chess: { Y: '#dfb154', R: '#b64b55', T: '#2f8572', B: '#4b62ad' },
-  terminal: { Y: '#ffd447', R: '#ff625a', T: '#3bf0a5', B: '#5aa7ff' },
-  pirates: { Y: '#d9a441', R: '#c64b3f', T: '#3f9188', B: '#3a4d9e' },
-  shadow: { Y: '#f4b23f', R: '#df5b4e', T: '#2fa58f', B: '#5a78d6' },
-  fireflies: { Y: '#ffd35c', R: '#f26a5a', T: '#4fd6b0', B: '#6c9cff' },
-  tiki: { Y: '#f4b23e', R: '#e8614c', T: '#2fa58f', B: '#4e7dc9' },
-  cinema: { Y: '#f2c14e', R: '#d8535a', T: '#1f7f76', B: '#4663b8' },
-  vitrage: { Y: '#f2b544', R: '#d23a55', T: '#238a76', B: '#3f6dcc' },
+  classic: { Y: '#f2b94c', R: '#ee6b5c', T: '#3f98a4', B: '#4f75c4', P: '#8a5fd0' },
+  clay: { Y: '#f6c552', R: '#ec8a6e', T: '#5fc1b3', B: '#7e97db', P: '#9166b8' },
+  sumi: { Y: '#e2b454', R: '#dc6d55', T: '#72b09c', B: '#6984b3', P: '#946fa8' },
+  herbarium: { Y: '#e9bd58', R: '#d97763', T: '#7fb3a0', B: '#768ebc', P: '#8b6cab' },
+  bauhaus: { Y: '#f2b705', R: '#e33a24', T: '#1d8e86', B: '#2b4fbe', P: '#5f3dc4' },
+  crystals: { Y: '#f4bd41', R: '#e85f76', T: '#34c6a8', B: '#7180f4', P: '#a05fe6' },
+  knit: { Y: '#efbf5b', R: '#df8069', T: '#7cb8ae', B: '#879fd1', P: '#9a6bab' },
+  aquarium: { Y: '#ffd569', R: '#ff917c', T: '#5fe9d2', B: '#9b8cf8', P: '#e968b0' },
+  blueprint: { Y: '#ffd45c', R: '#ff887a', T: '#6bf2dd', B: '#9ab6ff', P: '#b18cff' },
+  toy: { Y: '#f8cb5e', R: '#f0826a', T: '#72c2b0', B: '#85a8e6', P: '#9a72d0' },
+  graffiti: { Y: '#e8f74a', R: '#ff539c', T: '#4be9dc', B: '#a07bff', P: '#ff8a3c' },
+  cosmos: { Y: '#ffd166', R: '#ff5d8f', T: '#39d9c8', B: '#8b7bff', P: '#a6f25c' },
+  steam: { Y: '#e9a93a', R: '#c8563a', T: '#2f9a8d', B: '#3f6aa6', P: '#8a5a94' },
+  origami: { Y: '#f0c05a', R: '#e2604a', T: '#5fa894', B: '#5168a8', P: '#8f6cbf' },
+  winter: { Y: '#ffd166', R: '#e2546b', T: '#4fc6d6', B: '#6c8fe0', P: '#a77df0' },
+  artdeco: { Y: '#d9a441', R: '#b03552', T: '#1f8069', B: '#2f5596', P: '#6f4a94' },
+  arcade: { Y: '#ffd93d', R: '#ff5a5f', T: '#2ee6a6', B: '#4d8dff', P: '#b46bff' },
+  neon: { Y: '#d4ff3a', R: '#ff3cac', T: '#00e5ff', B: '#9a6bff', P: '#ff8a1f' },
+  seabreeze: { Y: '#f8c650', R: '#f0705f', T: '#2bb3bf', B: '#2f66b0', P: '#9068cc' },
+  collage: { Y: '#f0b545', R: '#e8564a', T: '#2f9e98', B: '#4166b4', P: '#7d55a6' },
+  confection: { Y: '#ffd166', R: '#ff6f91', T: '#4fd1c5', B: '#8fb8ff', P: '#a77bf0' },
+  noir: { Y: '#e3b24d', R: '#c94f4b', T: '#427f6c', B: '#3d56a8', P: '#7b4a78' },
+  fiesta: { Y: '#f5b625', R: '#e6454f', T: '#0e8a75', B: '#2e58c6', P: '#d9429a' },
+  picnic: { Y: '#f2c64b', R: '#d44e48', T: '#3b8763', B: '#4478b1', P: '#8a5ba8' },
+  jungle: { Y: '#f2c94c', R: '#dc4b3d', T: '#147d6a', B: '#4b7ad4', P: '#b94ac2' },
+  opart: { Y: '#ffd12e', R: '#ff4f47', T: '#1fb8aa', B: '#3f6dff', P: '#e33fb0' },
+  gzhel: { Y: '#e6b24a', R: '#cf5563', T: '#2a7f89', B: '#2f4fbd', P: '#7b5ac8' },
+  mail: { Y: '#e8b84a', R: '#d34b45', T: '#2f7f74', B: '#30469f', P: '#6f4a9c' },
+  stadium: { Y: '#f5c93f', R: '#d9443b', T: '#147a52', B: '#3f74d6', P: '#8b4fc0' },
+  chalkboard: { Y: '#f5dc72', R: '#f08a7f', T: '#6fd2bd', B: '#8fa9f0', P: '#c49bf0' },
+  rosemaling: { Y: '#e2ad4e', R: '#c54b43', T: '#357d6e', B: '#3452a6', P: '#7d4a9c' },
+  provence: { Y: '#ebc052', R: '#d06d75', T: '#79a88a', B: '#7f7cc9', P: '#7d4f9e' },
+  zellige: { Y: '#f0b63a', R: '#d55a3f', T: '#1fa58a', B: '#2c56b4', P: '#6f3f9e' },
+  chess: { Y: '#dfb154', R: '#b64b55', T: '#2f8572', B: '#4b62ad', P: '#7a4a7e' },
+  terminal: { Y: '#ffd447', R: '#ff625a', T: '#3bf0a5', B: '#5aa7ff', P: '#d96bff' },
+  pirates: { Y: '#d9a441', R: '#c64b3f', T: '#3f9188', B: '#3a4d9e', P: '#7d4a8a' },
+  shadow: { Y: '#f4b23f', R: '#df5b4e', T: '#2fa58f', B: '#5a78d6', P: '#b07cf0' },
+  fireflies: { Y: '#ffd35c', R: '#f26a5a', T: '#4fd6b0', B: '#6c9cff', P: '#b58cff' },
+  tiki: { Y: '#f4b23e', R: '#e8614c', T: '#2fa58f', B: '#4e7dc9', P: '#c06adf' },
+  cinema: { Y: '#f2c14e', R: '#d8535a', T: '#1f7f76', B: '#4663b8', P: '#77459a' },
+  vitrage: { Y: '#f2b544', R: '#d23a55', T: '#238a76', B: '#3f6dcc', P: '#8a4fd0' },
 };
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -251,12 +251,13 @@ const ICON = {
   stopwatch: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13.6" r="7.4" fill="currentColor" opacity=".2"/><circle cx="12" cy="13.6" r="7.4" stroke="currentColor" stroke-width="2.2"/><path d="M12 9.6v4.4l2.9 1.8M9.4 2.9h5.2M12 2.9v3.3M18.5 6.6l1.7-1.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
 };
 
-/** Форма-подсказка для каждого цвета: круг, треугольник, квадрат, ромб. */
+/** Форма-подсказка для каждого цвета: круг, треугольник, квадрат, ромб, звезда. */
 const COLOR_GLYPHS: Record<ColorKey, string> = {
   R: `<circle cx="12" cy="12" r="8.4"/>`,
   Y: `<path d="M12 3.4L21.4 19.6H2.6z"/>`,
   T: `<rect x="4.2" y="4.2" width="15.6" height="15.6" rx="2.6"/>`,
   B: `<path d="M12 2.2L21.8 12L12 21.8L2.2 12z"/>`,
+  P: `<path d="M12 1.9l3.05 6.35 6.95.95-5.05 4.85 1.25 6.9L12 17.6l-6.2 3.35 1.25-6.9L2 9.2l6.95-.95z"/>`,
 };
 function glyphSvg(ch: string): string {
   const body = COLOR_GLYPHS[ch as ColorKey] ?? COLOR_GLYPHS.Y;
@@ -811,11 +812,11 @@ function panelMarkup(levelData: Level): string {
   });
 
   return `<section class="color-panel panel-set" aria-label="Поровну в каждой половине">
-      <div class="set-row">
+      <div class="${items.length >= 5 ? 'set-row five' : 'set-row'}" data-colors="${items.length}">
         ${items
           .map(
             (it) =>
-              `<div class="set-tile c-${it.ch.toLowerCase()}" data-color="${it.ch.toLowerCase()}" style="--c:${it.info.hex}"><b>${it.half}</b><i class="tile-glyph">${glyphSvg(it.ch)}</i></div>`,
+              `<div class="set-tile c-${it.ch.toLowerCase()}" data-color="${it.ch.toLowerCase()}"><b>${it.half}</b><i class="tile-glyph">${glyphSvg(it.ch)}</i></div>`,
           )
           .join('')}
       </div>
@@ -906,7 +907,7 @@ function startLevel(index: number, mode: 'normal' | 'daily-start' | 'daily-conti
         <button class="icon-btn" id="btnBack" aria-label="Назад">${ICON.back}</button>
         <div class="level-info">
           <div class="level-name">${inDaily && dailyRun ? `Испытание · ${dailyRun.index + 1} из ${dailyRun.levels.length}` : `Уровень ${level.id}`}</div>
-          <div class="level-sub">${n}×${n} · ${level.colors.length} цвета${isBlocksLevel(level) ? ' · монолиты' : ''}${inDaily ? ' · на время' : ''}</div>
+          <div class="level-sub">${n}×${n} · ${level.colors.length} ${plural(level.colors.length, ['цвет', 'цвета', 'цветов'])}${isBlocksLevel(level) ? ' · монолиты' : ''}${inDaily ? ' · на время' : ''}</div>
         </div>
         <div class="top-right">
           <button class="icon-btn sym-btn" id="btnSymbols" aria-label="Символы на клетках: форма дублирует цвет" aria-pressed="${settings.symbols}" title="Символы на клетках">${ICON.shapes}</button>
@@ -915,7 +916,7 @@ function startLevel(index: number, mode: 'normal' | 'daily-start' | 'daily-conti
       </header>
 
       <div class="game-main">
-        <div class="board-card${level.id === 67 ? ' no-bg' : ''}">
+        <div class="board-card${level.noBg ? ' no-bg' : ''}">
           <div class="board-wrap" id="boardWrap" data-n="${n}" style="--n:${n}">
             <div class="board" id="board"></div>
             <svg class="cut-layer" id="cutLayer" data-style="${settings.lineStyle}" viewBox="0 0 ${n} ${n}" aria-hidden="true">${cutLayerMarkup(level)}</svg>
@@ -956,10 +957,9 @@ function startLevel(index: number, mode: 'normal' | 'daily-start' | 'daily-conti
   const { blockOf } = blockLookup(level);
   const frag = document.createDocumentFragment();
   for (const plate of blockPlates(level)) {
-    const info = colorInfo(plate.color);
+    // Цвет клетки задаётся в CSS по data-color (базовая палитра — style.css, переопределения — в темах).
     const el = document.createElement('div');
     el.className = 'cell monolith';
-    el.style.setProperty('--c', info.hex);
     el.style.gridRow = `${plate.row + 1} / span ${plate.rows}`;
     el.style.gridColumn = `${plate.col + 1} / span ${plate.cols}`;
     el.style.setProperty('--pc', String(plate.cols));
@@ -974,10 +974,8 @@ function startLevel(index: number, mode: 'normal' | 'daily-start' | 'daily-conti
       const idx = r * n + c;
       if (blockOf[idx] >= 0) continue; // клетка уже внутри плиты
       const ch = level.rows[r][c];
-      const info = colorInfo(ch);
       const cell = document.createElement('div');
       cell.className = 'cell';
-      cell.style.setProperty('--c', info.hex);
       cell.dataset.cell = String(idx);
       cell.dataset.color = ch.toLowerCase();
       cell.innerHTML = `<i class="cell-glyph">${glyphSvg(ch)}</i>`;
@@ -2372,7 +2370,7 @@ function levelBtnMarkup(lvl: Level, index: number): string {
         result ? `<span class="lvl-stars">${'★'.repeat(result.stars)}</span>` : ''
       }`
     : `<span class="lvl-lock">${ICON.lock}</span><span class="lvl-sub">${lvl.size}×${lvl.size}</span>`;
-  const title = `Уровень ${lvl.id} · ${lvl.size}×${lvl.size} · ${lvl.colors.length} цвета${
+  const title = `Уровень ${lvl.id} · ${lvl.size}×${lvl.size} · ${lvl.colors.length} ${plural(lvl.colors.length, ['цвет', 'цвета', 'цветов'])}${
     blocks ? ' · монолиты' : ''
   }${big ? ' · большое поле' : ''} · сложность ${diff}/10 (${difficultyLabel(diff)}) · глава «${chapter.title}»`;
   return `<button class="${classes.join(' ')}" data-level="${index}" data-id="${lvl.id}" ${
@@ -2499,12 +2497,20 @@ function collectItemMarkup(
   }
   if (!unlocked && !action) sub = describeUnlock(rule, stats);
   const disabled = unlocked || action ? '' : 'disabled';
+  const rarityId = item?.rarity ?? null;
+  const rarityDef = rarityId ? RARITIES[rarityId] : null;
+  const rarityClass = rarityId ? ` rarity-${rarityId}` : '';
+  const rarityAttr = rarityId ? ` data-rarity="${rarityId}"` : '';
+  const rarityStyle = rarityDef ? ` style="--rarity:${rarityDef.color}"` : '';
+  const rarityMarkup = rarityDef
+    ? `<span class="collect-rarity"><i aria-hidden="true"></i>${rarityDef.name}</span>`
+    : '';
   const actionMarkup = actionLabel
     ? `<em class="collect-action ${canAct ? '' : 'poor'}">${actionLabel}</em>`
     : '';
-  return `<button type="button" class="collect-item ${unlocked ? '' : 'locked'} ${action ? 'can-unlock' : ''} ${selected ? 'selected' : ''}" data-kind="${kind}" data-id="${id}" data-action="${action}" ${disabled} aria-label="${name}. ${sub}${actionLabel ? `. ${actionLabel}` : ''}">
+  return `<button type="button" class="collect-item${rarityClass} ${unlocked ? '' : 'locked'} ${action ? 'can-unlock' : ''} ${selected ? 'selected' : ''}" data-kind="${kind}" data-id="${id}" data-action="${action}"${rarityAttr}${rarityStyle} ${disabled} aria-label="${name}. ${rarityDef ? rarityDef.name + '. ' : ''}${sub}${actionLabel ? `. ${actionLabel}` : ''}">
       <span class="collect-preview">${preview}${unlocked ? '' : `<span class="collect-lock">${ICON.lock}</span>`}</span>
-      <span class="collect-info"><b>${name}</b><small>${sub}</small>${actionMarkup}</span>
+      <span class="collect-info"><b>${name}</b>${rarityMarkup}<small>${sub}</small>${actionMarkup}</span>
       <span class="collect-check" aria-hidden="true">${ICON.check}</span>
     </button>`;
 }
@@ -2637,6 +2643,107 @@ function showCollectionModal(initialTab: 'styles' | 'lines' = 'styles'): void {
 // ---------- Сундуки, Мастерская, реклама и наборы ----------
 const RARITY_SEQUENCE: Rarity[] = ['common', 'rare', 'epic', 'legendary'];
 
+let chestArtSeq = 0;
+/** Эмблема на крышке сундука в зависимости от его типа. */
+function chestEmblemMarkup(chestId: string): string {
+  if (chestId === 'lineChest') {
+    return `<g class="chest-emblem chest-emblem-lines">
+      <path d="M38 33 C45 22 51 40 60 30 C69 20 75 40 82 29" fill="none" stroke="rgba(184,255,244,.35)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M38 33 C45 22 51 40 60 30 C69 20 75 40 82 29" fill="none" stroke="var(--chest-gem)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="18 7"/>
+    </g>`;
+  }
+  if (chestId === 'styleChest') {
+    return `<g class="chest-emblem chest-emblem-styles">
+      <circle cx="46" cy="31" r="4.4" fill="#ffd166"/>
+      <circle cx="60" cy="24" r="5" fill="#aef4ff"/>
+      <circle cx="74" cy="31" r="4.4" fill="#ffb3c7"/>
+      <path d="M42 36 C50 42 70 42 78 36" fill="none" stroke="var(--chest-gem)" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+    </g>`;
+  }
+  if (chestId === 'silverChest') {
+    return `<g class="chest-emblem chest-emblem-silver">
+      <path d="M60 19 L68 28 L60 39 L52 28 Z" fill="var(--chest-gem)" stroke="#fff" stroke-width="1.2"/>
+      <path d="M60 22 L64.5 28 L60 35 L55.5 28 Z" fill="#fff" opacity=".55"/>
+      <path d="M40 29 l1.5 3.5 3.5 1.5 -3.5 1.5 -1.5 3.5 -1.5 -3.5 -3.5 -1.5 3.5 -1.5z" fill="#fff" opacity=".9"/>
+      <path d="M80 25 l1.2 2.8 2.8 1.2 -2.8 1.2 -1.2 2.8 -1.2 -2.8 -2.8 -1.2 2.8 -1.2z" fill="#fff" opacity=".8"/>
+    </g>`;
+  }
+  return `<g class="chest-emblem chest-emblem-wooden">
+    <path d="M41 29 C48 24 53 34 60 28 C67 22 72 32 79 27" fill="none" stroke="var(--chest-trim-2)" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+    <path d="M45 34 C51 30 55 38 61 33 C67 28 71 36 76 32" fill="none" stroke="var(--chest-trim-2)" stroke-width="1.8" stroke-linecap="round" opacity=".45"/>
+  </g>`;
+}
+
+/** Рисованный сундук (SVG): крышка в `.chest-lid` открывается анимацией в модалке награды. */
+function chestArtMarkup(chest: ChestDef, opts: { opening?: boolean; compact?: boolean } = {}): string {
+  const uid = `chestArt${++chestArtSeq}`;
+  const sparkles = [
+    [16, 22, 1.15, '0s'],
+    [104, 18, 0.95, '0.5s'],
+    [99, 5, 0.7, '0.9s'],
+    [23, 6, 0.65, '1.3s'],
+    [112, 38, 0.6, '0.7s'],
+    [7, 40, 0.55, '1.1s'],
+  ]
+    .map(
+      ([x, y, s, d]) =>
+        `<path class="chest-sparkle" style="--d:${d}" transform="translate(${x} ${y}) scale(${s})" d="M0 -4 L1.1 -1.1 L4 0 L1.1 1.1 L0 4 L-1.1 1.1 L-4 0 L-1.1 -1.1 Z"/>`,
+    )
+    .join('');
+  return `<span class="chest-art chest-art-${chest.id}${opts.opening ? ' chest-art-opening' : ''}${opts.compact ? ' chest-art-compact' : ''}" aria-hidden="true">
+    <span class="chest-art-glow"></span>
+    <svg class="chest-svg" viewBox="0 0 120 100" focusable="false">
+      <defs>
+        <clipPath id="${uid}-lid"><path d="M14 46 C14 25 30 12 60 12 C90 12 106 25 106 46 Z"/></clipPath>
+      </defs>
+      <ellipse class="chest-shadow" cx="60" cy="91" rx="38" ry="6"/>
+      <g class="chest-burst-rays">
+        ${Array.from({ length: 12 }, (_, i) => {
+          const a = (i / 12) * Math.PI * 2;
+          const x1 = 60 + Math.cos(a) * 25;
+          const y1 = 46 + Math.sin(a) * 20;
+          const x2 = 60 + Math.cos(a) * 50;
+          const y2 = 46 + Math.sin(a) * 42;
+          return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+        }).join('')}
+      </g>
+      <ellipse class="chest-inner-glow" cx="60" cy="46" rx="38" ry="10"/>
+      <g class="chest-body">
+        <rect class="chest-panel" x="16" y="44" width="88" height="43" rx="11"/>
+        <rect class="chest-panel-hi" x="19" y="47" width="82" height="14" rx="7"/>
+        <rect class="chest-panel-shade" x="16" y="72" width="88" height="15" rx="8"/>
+        <rect class="chest-band" x="25" y="44" width="10" height="43"/>
+        <rect class="chest-band" x="85" y="44" width="10" height="43"/>
+        <rect class="chest-band-shade" x="33" y="44" width="2.5" height="43" opacity=".45"/>
+        <rect class="chest-band-shade" x="93" y="44" width="2.5" height="43" opacity=".45"/>
+        <rect class="chest-rim" x="16" y="44" width="88" height="8" rx="4"/>
+        <circle class="chest-rivet" cx="30" cy="57" r="1.8"/>
+        <circle class="chest-rivet" cx="30" cy="75" r="1.8"/>
+        <circle class="chest-rivet" cx="90" cy="57" r="1.8"/>
+        <circle class="chest-rivet" cx="90" cy="75" r="1.8"/>
+        <rect class="chest-lock-plate" x="50" y="52" width="20" height="25" rx="6"/>
+        <circle class="chest-lock-hole" cx="60" cy="61" r="3.4"/>
+        <rect class="chest-lock-slit" x="58.7" y="62" width="2.6" height="7" rx="1.3"/>
+      </g>
+      <g class="chest-lid">
+        <path class="chest-lid-shell" d="M14 46 C14 25 30 12 60 12 C90 12 106 25 106 46 Z"/>
+        <path class="chest-lid-hi" d="M22 41 C24 27 36 18 56 16 C40 21 31 29 28 42 Z"/>
+        <g clip-path="url(#${uid}-lid)">
+          <rect class="chest-lid-band" x="25" y="12" width="10" height="35"/>
+          <rect class="chest-lid-band" x="85" y="12" width="10" height="35"/>
+          <rect class="chest-lid-band-shade" x="33" y="12" width="2.5" height="35" opacity=".45"/>
+          <rect class="chest-lid-band-shade" x="93" y="12" width="2.5" height="35" opacity=".45"/>
+          ${chestEmblemMarkup(chest.id)}
+        </g>
+        <rect class="chest-lid-rim" x="12" y="41" width="96" height="9" rx="4.5"/>
+        <rect class="chest-hasp" x="52.5" y="37" width="15" height="14" rx="4"/>
+        <circle class="chest-hasp-hole" cx="60" cy="44" r="2.6"/>
+      </g>
+      <g class="chest-sparkles">${sparkles}</g>
+    </svg>
+  </span>`;
+}
+
 function chestOddsText(chest: ChestDef): string {
   const weights = chestRollWeights(chest);
   return RARITY_SEQUENCE.filter((rarity) => weights[rarity] > 0)
@@ -2690,21 +2797,34 @@ function chestCardMarkup(chest: ChestDef): string {
         : `Не хватает ${shortfall} ${plural(shortfall, ['монеты', 'монет', 'монет'])}`;
   const disabled = test || poolComplete ? 'disabled' : '';
   const tierLabel = CHEST_TIER_LABEL[chest.tier] ?? chest.tier;
-  return `<article class="chest-card ${poolComplete ? 'complete' : ''} ${test ? 'frozen' : ''}" data-chest-card="${chest.id}" style="--chest-accent:${chest.accent};--chest-odds:${chestOddsText(chest)}">
-      <div class="chest-head">
-        <span class="chest-ico" aria-hidden="true">${ICON.chest}</span>
-        <div class="chest-title">
-          <b>${chest.name}</b>
-          <small>${chest.tagline}</small>
+  const pityTotal = Math.max(1, chest.pity.afterDuplicateChests);
+  const pityFilled = Math.max(0, Math.min(pityTotal, pityTotal - pityLeft));
+  const pityPips = Array.from(
+    { length: pityTotal },
+    (_, i) => `<i class="${i < pityFilled ? 'on' : ''}"></i>`,
+  ).join('');
+  const topRarity = [...odds].reverse()[0] ?? 'common';
+  const affordableClass = canAfford && !test && !poolComplete ? ' affordable' : '';
+  return `<article class="chest-card chest-card-${chest.id} rarity-${topRarity} ${poolComplete ? 'complete' : ''} ${test ? 'frozen' : ''}${affordableClass}" data-chest-card="${chest.id}" style="--chest-accent:${chest.accent};--chest-odds:${chestOddsText(chest)}">
+      <div class="chest-main">
+        <div class="chest-visual">${chestArtMarkup(chest)}</div>
+        <div class="chest-head">
+          <div class="chest-title">
+            <b>${chest.name}</b>
+            <small>${chest.tagline}</small>
+            <span class="chest-tier">${tierLabel}</span>
+          </div>
         </div>
-        <span class="chest-tier">${tierLabel}</span>
       </div>
       <p class="chest-desc">${chest.description}</p>
       <div class="chest-odds">
         <div class="chest-odds-bar" aria-hidden="true">${segments}</div>
         <div class="chest-odds-legend" aria-label="Шансы: ${chestOddsText(chest)}">${legend}</div>
       </div>
-      <div class="chest-pity ${pityLeft <= 0 && !poolComplete && !test ? 'ready' : ''}">${stateText}</div>
+      <div class="chest-pity-row">
+        <div class="chest-pity ${pityLeft <= 0 && !poolComplete && !test ? 'ready' : ''}">${stateText}</div>
+        ${!test && !poolComplete ? `<span class="chest-pity-pips" aria-hidden="true">${pityPips}</span>` : ''}
+      </div>
       <button type="button" class="chest-open-btn ${canAfford || test || poolComplete ? '' : 'poor'}" data-chest="${chest.id}" ${disabled}>
         <span class="coin-ico" aria-hidden="true">${ICON.coin}</span>${buttonText}
       </button>
@@ -2823,9 +2943,24 @@ function chestResultPreview(item: EconomyItem): string {
   return `<span class="line-swatch chest-result-swatch line-${item.id}"></span>`;
 }
 
+function chestConfettiMarkup(rarity: Rarity): string {
+  const count = rarity === 'legendary' ? 18 : rarity === 'epic' ? 13 : rarity === 'rare' ? 9 : 5;
+  const pieces = Array.from({ length: count }, (_, i) => {
+    const angle = (i / count) * Math.PI * 2 + 0.3;
+    const dist = 54 + (i % 3) * 17;
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist * 0.62 - 16;
+    const rot = (i % 2 ? 1 : -1) * (120 + i * 23);
+    const color = i % 3 === 0 ? 'var(--rarity)' : i % 3 === 1 ? '#ffe08a' : 'var(--chest-gem, #fff)';
+    return `<i style="--dx:${dx.toFixed(1)}px;--dy:${dy.toFixed(1)}px;--rot:${rot}deg;--delay:${(i * 0.032).toFixed(2)}s;--cc:${color}"></i>`;
+  }).join('');
+  return `<span class="chest-confetti" aria-hidden="true">${pieces}</span>`;
+}
+
 function showChestResultModal(result: OpenChestSuccess): void {
   const item = result.item;
   const rarity = RARITIES[result.rarity];
+  const rarityId = result.rarity;
   const isStyle = item.kind === 'style';
   const kindLabel = isStyle ? 'Стиль оформления' : 'Стиль линии';
   const note = result.isNew
@@ -2837,36 +2972,45 @@ function showChestResultModal(result: OpenChestSuccess): void {
   const coins = getCoins(progress);
   const shortfall = Math.max(0, result.chest.priceCoins - coins);
   const canAgain = stillAvailable && coins >= result.chest.priceCoins;
+  const rarityPips = `${'◆'.repeat(Math.max(1, rarity.order))}${'◇'.repeat(Math.max(0, 4 - rarity.order))}`;
 
   showOverlay(`
-    <div class="modal chest-result-modal themed-modal" style="--rarity:${rarity.color}">
+    <div class="modal chest-result-modal themed-modal rarity-${rarityId} chest-${result.chest.id} ${result.isNew ? 'is-new' : 'is-dup'}" data-chest-result="${result.chest.id}" data-rarity="${rarityId}" style="--rarity:${rarity.color};--chest-accent:${result.chest.accent}">
+      <div class="chest-stage" aria-hidden="true">
+        <span class="chest-stage-rays"></span>
+        ${chestArtMarkup(result.chest, { opening: true })}
+        ${result.isNew ? chestConfettiMarkup(rarityId) : ''}
+      </div>
       <div class="chest-result-top ${result.isNew ? 'new' : 'dup'}">
         <span class="chest-result-badge">${result.isNew ? 'Новое!' : 'Дубликат'}</span>
         <div class="chest-result-preview">
           <span class="chest-result-rays" aria-hidden="true"></span>
           ${chestResultPreview(item)}
+          <span class="chest-result-shine" aria-hidden="true"></span>
         </div>
         <div class="chest-result-kind">${kindLabel}</div>
         <h2 class="modal-title">${item.name}</h2>
-        <div class="chest-result-rarity"><i aria-hidden="true"></i>${rarity.name}</div>
+        <div class="chest-result-rarity"><i aria-hidden="true"></i>${rarity.name}<span class="rarity-pips" aria-hidden="true">${rarityPips}</span></div>
         <div class="chest-result-note">${note}</div>
       </div>
       <div class="chest-result-balance">
         <span class="bal-chip"><span class="coin-ico" aria-hidden="true">${ICON.coin}</span>Монеты: <b>${result.coinsBalance}</b></span>
         <span class="bal-chip dust"><i class="dust-spark" aria-hidden="true"></i>Пыль: <b>${result.dustBalance}</b></span>
       </div>
-      ${
-        canAgain
-          ? `<button class="btn btn-primary btn-with-ico" id="btnChestAgain"><span class="coin-ico" aria-hidden="true">${ICON.coin}</span>Открыть ещё за ${result.chest.priceCoins}</button>`
-          : `<button class="btn btn-primary btn-with-ico" id="btnChestBack">${
-              stillAvailable
-                ? `Не хватает ${shortfall} ${plural(shortfall, ['монеты', 'монет', 'монет'])}`
-                : 'Все предметы открыты'
-            } · К сундукам</button>`
-      }
-      <div class="modal-links">
-        ${canAgain ? `<button class="link-btn" id="btnChestBack">К сундукам</button><span class="dot-sep">·</span>` : ''}
-        <button class="link-btn" id="btnChestTake">Забрать</button>
+      <div class="chest-result-actions">
+        ${
+          canAgain
+            ? `<button class="btn btn-primary btn-with-ico" id="btnChestAgain"><span class="coin-ico" aria-hidden="true">${ICON.coin}</span>Открыть ещё за ${result.chest.priceCoins}</button>`
+            : `<button class="btn btn-primary btn-with-ico" id="btnChestBack">${
+                stillAvailable
+                  ? `Не хватает ${shortfall} ${plural(shortfall, ['монеты', 'монет', 'монет'])}`
+                  : 'Все предметы открыты'
+              } · К сундукам</button>`
+        }
+        <div class="modal-links">
+          ${canAgain ? `<button class="link-btn" id="btnChestBack">К сундукам</button><span class="dot-sep">·</span>` : ''}
+          <button class="link-btn" id="btnChestTake">Забрать</button>
+        </div>
       </div>
     </div>`);
 

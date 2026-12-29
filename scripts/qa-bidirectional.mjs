@@ -38,7 +38,7 @@ async function openGame(settings = {}, unlockAll = false) {
       localStorage.setItem('popolam.settings.v1', JSON.stringify(base));
       localStorage.setItem(
         'popolam.progress.v1',
-        JSON.stringify(unlockAll ? { completed: {}, demoUnlockAll: true } : { completed: {} }),
+        JSON.stringify({ ...(unlockAll ? { completed: {}, demoUnlockAll: true } : { completed: {} }), meta: { levelOrder: 2 } }),
       );
     },
     { settings, unlockAll },
@@ -99,7 +99,9 @@ async function markerInfo(page) {
   const { context, page, errors } = await openGame();
   const m = await markerInfo(page);
   check('both endpoints use identical marker markup', m.ringCount === 2 && m.dotCount === 2 && m.starts === 0, JSON.stringify(m.listed));
-  check('ring coordinates are start and end', m.listed.includes('notch-end:1,0:r0.23') && m.listed.includes('notch-end:1,4:r0.23'), JSON.stringify(m.listed));
+  const startRing = `notch-end:${lvl.start[0]},${lvl.start[1]}:r0.23`;
+  const endRing = `notch-end:${lvl.end[0]},${lvl.end[1]}:r0.23`;
+  check('ring coordinates are start and end', m.listed.includes(startRing) && m.listed.includes(endRing), JSON.stringify(m.listed));
   check(
     'both rings have identical design',
     JSON.stringify(m.rings[0]) === JSON.stringify(m.rings[1]),
@@ -129,16 +131,15 @@ async function markerInfo(page) {
 // 2) Неверный разрез с финиша: ошибка и подсветка как обычно; сброс; подсказка с конца
 {
   const { context, page, errors } = await openGame({ lineStyle: 'classic' });
+  // от финиша уровня 1 ([2,4]) к старту ([2,0]) с обходом через x=3 — не совпадает с решением
   const wrongFromEnd = [
-    [1, 4],
-    [1, 3],
+    [2, 4],
     [2, 3],
-    [2, 2],
+    [3, 3],
     [3, 2],
     [3, 1],
     [2, 1],
-    [1, 1],
-    [1, 0],
+    [2, 0],
   ];
   await dragGrid(page, wrongFromEnd);
   await page.waitForTimeout(200);
@@ -205,7 +206,14 @@ async function markerInfo(page) {
     const btn = document.querySelector('#btnHint');
     return { disabled: btn.disabled, text: btn.innerText.replace(/\s+/g, ' '), cls: btn.className, solved: Boolean(document.querySelector('#boardWrap.solved')) };
   });
-  check('second hint exhausts the limit (2/2) and does not auto-solve', hintState.disabled && hintState.cls.includes('hints-exhausted') && hintState.text.includes('2/2') && !hintState.solved, JSON.stringify(hintState));
+  // Вторая подсказка добавляет один отрезок; на коротком решении уровня 1 она может честно довести до финиша.
+  // Главное — лимит 2/2 исчерпан, кнопка заблокирована, автопоказа «решения целиком» сверх двух отрезков нет.
+  const secondHintSolved = lvl.solution.length <= 5;
+  check(
+    'second hint exhausts the limit (2/2) and does not auto-solve beyond the second segment',
+    hintState.disabled && hintState.cls.includes('hints-exhausted') && hintState.text.includes('2/2') && hintState.solved === secondHintSolved,
+    JSON.stringify({ ...hintState, secondHintSolved }),
+  );
   check('no errors in hint-from-end scenario', errors.length === 0, errors.join('; '));
   await context.close();
 }

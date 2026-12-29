@@ -12,13 +12,14 @@ const browser = await chromium.launch({
   headless: true,
 });
 
-async function openPage({ width = 390, height = 844, progress = null, economy = null, settings = null, init = null } = {}) {
+async function openPage({ width = 390, height = 844, progress = null, economy = null, settings = null, init = null, reducedMotion = null } = {}) {
   const context = await browser.newContext({
     viewport: { width, height },
     deviceScaleFactor: 2,
     isMobile: true,
     hasTouch: true,
     locale: 'ru-RU',
+    ...(reducedMotion ? { reducedMotion } : {}),
   });
   const page = await context.newPage();
   const errors = [];
@@ -31,7 +32,7 @@ async function openPage({ width = 390, height = 844, progress = null, economy = 
     await page.addInitScript(
       ({ progress, economy, settings }) => {
         if (progress && !localStorage.getItem('popolam.progress.v1')) {
-          localStorage.setItem('popolam.progress.v1', JSON.stringify(progress));
+          localStorage.setItem('popolam.progress.v1', JSON.stringify({ ...progress, meta: { levelOrder: 2, ...(progress.meta || {}) } }));
         }
         if (economy && !localStorage.getItem('popolam.economy.v1')) {
           localStorage.setItem('popolam.economy.v1', JSON.stringify(economy));
@@ -63,6 +64,8 @@ const read = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem
   await page.waitForSelector('.chests-modal');
   await page.waitForTimeout(150);
   check('chests modal has 4 MVP chests', (await page.locator('.chest-card').count()) === 4);
+  check('chests are drawn with closed lids and sparkles', (await page.locator('.chest-card .chest-art .chest-lid').count()) === 4 && (await page.locator('.chest-card .chest-sparkle').count()) >= 20);
+  check('pity progress pips shown for every chest', (await page.locator('.chest-card .chest-pity-pips').count()) === 4 && (await page.locator('.chest-card .chest-pity-pips i.on').count()) === 0);
   check('chests modal has 3 donation bundles', (await page.locator('.bundle-card').count()) === 3);
   const modalText = (await page.locator('.chests-modal').innerText()).replace(/\s+/g, ' ');
   check('odds are disclosed for every chest', ['62%', '30%', '7%', '1%', '58%', '36%', '6%'].every((p) => modalText.includes(p)));
@@ -85,6 +88,9 @@ const read = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem
   await page.waitForTimeout(150);
   const resultText = (await page.locator('.chest-result-modal').innerText()).replace(/\s+/g, ' ');
   check('style chest result shows new style', resultText.toLowerCase().includes('новое!') && resultText.toLowerCase().includes('стиль оформления'), resultText.slice(0, 140));
+  check('chest opens: stage with opening chest, lid, rays and confetti', (await page.locator('.chest-result-modal .chest-stage .chest-art-opening .chest-lid').count()) === 1 && (await page.locator('.chest-result-modal .chest-stage-rays').count()) === 1 && (await page.locator('.chest-result-modal .chest-confetti i').count()) > 0);
+  const rarityPill = (await page.locator('.chest-result-modal .chest-result-rarity').innerText()).replace(/\s+/g, ' ');
+  check('result shows rarity tier with pips', rarityPill.includes('◆') && rarityPill.length > 2, rarityPill);
   const p1 = await read(page, 'popolam.progress.v1');
   const e1 = await read(page, 'popolam.economy.v1');
   check('style chest deducted 480 coins and wrote ledger', p1.coins === 520 && p1.coinLedger.length === 1 && p1.coinLedger[0].reason === 'chest' && p1.coinLedger[0].delta === -480, JSON.stringify(p1.coinLedger));
@@ -104,6 +110,31 @@ const read = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem
   const item = page.locator(`.collect-item[data-kind="style"][data-id="${newStyleId}"]`);
   check('style from chest is not locked in collection', (await item.count()) === 1 && !(await item.getAttribute('class')).includes('locked'));
   check('style from chest labelled as from chest', (await item.innerText()).includes('Из сундука'));
+  const rarityState = await page.evaluate(() => {
+    const all = [...document.querySelectorAll('.collect-item')];
+    const withRarity = all.filter((el) => el.dataset.rarity);
+    return {
+      total: all.length,
+      withRarity: withRarity.length,
+      badges: document.querySelectorAll('.collect-item .collect-rarity').length,
+      starterHasRarity: Boolean(document.querySelector('.collect-item[data-id="classic"]')?.dataset.rarity),
+      legendary: document.querySelectorAll('.collect-item.rarity-legendary').length,
+      epic: document.querySelectorAll('.collect-item.rarity-epic').length,
+    };
+  });
+  check('collection styles show rarity frames/badges (39 of 41 pool styles, starters without rarity)', rarityState.total === 41 && rarityState.withRarity === 39 && rarityState.badges === 39 && !rarityState.starterHasRarity && rarityState.legendary > 0 && rarityState.epic > 0, JSON.stringify(rarityState));
+  const newRarity = await item.getAttribute('data-rarity');
+  check('new style from chest has rarity class, data attr and label', Boolean(newRarity) && (await item.locator('.collect-rarity').count()) === 1 && (await item.locator('.collect-rarity').innerText()).length > 2 && (await item.getAttribute('class')).includes(`rarity-${newRarity}`), newRarity);
+  await page.click('.ctab[data-tab="lines"]');
+  await page.waitForTimeout(80);
+  const lineRarity = await page.evaluate(() => ({
+    total: document.querySelectorAll('.collect-item').length,
+    withRarity: document.querySelectorAll('.collect-item[data-rarity]').length,
+    badges: document.querySelectorAll('.collect-item .collect-rarity').length,
+  }));
+  check('collection lines show rarity (38 of 41 pool lines)', lineRarity.total === 41 && lineRarity.withRarity === 38 && lineRarity.badges === 38, JSON.stringify(lineRarity));
+  await page.click('.ctab[data-tab="styles"]');
+  await page.waitForTimeout(80);
   await item.click();
   await page.waitForTimeout(80);
   const settingsNow = await read(page, 'popolam.settings.v1');
@@ -286,7 +317,7 @@ const read = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem
       };
       // Набор «Друг» при уже открытых всех стилях/линиях → оба выбора заменяются на 300 монет (600)
       const progressFull = freshProgress();
-      for (let id = 1; id <= 258; id++) progressFull.completed[String(id)] = { timeMs: 1000, hints: 0, stars: 3 };
+      for (let id = 1; id <= 272; id++) progressFull.completed[String(id)] = { timeMs: 1000, hints: 0, stars: 3 };
       const econFull = eco.emptyEconomyState();
       const bundleFull = eco.applyBundlePurchase(progressFull, econFull, 'popolam_friend');
       results.bundleFallback = {
@@ -404,6 +435,70 @@ for (const [w, h] of [
   check(`${w}x${h}: chest result modal fits without horizontal overflow`, resOverflow.sw <= resOverflow.iw, JSON.stringify(resOverflow));
   await page.screenshot({ path: `qa/chest-result-${w}x${h}.png` });
   check(`no errors in chests ${w}x${h} scenario`, errors.length === 0, errors.join('; '));
+  await context.close();
+}
+
+// 7) Анимация открытия сундука: крышка открывается, лучи, конфетти, карточка награды вылетает
+{
+  const { context, page, errors } = await openPage({ progress: { completed: {}, coins: 1000 }, reducedMotion: 'no-preference' });
+  await page.click('#homeCoins');
+  await page.waitForSelector('.chests-modal');
+  await page.waitForTimeout(140);
+  const cardAnim = await page.evaluate(() => getComputedStyle(document.querySelector('.chest-card .chest-art')).animationName);
+  check('chest cards gently float (CSS animation)', cardAnim.includes('chestFloat'), cardAnim);
+  await page.locator('.chest-open-btn[data-chest="woodenChest"]').click();
+  await page.waitForSelector('.chest-result-modal');
+  const anim = await page.evaluate(() => {
+    const cs = (sel) => {
+      const el = document.querySelector(sel);
+      return el ? getComputedStyle(el).animationName : 'missing';
+    };
+    return {
+      lid: cs('.chest-stage .chest-lid'),
+      body: cs('.chest-stage .chest-body'),
+      burst: cs('.chest-stage .chest-burst-rays'),
+      innerGlow: cs('.chest-stage .chest-inner-glow'),
+      stageRays: cs('.chest-stage-rays'),
+      top: cs('.chest-result-top'),
+      preview: cs('.chest-result-preview'),
+      confetti: cs('.chest-confetti i'),
+      actions: cs('.chest-result-actions'),
+    };
+  });
+  const expectedAnims = ['chestLidOpen', 'chestBodyBump', 'chestBurstRays', 'chestInnerGlow', 'chestStageRays', 'chestRewardReveal', 'chestPreviewPop', 'chestConfetti', 'chestActionsIn'];
+  check('opening sequence animates chest lid, body, rays, reward reveal, confetti and actions', expectedAnims.every((n) => Object.values(anim).some((v) => v.includes(n))), JSON.stringify(anim));
+  await page.waitForTimeout(2300);
+  const final = await page.evaluate(() => {
+    const lid = document.querySelector('.chest-stage .chest-lid');
+    const top = document.querySelector('.chest-result-top');
+    const preview = document.querySelector('.chest-result-preview');
+    const panel = document.querySelector('.chest-stage .chest-panel');
+    return {
+      lidTransform: lid ? getComputedStyle(lid).transform : 'none',
+      lidLifted: Boolean(lid && panel && lid.getBoundingClientRect().top < panel.getBoundingClientRect().top - 4),
+      topOpacity: top ? getComputedStyle(top).opacity : '0',
+      previewOpacity: preview ? getComputedStyle(preview).opacity : '0',
+    };
+  });
+  check('after animation chest lid is lifted and reward is fully visible', final.lidTransform !== 'none' && final.lidLifted && final.topOpacity === '1' && final.previewOpacity === '1', JSON.stringify(final));
+  check('no errors in chest animation scenario', errors.length === 0, errors.join('; '));
+  await context.close();
+}
+{
+  const { context, page, errors } = await openPage({ progress: { completed: {}, coins: 1000 }, reducedMotion: 'reduce' });
+  await page.click('#homeCoins');
+  await page.waitForSelector('.chests-modal');
+  await page.waitForTimeout(80);
+  const cardAnim = await page.evaluate(() => getComputedStyle(document.querySelector('.chest-card .chest-art')).animationName);
+  await page.locator('.chest-open-btn[data-chest="woodenChest"]').click();
+  await page.waitForSelector('.chest-result-modal');
+  const reduced = await page.evaluate(() => ({
+    confetti: document.querySelectorAll('.chest-confetti i').length === 0 || getComputedStyle(document.querySelector('.chest-confetti')).display === 'none',
+    topOpacity: getComputedStyle(document.querySelector('.chest-result-top')).opacity,
+    lidTransform: getComputedStyle(document.querySelector('.chest-stage .chest-lid')).transform,
+  }));
+  check('prefers-reduced-motion: no float animation, no confetti, reward and open lid shown at once', cardAnim === 'none' && reduced.confetti && reduced.topOpacity === '1' && reduced.lidTransform !== 'none', JSON.stringify({ cardAnim, ...reduced }));
+  check('no errors in reduced motion chest scenario', errors.length === 0, errors.join('; '));
   await context.close();
 }
 

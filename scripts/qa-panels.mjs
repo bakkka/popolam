@@ -29,7 +29,7 @@ for (const panel of ['set']) {
   await page.addInitScript(
     ({ panel }) => {
       localStorage.setItem('popolam.settings.v1', JSON.stringify({ lineStyle: 'ribbon', panelStyle: panel, sound: true }));
-      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true }));
+      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true, meta: { levelOrder: 2 } }));
     },
     { panel },
   );

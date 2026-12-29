@@ -47,14 +47,14 @@ async function homeCounts(page) {
   await page.waitForTimeout(120);
   check('test-mode button exists in levels modal', (await page.locator('#btnTestMode').count()) === 1);
   check('test-mode button text explains unlock', (await page.locator('#btnTestMode').innerText()).includes('Открыть все уровни, стили и линии'));
-  check('normal levels: 257 locked of 258', (await page.locator('.level-btn').count()) === 258 && (await page.locator('.level-btn.locked').count()) === 257);
+  check('normal levels: 271 locked of 272', (await page.locator('.level-btn').count()) === 272 && (await page.locator('.level-btn.locked').count()) === 271);
   await page.screenshot({ path: 'qa/testmode-levels-off-390.png' });
 
   // Нажимаем кнопку — включается тестовый режим
   await page.click('#btnTestMode');
   await page.waitForSelector('.levels-modal');
   await page.waitForTimeout(150);
-  check('after click: 0 locked levels of 258', (await page.locator('.level-btn').count()) === 258 && (await page.locator('.level-btn.locked').count()) === 0);
+  check('after click: 0 locked levels of 272', (await page.locator('.level-btn').count()) === 272 && (await page.locator('.level-btn.locked').count()) === 0);
   check('test-mode button is active and offers exit', (await page.locator('#btnTestMode.active').count()) === 1 && (await page.locator('#btnTestMode').textContent()).includes('Выйти'));
   check('test mode persisted in progress', (await page.evaluate(() => JSON.parse(localStorage.getItem('popolam.progress.v1') || '{}').demoUnlockAll)) === true);
   await page.screenshot({ path: 'qa/testmode-levels-on-390.png' });
@@ -119,7 +119,7 @@ async function homeCounts(page) {
   await page.click('#btnLevels');
   await page.waitForSelector('.levels-modal');
   await page.waitForTimeout(120);
-  check('after exit: levels locked again (257 of 258)', (await page.locator('.level-btn.locked').count()) === 257);
+  check('after exit: levels locked again (271 of 272)', (await page.locator('.level-btn.locked').count()) === 271);
   await page.click('#btnCloseLevels');
   await page.waitForSelector('#btnPlay');
   check('no errors in 390 scenario', errors.length === 0, errors.join('; '));
@@ -157,7 +157,7 @@ async function homeCounts(page) {
   const { context, page, errors } = await openHome();
   await page.evaluate(() => {
     localStorage.setItem('popolam.settings.v1', JSON.stringify({ designStyle: 'neon', lineStyle: 'circuit', panelStyle: 'set', sound: true }));
-    localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true }));
+    localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true, meta: { levelOrder: 2 } }));
   });
   await page.reload({ waitUntil: 'networkidle' });
   await page.waitForSelector('#btnPlay');

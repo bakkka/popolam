@@ -1388,3 +1388,7 @@
   border: 1px solid rgba(43, 37, 31, 0.35);
   box-shadow: 2px 2px 0 rgba(43, 37, 31, 0.12);
 }
+
+/* ---------- Пятый цвет: фиолетовый (P) — мурасаки ---------- */
+:root[data-design="sumi"] .cell[data-color="p"] { --c: #946fa8; }
+:root[data-design="sumi"] .set-tile.c-p { --c: #946fa8; --c-lo: #7d5a90; --c-hi: #aa8abc; --c-deep: rgba(56, 38, 68, 0.4); --c-num: #fffaf2; }

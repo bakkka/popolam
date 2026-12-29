@@ -1,9 +1,15 @@
 // Сборка итогового набора уровней:
-//   • id 1–195 — неприкосновенный baseline (scripts/baseline/levels-1-195.json),
-//     у монолитов 191–195 исправляются ошибочные meta.turns / meta.blockShapes;
-//   • id 196+ — новые монолиты (4×4, 6×6, 8×8), затем классические поля 8×8;
+//   • берутся baseline (scripts/baseline/levels-1-195.json; у монолитов 191–195
+//     пересчитываются meta.turns / meta.blockShapes / loadBearing) и генераторы
+//     новых монолитов и классических 8×8;
+//   • все 258 уровней пересобираются в единую прогрессию по размеру и сложности:
+//     4×4 классика → 4×4 монолиты → 6×6 классика → 6×6 монолиты → 8×8 (классика и
+//     монолиты вместе, по сложности). Внутри блока — по difficulty, затем по steps/turns;
+//   • id 1..258 присваиваются по порядку прогрессии, старые id → новые пишутся в
+//     src/game/level-migration.ts (для миграции сохранений);
 //   • каждому уровню проставляются chapter (1..8) и difficulty (1..10);
-//   • пишутся src/data/levels.json и src/data/challenges-levels-meta.json.
+//   • пишутся src/data/levels.json, src/data/challenges-levels-meta.json и
+//     src/game/level-migration.ts.
 // Запуск: node scripts/assemble-levels.mjs
 
 import fs from 'node:fs';
@@ -22,24 +28,29 @@ const OUT_META = path.join(ROOT, 'src/data/challenges-levels-meta.json');
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
 // ---------- Главы ----------
-// id 1–195 зафиксированы исторически; новые главы идут после них.
+// Главы идут строго по прогрессии: 4×4 → 4×4 монолиты → 6×6 → 6×6 монолиты → 8×8.
+// Пятицветные поля (P) встроены в те же блоки по размеру и сложности.
 export const CHAPTER_RANGES = [
-  { id: 1, from: 1, to: 10 }, // Первые шаги (4×4)
-  { id: 2, from: 11, to: 40 }, // Первое большое поле (6×6)
-  { id: 3, from: 41, to: 61 }, // Разминка 4×4
-  { id: 4, from: 62, to: 100 }, // Шесть на шесть: основы
-  { id: 5, from: 101, to: 145 }, // Шесть на шесть: тонкости
-  { id: 6, from: 146, to: 190 }, // Шесть на шесть: мастерство
-  { id: 7, from: 191, to: 0 }, // Монолиты (to подставляется: последний монолит)
-  { id: 8, from: 0, to: 0 }, // Большое поле 8×8 (после монолитов)
+  { id: 1, from: 1, to: 16 }, // Первые шаги (4×4 классика, часть 1)
+  { id: 2, from: 17, to: 32 }, // Разминка 4×4 (классика, часть 2)
+  { id: 3, from: 33, to: 42 }, // Монолиты 4×4
+  { id: 4, from: 43, to: 98 }, // Шесть на шесть: основы (6×6 классика, часть 1)
+  { id: 5, from: 99, to: 153 }, // Шесть на шесть: тонкости (часть 2)
+  { id: 6, from: 154, to: 208 }, // Шесть на шесть: мастерство (часть 3)
+  { id: 7, from: 209, to: 229 }, // Монолиты 6×6
+  { id: 8, from: 230, to: 272 }, // Большое поле 8×8 (классика, пятый цвет и монолиты)
 ];
 
-export function chapterOfId(id, monolithEnd) {
-  if (id >= 1 && id <= 190) {
-    for (const ch of CHAPTER_RANGES) if (ch.id <= 6 && id >= ch.from && id <= ch.to) return ch.id;
-  }
-  if (id >= 191 && id <= monolithEnd) return 7;
-  return 8;
+export function chapterOfId(id) {
+  for (const ch of CHAPTER_RANGES) if (id >= ch.from && id <= ch.to) return ch.id;
+  return CHAPTER_RANGES[CHAPTER_RANGES.length - 1].id;
+}
+
+/** Блок прогрессии: сначала размер поля, внутри 4×4/6×6 — сначала классика, потом монолиты; 8×8 вместе. */
+function progressionRank(level) {
+  if (level.size === 4) return level.mode === 'blocks' ? 2 : 1;
+  if (level.size === 6) return level.mode === 'blocks' ? 4 : 3;
+  return 5;
 }
 
 // ---------- Сложность 1..10 ----------
@@ -127,6 +138,9 @@ function main() {
     ...readJson(path.join(GEN_DIR, 'classic-8x8-extra.json')).levels,
     ...readJson(path.join(GEN_DIR, 'classic-8x8-extra2.json')).levels,
   ];
+  // Пятицветные уровни (пятый цвет P): 4×4, 6×6 и 8×8; встраиваются в общую прогрессию по размеру и сложности.
+  const fivePath = path.join(GEN_DIR, 'five-colors.json');
+  const genFive = fs.existsSync(fivePath) ? readJson(fivePath).levels : [];
 
   for (const l of [...genBlocks46, ...genBlocks8]) {
     const meta = recomputeMeta(l);
@@ -150,40 +164,62 @@ function main() {
   const b8 = sortByDifficulty(genBlocks8);
   const c8 = sortByDifficulty(genClassic8);
 
-  let nextId = 196;
-  const newMonoliths = [...b4, ...b6, ...b8].map((l) => ({ ...l, id: nextId++ }));
-  const monolithEnd = nextId - 1; // последний id главы «Монолиты»
-  const newClassic = c8.map((l) => ({ ...l, id: nextId++ }));
+  // Сначала собираем все пазлы со старыми id (baseline 1–195 + сгенерированные 196–258,
+  // пятицветные 259+), затем пересобираем в единую прогрессию: размер поля →
+  // классика/монолиты → сложность. Старый id 67 — особый уровень без фона поля;
+  // флаг переносится вместе с пазлом.
+  const raw = [
+    ...levels,
+    ...[...b4, ...b6, ...b8, ...c8].map((l, i) => ({ ...l, id: 196 + i })),
+    ...genFive.map((l, i) => ({ ...l, id: 259 + i })),
+  ];
+  for (const l of raw) if (l.id === 67) l.noBg = true;
 
-  const all = [...levels, ...newMonoliths, ...newClassic];
-  for (const l of all) {
-    l.chapter = chapterOfId(l.id, monolithEnd);
-    l.difficulty = computeDifficulty(l);
-    // порядок ключей как в исходном формате (id в конце для baseline сохраняем как есть)
-    if (l.id > 195) {
-      const ordered = {
-        id: l.id,
-        size: l.size,
-        orientation: l.orientation,
-        mode: l.mode,
-        chapter: l.chapter,
-        difficulty: l.difficulty,
-        colors: l.colors,
-        rows: l.rows,
-        start: l.start,
-        end: l.end,
-        solution: l.solution,
-        ...(l.blocks ? { blocks: l.blocks } : {}),
-        meta: l.meta,
-      };
-      Object.keys(l).forEach((k) => delete l[k]);
-      Object.assign(l, ordered);
-    } else {
-      // baseline: добавляем chapter/difficulty, не меняя остальные поля
-      l.chapter = l.chapter;
-      l.difficulty = l.difficulty;
-    }
-  }
+  const enriched = raw.map((l) => ({
+    l,
+    oldId: l.id,
+    rank: progressionRank(l),
+    d: computeDifficulty(l),
+    steps: l.meta?.steps ?? 0,
+    turns: l.meta?.turns ?? 0,
+    colors: l.colors.length,
+  }));
+  enriched.sort(
+    (a, b) =>
+      a.rank - b.rank ||
+      a.d - b.d ||
+      a.steps - b.steps ||
+      a.turns - b.turns ||
+      a.colors - b.colors ||
+      a.oldId - b.oldId,
+  );
+
+  /** Старый id (до пересортировки) → новый id. */
+  const legacyMap = {};
+  const all = enriched.map((x, i) => {
+    const newId = i + 1;
+    legacyMap[x.oldId] = newId;
+    const l = x.l;
+    l.id = newId;
+    l.chapter = chapterOfId(newId);
+    l.difficulty = x.d;
+    return {
+      id: l.id,
+      size: l.size,
+      orientation: l.orientation,
+      ...(l.mode ? { mode: l.mode } : {}),
+      chapter: l.chapter,
+      difficulty: l.difficulty,
+      colors: l.colors,
+      rows: l.rows,
+      start: l.start,
+      end: l.end,
+      solution: l.solution,
+      ...(l.blocks ? { blocks: l.blocks } : {}),
+      ...(l.noBg ? { noBg: true } : {}),
+      meta: l.meta,
+    };
+  });
 
   // 3) проверка каждого уровня (8×8 — только DP; 4×4/6×6 — DP + DFS)
   let failures = 0;
@@ -214,17 +250,25 @@ function main() {
   }));
   fs.writeFileSync(OUT_META, JSON.stringify(meta) + '\n', 'utf8');
 
-  // 5) сводка
-  const newCounts = {
-    monolith4: b4.length,
-    monolith6: b6.length,
-    monolith8: b8.length,
-    classic8: c8.length,
-  };
-  console.log(`Итого уровней: ${all.length} (baseline 195 + новых ${all.length - 195})`);
-  console.log(`Новые: монолиты 4×4=${b4.length}, 6×6=${b6.length}, 8×8=${b8.length}; классические 8×8=${c8.length}`);
-  console.log(`Глава «Монолиты»: 191–${monolithEnd}; глава «8×8»: ${monolithEnd + 1}–${all.length}`);
-  console.log(`→ ${path.relative(ROOT, OUT_LEVELS)}, ${path.relative(ROOT, OUT_META)}`);
+  // 5) карта старых id → новых id для миграции сохранений
+  const MIGRATION_FILE = path.join(ROOT, 'src/game/level-migration.ts');
+  const migrationRows = Object.keys(legacyMap)
+    .map(Number)
+    .sort((a, b) => a - b)
+    .map((oldId) => `  ${oldId}: ${legacyMap[oldId]},`)
+    .join('\n');
+  const migrationTs =
+    `// Сгенерировано scripts/assemble-levels.mjs — не редактировать вручную.\n` +
+    `// Старый id уровня (порядок до пересортировки прогрессии) → новый id.\n` +
+    `export const LEVEL_ORDER_VERSION = 2;\n` +
+    `export const LEGACY_LEVEL_ID_MAP: Record<number, number> = {\n${migrationRows}\n};\n`;
+  fs.writeFileSync(MIGRATION_FILE, migrationTs, 'utf8');
+
+  // 6) сводка
+  console.log(`Итого уровней: ${all.length} (baseline 195 + сгенерированных ${all.length - 195}; из них пятицветных ${genFive.length})`);
+  console.log(`Блоки: 4×4 классика=${all.filter((l) => l.size === 4 && l.mode !== 'blocks').length}, 4×4 монолиты=${all.filter((l) => l.size === 4 && l.mode === 'blocks').length}, 6×6 классика=${all.filter((l) => l.size === 6 && l.mode !== 'blocks').length}, 6×6 монолиты=${all.filter((l) => l.size === 6 && l.mode === 'blocks').length}, 8×8 классика=${all.filter((l) => l.size === 8 && l.mode !== 'blocks').length}, 8×8 монолиты=${all.filter((l) => l.size === 8 && l.mode === 'blocks').length}`);
+  console.log(`Главы: ${CHAPTER_RANGES.map((c) => `${c.from}–${c.to}`).join(' / ')}`);
+  console.log(`→ ${path.relative(ROOT, OUT_LEVELS)}, ${path.relative(ROOT, OUT_META)}, ${path.relative(ROOT, MIGRATION_FILE)}`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

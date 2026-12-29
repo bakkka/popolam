@@ -50,8 +50,8 @@ async function drag(points) {
 
 await page.screenshot({ path: 'qa/shot-game-empty.png' });
 
-// 1) РќРµРІРµСЂРЅС‹Р№ СЂР°Р·СЂРµР·: РїСЂСЏРјР°СЏ РІРЅРёР· РїРѕ x = 1
-await drag([[1, 0], [1, 1], [1, 2], [1, 3], [1, 4]]);
+// 1) Неверный разрез: от стартовой засечки к финишной с обходом (уровень 1 — прямая x=2)
+await drag([[2, 0], [2, 1], [3, 1], [3, 2], [3, 3], [2, 3], [2, 4]]);
 const invalidStatus = await page.locator('#status').innerText();
 const invalidClass = await page.locator('#cutLayer').getAttribute('class');
 console.log('invalid status:', invalidStatus, '| svg class:', invalidClass);
@@ -65,18 +65,19 @@ console.log('after hint:', await page.locator('#status').innerText(), '| timer:'
 await page.screenshot({ path: 'qa/shot-game-hint.png' });
 await page.click('#btnReset');
 
-// 3) РџСЂР°РІРёР»СЊРЅС‹Р№ СЂР°Р·СЂРµР· РїРѕ СЂРµС€РµРЅРёСЋ
+// 3) Правильный разрез по решению
 const sol = lvl.solution;
 const start = pt(sol[0]);
 await page.mouse.move(start[0], start[1]);
 await page.mouse.down();
-for (let i = 1; i < 5; i++) {
+const mid = Math.min(sol.length, 3);
+for (let i = 1; i < mid; i++) {
   const p = pt(sol[i]);
   await page.mouse.move(p[0], p[1], { steps: 6 });
   await page.waitForTimeout(35);
 }
 await page.screenshot({ path: 'qa/shot-game-progress.png' });
-for (let i = 5; i < sol.length; i++) {
+for (let i = mid; i < sol.length; i++) {
   const p = pt(sol[i]);
   await page.mouse.move(p[0], p[1], { steps: 6 });
   await page.waitForTimeout(35);

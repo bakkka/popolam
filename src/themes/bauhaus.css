@@ -1419,3 +1419,15 @@
   border: 2px solid var(--bh-ink);
   box-shadow: 2px 2px 0 var(--bh-ink);
 }
+
+/* ---------- Пятый цвет: фиолетовый (P) — ультрафиолет Баухауса, фигура-ромб ---------- */
+:root[data-design="bauhaus"] .cell[data-color="p"] { --c: #5f3dc4; }
+:root[data-design="bauhaus"] .set-tile.c-p { --c: #5f3dc4; --c-num: #fffaf2; }
+:root[data-design="bauhaus"] .set-tile.c-p::before {
+  left: 14%;
+  top: 14%;
+  width: 72%;
+  height: 72%;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}

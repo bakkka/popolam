@@ -857,3 +857,644 @@
   margin-left: 1px;
   opacity: 0.55;
 }
+
+/* ================= СУНДУКИ 2.0: рисованные сундуки, анимация открытия, редкости ================= */
+
+/* ---------- Рисованный сундук (SVG) ---------- */
+.chest-art {
+  --chest-body: #a8693a;
+  --chest-body-2: #7a4826;
+  --chest-lid: #c98b52;
+  --chest-lid-2: #9e6638;
+  --chest-trim: #f1c56d;
+  --chest-trim-2: #b5812f;
+  --chest-lock: #ffe08a;
+  --chest-lock-2: #8a5a1e;
+  --chest-gem: #fff0b8;
+  --chest-glow: #f2b24a;
+  position: relative;
+  display: inline-block;
+  width: 84px;
+  height: 70px;
+  flex: none;
+  vertical-align: middle;
+}
+
+.chest-art-woodenChest {
+  --chest-body: #a8693a;
+  --chest-body-2: #7a4826;
+  --chest-lid: #cf9057;
+  --chest-lid-2: #a06a3a;
+  --chest-trim: #f1c56d;
+  --chest-trim-2: #b5812f;
+  --chest-lock: #ffe08a;
+  --chest-lock-2: #8a5a1e;
+  --chest-gem: #fff0b8;
+  --chest-glow: #f2b24a;
+}
+
+.chest-art-lineChest {
+  --chest-body: #287d89;
+  --chest-body-2: #1c5b64;
+  --chest-lid: #45a7b3;
+  --chest-lid-2: #2d7f8a;
+  --chest-trim: #ffd36b;
+  --chest-trim-2: #b98a2e;
+  --chest-lock: #ffe38f;
+  --chest-lock-2: #7c5618;
+  --chest-gem: #b8fff4;
+  --chest-glow: #4fd7e4;
+}
+
+.chest-art-styleChest {
+  --chest-body: #c85b4d;
+  --chest-body-2: #973f36;
+  --chest-lid: #e37f70;
+  --chest-lid-2: #b55549;
+  --chest-trim: #ffd36b;
+  --chest-trim-2: #c08f31;
+  --chest-lock: #ffe38f;
+  --chest-lock-2: #7c4218;
+  --chest-gem: #ffe08a;
+  --chest-glow: #ff8a73;
+}
+
+.chest-art-silverChest {
+  --chest-body: #8ca4bd;
+  --chest-body-2: #5f7994;
+  --chest-lid: #c7d9ea;
+  --chest-lid-2: #90a9c1;
+  --chest-trim: #f4f8ff;
+  --chest-trim-2: #a9bccf;
+  --chest-lock: #fff2b8;
+  --chest-lock-2: #7c8ba0;
+  --chest-gem: #aef4ff;
+  --chest-glow: #cfe9ff;
+}
+
+.chest-art-glow {
+  position: absolute;
+  inset: -22%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--chest-glow) 46%, transparent) 0%, color-mix(in srgb, var(--chest-glow) 16%, transparent) 46%, transparent 70%);
+  pointer-events: none;
+}
+
+.chest-svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.chest-shadow { fill: color-mix(in srgb, var(--ink) 22%, transparent); }
+
+.chest-panel { fill: var(--chest-body); }
+.chest-panel-hi { fill: var(--chest-lid); opacity: 0.55; }
+.chest-panel-shade { fill: var(--chest-body-2); opacity: 0.6; }
+.chest-band { fill: var(--chest-trim); opacity: 0.92; }
+.chest-band-shade { fill: var(--chest-trim-2); }
+.chest-rim { fill: var(--chest-trim); }
+.chest-rivet { fill: var(--chest-gem); opacity: 0.92; }
+.chest-lock-plate { fill: var(--chest-lock); stroke: var(--chest-lock-2); stroke-width: 1.4; }
+.chest-lock-hole { fill: var(--chest-lock-2); }
+.chest-lock-slit { fill: var(--chest-lock-2); }
+.chest-lid-shell { fill: var(--chest-lid); }
+.chest-lid-hi { fill: var(--chest-lid-2); opacity: 0.45; }
+.chest-lid-band { fill: var(--chest-trim); opacity: 0.9; }
+.chest-lid-band-shade { fill: var(--chest-trim-2); }
+.chest-lid-rim { fill: var(--chest-trim); }
+.chest-hasp { fill: var(--chest-trim); stroke: var(--chest-lock-2); stroke-width: 1.3; }
+.chest-hasp-hole { fill: var(--chest-lock-2); }
+
+.chest-burst-rays { opacity: 0; }
+.chest-burst-rays line { stroke: var(--chest-gem); stroke-width: 3.2; stroke-linecap: round; }
+.chest-inner-glow { fill: var(--chest-glow); opacity: 0; }
+.chest-sparkle { fill: var(--chest-gem); opacity: 0.85; }
+.chest-lid { transform-box: fill-box; transform-origin: 50% 100%; }
+
+/* ---------- Карточки сундуков: сочные, с подсветкой и «дыханием» ---------- */
+.chest-card {
+  padding: 12px 12px 11px;
+  border-width: 1.5px;
+  background:
+    radial-gradient(190px 110px at 8% 12%, color-mix(in srgb, var(--chest-accent) 24%, transparent), transparent 70%),
+    radial-gradient(160px 100px at 100% 0%, color-mix(in srgb, var(--chest-accent) 16%, transparent), transparent 72%),
+    linear-gradient(160deg, color-mix(in srgb, var(--ui-panel) 90%, transparent), color-mix(in srgb, var(--ui-panel-2) 86%, transparent));
+  border-color: color-mix(in srgb, var(--chest-accent) 38%, var(--ui-border));
+  box-shadow: 0 9px 22px color-mix(in srgb, var(--ui-shadow) 28%, transparent), inset 0 1px 0 color-mix(in srgb, #fff 26%, transparent);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.chest-card::before {
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  border-radius: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--chest-accent) 65%, #fff), var(--chest-accent), color-mix(in srgb, var(--chest-accent) 65%, #000));
+}
+
+.chest-card.affordable {
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--ui-shadow) 32%, transparent), 0 0 0 1px color-mix(in srgb, var(--chest-accent) 22%, transparent), 0 0 26px color-mix(in srgb, var(--chest-accent) 24%, transparent), inset 0 1px 0 color-mix(in srgb, #fff 28%, transparent);
+}
+
+.chest-card:active {
+  transform: scale(0.995);
+}
+
+.chest-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chest-visual {
+  flex: none;
+  width: 86px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 58%, color-mix(in srgb, var(--chest-accent) 26%, transparent), transparent 66%),
+    color-mix(in srgb, var(--ink) 5%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chest-accent) 20%, transparent);
+}
+
+.chest-visual .chest-art {
+  animation: chestFloat 3.6s ease-in-out infinite;
+}
+
+.chest-visual .chest-art-glow {
+  animation: chestGlowPulse 2.8s ease-in-out infinite;
+}
+
+.chest-visual .chest-sparkle {
+  animation: chestSparkle 2.2s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.chest-card .chest-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.chest-card .chest-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.chest-card .chest-title b {
+  font-size: 17px;
+  line-height: 1.1;
+}
+
+.chest-card .chest-title small {
+  margin-top: 1px;
+}
+
+.chest-card .chest-title .chest-tier {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 3px 7px;
+  background: color-mix(in srgb, var(--chest-accent) 20%, transparent);
+  border-color: color-mix(in srgb, var(--chest-accent) 38%, transparent);
+  color: color-mix(in srgb, var(--chest-accent) 48%, var(--ink));
+}
+
+.chest-card .chest-desc {
+  margin-top: 8px;
+}
+
+.chest-card .chest-odds {
+  margin-top: 8px;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  border-color: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.chest-card .chest-odds-bar {
+  height: 10px;
+  box-shadow: inset 0 1px 2px color-mix(in srgb, #000 25%, transparent);
+}
+
+.chest-card .odds-legend-item {
+  padding: 1px 5px 1px 4px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+.chest-pity-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.chest-pity-row .chest-pity {
+  margin-top: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.chest-pity-pips {
+  display: inline-flex;
+  gap: 2.5px;
+  flex: none;
+}
+
+.chest-pity-pips i {
+  width: 5px;
+  height: 10px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ink) 13%, transparent);
+}
+
+.chest-pity-pips i.on {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--chest-accent) 65%, #fff), var(--chest-accent));
+  box-shadow: 0 0 5px color-mix(in srgb, var(--chest-accent) 55%, transparent);
+}
+
+.chest-card .chest-open-btn {
+  position: relative;
+  overflow: hidden;
+  height: 44px;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+}
+
+.chest-card .chest-open-btn::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -40%;
+  width: 34%;
+  background: linear-gradient(100deg, transparent, color-mix(in srgb, #fff 42%, transparent), transparent);
+  transform: skewX(-18deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chest-card.affordable .chest-open-btn::after {
+  animation: chestBtnShine 2.8s ease-in-out infinite;
+}
+
+.chest-card.complete .chest-visual .chest-art,
+.chest-card.frozen .chest-visual .chest-art {
+  animation: none;
+  opacity: 0.72;
+  filter: saturate(0.7);
+}
+
+/* ---------- Модалка открытия: сундук открывается, предмет вылетает ---------- */
+.chest-result-modal {
+  position: relative;
+  overflow-x: hidden;
+}
+
+.chest-stage {
+  position: relative;
+  height: 132px;
+  margin: -2px 0 -16px;
+  display: grid;
+  place-items: center;
+}
+
+.chest-stage-rays {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 250px;
+  height: 250px;
+  transform: translate(-50%, -50%) scale(0.4);
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--rarity) 42%, transparent) 0deg 7deg, transparent 7deg 22deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, #000 32%, transparent 66%);
+  mask-image: radial-gradient(circle, #000 0%, #000 32%, transparent 66%);
+  opacity: 0;
+  pointer-events: none;
+  animation: chestStageRays 1.15s ease-out 0.62s both;
+}
+
+.chest-stage .chest-art {
+  width: 156px;
+  height: 130px;
+  animation: chestArtEnter 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+.chest-art-opening .chest-lid {
+  animation: chestLidOpen 0.74s cubic-bezier(0.2, 0.82, 0.28, 1.16) 0.5s both;
+}
+
+.chest-art-opening .chest-body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: chestBodyBump 0.56s ease-out 0.46s both;
+}
+
+.chest-art-opening .chest-burst-rays {
+  animation: chestBurstRays 1.05s ease-out 0.78s both;
+}
+
+.chest-art-opening .chest-inner-glow {
+  animation: chestInnerGlow 1.15s ease-out 0.52s both;
+}
+
+.chest-art-opening .chest-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chestSparkle 1.3s ease-in-out 0.86s infinite;
+  animation-delay: calc(0.86s + var(--d, 0s));
+}
+
+.chest-confetti {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.chest-confetti i {
+  position: absolute;
+  left: -3.5px;
+  top: -5px;
+  width: 7px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--cc);
+  opacity: 0;
+  animation: chestConfetti 1s cubic-bezier(0.15, 0.7, 0.3, 1) calc(0.84s + var(--delay)) both;
+}
+
+.chest-result-top {
+  position: relative;
+  z-index: 2;
+  animation: chestRewardReveal 0.64s cubic-bezier(0.18, 0.89, 0.32, 1.12) 0.9s both;
+}
+
+.chest-result-modal .chest-result-preview {
+  animation: chestPreviewPop 0.7s cubic-bezier(0.16, 1.05, 0.3, 1.15) 1s both;
+}
+
+.chest-result-shine {
+  position: absolute;
+  inset: 4px;
+  z-index: 3;
+  border-radius: 26px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.chest-result-shine::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: -50%;
+  width: 36%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-18deg);
+  animation: chestPreviewShine 1.6s ease-in-out 1.45s both;
+}
+
+.chest-result-rarity .rarity-pips {
+  margin-left: 3px;
+  font-size: 8px;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+.chest-result-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  animation: chestActionsIn 0.4s ease-out 1.35s both;
+}
+
+.chest-result-modal.rarity-legendary .chest-result-preview::before {
+  border-color: color-mix(in srgb, var(--rarity) 78%, #fff 18%);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--ui-shadow) 42%, transparent), 0 0 0 3px color-mix(in srgb, var(--rarity) 22%, transparent), 0 0 30px color-mix(in srgb, var(--rarity) 46%, transparent), inset 0 2px 0 color-mix(in srgb, #fff 34%, transparent);
+}
+
+.chest-result-modal.rarity-epic .chest-result-preview::before {
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--ui-shadow) 40%, transparent), 0 0 0 2px color-mix(in srgb, var(--rarity) 18%, transparent), 0 0 22px color-mix(in srgb, var(--rarity) 36%, transparent), inset 0 2px 0 color-mix(in srgb, #fff 30%, transparent);
+}
+
+@keyframes chestFloat {
+  0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+  50% { transform: translateY(-3.5px) rotate(1deg); }
+}
+
+@keyframes chestGlowPulse {
+  0%, 100% { opacity: 0.62; transform: scale(0.94); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes chestSparkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.65); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes chestBtnShine {
+  0%, 55% { left: -45%; opacity: 0; }
+  62% { opacity: 1; }
+  85%, 100% { left: 120%; opacity: 0; }
+}
+
+@keyframes chestArtEnter {
+  0% { opacity: 0; transform: translateY(10px) scale(0.82); }
+  60% { opacity: 1; transform: translateY(-2px) scale(1.04); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes chestLidOpen {
+  0% { transform: translateY(0) rotate(0deg); }
+  28% { transform: translateY(1px) rotate(2deg); }
+  62% { transform: translateY(-13px) rotate(-9deg); }
+  100% { transform: translateY(-19px) rotate(-13deg); }
+}
+
+@keyframes chestBodyBump {
+  0%, 100% { transform: scale(1, 1); }
+  35% { transform: scale(1.035, 0.96); }
+  68% { transform: scale(0.985, 1.025); }
+}
+
+@keyframes chestBurstRays {
+  0% { opacity: 0; transform: scale(0.35); transform-origin: 60px 46px; }
+  35% { opacity: 1; transform: scale(1.06); transform-origin: 60px 46px; }
+  100% { opacity: 0; transform: scale(1.22); transform-origin: 60px 46px; }
+}
+
+@keyframes chestInnerGlow {
+  0% { opacity: 0; }
+  25% { opacity: 0.95; }
+  75% { opacity: 0.8; }
+  100% { opacity: 0.45; }
+}
+
+@keyframes chestStageRays {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.35) rotate(-12deg); }
+  32% { opacity: 0.95; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+  100% { opacity: 0.25; transform: translate(-50%, -50%) scale(1.08) rotate(10deg); }
+}
+
+@keyframes chestConfetti {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.5); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.85); }
+}
+
+@keyframes chestRewardReveal {
+  0% { opacity: 0; transform: translateY(30px) scale(0.84); }
+  65% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes chestPreviewPop {
+  0% { transform: scale(0.55) rotate(-6deg); opacity: 0; }
+  62% { transform: scale(1.09) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes chestPreviewShine {
+  0% { left: -55%; opacity: 0; }
+  20% { opacity: 1; }
+  100% { left: 130%; opacity: 0; }
+}
+
+@keyframes chestActionsIn {
+  0% { transform: translateY(8px); }
+  100% { transform: translateY(0); }
+}
+
+@media (max-height: 520px) {
+  .chest-stage {
+    height: 100px;
+    margin-bottom: -20px;
+  }
+  .chest-stage .chest-art {
+    width: 120px;
+    height: 100px;
+  }
+  .chest-result-modal .chest-result-preview {
+    width: 88px;
+    height: 88px;
+    margin: 6px auto 5px;
+  }
+  .chest-result-swatch {
+    width: 68px !important;
+    height: 68px !important;
+  }
+}
+
+@media (max-width: 370px) {
+  .chest-visual {
+    width: 76px;
+    height: 66px;
+  }
+  .chest-art {
+    width: 74px;
+    height: 62px;
+  }
+  .chest-card .chest-title b {
+    font-size: 15.5px;
+  }
+}
+
+/* ---------- Редкости в коллекции ---------- */
+.collect-item[data-rarity]:not(.selected) {
+  border-color: color-mix(in srgb, var(--rarity) 36%, #eadfce);
+  background:
+    linear-gradient(155deg, color-mix(in srgb, var(--rarity) 8%, #f7efe2), #f7efe2 62%);
+}
+
+.collect-item[data-rarity] .collect-preview {
+  background: color-mix(in srgb, var(--rarity) 17%, #ece2d2);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--rarity) 45%, transparent), 0 3px 8px rgba(47, 76, 80, 0.14);
+}
+
+.collect-item.rarity-epic:not(.selected):not(.locked) {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--rarity) 16%, transparent), 0 4px 12px color-mix(in srgb, var(--rarity) 20%, transparent);
+}
+
+.collect-item.rarity-legendary:not(.selected):not(.locked) {
+  border-color: color-mix(in srgb, var(--rarity) 62%, #eadfce);
+  background:
+    linear-gradient(155deg, color-mix(in srgb, var(--rarity) 16%, #fff6e5), #f9f0e1 58%, color-mix(in srgb, var(--rarity) 10%, #f7efe2));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--rarity) 24%, transparent), 0 5px 14px color-mix(in srgb, var(--rarity) 28%, transparent);
+}
+
+.collect-item.locked[data-rarity] {
+  background: color-mix(in srgb, var(--rarity) 5%, #f1eadf);
+  border-color: color-mix(in srgb, var(--rarity) 22%, #e4d8c6);
+}
+
+.collect-item.locked[data-rarity] .collect-preview {
+  background: color-mix(in srgb, var(--rarity) 11%, #e6dccb);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rarity) 26%, transparent);
+}
+
+.collect-rarity {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  width: fit-content;
+  font-size: 8.5px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--rarity) 62%, #33484a);
+  white-space: nowrap;
+}
+
+.collect-rarity i {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--rarity);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--rarity) 25%, transparent);
+}
+
+.collect-item.locked .collect-rarity {
+  opacity: 0.66;
+}
+
+/* ---------- Уважение к prefers-reduced-motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .chest-visual .chest-art,
+  .chest-visual .chest-art-glow,
+  .chest-sparkle,
+  .chest-card.affordable .chest-open-btn::after,
+  .chest-stage-rays,
+  .chest-stage .chest-art,
+  .chest-art-opening .chest-lid,
+  .chest-art-opening .chest-body,
+  .chest-art-opening .chest-burst-rays,
+  .chest-art-opening .chest-inner-glow,
+  .chest-result-top,
+  .chest-result-modal .chest-result-preview,
+  .chest-result-shine::after,
+  .chest-result-actions,
+  .chest-confetti i {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+  .chest-burst-rays { opacity: 0.85; }
+  .chest-inner-glow { opacity: 0.85; }
+  .chest-stage-rays { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+  .chest-art-opening .chest-lid { transform: translateY(-19px) rotate(-13deg); }
+  .chest-confetti { display: none; }
+}

@@ -25,10 +25,12 @@
   --n20-y: #f5c93f;
   --n20-t: #147a52;
   --n20-b: #3f74d6;
+  --n20-p: #8b4fc0;
   --n20-y-ink: #2a2004;
   --n20-r-ink: #fffdf4;
   --n20-t-ink: #fffdf4;
   --n20-b-ink: #fffdf4;
+  --n20-p-ink: #fffdf4;
 
   --n20-font-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --n20-font-display: "Bahnschrift", "Arial Narrow", "Segoe UI", sans-serif;

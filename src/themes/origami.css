@@ -408,6 +408,8 @@
 :root[data-design="origami"] .cell[data-color="r"] { --nc: #e2604a; }
 :root[data-design="origami"] .cell[data-color="t"] { --nc: #5fa894; }
 :root[data-design="origami"] .cell[data-color="b"] { --nc: #5168a8; }
+/* Пятый цвет (P): #8f6cbf */
+:root[data-design="origami"] .cell[data-color="p"] { --nc: #8f6cbf; }
 
 :root[data-design="origami"] .cell::before {
   left: 50%;
@@ -536,6 +538,7 @@
 :root[data-design="origami"] .set-tile.c-r { --sc: #e2604a; }
 :root[data-design="origami"] .set-tile.c-t { --sc: #5fa894; }
 :root[data-design="origami"] .set-tile.c-b { --sc: #5168a8; }
+:root[data-design="origami"] .set-tile.c-p { --sc: #8f6cbf; }
 
 :root[data-design="origami"] .set-tile b {
   font-family: var(--serif);

@@ -403,6 +403,8 @@
 :root[data-design="artdeco"] .cell[data-color="r"] { --nc: #b03552; }
 :root[data-design="artdeco"] .cell[data-color="t"] { --nc: #1f8069; }
 :root[data-design="artdeco"] .cell[data-color="b"] { --nc: #2f5596; }
+/* Пятый цвет (P): #6f4a94 */
+:root[data-design="artdeco"] .cell[data-color="p"] { --nc: #6f4a94; }
 
 :root[data-design="artdeco"] .cell::before {
   left: 16%;
@@ -539,6 +541,7 @@
 :root[data-design="artdeco"] .set-tile.c-r { --sc: #b03552; }
 :root[data-design="artdeco"] .set-tile.c-t { --sc: #1f8069; }
 :root[data-design="artdeco"] .set-tile.c-b { --sc: #2f5596; }
+:root[data-design="artdeco"] .set-tile.c-p { --sc: #6f4a94; }
 
 :root[data-design="artdeco"] .set-tile b {
   font-family: var(--serif);

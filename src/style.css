@@ -711,6 +711,14 @@ button {
   grid-template-rows: repeat(var(--n), 1fr);
 }
 
+/* Базовые цвета клеток (классическая палитра). Темы переопределяют --c
+   через свои селекторы :root[data-design="…"] .cell[data-color="…"]. */
+.cell[data-color="y"] { --c: #f2b94c; }
+.cell[data-color="r"] { --c: #ee6b5c; }
+.cell[data-color="t"] { --c: #3f98a4; }
+.cell[data-color="b"] { --c: #4f75c4; }
+.cell[data-color="p"] { --c: #8a5fd0; }
+
 .cell {
   margin: calc(var(--gap) / 2);
   border-radius: 21%;
@@ -1157,7 +1165,34 @@ button {
 .set-tile.c-r { --c: #ee6b5c; --c-lo: #dd5749; --c-hi: #f58477; --c-deep: rgba(150, 50, 38, 0.36); --c-num: #fffaf2; }
 .set-tile.c-t { --c: #3f98a4; --c-lo: #2f8591; --c-hi: #56adb8; --c-deep: rgba(24, 86, 96, 0.36); --c-num: #fffaf2; }
 .set-tile.c-b { --c: #4f75c4; --c-lo: #3f63b0; --c-hi: #688bd3; --c-deep: rgba(30, 58, 122, 0.36); --c-num: #fffaf2; }
+/* Пятый цвет — фиолетовый (P) */
+.set-tile.c-p { --c: #8a5fd0; --c-lo: #7449bd; --c-hi: #a07ee6; --c-deep: rgba(66, 36, 132, 0.36); --c-num: #fffaf2; }
 .set-tile.c-y b { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28); }
+
+/* Пять цветов: ряд из пяти плиток сам подстраивается под ширину панели
+   (390px, 360px, узкие экраны и ландшафт). Размер плитки ограничен 58px,
+   чтобы не отличаться от четырёхцветной панели. */
+.panel-set .set-row.five {
+  width: 100%;
+  gap: 7px;
+}
+.set-row.five .set-tile {
+  flex: 1 1 0;
+  width: auto !important;
+  min-width: 0;
+  max-width: 58px;
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+}
+@media (max-width: 370px) {
+  .panel-set .set-row.five { gap: 5px; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .panel-set .set-row.five { gap: 5px; }
+  .set-row.five .set-tile { max-width: 46px; }
+  .panel-set .set-row.five .set-tile b { font-size: 21px; }
+  [data-symbols='on'] .set-row.five .tile-glyph { width: 12px; height: 12px; top: 3px; right: 3px; }
+}
 
 /* Вариант «Равные половины» — слева = справа */
 .panel-halves {

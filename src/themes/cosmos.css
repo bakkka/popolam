@@ -363,6 +363,8 @@
 }
 
 /* Клетки-планеты */
+/* Пятый цвет (P): кислотный лайм — фиолетовый уже занят цветом B */
+:root[data-design="cosmos"] .cell[data-color="p"] { --c: #a6f25c; }
 :root[data-design="cosmos"] .cell {
   border-radius: 27%;
   background:
@@ -512,6 +514,8 @@
 :root[data-design="cosmos"] .set-tile.c-r { --sc: #ff5d8f; }
 :root[data-design="cosmos"] .set-tile.c-t { --sc: #2fd4c4; }
 :root[data-design="cosmos"] .set-tile.c-b { --sc: #7c6bff; }
+/* Пятый цвет (P): кислотный лайм */
+:root[data-design="cosmos"] .set-tile.c-p { --sc: #a6f25c; }
 
 :root[data-design="cosmos"] .set-tile b {
   font-family: var(--serif);
@@ -522,7 +526,8 @@
 }
 
 :root[data-design="cosmos"] .set-tile.c-y b,
-:root[data-design="cosmos"] .set-tile.c-t b {
+:root[data-design="cosmos"] .set-tile.c-t b,
+:root[data-design="cosmos"] .set-tile.c-p b {
   color: #061030;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
 }

@@ -987,3 +987,7 @@
 :root[data-design="knit"] .toast.success {
   background: rgba(62, 124, 108, 0.96);
 }
+
+/* ---------- Пятый цвет: фиолетовый (P) — сливовая шерсть ---------- */
+:root[data-design="knit"] .cell[data-color="p"] { --c: #9a6bab; }
+:root[data-design="knit"] .set-tile.c-p { --c: #9a6bab; --c-lo: #825590; --c-hi: #b18ec0; --c-deep: rgba(64, 40, 76, 0.36); --c-num: #fffaf2; }

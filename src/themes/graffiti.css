@@ -553,6 +553,8 @@
 :root[data-design="graffiti"] .cell[data-color="y"] { --gr-c1: #f1fb62; --gr-c2: #c6dd1f; }
 :root[data-design="graffiti"] .cell[data-color="t"] { --gr-c1: #67f5e9; --gr-c2: #12bfc1; }
 :root[data-design="graffiti"] .cell[data-color="b"] { --gr-c1: #b195ff; --gr-c2: #6d45ea; }
+/* Пятый цвет (P): апельсиновый спрей — фиолетовый занят цветом B */
+:root[data-design="graffiti"] .cell[data-color="p"] { --gr-c1: #ffa24d; --gr-c2: #f06f1f; }
 
 :root[data-design="graffiti"] .cell {
   border-radius: 24% 19% 26% 20%;
@@ -765,6 +767,11 @@
 }
 
 :root[data-design="graffiti"] .set-tile.c-y b {
+  color: #fffaf0;
+  text-shadow: 2px 2px 0 var(--gr-black);
+}
+:root[data-design="graffiti"] .set-tile.c-p { --c: #ff8a3c; }
+:root[data-design="graffiti"] .set-tile.c-p b {
   color: #fffaf0;
   text-shadow: 2px 2px 0 var(--gr-black);
 }

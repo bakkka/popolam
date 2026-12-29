@@ -246,6 +246,8 @@
   --n20-r-ink: #ffffff;
   --n20-t-ink: #ffffff;
   --n20-b-ink: #ffffff;
+  --n20-p: #8a5fd0;
+  --n20-p-ink: #ffffff;
 
   /* Модалки и служебные экраны */
   --n20-modal-bg: var(--n20-card-bg);
@@ -792,6 +794,10 @@
     --cell-c: var(--n20-b);
   }
 
+  .cell[data-color="p"] {
+    --cell-c: var(--n20-p);
+  }
+
   .cell {
     background: linear-gradient(
       160deg,
@@ -927,6 +933,11 @@
   .set-tile.c-b {
     --tc: var(--n20-b);
     --tile-ink: var(--n20-b-ink);
+  }
+
+  .set-tile.c-p {
+    --tc: var(--n20-p);
+    --tile-ink: var(--n20-p-ink);
   }
 
   .set-tile.mismatch {

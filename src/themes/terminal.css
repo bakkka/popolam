@@ -26,10 +26,12 @@
   --n20-y: #ffd447;
   --n20-t: #3bf0a5;
   --n20-b: #5aa7ff;
+  --n20-p: #d96bff;
   --n20-r-ink: #04110c;
   --n20-y-ink: #04110c;
   --n20-t-ink: #04110c;
   --n20-b-ink: #04110c;
+  --n20-p-ink: #04110c;
 
   --n20-font-body: "Cascadia Mono", "Cascadia Code", Consolas, "Courier New", monospace;
   --n20-font-display: "Cascadia Mono", Consolas, "Courier New", monospace;

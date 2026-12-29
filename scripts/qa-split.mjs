@@ -38,7 +38,7 @@ async function openContext({ design = 'classic', line = 'ribbon', winStyle, prog
       localStorage.setItem('popolam.settings.v1', JSON.stringify(st));
       localStorage.setItem(
         'popolam.progress.v1',
-        JSON.stringify(progress ?? { completed: {}, demoUnlockAll: true }),
+        JSON.stringify({ ...(progress ?? { completed: {}, demoUnlockAll: true }), meta: { levelOrder: 2, ...((progress && progress.meta) || {}) } }),
       );
     },
     { design, line, winStyle, progress },
@@ -311,11 +311,11 @@ function checkCellMotion(tag, info) {
 const samples = [
   { idx: 0, tag: 'L1 4×4' },
   { idx: 1, tag: 'L2 4×4' },
-  { idx: 10, tag: 'L11 6×6' },
-  { idx: 24, tag: 'L25 6×6 зигзаг' },
-  { idx: 40, tag: 'L41 4×4 новая' },
+  { idx: 11, tag: 'L12 4×4 5 цветов' },
+  { idx: 42, tag: 'L43 6×6' },
+  { idx: 60, tag: 'L61 6×6' },
   { idx: 100, tag: 'L101 6×6' },
-  { idx: 189, tag: 'L190 6×6 финал' },
+  { idx: 206, tag: 'L207 6×6 финал' },
 ];
 for (const s of samples) {
   const lvl = LEVELS[s.idx];
@@ -348,8 +348,8 @@ for (const s of samples) {
 // 2) Режим «Контур» вокруг сжатой группы, без фона
 for (const s of [
   { idx: 0, tag: 'L1 4×4 [контур]' },
-  { idx: 10, tag: 'L11 6×6 [контур]' },
-  { idx: 189, design: 'neon', tag: 'L190 neon [контур]' },
+  { idx: 42, tag: 'L43 6×6 [контур]' },
+  { idx: 206, design: 'neon', tag: 'L207 neon [контур]' },
 ]) {
   const lvl = LEVELS[s.idx];
   const { context, page, errors } = await openContext({ design: s.design ?? 'classic', winStyle: 'outline' });
@@ -407,19 +407,21 @@ for (const design of ['classic', 'neon', 'cosmos', 'confection', 'winter', 'aqua
   await context.close();
 }
 
-// 5) Уровень 67 — поле без фона с самого начала, соседние уровни — с фоном
+// 5) Особый уровень без фона поля (бывший №67, флаг noBg) — соседние уровни с фоном
 {
   const { context, page, errors } = await openContext();
-  await openLevel(page, 65);
+  const bareIdx = LEVELS.findIndex((l) => l.noBg === true);
+  const normalIdx = Math.max(0, bareIdx - 1);
+  await openLevel(page, normalIdx);
   const normal = await page.evaluate(() => {
     const card = document.querySelector('.board-card');
     const cs = getComputedStyle(card);
     return { noBg: card.classList.contains('no-bg'), bg: `${cs.backgroundImage}|${cs.backgroundColor}` };
   });
-  check('level 66 keeps normal field background', !normal.noBg && normal.bg !== 'none|rgba(0, 0, 0, 0)', JSON.stringify(normal));
+  check(`level ${LEVELS[normalIdx].id} keeps normal field background`, !normal.noBg && normal.bg !== 'none|rgba(0, 0, 0, 0)', JSON.stringify(normal));
   await page.evaluate(() => document.querySelector('#btnBack')?.click());
   await page.waitForSelector('#btnCollection');
-  await openLevel(page, 66);
+  await openLevel(page, bareIdx);
   const bare = await page.evaluate(() => {
     const card = document.querySelector('.board-card');
     const wrap = document.querySelector('#boardWrap');
@@ -437,8 +439,8 @@ for (const design of ['classic', 'neon', 'cosmos', 'confection', 'winter', 'aqua
     };
   });
   check(
-    'level 67 is without field background from the start',
-    bare.title.includes('67') &&
+    `level ${LEVELS[bareIdx].id} is without field background from the start`,
+    bare.title.includes(String(LEVELS[bareIdx].id)) &&
       bare.noBg &&
       bare.cardBg === 'none|rgba(0, 0, 0, 0)' &&
       bare.cardBorder === 'rgba(0, 0, 0, 0)' &&
@@ -448,7 +450,7 @@ for (const design of ['classic', 'neon', 'cosmos', 'confection', 'winter', 'aqua
       bare.wrapShadow === 'none',
     JSON.stringify(bare),
   );
-  check('no errors in level 67 no-bg scenario', errors.length === 0, errors.join('; '));
+  check('no errors in no-bg level scenario', errors.length === 0, errors.join('; '));
   await context.close();
 }
 

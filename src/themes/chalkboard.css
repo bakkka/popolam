@@ -26,10 +26,12 @@
   --n20-y: #f5dc72;
   --n20-t: #6fd2bd;
   --n20-b: #8fa9f0;
+  --n20-p: #c49bf0;
   --n20-y-ink: #3a3006;
   --n20-r-ink: #3a1612;
   --n20-t-ink: #0e332c;
   --n20-b-ink: #121f42;
+  --n20-p-ink: #2a1640;
 
   --n20-font-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --n20-font-display: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;

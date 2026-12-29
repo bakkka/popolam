@@ -1181,3 +1181,7 @@
   color: #ffe6e0;
   background: rgba(70, 28, 40, 0.97);
 }
+
+/* ---------- Пятый цвет: фиолетовый (P) — лиловые чернила ---------- */
+:root[data-design="blueprint"] .cell[data-color="p"] { --c: #b18cff; }
+:root[data-design="blueprint"] .set-tile.c-p { --c: #b18cff; --c-lo: #9870ea; --c-hi: #c9aaff; --c-deep: rgba(58, 40, 112, 0.36); --c-num: #1b2b55; }

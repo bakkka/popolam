@@ -62,7 +62,16 @@ challengeChecks.push({
   value: `${c4c3.length} всего / ${c4c3classic.length} классических`,
   ok: c4c3.length >= 17 && c4c3classic.length === 17 && c4c3classic.every((l) => !l.colors.includes('B') && l.colors.length === 3),
 });
-challengeChecks.push({ id: 'path_first_big', need: 'уровень 11 — 6×6', value: byId.get(11)?.size, ok: byId.get(11)?.size === 6 });
+const challenges = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/challenges.json'), 'utf8'));
+const firstBig = challenges.find((c) => c.id === 'path_first_big');
+const firstBigIds = firstBig?.condition?.filter?.ids ?? [];
+const firstSixId = levels.find((l) => l.size === 6)?.id;
+challengeChecks.push({
+  id: 'path_first_big',
+  need: 'задание «Первое большое поле» указывает на первое поле 6×6',
+  value: `ids=${JSON.stringify(firstBigIds)} (первое 6×6 — id ${firstSixId})`,
+  ok: firstBigIds.length === 1 && firstBigIds[0] === firstSixId && byId.get(firstSixId)?.size === 6,
+});
 const straight = levels.filter((l) => (rowById.get(l.id).turns ?? 99) <= 0);
 challengeChecks.push({ id: 'mech_straight_line', need: 'ровно 1 поле с 0 поворотов', value: straight.length, ok: straight.length === 1 });
 const le2 = levels.filter((l) => (rowById.get(l.id).turns ?? 99) <= 2);
@@ -71,8 +80,30 @@ const ge8turns = countWhere((l) => (rowById.get(l.id).turns ?? 0) >= 8);
 challengeChecks.push({ id: 'path_turns_eight', need: '≥ 10 полей с поворотами ≥ 8 (min_turns: 8)', value: ge8turns, ok: ge8turns >= 10 });
 const ge14steps = countWhere((l) => (rowById.get(l.id).steps ?? 0) >= 14);
 challengeChecks.push({ id: 'path_long_route', need: '≥ 20 полей с отрезками ≥ 14 (min_steps: 14)', value: ge14steps, ok: ge14steps >= 20 });
-const boss190 = rowById.get(190);
-challengeChecks.push({ id: 'boss_190', need: 'уровень 190 существует, 6×6, решение единственно', value: boss190 ? `${boss190.size}×${boss190.size}, solutions=${boss190.solutions}` : 'нет', ok: Boolean(boss190 && boss190.ok) });
+const boss208 = rowById.get(208);
+const bossChallenges = ['speed_boss_75', 'speed_boss_50', 'mech_one_gesture_190', 'legend_exam_190'].map((id) => challenges.find((c) => c.id === id));
+const bossFiltersOk = bossChallenges.every((c) => JSON.stringify(c?.condition?.filter?.ids) === '[208]');
+challengeChecks.push({
+  id: 'boss_208',
+  need: 'уровень 208 (последнее классическое 6×6) существует, решение единственно; босс-задания ссылаются на 208',
+  value: `${boss208 ? boss208.size + '×' + boss208.size + ', solutions=' + boss208.solutions : 'нет'}; filtersOk=${bossFiltersOk}`,
+  ok: Boolean(boss208 && boss208.ok) && bossFiltersOk,
+});
+const rank = (l) => (l.size === 4 ? (l.mode === 'blocks' ? 2 : 1) : l.size === 6 ? (l.mode === 'blocks' ? 4 : 3) : 5);
+let orderOk = true;
+let orderBad = '';
+for (let i = 1; i < levels.length; i++) {
+  if (rank(levels[i - 1]) > rank(levels[i])) { orderOk = false; orderBad = `${levels[i - 1].id}→${levels[i].id}`; break; }
+  if (rank(levels[i - 1]) === rank(levels[i]) && (levels[i].difficulty ?? 0) < (levels[i - 1].difficulty ?? 0) - 1e-9) {
+    orderOk = false; orderBad = `сложность ${levels[i - 1].id}→${levels[i].id}`; break;
+  }
+}
+challengeChecks.push({
+  id: 'order_progression',
+  need: '4×4 классика → 4×4 монолиты → 6×6 классика → 6×6 монолиты → 8×8; сложность внутри блока не убывает',
+  value: orderOk ? 'ok' : orderBad,
+  ok: orderOk,
+});
 const allUnique = rows.every((r) => r.solutions === 1);
 challengeChecks.push({ id: 'all_unique', need: 'у всех уровней ровно 1 решение', value: rows.filter((r) => r.solutions === 1).length + '/' + rows.length, ok: allUnique });
 
@@ -80,22 +111,21 @@ challengeChecks.push({ id: 'all_unique', need: 'у всех уровней ро�
 let baselineDiff = [];
 let metaDiff = [];
 if (!USE_BASELINE) {
-  for (let id = 1; id <= 195; id++) {
-    const a = byId.get(id);
-    const b = baseline.find((l) => l.id === id);
+  const sig = (l) => JSON.stringify([l.size, l.orientation ?? 'v', l.mode ?? 'classic', l.rows, l.start, l.end, l.solution, l.blocks ?? null]);
+  const finalBySig = new Map(levels.map((l) => [sig(l), l]));
+  for (const b of baseline) {
+    const a = finalBySig.get(sig(b));
     if (!a) {
-      baselineDiff.push(`#${id} отсутствует`);
+      baselineDiff.push(`старый #${b.id} отсутствует или структурно изменён`);
       continue;
-    }
-    for (const field of ['size', 'orientation', 'mode', 'rows', 'start', 'end', 'solution', 'blocks']) {
-      if (JSON.stringify(a[field] ?? null) !== JSON.stringify(b[field] ?? null)) baselineDiff.push(`#${id}: изменено поле ${field}`);
     }
     const ma = a.meta ?? {};
     const mb = b.meta ?? {};
     for (const field of ['steps', 'turns', 'blockShapes', 'anchorBlocks', 'baseSolutions', 'loadBearing', 'counts']) {
-      if (JSON.stringify(ma[field] ?? null) !== JSON.stringify(mb[field] ?? null)) metaDiff.push(`#${id}.meta.${field}: ${JSON.stringify(mb[field])} → ${JSON.stringify(ma[field])}`);
+      if (JSON.stringify(ma[field] ?? null) !== JSON.stringify(mb[field] ?? null)) metaDiff.push(`#${a.id}.meta.${field} (старый #${b.id}): ${JSON.stringify(mb[field])} → ${JSON.stringify(ma[field])}`);
     }
   }
+  if (finalBySig.size !== levels.length) baselineDiff.push('в наборе есть дублирующиеся пазлы');
   const cm = JSON.parse(fs.readFileSync(META_FILE, 'utf8'));
   const cmById = new Map(cm.map((m) => [m.id, m]));
   for (const l of levels) {

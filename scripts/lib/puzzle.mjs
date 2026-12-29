@@ -6,7 +6,9 @@
 // Разрез — простой путь по внутренним вершинам решётки от засечки start (на границе)
 // до засечки end (на границе). Внутренние вершины пути не лежат на границе поля.
 
-export const LETTERS = ['R', 'Y', 'T', 'B'];
+/** Буквы цветов: R, Y, T, B — классические четыре, P — пятый (фиолетовый), используется в 5-цветных уровнях. */
+export const LETTERS = ['R', 'Y', 'T', 'B', 'P'];
+export const MAX_COLORS = 5;
 
 // ---------- Детерминированный RNG ----------
 export function mulberry32(seed) {
@@ -394,7 +396,7 @@ export function dpCount(grid, N, sx, ex, opts = {}) {
   const blocks = opts.blocks ?? [];
   if (!anyNotch && (sx < 1 || sx > N - 1 || ex < 1 || ex > N - 1)) return { count: 0, solutions: [] };
 
-  // цвета: индексы по первому вхождению (до 4 цветов)
+  // цвета: индексы по первому вхождению (до 5 цветов: R, Y, T, B, P)
   const colorIdx = new Map();
   const col = new Uint8Array(CELLS);
   for (let i = 0; i < CELLS; i++) {
@@ -406,14 +408,15 @@ export function dpCount(grid, N, sx, ex, opts = {}) {
     }
     col[i] = ci;
   }
-  const total = [0, 0, 0, 0];
+  if (colorIdx.size > MAX_COLORS) return { count: 0, solutions: [] };
+  const total = [0, 0, 0, 0, 0];
   for (let i = 0; i < CELLS; i++) total[col[i]]++;
   if (total.some((n) => n % 2 !== 0)) return { count: 0, solutions: [] };
   const need = total.map((n) => n / 2);
 
-  const suffix = Array.from({ length: N + 1 }, () => [0, 0, 0, 0]);
+  const suffix = Array.from({ length: N + 1 }, () => [0, 0, 0, 0, 0]);
   for (let r = N - 1; r >= 0; r--) {
-    for (let c = 0; c < 4; c++) suffix[r][c] = suffix[r + 1][c];
+    for (let c = 0; c < MAX_COLORS; c++) suffix[r][c] = suffix[r + 1][c];
     for (let c = 0; c < N; c++) suffix[r][col[r * N + c]]++;
   }
 
@@ -444,9 +447,9 @@ export function dpCount(grid, N, sx, ex, opts = {}) {
     for (let c = 0; c < labels.length; c++) code += labels[c] * Math.pow(2, 8 + 3 * c);
     return code;
   }
-  // Код количеств: по 6 бит на цвет (0..63).
+  // Код количеств: по 6 бит на цвет (0..63), до 5 цветов → 30 бит (безопасно для bitwise-сдвигов).
   function encodeCounts(c) {
-    return c[0] + c[1] * 64 + c[2] * 4096 + c[3] * 262144;
+    return c[0] + c[1] * 64 + c[2] * 4096 + c[3] * 262144 + c[4] * 16777216;
   }
 
   let dp = new Map(); // lc -> Map(countCode -> ways)
@@ -467,10 +470,10 @@ export function dpCount(grid, N, sx, ex, opts = {}) {
   for (let k = kFrom; k <= kTo; k++) {
     const mask = (1 << k) - 1;
     if (!maskRowOk(0, mask)) continue;
-    const cnt = [0, 0, 0, 0];
+    const cnt = [0, 0, 0, 0, 0];
     for (let c = 0; c < k; c++) cnt[col[c]]++;
     let ok = true;
-    for (let x = 0; x < 4; x++) if (cnt[x] > need[x] || need[x] - cnt[x] > suffix[1][x]) ok = false;
+    for (let x = 0; x < MAX_COLORS; x++) if (cnt[x] > need[x] || need[x] - cnt[x] > suffix[1][x]) ok = false;
     if (!ok) continue;
     add(dp, encodeLabels(mask, new Int8Array(N)), encodeCounts(cnt), 1);
   }
@@ -563,33 +566,29 @@ export function dpCount(grid, N, sx, ex, opts = {}) {
           transCache.set(cacheKey, res);
         }
         if (res === 0) continue;
-        let dc0 = 0;
-        let dc1 = 0;
-        let dc2 = 0;
-        let dc3 = 0;
+        const dc = [0, 0, 0, 0, 0];
         for (let c = 0; c < N; c++) {
           if ((newMask >> c) & 1) {
             const cc = rowColors[c];
-            if (cc === 0) dc0++;
-            else if (cc === 1) dc1++;
-            else if (cc === 2) dc2++;
-            else dc3++;
+            if (cc < MAX_COLORS) dc[cc]++;
           }
         }
         for (const [ccode, ways] of cmap) {
-          const c0 = (ccode & 63) + dc0;
-          const c1 = ((ccode >> 6) & 63) + dc1;
-          const c2 = ((ccode >> 12) & 63) + dc2;
-          const c3 = ((ccode >> 18) & 63) + dc3;
-          if (c0 > need[0] || c1 > need[1] || c2 > need[2] || c3 > need[3]) continue;
+          const c0 = (ccode & 63) + dc[0];
+          const c1 = ((ccode >> 6) & 63) + dc[1];
+          const c2 = ((ccode >> 12) & 63) + dc[2];
+          const c3 = ((ccode >> 18) & 63) + dc[3];
+          const c4 = ((ccode >> 24) & 63) + dc[4];
+          if (c0 > need[0] || c1 > need[1] || c2 > need[2] || c3 > need[3] || c4 > need[4]) continue;
           if (
             need[0] - c0 > suffix[r + 1][0] ||
             need[1] - c1 > suffix[r + 1][1] ||
             need[2] - c2 > suffix[r + 1][2] ||
-            need[3] - c3 > suffix[r + 1][3]
+            need[3] - c3 > suffix[r + 1][3] ||
+            need[4] - c4 > suffix[r + 1][4]
           )
             continue;
-          add(next, res, encodeCounts([c0, c1, c2, c3]), ways);
+          add(next, res, encodeCounts([c0, c1, c2, c3, c4]), ways);
         }
       }
     }

@@ -177,8 +177,8 @@ const REPEAT_TOTAL = catalog.filter((c) => c.recurrence !== 'once').length;
   await page.mouse.up();
   await page.click('#btnUndo');
   await page.waitForTimeout(60);
-  // неверный приход: прямая вниз по x=1
-  const bad = [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4]];
+  // неверный приход: от стартовой засечки [2,0] к финишной [2,4], но с обходом через x=3
+  const bad = [[2, 0], [2, 1], [3, 1], [3, 2], [3, 3], [2, 3], [2, 4]];
   await page.mouse.move(...pt(bad[0]));
   await page.mouse.down();
   for (let i = 1; i < bad.length; i++) {
@@ -320,7 +320,7 @@ const REPEAT_TOTAL = catalog.filter((c) => c.recurrence !== 'once').length;
       '1': { timeMs: 1200, hints: 0, stars: 3 },
       '2': { timeMs: 1800, hints: 1, stars: 2 },
     };
-    localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed, demoUnlockAll: false }));
+    localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed, demoUnlockAll: false, meta: { levelOrder: 2 } }));
   };
   const { context, page, errors } = await openPage({ init });
   const progress = await readProgress(page);
@@ -339,7 +339,7 @@ const REPEAT_TOTAL = catalog.filter((c) => c.recurrence !== 'once').length;
 // 6) Миграция v1 с demoUnlockAll: stats пустая, completed сохраняется
 {
   const init = () => {
-    localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: { '1': { timeMs: 1000, hints: 0, stars: 3 } }, demoUnlockAll: true }));
+    localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: { '1': { timeMs: 1000, hints: 0, stars: 3 } }, demoUnlockAll: true, meta: { levelOrder: 2 } }));
   };
   const { context, page, errors } = await openPage({ init });
   const progress = await readProgress(page);
