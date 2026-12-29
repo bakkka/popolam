@@ -427,6 +427,51 @@ for (const design of ['classic', 'neon', 'cosmos', 'confection', 'winter', 'aqua
   await context.close();
 }
 
+// 5) Уровень 67 — поле без фона с самого начала, соседние уровни — с фоном
+{
+  const { context, page, errors } = await openContext();
+  await openLevel(page, 65);
+  const normal = await page.evaluate(() => {
+    const card = document.querySelector('.board-card');
+    const cs = getComputedStyle(card);
+    return { noBg: card.classList.contains('no-bg'), bg: `${cs.backgroundImage}|${cs.backgroundColor}` };
+  });
+  check('level 66 keeps normal field background', !normal.noBg && normal.bg !== 'none|rgba(0, 0, 0, 0)', JSON.stringify(normal));
+  await page.evaluate(() => document.querySelector('#btnBack')?.click());
+  await page.waitForSelector('#btnCollection');
+  await openLevel(page, 66);
+  const bare = await page.evaluate(() => {
+    const card = document.querySelector('.board-card');
+    const wrap = document.querySelector('#boardWrap');
+    const cs = getComputedStyle(card);
+    const ws = getComputedStyle(wrap);
+    return {
+      title: document.querySelector('.level-name')?.textContent || '',
+      noBg: card.classList.contains('no-bg'),
+      cardBg: `${cs.backgroundImage}|${cs.backgroundColor}`,
+      cardBorder: cs.borderTopColor,
+      cardShadow: cs.boxShadow,
+      cardPseudo: `${getComputedStyle(card, '::before').opacity}|${getComputedStyle(card, '::after').opacity}`,
+      wrapBg: `${ws.backgroundImage}|${ws.backgroundColor}`,
+      wrapShadow: ws.boxShadow,
+    };
+  });
+  check(
+    'level 67 is without field background from the start',
+    bare.title.includes('67') &&
+      bare.noBg &&
+      bare.cardBg === 'none|rgba(0, 0, 0, 0)' &&
+      bare.cardBorder === 'rgba(0, 0, 0, 0)' &&
+      bare.cardShadow === 'none' &&
+      bare.cardPseudo === '0|0' &&
+      bare.wrapBg === 'none|rgba(0, 0, 0, 0)' &&
+      bare.wrapShadow === 'none',
+    JSON.stringify(bare),
+  );
+  check('no errors in level 67 no-bg scenario', errors.length === 0, errors.join('; '));
+  await context.close();
+}
+
 console.log(failures ? `\nFAILURES: ${failures}` : '\nALL SPLIT CHECKS OK');
 if (failures) process.exitCode = 1;
 await browser.close();

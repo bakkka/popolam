@@ -1,5 +1,6 @@
 import type { CutValidation, Level, Point } from './types';
 import { COLORS } from './colors';
+import { BLOCK_ERROR_TEXT, blockAtStep, blockLookup } from './blocks';
 
 export const samePoint = (a: Point, b: Point): boolean => a[0] === b[0] && a[1] === b[1];
 
@@ -26,7 +27,25 @@ export function validateCut(level: Level, path: Point[]): CutValidation {
   };
 
   if (path.length < 2) {
-    return { valid: false, side: new Int8Array(cells).fill(-1), left: emptyCounts(), right: emptyCounts() };
+    return { valid: false, reason: 'colors', side: new Int8Array(cells).fill(-1), left: emptyCounts(), right: emptyCounts() };
+  }
+
+  // «Монолиты»: разрез не может идти по внутреннему шву слипшихся клеток.
+  // Для обычных уровней edgeKeys пуст — проверка ничего не меняет.
+  const { edgeKeys } = blockLookup(level);
+  if (edgeKeys.size > 0) {
+    for (let i = 0; i + 1 < path.length; i++) {
+      if (edgeKeys.has(edgeKeyOf(path[i], path[i + 1]))) {
+        return {
+          valid: false,
+          reason: 'block',
+          brokenBlock: blockAtStep(level, path[i], path[i + 1]),
+          side: new Int8Array(cells).fill(-1),
+          left: emptyCounts(),
+          right: emptyCounts(),
+        };
+      }
+    }
   }
 
   // blocked edge keys between lattice vertices
@@ -94,7 +113,14 @@ export function validateCut(level: Level, path: Point[]): CutValidation {
   }
 
   const valid = hasRight && level.colors.every((ch) => (left[ch] ?? 0) === (right[ch] ?? 0) && (left[ch] ?? 0) > 0);
-  return { valid, side, left, right };
+  return { valid, reason: valid ? 'ok' : 'colors', side, left, right };
+}
+
+/** Ключ ребра решётки в том же формате, что и в blockLookup: «x1,y1|x2,y2». */
+function edgeKeyOf(a: Point, b: Point): string {
+  const ka = pointKey(a);
+  const kb = pointKey(b);
+  return ka < kb ? `${ka}|${kb}` : `${kb}|${ka}`;
 }
 
 /**
@@ -114,6 +140,7 @@ export function withHint(level: Level, path: Point[]): Point[] {
 }
 
 export function mismatchText(level: Level, validation: CutValidation): string {
+  if (validation.reason === 'block') return BLOCK_ERROR_TEXT;
   const horizontal =
     level.orientation === 'h' ||
     (!level.orientation &&

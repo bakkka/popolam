@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
     "generate:levels": "node scripts/generate-levels.mjs",
+    "coins:sync-challenges": "node scripts/sync-challenge-coins.mjs",
     "cap:sync": "npm run build && cap sync android",
     "android": "cap open android"
   },

@@ -1,0 +1,202 @@
+/* ============================================================================
+   Монеты «Пополам»: пилюля баланса на главной и награда в окне результата.
+   Стили намеренно нейтральные: цвет текста наследуется от темы (currentColor),
+   фон и рамки — через color-mix, без backdrop-filter и тяжёлых фильтров.
+   ========================================================================== */
+
+/* ---------- Баланс на главной (внутри карточки прогресса) ---------- */
+.hp-row.hp-coins-row {
+  margin-top: 10px;
+  padding: 5px 10px 5px 7px;
+  border-radius: 999px;
+  align-items: center;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  line-height: 1;
+}
+
+.hp-coins-row .coin-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.coin-ico {
+  width: 21px;
+  height: 21px;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+}
+
+.coin-ico svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hp-coins-row .coin-balance {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2px;
+}
+
+/* ---------- Награда в окне результата ---------- */
+.coin-reward {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 8px 10px 8px 9px;
+  border-radius: 16px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  border: 1.5px solid color-mix(in srgb, currentColor 16%, transparent);
+  text-align: left;
+  color: inherit;
+}
+
+.coin-reward-ico {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, #f2b24a 24%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #f2b24a 55%, transparent);
+}
+
+.coin-reward-ico svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.coin-reward-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.coin-reward-copy small {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  line-height: 1.2;
+  opacity: 0.66;
+}
+
+.coin-reward-copy b {
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+}
+
+.coin-reward-copy em {
+  display: block;
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  opacity: 0.74;
+}
+
+.coin-reward.zero .coin-reward-copy b {
+  opacity: 0.72;
+}
+
+.coin-reward-bal {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px 4px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.coin-reward-bal > span {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  display: block;
+}
+
+.coin-reward-bal svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.coin-reward-bal b {
+  color: inherit;
+}
+
+.coin-reward.earned .coin-reward-ico {
+  animation: coinPop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes coinPop {
+  0% { transform: scale(0.4) rotate(-18deg); opacity: 0; }
+  60% { transform: scale(1.12) rotate(4deg); }
+  100% { transform: none; opacity: 1; }
+}
+
+/* Отступы кнопок в окне результата с учётом нового блока */
+.coin-reward + .btn {
+  margin-top: 12px;
+}
+
+.coin-reward + .unlock-reward {
+  margin-top: 8px;
+}
+
+@media (max-height: 740px) {
+  .hp-row.hp-coins-row {
+    margin-top: 8px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+}
+
+@media (max-width: 370px) {
+  .coin-reward {
+    gap: 8px;
+    padding: 7px 8px;
+  }
+  .coin-reward-ico {
+    width: 32px;
+    height: 32px;
+  }
+  .coin-reward-ico svg {
+    width: 21px;
+    height: 21px;
+  }
+  .coin-reward-copy b {
+    font-size: 15px;
+  }
+  .coin-reward-copy em {
+    font-size: 10px;
+  }
+  .coin-reward-bal {
+    padding: 3px 7px 3px 5px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coin-reward.earned .coin-reward-ico {
+    animation: none;
+  }
+}

@@ -1,20 +1,270 @@
-import type { Progress } from './types';
+import { isStalePeriodKey } from './challenge-periods';
+import type {
+  ChallengeRewardRecord,
+  CoinLedgerEntry,
+  CoinReason,
+  LevelResult,
+  LevelRewardRecord,
+  Progress,
+} from './types';
+import {
+  createEmptyTracker,
+  migrateCompletedInto,
+  serializeTracker,
+} from './challenges/tracker';
+import type { ChallengeStats, TasksUiState } from './challenges/types';
 
+/**
+ * Ключ намеренно оставлен прежним: старые сохранения читаются и мигрируют
+ * на месте, а веб-версия и QA-скрипты продолжают видеть completed/demoUnlockAll/coins.
+ * Внутри хранится формат версии 2: completed + meta + stats заданий + tasksUi + монеты.
+ */
 const KEY = 'popolam.progress.v1';
 
-const DEFAULT_PROGRESS: Progress = { completed: {} };
+/** Сколько последних операций хранить в леджере (старые вытесняются). */
+export const COIN_LEDGER_LIMIT = 300;
+
+const VALID_REASONS: ReadonlySet<string> = new Set<CoinReason>([
+  'level-first',
+  'level-improve',
+  'challenge',
+  'spend',
+  'shop',
+  'chest',
+  'refund',
+  'adjustment',
+  'ads',
+  'bundle',
+  'gift',
+]);
+
+function isRecord(value: unknown): value is Record<string, any> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function nonNegInt(value: unknown, fallback = 0): number {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) return fallback;
+  return Math.floor(value);
+}
+
+function clampStars(value: unknown, fallback: number): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return fallback;
+  return Math.max(1, Math.min(3, Math.round(value)));
+}
+
+function cleanCompleted(value: unknown): Record<string, LevelResult> {
+  if (!isRecord(value)) return {};
+  const out: Record<string, LevelResult> = {};
+  for (const [key, raw] of Object.entries(value)) {
+    if (!isRecord(raw)) continue;
+    const timeMs = typeof raw.timeMs === 'number' && Number.isFinite(raw.timeMs) ? Math.max(0, raw.timeMs) : 0;
+    const hints = typeof raw.hints === 'number' && Number.isFinite(raw.hints) ? Math.max(0, Math.floor(raw.hints)) : 0;
+    const stars =
+      typeof raw.stars === 'number' && Number.isFinite(raw.stars)
+        ? Math.max(1, Math.min(3, Math.floor(raw.stars)))
+        : hints === 0
+          ? 3
+          : hints <= 2
+            ? 2
+            : 1;
+    out[key] = { timeMs, hints, stars };
+  }
+  return out;
+}
+
+function cleanTasksUi(value: unknown): TasksUiState {
+  if (!isRecord(value)) return { seenCompletions: [] };
+  const seenCompletions = Array.isArray(value.seenCompletions)
+    ? value.seenCompletions.filter((item): item is string => typeof item === 'string')
+    : [];
+  const out: TasksUiState = { seenCompletions };
+  if (typeof value.activeCategory === 'string') out.activeCategory = value.activeCategory;
+  if (typeof value.introSeen === 'boolean') out.introSeen = value.introSeen;
+  return out;
+}
+
+function sanitizeLevelRewards(raw: unknown): Record<string, LevelRewardRecord> {
+  const out: Record<string, LevelRewardRecord> = {};
+  if (!isRecord(raw)) return out;
+  for (const [key, value] of Object.entries(raw)) {
+    if (!isRecord(value)) continue;
+    out[key] = {
+      stars: clampStars(value.stars, 1),
+      coins: nonNegInt(value.coins, 0),
+    };
+  }
+  return out;
+}
+
+function sanitizeChallengeRewards(raw: unknown): Record<string, ChallengeRewardRecord> {
+  const out: Record<string, ChallengeRewardRecord> = {};
+  if (!isRecord(raw)) return out;
+  for (const [key, value] of Object.entries(raw)) {
+    if (!isRecord(value)) continue;
+    const coins = nonNegInt(value.coins, 0);
+    if (coins <= 0) continue;
+    out[key] = { coins, ts: nonNegInt(value.ts, 0) };
+  }
+  return out;
+}
+
+function sanitizeLedger(raw: unknown): CoinLedgerEntry[] {
+  if (!Array.isArray(raw)) return [];
+  const entries: CoinLedgerEntry[] = [];
+  for (const item of raw) {
+    if (!isRecord(item)) continue;
+    const delta = item.delta;
+    const id = item.id;
+    if (typeof delta !== 'number' || !Number.isInteger(delta) || delta === 0) continue;
+    if (typeof id !== 'number' || !Number.isInteger(id) || id < 1) continue;
+    const reason =
+      typeof item.reason === 'string' && VALID_REASONS.has(item.reason)
+        ? (item.reason as CoinReason)
+        : 'adjustment';
+    const entry: CoinLedgerEntry = {
+      id,
+      ts: nonNegInt(item.ts, 0),
+      delta,
+      reason,
+      balance: nonNegInt(item.balance, 0),
+    };
+    if (typeof item.ref === 'string' && item.ref) entry.ref = item.ref;
+    if (isRecord(item.meta)) {
+      const meta: Record<string, string | number | boolean> = {};
+      for (const [k, v] of Object.entries(item.meta)) {
+        if (typeof v === 'string' || typeof v === 'boolean' || (typeof v === 'number' && Number.isFinite(v))) {
+          meta[k] = v;
+        }
+      }
+      if (Object.keys(meta).length > 0) entry.meta = meta;
+    }
+    entries.push(entry);
+  }
+  entries.sort((a, b) => a.id - b.id);
+  return entries.length > COIN_LEDGER_LIMIT ? entries.slice(entries.length - COIN_LEDGER_LIMIT) : entries;
+}
+
+/** completed — источник правды по звёздам: старые результаты становятся базовой планкой без ретро-монет. */
+function seedLevelRewards(
+  levelRewards: Record<string, LevelRewardRecord>,
+  completed: Record<string, LevelResult>,
+): Record<string, LevelRewardRecord> {
+  for (const [key, result] of Object.entries(completed)) {
+    const existing = levelRewards[key];
+    if (!existing) {
+      levelRewards[key] = { stars: result.stars, coins: 0 };
+    } else if (result.stars > existing.stars) {
+      existing.stars = result.stars;
+    }
+  }
+  return levelRewards;
+}
+
+function cleanDaily(value: unknown): { date: string; bestMs: number } | undefined {
+  if (!isRecord(value)) return undefined;
+  if (typeof value.date !== 'string' || typeof value.bestMs !== 'number' || !Number.isFinite(value.bestMs)) {
+    return undefined;
+  }
+  return { date: value.date, bestMs: Math.max(0, value.bestMs) };
+}
+
+function pruneStaleChallengePeriods(progress: Progress, nowMs: number): void {
+  const records = progress.challengeRewards;
+  for (const key of Object.keys(records)) {
+    if (!key.includes('@')) continue;
+    const record = records[key];
+    if (record && isStalePeriodKey(key, record.ts, nowMs)) delete records[key];
+  }
+}
+
+function freshProgress(now: number): Progress {
+  const tracker = createEmptyTracker();
+  return {
+    version: 2,
+    completed: {},
+    demoUnlockAll: false,
+    meta: {
+      everDemoUsed: false,
+      statsStartedAt: now,
+      migratedFromV1At: now,
+      v1Imported: false,
+    },
+    stats: serializeTracker(tracker),
+    tasksUi: { seenCompletions: [] },
+    coins: 0,
+    coinLedger: [],
+    levelRewards: {},
+    challengeRewards: {},
+  };
+}
 
 export function loadProgress(): Progress {
+  const now = Date.now();
   try {
     const raw = localStorage.getItem(KEY);
-    if (!raw) return { ...DEFAULT_PROGRESS, completed: {} };
-    const parsed = JSON.parse(raw) as Partial<Progress>;
-    return {
-      completed: parsed.completed && typeof parsed.completed === 'object' ? parsed.completed : {},
-      demoUnlockAll: Boolean(parsed.demoUnlockAll),
+    if (!raw) return freshProgress(now);
+    const parsed: unknown = JSON.parse(raw);
+    if (!isRecord(parsed)) return freshProgress(now);
+
+    const completed = cleanCompleted(parsed.completed);
+    const demo = Boolean(parsed.demoUnlockAll);
+    const coinFields = {
+      coins: nonNegInt(parsed.coins, 0),
+      coinLedger: sanitizeLedger(parsed.coinLedger),
+      levelRewards: seedLevelRewards(sanitizeLevelRewards(parsed.levelRewards), completed),
+      challengeRewards: sanitizeChallengeRewards(parsed.challengeRewards),
     };
+
+    const daily = cleanDaily(parsed.daily);
+    let progress: Progress;
+    if (parsed.version === 2 && isRecord(parsed.stats)) {
+      const metaRaw = isRecord(parsed.meta) ? parsed.meta : {};
+      progress = {
+        version: 2,
+        completed,
+        demoUnlockAll: demo,
+        meta: {
+          everDemoUsed: Boolean(metaRaw.everDemoUsed) || demo,
+          statsStartedAt:
+            typeof metaRaw.statsStartedAt === 'number' && Number.isFinite(metaRaw.statsStartedAt)
+              ? metaRaw.statsStartedAt
+              : now,
+          migratedFromV1At:
+            typeof metaRaw.migratedFromV1At === 'number' && Number.isFinite(metaRaw.migratedFromV1At)
+              ? metaRaw.migratedFromV1At
+              : undefined,
+          v1Imported: Boolean(metaRaw.v1Imported),
+        },
+        stats: parsed.stats as ChallengeStats,
+        tasksUi: cleanTasksUi(parsed.tasksUi),
+        ...coinFields,
+        ...(daily ? { daily } : {}),
+      };
+    } else {
+      // Миграция старого формата (completed + demoUnlockAll +, возможно, монеты).
+      const trusted = !demo;
+      const tracker = createEmptyTracker();
+      if (trusted) migrateCompletedInto(tracker, completed);
+      progress = {
+        version: 2,
+        completed,
+        demoUnlockAll: demo,
+        meta: {
+          everDemoUsed: demo,
+          statsStartedAt: now,
+          migratedFromV1At: now,
+          v1Imported: trusted,
+        },
+        stats: serializeTracker(tracker),
+        tasksUi: { seenCompletions: [] },
+        ...coinFields,
+        ...(daily ? { daily } : {}),
+      };
+    }
+    pruneStaleChallengePeriods(progress, now);
+    return progress;
   } catch {
-    return { ...DEFAULT_PROGRESS, completed: {} };
+    return freshProgress(now);
   }
 }
 

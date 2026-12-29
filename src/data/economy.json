@@ -1,0 +1,644 @@
+{
+  "meta": {
+    "id": "popolam-economy",
+    "version": "1.0.0",
+    "updated": "2026-12-28",
+    "status": "design — не внедрено в игру",
+    "game": "Пополам (com.popolam.app), 190 уровней (30 4×4 + 160 6×6), 21 стиль оформления + 21 стиль линии",
+    "related": {
+      "coinSystem": "C:\\Users\\artem\\PopolamCoin\\src\\game\\coin-rules.json — сверено 2026-12-28 23:45: 213 наград синхронизированы, repeatableOverrides 15/40/80/50, ключи периодов и CoinReason 'ads'/'bundle'/'gift' поддержаны",
+      "tasksCatalog": "C:\\Users\\artem\\PopolamTasks\\challenges.json — 213 заданий (198 разовых + 15 повторяемых), сверено 2026-12-28 23:45; см. COORDINATION.md и tasks-reconciliation.md"
+    }
+  },
+
+  "principles": {
+    "noPayToWin": "Монетизация — только косметика и ускорение её получения. В игре нет соревнований, энергий и платного преимущества в решении уровней.",
+    "offlineFirst": "Игра полностью проходима и вся коллекция собирается бесплатно по прогрессу (уровни/звёзды/без подсказок) без интернета, рекламы и доната.",
+    "noForcedAds": "Реклама только добровольная rewarded video за монеты. Нет interstitial, баннеров, app open и рекламы на экране результата по умолчанию.",
+    "fairRandom": "Шансы всех сундуков открыто показаны до покупки; есть гарантия нового предмета (pity); дубликаты превращаются в пыль и обмениваются на выбранный предмет.",
+    "fixedPaidBundles": "За реальные деньги продаются только фиксированные наборы (без случайных сундуков и подписок).",
+    "noExclusiveCollectibles": "Все 42 предмета коллекции доступны без доната. Донат даёт монеты, выбор предметов и значки, но не закрывает контент навсегда.",
+    "calmEconomy": "Никаких таймеров, энергий, «скидок только сегодня», серий с наказанием и давления на игрока.",
+    "singleSoftCurrency": "Одна зарабатываемая валюта — монеты; пыль — только из дубликатов и только для обмена на предметы."
+  },
+
+  "storage": {
+    "progressKey": "popolam.progress.v1",
+    "settingsKey": "popolam.settings.v1",
+    "economyKey": "popolam.economy.v1",
+    "note": "coins/coinLedger/levelRewards/challengeRewards живут в popolam.progress.v1 (PopolamCoin). В popolam.economy.v1 — только то, что относится к сундукам/пыли/рекламе/покупкам (см. economyStateSchema)."
+  },
+
+  "economyStateSchema": {
+    "version": 1,
+    "fields": {
+      "dust": "number — баланс пыли (целое >= 0)",
+      "collection": "Record<'style:<id>'|'line:<id>', 'chest'|'craft'|'bundle'> — предметы, открытые НЕ по прогрессу (по прогрессу открытость вычисляется из progress.completed, как сейчас)",
+      "pity": "Record<chestId, number> — сколько сундуков этого типа подряд не дали нового предмета",
+      "chestsOpened": "Record<chestId, number> — счётчик открытий (статистика/аналитика)",
+      "ads": "{ dayKey: 'YYYY-MM-DD', viewsToday: number, lastRewardAt: number, lastAttemptAt: number }",
+      "vouchers": "{ stylePicks: number, linePicks: number } — неиспользованные выборы из донатных наборов",
+      "badges": "string[] — id значков ('friend', 'patron')",
+      "purchases": "Record<productId, { token: string, acknowledged: boolean, restoredAt: number }> — локальная запись покупок Google Play",
+      "crafted": "Record<'style:<id>'|'line:<id>', number> — сколько предметов скрафчено (статистика)"
+    },
+    "collectionRule": "Предмет считается открытым, если открыт по прогрессу (isDesignUnlocked/isLineUnlocked по progress.completed; в тестовом режиме — не считается) ИЛИ есть в economyState.collection. В тестовом режиме (progress.demoUnlockAll) экономика заморожена: монеты не начисляются и не тратятся, сундуки/реклама/донат недоступны, элементы коллекции из сундуков не сохраняются."
+  },
+
+  "currencies": {
+    "coin": {
+      "id": "coin",
+      "name": "Монеты",
+      "short": "монет",
+      "icon": "split-coin",
+      "kind": "soft",
+      "initial": 0,
+      "min": 0,
+      "precision": 0,
+      "owner": "PopolamCoin (popolam.progress.v1 → coins)",
+      "earn": ["level-first", "level-improve", "challenge", "dailyTasks", "rewardedAd", "bundle"],
+      "spend": ["chest"],
+      "notSoldDirectly": true,
+      "notes": "Монеты нельзя купить напрямую: только в составе фиксированных донатных наборов. Траты — только сундуки."
+    },
+    "dust": {
+      "id": "dust",
+      "name": "Пыль",
+      "nameGenitive": "пыли",
+      "icon": "dust-sparkle",
+      "kind": "soft",
+      "initial": 0,
+      "min": 0,
+      "precision": 0,
+      "owner": "PopolamEconomy (popolam.economy.v1 → dust)",
+      "earn": ["duplicate"],
+      "spend": ["craft"],
+      "notSoldDirectly": true,
+      "notes": "Пыль нельзя купить, получить за рекламу или донат. Только дубликаты из сундуков → обмен на выбранный закрытый предмет в коллекции («Мастерская»)."
+    }
+  },
+
+  "rarities": {
+    "common": {
+      "id": "common",
+      "name": "Обычный",
+      "namePlural": "Обычные",
+      "order": 1,
+      "color": "#8FA6B2",
+      "duplicateDust": 10,
+      "craftDust": 40,
+      "rationale": "4 дубликата любого уровня = 1 выбранный предмет того же уровня (duplicateDust = craftDust / 4)."
+    },
+    "rare": {
+      "id": "rare",
+      "name": "Редкий",
+      "namePlural": "Редкие",
+      "order": 2,
+      "color": "#4E93D9",
+      "duplicateDust": 25,
+      "craftDust": 100
+    },
+    "epic": {
+      "id": "epic",
+      "name": "Эпический",
+      "namePlural": "Эпические",
+      "order": 3,
+      "color": "#A066E8",
+      "duplicateDust": 50,
+      "craftDust": 200
+    },
+    "legendary": {
+      "id": "legendary",
+      "name": "Легендарный",
+      "namePlural": "Легендарные",
+      "order": 4,
+      "color": "#F2A63B",
+      "duplicateDust": 100,
+      "craftDust": 400
+    }
+  },
+
+  "collection": {
+    "totalItems": 42,
+    "stylesTotal": 21,
+    "linesTotal": 21,
+    "starters": {
+      "styles": ["classic", "aquarium"],
+      "lines": ["ribbon", "classic", "glow"]
+    },
+    "chestPool": {
+      "total": 37,
+      "styles": 19,
+      "lines": 18,
+      "byRarity": {
+        "common": { "total": 13, "styles": 7, "lines": 6 },
+        "rare": { "total": 13, "styles": 6, "lines": 7 },
+        "epic": { "total": 6, "styles": 3, "lines": 3 },
+        "legendary": { "total": 5, "styles": 3, "lines": 2 }
+      },
+      "rule": "Стартовые 5 предметов (2 стиля + 3 линии) в сундуки не попадают: они открыты с первого запуска. Остальные 37 предметов в пуле; каждый можно получить по прогрессу бесплатно, из сундука (раньше срока) или за пыль."
+    },
+    "rarityRule": "Редкость = этап бесплатного открытия: обычные — уровни 3–35; редкие — уровни 40–76 и челленджи средней сложности; эпические — уровни 84–102 и «Морской бриз» (15 уровней без подсказок); легендарные — уровни 114–150 и «Ар-деко» (90 звёзд).",
+    "items": [
+      { "id": "classic", "kind": "style", "name": "Классика", "rarity": null, "inChestPool": false, "starter": true, "unlock": { "type": "default" } },
+      { "id": "aquarium", "kind": "style", "name": "Аквариум", "rarity": null, "inChestPool": false, "starter": true, "unlock": { "type": "default" } },
+      { "id": "clay", "kind": "style", "name": "Глина и глазурь", "rarity": "common", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 5 } },
+      { "id": "herbarium", "kind": "style", "name": "Гербарий", "rarity": "common", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 10 } },
+      { "id": "crystals", "kind": "style", "name": "Кристаллы", "rarity": "common", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 15 } },
+      { "id": "bauhaus", "kind": "style", "name": "Баухаус", "rarity": "common", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 20 } },
+      { "id": "knit", "kind": "style", "name": "Бабушкин плед", "rarity": "common", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 25 } },
+      { "id": "blueprint", "kind": "style", "name": "Чертёж", "rarity": "common", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 30 } },
+      { "id": "toy", "kind": "style", "name": "Деревянная игрушка", "rarity": "common", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 35 } },
+      { "id": "sumi", "kind": "style", "name": "Суми-э", "rarity": "rare", "inChestPool": true, "starter": false, "unlock": { "type": "noHintLevels", "count": 5 } },
+      { "id": "graffiti", "kind": "style", "name": "Уличное граффити", "rarity": "rare", "inChestPool": true, "starter": false, "unlock": { "type": "stars", "count": 24 } },
+      { "id": "cosmos", "kind": "style", "name": "Космическая одиссея", "rarity": "rare", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 45 } },
+      { "id": "steam", "kind": "style", "name": "Паровая мастерская", "rarity": "rare", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 55 } },
+      { "id": "origami", "kind": "style", "name": "Бумажное оригами", "rarity": "rare", "inChestPool": true, "starter": false, "unlock": { "type": "noHintLevels", "count": 12 } },
+      { "id": "winter", "kind": "style", "name": "Зимняя сказка", "rarity": "rare", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 70 } },
+      { "id": "arcade", "kind": "style", "name": "Пиксельная аркада", "rarity": "epic", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 85 } },
+      { "id": "artdeco", "kind": "style", "name": "Ар-деко", "rarity": "legendary", "inChestPool": true, "starter": false, "unlock": { "type": "stars", "count": 90 } },
+      { "id": "neon", "kind": "style", "name": "Ночной неон", "rarity": "epic", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 100 } },
+      { "id": "seabreeze", "kind": "style", "name": "Морской бриз", "rarity": "epic", "inChestPool": true, "starter": false, "unlock": { "type": "noHintLevels", "count": 15 } },
+      { "id": "collage", "kind": "style", "name": "Бумажный коллаж", "rarity": "legendary", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 125 } },
+      { "id": "confection", "kind": "style", "name": "Конфетная лавка", "rarity": "legendary", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 150 } },
+
+      { "id": "ribbon", "kind": "line", "name": "Лента", "rarity": null, "inChestPool": false, "starter": true, "unlock": { "type": "default" } },
+      { "id": "classic", "kind": "line", "name": "Классика", "rarity": null, "inChestPool": false, "starter": true, "unlock": { "type": "default" } },
+      { "id": "glow", "kind": "line", "name": "Свет", "rarity": null, "inChestPool": false, "starter": true, "unlock": { "type": "default" } },
+      { "id": "dashed", "kind": "line", "name": "Пунктир", "rarity": "common", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 3 } },
+      { "id": "thread", "kind": "line", "name": "Золотая нить", "rarity": "common", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 8 } },
+      { "id": "bolt", "kind": "line", "name": "Молния", "rarity": "common", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 13 } },
+      { "id": "chain", "kind": "line", "name": "Цепь", "rarity": "common", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 18 } },
+      { "id": "chalk", "kind": "line", "name": "Мелок", "rarity": "common", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 23 } },
+      { "id": "snake", "kind": "line", "name": "Змейка", "rarity": "common", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 28 } },
+      { "id": "train", "kind": "line", "name": "Паровозик", "rarity": "rare", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 33 } },
+      { "id": "water", "kind": "line", "name": "Ручей", "rarity": "rare", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 40 } },
+      { "id": "laser", "kind": "line", "name": "Лазер", "rarity": "rare", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 45 } },
+      { "id": "rainbow", "kind": "line", "name": "Радуга", "rarity": "rare", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 52 } },
+      { "id": "aurora", "kind": "line", "name": "Сияние", "rarity": "rare", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 60 } },
+      { "id": "vine", "kind": "line", "name": "Лоза", "rarity": "rare", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 68 } },
+      { "id": "soap", "kind": "line", "name": "Пузырь", "rarity": "rare", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 76 } },
+      { "id": "crystal", "kind": "line", "name": "Кристалл", "rarity": "epic", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 84 } },
+      { "id": "candy", "kind": "line", "name": "Карамель", "rarity": "epic", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 92 } },
+      { "id": "piano", "kind": "line", "name": "Пианино", "rarity": "epic", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 102 } },
+      { "id": "metro", "kind": "line", "name": "Метро", "rarity": "legendary", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 114 } },
+      { "id": "circuit", "kind": "line", "name": "Микросхема", "rarity": "legendary", "inChestPool": true, "starter": false, "unlock": { "type": "level", "level": 128 } }
+    ]
+  },
+
+  "levelRewards": {
+    "currency": "coin",
+    "alignedWith": "PopolamCoin/src/game/coin-rules.json → levels (прочитано 2026-12-28 23:20)",
+    "starsCoins": { "1": 10, "2": 20, "3": 30 },
+    "sizeMultiplier": { "4": 1, "6": 2 },
+    "effectiveBySize": {
+      "4": { "1": 10, "2": 20, "3": 30 },
+      "6": { "1": 20, "2": 40, "3": 60 }
+    },
+    "rules": {
+      "firstClearOnly": true,
+      "improvementPaysDifference": true,
+      "repeatWithoutImprovement": 0,
+      "sameStarsFasterTime": 0,
+      "testModePays": false,
+      "legacyRetroactive": false
+    },
+    "budget": {
+      "maxAll3Stars": 10500,
+      "expectedTypical": 8400,
+      "note": "30 уровней 4×4 + 160 уровней 6×6. Максимум = 30×30 + 160×60 = 10 500. Ожидание при типичном распределении звёзд (55% 3★ / 30% 2★ / 15% 1★): 30×24 + 160×48 = 8 400."
+    }
+  },
+
+  "challengeRewards": {
+    "currency": "coin",
+    "status": "aligned-with-catalog-draft",
+    "alignedWith": [
+      "PopolamCoin/src/game/coin-rules.json → challenges.tierDefaults + repeatableOverrides + rewards (сверено 2026-12-28 23:45)",
+      "PopolamTasks/challenges.json (213 заданий: 198 разовых + 15 повторяемых; снимок 2026-12-28 23:41)"
+    ],
+    "tiers": {
+      "easy": 15,
+      "medium": 30,
+      "hard": 50,
+      "epic": 80,
+      "default": 20
+    },
+    "policy": {
+      "oneTime": "Разовое задание (recurrence = once): награда = coinValueSuggestion из каталога как есть (целое 5…300, относительные веса сохранены). Номинальная сумма всех 198 разовых = 10 047 монет, но реально игрок закрывает лишь часть: типичный ~2 900, сильный ~4 600, неторопливый ~830.",
+      "repeatable": "Повторяемые задания: coinValueSuggestion каталога (3–25) слишком малы на фоне рекламы (+40 за просмотр) и уровня (20–60), поэтому переопределяются явными значениями: daily 15, weekly 40, monthly 80, seasonal 50.",
+      "whyNotAllSuggestions": "Если бы все 198 разовых закрывались одновременно (10 047), доход с испытаний сравнялся бы со всеми 190 уровнями (10 500 max). Для типичного игрока это не так (≈2 900 ≈ 35% дохода уровней), поэтому коэффициент 1.0 допустим. Если владелец продукта захочет строгого паритета — умножить разовые на 0,6–0,7 (сохранив округление до целого).",
+      "coinValueSuggestion": "Не награда, а относительный вес (см. PopolamTasks/README.md). Итоговый реестр — PopolamCoin/src/game/coin-rules.json → challenges.rewards; скрипт reconcile-tasks.mjs формирует tasks-rewards.proposed.json."
+    },
+    "catalogSnapshot": {
+      "date": "2026-12-28",
+      "total": 213,
+      "once": 198,
+      "repeatable": 15,
+      "byTierOnce": { "1": 16, "2": 39, "3": 63, "4": 54, "5": 26 },
+      "nominalOnceSum": 10047,
+      "nominalRepeatablePerCycle": { "daily": 14, "weekly": 46, "monthly": 45, "seasonal": 120 }
+    },
+    "expectedIncome": {
+      "casual": 830,
+      "typical": 2900,
+      "strong": 4600,
+      "absoluteMax": 10047,
+      "note": "Оценка: доля закрытых заданий по тирам × средняя награда тира (casual 70/40/15/3/0%, typical 100/85/55/22/4%, strong 100/95/80/45/12%). Используется в simulate.mjs."
+    },
+    "explicitOverrides": {
+      "rhythm_daily_three": 15,
+      "rhythm_daily_clean_one": 15,
+      "rhythm_daily_nohint_two": 15,
+      "rhythm_daily_fast_one": 15,
+      "rhythm_weekly_15": 40,
+      "rhythm_weekly_clean_5": 40,
+      "rhythm_weekly_nohint_8": 40,
+      "rhythm_weekly_reverse_3": 40,
+      "rhythm_monthly_40": 80,
+      "rhythm_monthly_clean_15": 80,
+      "rhythm_winter_20": 50,
+      "rhythm_winter_clean_5": 50,
+      "rhythm_spring_clean_10": 50,
+      "rhythm_summer_nohint_15": 50,
+      "rhythm_autumn_15": 50
+    },
+    "notes": "Одна выплата на разовый challengeId (ключ once:<id> в PopolamTasks). Повторяемые — ключ <id>@<periodKey> (rhythm_daily_three@2026-12-28 и т.п.); хранить их в отдельном состоянии economyState.repeatable = { key → ts } (или чистить старые записи), а не в progress.challengeRewards без ограничения."
+  },
+
+  "dailyTasks": {
+    "currency": "coin",
+    "status": "aligned-with-catalog-draft",
+    "source": "PopolamTasks/challenges.json → recurrence=daily (4 задания: rhythm_daily_three, rhythm_daily_clean_one, rhythm_daily_nohint_two, rhythm_daily_fast_one)",
+    "tasksPerDay": 4,
+    "coinsPerTask": { "easy": 15 },
+    "dailyCapCoins": 60,
+    "reset": "local_midnight",
+    "streakPenalty": false,
+    "rules": {
+      "separateFromOneTimeChallenges": true,
+      "periodKey": "<challengeId>@<YYYY-MM-DD>",
+      "noPunishmentForMissedDay": true,
+      "note": "Дневные задания доступны с 1-го уровня (допускают повтор уровня) — не блокируют новичка."
+    }
+  },
+
+  "repeatableTasks": {
+    "weekly": { "tasks": 4, "coinsPerTask": 40, "cycleCoins": 160, "periodKey": "<challengeId>@<YYYY-Www>" },
+    "monthly": { "tasks": 2, "coinsPerTask": 80, "cycleCoins": 160, "periodKey": "<challengeId>@<YYYY-MM>" },
+    "seasonal": { "tasks": 5, "coinsPerTask": 50, "cycleCoins": 250, "periodKey": "<challengeId>@<season>-<YYYY>" },
+    "note": "Максимум за неделю: 160 (≈23/день); за месяц: 160; за сезон: 250. Вместе с рекламой и дейликами активный игрок может получать ~280–300 монет/день — это осознанный потолок для вовлечённых игроков (≈1,5–2 сундука в день), коллекция при этом всё равно завершается не раньше ~110–125-го уровня."
+  },
+
+  "ads": {
+    "id": "rewarded_coins",
+    "status": "design",
+    "provider": "AdMob rewarded video (только Android/Capacitor сборка)",
+    "format": "rewarded",
+    "enabledPlatforms": ["android"],
+    "adUnitEnv": "ADMOB_REWARDED_COINS_ANDROID",
+    "rewardCoins": 40,
+    "dailyCap": 5,
+    "dailyCapCoins": 200,
+    "cooldownSeconds": 180,
+    "notWatchedCooldownSeconds": 15,
+    "rewardOn": "onRewarded (пользователь досмотрел и получил награду)",
+    "noRewardOn": ["dismissed_early", "load_failed", "offline", "no_fill", "cap_reached", "cooldown", "test_mode", "collection_complete"],
+    "consumeLimitOnlyOnReward": true,
+    "dailyReset": "local_midnight",
+    "clockRollbackGuard": true,
+    "placements": [
+      { "id": "chests_screen_ad_card", "screen": "Сундуки", "phase": "mvp", "label": "+40 монет за рекламу", "subtitle": "Сегодня осталось {left} из {cap}" },
+      { "id": "coin_sheet", "screen": "Баланс монет (тап по чипу монет)", "phase": "mvp", "label": "Смотреть рекламу · +40" },
+      { "id": "insufficient_funds_dialog", "screen": "Диалог «Не хватает N монет»", "phase": "mvp", "label": "Посмотреть рекламу и получить +40" },
+      { "id": "result_double_coins", "screen": "Окно результата уровня", "phase": "later", "label": "×2 монеты за уровень за рекламу", "note": "Только как A/B-эксперимент позже; по умолчанию НЕ включать, чтобы не нарушать спокойный тон экрана победы." }
+    ],
+    "web": {
+      "enabled": false,
+      "behavior": "Кнопка рекламы скрыта; в тексте-подсказке «Реклама доступна в приложении для Android»."
+    },
+    "ethics": {
+      "optInOnly": true,
+      "noInterstitials": true,
+      "noBanners": true,
+      "noAppOpenAds": true,
+      "noRewardForAccidentalTap": true,
+      "nonPersonalizedByDefault": true,
+      "familiesPolicy": "Если в Play Console целевая аудитория включает детей (<13) — только Families self-certified AdMob SDK, без персонализированной рекламы, rewarded можно закрыть через 5 секунд (награда только за полный просмотр). Рекомендуемый вариант для MVP: целевая аудитория 13+, реклама non-personalized (см. ECONOMY.md → Политики)."
+    }
+  },
+
+  "pity": {
+    "type": "newItemGuarantee",
+    "rule": "Если N сундуков одного типа подряд не дали нового предмета, следующий сундук этого типа гарантирует новый предмет из своего пула (если в пуле ещё есть закрытые предметы). Гарантия нового предмета важнее гарантии редкости: для «Золотого ковчега» гарантированный новый предмет занимает первый слот (слот A), второй слот (B) разыгрывается как обычно.",
+    "counter": "economyState.pity[chestId]: +1 за каждый сундук без нового предмета; сбрасывается в 0, если сундук дал хотя бы один новый предмет.",
+    "whenPoolComplete": "Если в пуле сундука не осталось закрытых предметов — сундук нельзя купить/открыть (кнопка неактивна с подписью «Все предметы из этого сундука открыты»). Счётчик pity сохраняется.",
+    "display": "В карточке сундука: «Гарантия нового предмета: осталось N сундуков» (N = max(0, afterDuplicateChests − pity)); при N = 0 — «Следующий сундук даст новый предмет!»"
+  },
+
+  "chests": [
+    {
+      "id": "woodenChest",
+      "name": "Деревянный ларец",
+      "shortName": "Ларец",
+      "tier": "basic",
+      "phase": "mvp",
+      "tagline": "Небольшой ларец с резной крышкой. Внутри — один стиль или одна линия.",
+      "description": "Самый доступный сундук: обычные и редкие варианты, изредка — эпические и легендарные.",
+      "priceCoins": 150,
+      "priceAds": null,
+      "icon": "chest-wooden",
+      "accent": "#B07A45",
+      "pool": { "kinds": ["style", "line"] },
+      "rolls": [
+        { "id": "item", "weights": { "common": 62, "rare": 30, "epic": 7, "legendary": 1 } }
+      ],
+      "pity": { "type": "newItemGuarantee", "afterDuplicateChests": 10, "appliesToRoll": "item" },
+      "limits": { "dailyLimit": null, "totalLimit": null },
+      "duplicateReward": "dust_by_rarity",
+      "disabledWhenPoolComplete": true
+    },
+    {
+      "id": "lineChest",
+      "name": "Сундук линий",
+      "shortName": "Линии",
+      "tier": "themed",
+      "phase": "mvp",
+      "tagline": "Только стили линии разреза — 18 вариантов.",
+      "description": "Для тех, кто хочет подобрать линию: обычные, редкие, эпические и легендарные линии, без стилей оформления.",
+      "priceCoins": 240,
+      "priceAds": null,
+      "icon": "chest-lines",
+      "accent": "#3F98A4",
+      "pool": { "kinds": ["line"] },
+      "rolls": [
+        { "id": "item", "weights": { "common": 44, "rare": 38, "epic": 14, "legendary": 4 } }
+      ],
+      "pity": { "type": "newItemGuarantee", "afterDuplicateChests": 8, "appliesToRoll": "item" },
+      "limits": { "dailyLimit": null, "totalLimit": null },
+      "duplicateReward": "dust_by_rarity",
+      "disabledWhenPoolComplete": true
+    },
+    {
+      "id": "styleChest",
+      "name": "Сундук стилей",
+      "shortName": "Стили",
+      "tier": "themed",
+      "phase": "mvp",
+      "tagline": "Только стили оформления — 19 вариантов.",
+      "description": "Для тех, кто хочет новый облик игры: стили оформления без линий.",
+      "priceCoins": 240,
+      "priceAds": null,
+      "icon": "chest-styles",
+      "accent": "#D9755F",
+      "pool": { "kinds": ["style"] },
+      "rolls": [
+        { "id": "item", "weights": { "common": 42, "rare": 38, "epic": 15, "legendary": 5 } }
+      ],
+      "pity": { "type": "newItemGuarantee", "afterDuplicateChests": 8, "appliesToRoll": "item" },
+      "limits": { "dailyLimit": null, "totalLimit": null },
+      "duplicateReward": "dust_by_rarity",
+      "disabledWhenPoolComplete": true
+    },
+    {
+      "id": "silverChest",
+      "name": "Серебряная шкатулка",
+      "shortName": "Шкатулка",
+      "tier": "rare",
+      "phase": "mvp",
+      "tagline": "Только редкие и выше: обычные варианты не попадаются.",
+      "description": "Шкатулка с бархатом: гарантированно редкий, эпический или легендарный предмет — стиль или линия.",
+      "priceCoins": 350,
+      "priceAds": null,
+      "icon": "chest-silver",
+      "accent": "#9DB4C8",
+      "pool": { "kinds": ["style", "line"] },
+      "rolls": [
+        { "id": "item", "weights": { "common": 0, "rare": 58, "epic": 36, "legendary": 6 } }
+      ],
+      "pity": { "type": "newItemGuarantee", "afterDuplicateChests": 7, "appliesToRoll": "item" },
+      "limits": { "dailyLimit": null, "totalLimit": null },
+      "duplicateReward": "dust_by_rarity",
+      "disabledWhenPoolComplete": true
+    },
+    {
+      "id": "goldChest",
+      "name": "Золотой ковчег",
+      "shortName": "Ковчег",
+      "tier": "premium",
+      "phase": "later",
+      "tagline": "Два предмета: первый — эпический или легендарный, второй — любой.",
+      "description": "Большой кованый ковчег для тех, кто копит. Внутри два предмета: слот A — эпический (72%) или легендарный (28%), слот B — обычный/редкий/эпический/легендарный.",
+      "priceCoins": 800,
+      "priceAds": null,
+      "icon": "chest-gold",
+      "accent": "#E2B04A",
+      "pool": { "kinds": ["style", "line"] },
+      "rolls": [
+        { "id": "slotA", "weights": { "common": 0, "rare": 0, "epic": 72, "legendary": 28 } },
+        { "id": "slotB", "weights": { "common": 28, "rare": 44, "epic": 23, "legendary": 5 } }
+      ],
+      "pity": { "type": "newItemGuarantee", "afterDuplicateChests": 4, "appliesToRoll": "slotA" },
+      "limits": { "dailyLimit": null, "totalLimit": null },
+      "duplicateReward": "dust_by_rarity",
+      "disabledWhenPoolComplete": true
+    }
+  ],
+
+  "crafting": {
+    "id": "workshop",
+    "name": "Мастерская",
+    "currency": "dust",
+    "phase": "mvp",
+    "costByRarity": { "common": 40, "rare": 100, "epic": 200, "legendary": 400 },
+    "rules": {
+      "target": "любой закрытый предмет коллекции (inChestPool = true), ещё не открытый ни по прогрессу, ни из сундука/набора",
+      "entryPoint": "Коллекция → карточка закрытого предмета → «Открыть за N пыли»",
+      "notAvailableForStarters": true,
+      "noConfirmationTrap": true,
+      "dustBalanceVisibleInCollection": true
+    }
+  },
+
+  "bundles": [
+    {
+      "id": "thanks_199",
+      "productId": "popolam_thanks",
+      "name": "«Спасибо!»",
+      "tagline": "Небольшая благодарность разработчику",
+      "priceUsd": 1.99,
+      "priceRubApprox": 199,
+      "type": "non-consumable",
+      "phase": "mvp",
+      "minCompletedLevels": 0,
+      "contents": {
+        "coins": 400,
+        "stylePicks": 0,
+        "linePicks": 0,
+        "badges": ["friend"],
+        "chests": []
+      },
+      "description": "400 монет на сундуки и значок «Друг „Пополам“» рядом с названием игры. Разово, без подписки.",
+      "valueForPlayer": "≈ 2 дня максимума рекламы (5×40) или ≈ 16 уровней 4×4; значок — просто спасибо.",
+      "fallback": null
+    },
+    {
+      "id": "starter_299",
+      "productId": "popolam_starter",
+      "name": "Стартовый набор",
+      "tagline": "Монеты и любой стиль с линией на выбор",
+      "priceUsd": 2.99,
+      "priceRubApprox": 299,
+      "type": "non-consumable",
+      "phase": "mvp",
+      "minCompletedLevels": 5,
+      "contents": {
+        "coins": 1000,
+        "stylePicks": 1,
+        "linePicks": 1,
+        "badges": ["patron"],
+        "chests": []
+      },
+      "description": "1 000 монет, один любой стиль оформления на выбор, одна любая линия на выбор и золотой значок «Меценат». Выбор можно сделать сразу или позже — в коллекции появится подсказка «Открыть по набору».",
+      "valueForPlayer": "≈ 6–7 ларецов или 1 ковчег + 200 монет; выбор позволяет сразу взять понравившийся поздний стиль/линию (например, «Ночной неон» или «Микросхему»).",
+      "fallback": {
+        "whenAllStylesOwned": "Неиспользованный выбор стиля заменяется на 300 монет (с сообщением).",
+        "whenAllLinesOwned": "Неиспользованный выбор линии заменяется на 300 монет (с сообщением)."
+      }
+    },
+    {
+      "id": "collector_499",
+      "productId": "popolam_collector",
+      "name": "Коллекционный набор",
+      "tagline": "Для тех, кто хочет собрать всё и поскорее",
+      "priceUsd": 4.99,
+      "priceRubApprox": 499,
+      "type": "non-consumable",
+      "phase": "later",
+      "minCompletedLevels": 5,
+      "contents": {
+        "coins": 2200,
+        "stylePicks": 2,
+        "linePicks": 2,
+        "badges": ["patron"],
+        "chests": []
+      },
+      "description": "2 200 монет, два любых стиля и две любые линии на выбор, значок «Меценат».",
+      "valueForPlayer": "≈ 14–15 ларецов; 4 выбранных предмета из 37. Появляется только после релиза и оценки спроса.",
+      "fallback": {
+        "whenAllStylesOwned": "Каждый неиспользованный выбор стиля заменяется на 300 монет.",
+        "whenAllLinesOwned": "Каждый неиспользованный выбор линии заменяется на 300 монет."
+      }
+    }
+  ],
+
+  "badges": {
+    "friend": { "name": "Друг «Пополам»", "tier": "silver", "grants": ["thanks_199", "starter_299", "collector_499"], "partOfCollection": false },
+    "patron": { "name": "Меценат", "tier": "gold", "grants": ["starter_299", "collector_499"], "partOfCollection": false, "replaces": "friend" }
+  },
+
+  "limits": {
+    "chestPurchaseLimits": null,
+    "adDailyCap": 5,
+    "adCooldownSeconds": 180,
+    "testModeFreezesEconomy": true,
+    "coinsNeverNegative": true,
+    "atomicChestOpen": "Списание монет и выдача результата — одна операция: сначала проверяем «монет хватает» и «в пуле есть закрытые предметы», затем spendCoins(price, 'chest', {chestId}), сразу сохраняем результат в economyState и progress; при сбое между шагами — возврат по леджеру (refund) или повтор из сохранённого pending-состояния."
+  },
+
+  "mvp": {
+    "include": {
+      "chests": ["woodenChest", "lineChest", "styleChest", "silverChest"],
+      "ads": ["chests_screen_ad_card", "coin_sheet", "insufficient_funds_dialog"],
+      "bundles": ["thanks_199", "starter_299"],
+      "crafting": true,
+      "pity": true
+    },
+    "later": {
+      "chests": ["goldChest"],
+      "ads": ["result_double_coins"],
+      "bundles": ["collector_499"],
+      "other": ["сундук за рекламу", "сезонные сундуки", "второй набор коллекций"]
+    }
+  },
+
+  "ui": {
+    "coinName": "монеты",
+    "dustName": "пыль",
+    "buttons": {
+      "openChest": "Открыть за {price}",
+      "notEnoughCoins": "Не хватает {n} монет",
+      "openChests": "Сундуки",
+      "watchAd": "Смотреть рекламу · +{reward}",
+      "take": "Забрать",
+      "openMore": "Открыть ещё за {price}",
+      "craft": "Открыть за {cost} пыли",
+      "buy": "Купить",
+      "restore": "Восстановить покупки",
+      "details": "Шансы",
+      "buyBundle": "Купить за {price}"
+    },
+    "chestsScreen": {
+      "title": "Сундуки",
+      "balance": "{coins} монет · {dust} пыли",
+      "adReady": "+{reward} монет за короткую рекламу",
+      "adLeft": "Сегодня осталось {left} из {cap}",
+      "adCooldown": "Следующая награда через {mmss}",
+      "adCapReached": "На сегодня реклама всё — возвращайся завтра",
+      "adUnavailable": "Реклама сейчас недоступна",
+      "adNotWatched": "Реклама не досмотрена — монеты не начислены",
+      "adReward": "+{reward} монет за просмотр!",
+      "adWeb": "Реклама доступна в приложении для Android",
+      "pityLeft": "Гарантия нового предмета: через {n}",
+      "pityReady": "Следующий сундук даст новый предмет!",
+      "poolComplete": "Все предметы из этого сундука открыты",
+      "collectionComplete": "Коллекция собрана: 42 из 42! Новые сундуки появятся с новыми коллекциями.",
+      "testMode": "Тестовый режим: экономика отключена",
+      "howItWorks": "Монеты выпадают за уровни, задания и рекламу. Сундуки дают стили и линии. Дубликаты превращаются в пыль — обменяй её в коллекции на любой закрытый предмет.",
+      "bundlesTitle": "Наборы",
+      "bundlesNote": "Разовые покупки через Google Play. Без подписки и случайных предметов."
+    },
+    "chestOpen": {
+      "newItem": "Новое!",
+      "duplicate": "Уже открыто",
+      "duplicateDust": "+{dust} пыли",
+      "styleKind": "Стиль оформления",
+      "lineKind": "Стиль линии",
+      "guaranteedNew": "Гарантия: новый предмет"
+    },
+    "collection": {
+      "lockedByProgress": "Откроется на {level}-м уровне",
+      "lockedByProgressOrChests": "Откроется на {level}-м уровне · или из сундуков",
+      "lockedOrChests": "Из сундуков или за пыль",
+      "voucherStyle": "Открыть по набору",
+      "voucherLine": "Открыть по набору",
+      "voucherPickTitle": "Выбор стиля из набора",
+      "voucherPickTitleLine": "Выбор линии из набора",
+      "voucherNoneLeft": "Все стили уже открыты — выбор заменён на 300 монет",
+      "voucherNoneLeftLine": "Все линии уже открыты — выбор заменён на 300 монет",
+      "dustHeader": "Пыль: {dust}",
+      "craftConfirm": "Открыть «{name}» за {cost} пыли?",
+      "craftDone": "«{name}» открыт!",
+      "notEnoughDust": "Не хватает {n} пыли"
+    },
+    "result": {
+      "coinsEarned": "+{coins} монет",
+      "coinsImprove": "+{coins} монет за улучшение",
+      "coinsZeroReplay": "Повтор без улучшения — без монет",
+      "coinsZeroTestMode": "Тестовый режим — без монет",
+      "enoughForChest": "Хватит на «Деревянный ларец»"
+    },
+    "bundles": {
+      "thanksName": "«Спасибо!»",
+      "starterName": "Стартовый набор",
+      "owned": "Куплено",
+      "purchased": "Спасибо за поддержку!",
+      "restored": "Покупки восстановлены",
+      "nothingToRestore": "Покупок для восстановления не найдено",
+      "storeUnavailable": "Магазин сейчас недоступен. Попробуй позже",
+      "webUnavailable": "Покупки доступны в приложении для Android",
+      "badgeFriend": "Друг «Пополам»",
+      "badgePatron": "Меценат"
+    }
+  }
+}

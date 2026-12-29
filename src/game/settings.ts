@@ -111,6 +111,8 @@ export interface Settings {
   panelStyle: PanelStyleId;
   winStyle: WinStyleId;
   sound: boolean;
+  /** Символы-подсказки на клетках: форма дублирует цвет (для дальтонизма). */
+  symbols: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -119,6 +121,7 @@ export const DEFAULT_SETTINGS: Settings = {
   panelStyle: 'set',
   winStyle: 'channel',
   sound: true,
+  symbols: false,
 };
 
 const KEY = 'popolam.settings.v1';
@@ -147,6 +150,7 @@ export function loadSettings(): Settings {
           : DEFAULT_SETTINGS.panelStyle,
       winStyle: parsed.winStyle === 'outline' ? 'outline' : 'channel',
       sound: typeof parsed.sound === 'boolean' ? parsed.sound : DEFAULT_SETTINGS.sound,
+      symbols: typeof parsed.symbols === 'boolean' ? parsed.symbols : DEFAULT_SETTINGS.symbols,
     };
   } catch {
     return { ...DEFAULT_SETTINGS };

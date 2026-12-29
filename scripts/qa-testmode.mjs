@@ -47,14 +47,14 @@ async function homeCounts(page) {
   await page.waitForTimeout(120);
   check('test-mode button exists in levels modal', (await page.locator('#btnTestMode').count()) === 1);
   check('test-mode button text explains unlock', (await page.locator('#btnTestMode').innerText()).includes('Открыть все уровни, стили и линии'));
-  check('normal levels: 189 locked of 190', (await page.locator('.level-btn').count()) === 190 && (await page.locator('.level-btn.locked').count()) === 189);
+  check('normal levels: 194 locked of 195', (await page.locator('.level-btn').count()) === 195 && (await page.locator('.level-btn.locked').count()) === 194);
   await page.screenshot({ path: 'qa/testmode-levels-off-390.png' });
 
   // Нажимаем кнопку — включается тестовый режим
   await page.click('#btnTestMode');
   await page.waitForSelector('.levels-modal');
   await page.waitForTimeout(150);
-  check('after click: 0 locked levels of 190', (await page.locator('.level-btn').count()) === 190 && (await page.locator('.level-btn.locked').count()) === 0);
+  check('after click: 0 locked levels of 195', (await page.locator('.level-btn').count()) === 195 && (await page.locator('.level-btn.locked').count()) === 0);
   check('test-mode button is active and offers exit', (await page.locator('#btnTestMode.active').count()) === 1 && (await page.locator('#btnTestMode').textContent()).includes('Выйти'));
   check('test mode persisted in progress', (await page.evaluate(() => JSON.parse(localStorage.getItem('popolam.progress.v1') || '{}').demoUnlockAll)) === true);
   await page.screenshot({ path: 'qa/testmode-levels-on-390.png' });
@@ -119,7 +119,7 @@ async function homeCounts(page) {
   await page.click('#btnLevels');
   await page.waitForSelector('.levels-modal');
   await page.waitForTimeout(120);
-  check('after exit: levels locked again (189 of 190)', (await page.locator('.level-btn.locked').count()) === 189);
+  check('after exit: levels locked again (194 of 195)', (await page.locator('.level-btn.locked').count()) === 194);
   await page.click('#btnCloseLevels');
   await page.waitForSelector('#btnPlay');
   check('no errors in 390 scenario', errors.length === 0, errors.join('; '));

@@ -21,9 +21,13 @@ import './themes/collage.css';
 import './themes/confection.css';
 import './collection.css';
 import './new-lines.css';
+import './tasks.css';
+import './coins.css';
+import './economy.css';
 import levelsJson from './data/levels.json';
-import type { ColorKey, CutValidation, Level, LevelsFile, Point, Progress } from './game/types';
+import type { ColorKey, CutValidation, Level, LevelResult, LevelsFile, Point, Progress } from './game/types';
 import { colorInfo } from './game/colors';
+import { blockAtStep, blockLookup, blockPlates, isBlockedStep, isBlocksLevel } from './game/blocks';
 import {
   formatTime,
   mismatchText,
@@ -34,6 +38,7 @@ import {
   withHint,
 } from './game/board';
 import { loadProgress, saveProgress } from './game/storage';
+import { awardChallengeCoins, awardLevelCoins, getCoins, levelCoinValue, type LevelCoinAward } from './game/coins';
 import {
   DESIGN_STYLES,
   LINE_STYLES,
@@ -58,6 +63,50 @@ import {
   type UnlockRule,
   type UnlockStats,
 } from './game/unlocks';
+import {
+  applyLevelSolve,
+  applyLevelStart,
+  completionKeys,
+  getChallengeStatuses,
+  hydrateTracker,
+  runCompletionPass,
+  serializeTracker,
+  type TrackerState,
+} from './game/challenges/tracker';
+import {
+  TASKS_TAB_NOW,
+  buildHomeTasksModel,
+  challengeTitle,
+  tasksListMarkup,
+  tasksScreenMarkup,
+} from './game/challenges/ui';
+import type { SolveEventData } from './game/challenges/types';
+import {
+  ADS_RULES,
+  MVP_BUNDLES,
+  MVP_CHESTS,
+  RARITIES,
+  chestClosedItems,
+  chestRollWeights,
+  collectionOpenCounts,
+  craftCost,
+  craftItem,
+  findItem,
+  getAdStatus,
+  getPityLeft,
+  hasEconomyItem,
+  isCollectionComplete,
+  isChestAvailable,
+  loadEconomy,
+  openChest,
+  useVoucher,
+  type ChestDef,
+  type EconomyItem,
+  type EconomyState,
+  type ItemKind,
+  type OpenChestSuccess,
+  type Rarity,
+} from './game/economy';
 
 const DATA = levelsJson as unknown as LevelsFile;
 const LEVELS: Level[] = DATA.levels;
@@ -89,11 +138,38 @@ const HERO_PALETTES: Record<DesignStyleId, Record<ColorKey, string>> = {
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 let progress: Progress = loadProgress();
+let tracker: TrackerState = hydrateTracker(progress.stats);
+let economy: EconomyState = loadEconomy();
 let settings = loadSettings();
 sound.enabled = settings.sound;
 normalizeSettingsToUnlocked();
 let currentLevel: Level | null = null;
 let currentIndex = 0;
+let currentView: 'home' | 'game' | 'tasks' = 'home';
+let tasksTab = TASKS_TAB_NOW;
+interface DailyRun {
+  levels: number[];
+  index: number;
+  splits: number[];
+  totalMs: number;
+}
+let dailyRun: DailyRun | null = null;
+/** «Испытание дня» открывается после первых 12 уровней. */
+const DAILY_UNLOCK = 12;
+interface AttemptState {
+  undoCount: number;
+  resetCount: number;
+  invalidCount: number;
+  strokes: number;
+  startedAtNotch: 'start' | 'end' | null;
+}
+let attempt: AttemptState = {
+  undoCount: 0,
+  resetCount: 0,
+  invalidCount: 0,
+  strokes: 0,
+  startedAtNotch: null,
+};
 
 // ---------- DOM roots ----------
 const app = document.getElementById('app') as HTMLElement;
@@ -121,13 +197,45 @@ const ICON = {
   soundOff: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L11 6v12l-3.8-3.5H4z" fill="currentColor"/><path d="M15 9.5l5 5M20 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
   palette: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.4 0 2.2-.8 2.2-1.9 0-.5-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 004-4C21 6.5 17 3 12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10" cy="7.5" r="1.3" fill="currentColor"/><circle cx="14.5" cy="7.5" r="1.3" fill="currentColor"/></svg>`,
   test: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 3h6M10 3v6.2L4.8 18a2 2 0 001.7 3h11a2 2 0 001.7-3L14 9.2V3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  tasks: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3.6" stroke="currentColor" stroke-width="2"/><path d="M7.8 8.8l1.8 1.8 3.6-3.6M7.8 15l1.8 1.8 3.6-3.6M14.6 9h2.2M14.6 15.1h2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  // Монета «пополам»: золотой диск с вертикальным разрезом, читается на светлых и тёмных темах.
+  coin: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#f7b93f" stroke="#8c5514" stroke-width="1.6"/><path d="M12 2.8a9.2 9.2 0 000 18.4z" fill="#ffd978"/><circle cx="12" cy="12" r="6.1" stroke="#fff3c9" stroke-width="1.2" opacity=".8"/><path d="M12 5.7v12.6" stroke="#8c5514" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+  shapes: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="7" cy="7" r="3.3"/><path d="M17 3.4l3.8 6.6h-7.6z"/><rect x="3.6" y="13.4" width="6.6" height="6.6" rx="1.5"/><path d="M17 12.4l4.2 4.8-4.2 4.8-4.2-4.8z"/></svg>`,
+  chest: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10.2c0-2.6 2.2-4.7 4.8-4.7h6.4c2.6 0 4.8 2.1 4.8 4.7V19H4v-8.8z" fill="currentColor" opacity=".22"/><path d="M4 10.2c0-2.6 2.2-4.7 4.8-4.7h6.4c2.6 0 4.8 2.1 4.8 4.7V19H4v-8.8zM4 10.5h16M12 9v5" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="10.3" y="10.6" width="3.4" height="4.2" rx="1.1" fill="currentColor"/></svg>`,
+  stopwatch: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13.6" r="7.4" fill="currentColor" opacity=".2"/><circle cx="12" cy="13.6" r="7.4" stroke="currentColor" stroke-width="2.2"/><path d="M12 9.6v4.4l2.9 1.8M9.4 2.9h5.2M12 2.9v3.3M18.5 6.6l1.7-1.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
 };
+
+/** Форма-подсказка для каждого цвета: круг, треугольник, квадрат, ромб. */
+const COLOR_GLYPHS: Record<ColorKey, string> = {
+  R: `<circle cx="12" cy="12" r="8.4"/>`,
+  Y: `<path d="M12 3.4L21.4 19.6H2.6z"/>`,
+  T: `<rect x="4.2" y="4.2" width="15.6" height="15.6" rx="2.6"/>`,
+  B: `<path d="M12 2.2L21.8 12L12 21.8L2.2 12z"/>`,
+};
+function glyphSvg(ch: string): string {
+  const body = COLOR_GLYPHS[ch as ColorKey] ?? COLOR_GLYPHS.Y;
+  return `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="rgba(255,255,255,.94)" stroke="rgba(22,34,38,.58)" stroke-width="1.7" stroke-linejoin="round">${body}</g></svg>`;
+}
 
 // ---------- Helpers ----------
 function $(selector: string): HTMLElement {
   const el = document.querySelector(selector);
   if (!el) throw new Error(`Element not found: ${selector}`);
   return el as HTMLElement;
+}
+
+/** Сохраняет прогресс вместе с актуальной статистикой заданий. */
+function saveAll(): void {
+  progress.stats = serializeTracker(tracker);
+  saveProgress(progress);
+}
+
+/** Докатывает выполненные задания (например, после миграции старого прогресса). */
+function runChallengeCompletion(now: number = Date.now()): void {
+  const result = runCompletionPass(tracker, now);
+  if (result.newOnce.length > 0 || result.newRecurring.length > 0) {
+    saveAll();
+  }
 }
 
 let toastTimer = 0;
@@ -213,15 +321,19 @@ function applyDesignStyle(): void {
   document.documentElement.dataset.design = settings.designStyle;
 }
 
+function applySymbols(): void {
+  document.documentElement.dataset.symbols = settings.symbols ? 'on' : 'off';
+}
+
 /** Если сохранён заблокированный стиль/линия — откатываем на стартовый доступный. */
 function normalizeSettingsToUnlocked(): void {
   const stats = getUnlockStats(progress);
   let changed = false;
-  if (!isDesignUnlocked(settings.designStyle, stats)) {
+  if (!isDesignUnlocked(settings.designStyle, stats) && !hasEconomyItem(economy, 'style', settings.designStyle)) {
     settings.designStyle = 'classic';
     changed = true;
   }
-  if (!isLineUnlocked(settings.lineStyle, stats)) {
+  if (!isLineUnlocked(settings.lineStyle, stats) && !hasEconomyItem(economy, 'line', settings.lineStyle)) {
     settings.lineStyle = 'ribbon';
     changed = true;
   }
@@ -231,7 +343,8 @@ function normalizeSettingsToUnlocked(): void {
 /** Тестовый режим: все уровни, стили и линии открыты, прогресс не подменяется. */
 function setTestMode(on: boolean): void {
   progress.demoUnlockAll = on;
-  saveProgress(progress);
+  if (on) progress.meta.everDemoUsed = true;
+  saveAll();
   if (!on) {
     normalizeSettingsToUnlocked();
     applyDesignStyle();
@@ -269,22 +382,102 @@ function allRewardCandidates(): RewardCandidate[] {
 }
 
 function nextUnlockData(stats: UnlockStats): RewardCandidate | null {
-  const unmet = allRewardCandidates().filter((c) => !isRuleMet(c.rule, stats));
+  const unmet = allRewardCandidates().filter(
+    (c) => !isRuleMet(c.rule, stats) && !hasEconomyItem(economy, c.kind, c.id),
+  );
   unmet.sort((a, b) => rewardWeight(a.rule) - rewardWeight(b.rule));
   return unmet[0] ?? null;
 }
 
+function todayKey(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function dailyDoneToday(): boolean {
+  return progress.daily?.date === todayKey();
+}
+
+function mulberry32(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Детерминированная тройка обычных уровней на дату: 4×4, 6×6 с 3 цветами, 6×6 с 4 цветами. */
+function dailyLevels(dateKey: string = todayKey()): number[] {
+  let h = 2166136261;
+  for (let i = 0; i < dateKey.length; i++) {
+    h ^= dateKey.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  const rng = mulberry32(h >>> 0);
+  const pool = LEVELS.map((lvl, index) => ({ lvl, index })).filter(({ lvl }) => !isBlocksLevel(lvl));
+  const group = (test: (lvl: Level) => boolean): number[] =>
+    pool.filter(({ lvl }) => test(lvl)).map(({ index }) => index);
+  const small = group((lvl) => lvl.size === 4);
+  const mid = group((lvl) => lvl.size === 6 && lvl.colors.length === 3);
+  const big = group((lvl) => lvl.size === 6 && lvl.colors.length >= 4);
+  const pick = (list: number[], fallback: number): number =>
+    list.length ? list[Math.floor(rng() * list.length)] : fallback;
+  return [
+    pick(small, 0),
+    pick(mid, small[0] ?? 0),
+    pick(big, pool[pool.length - 1]?.index ?? 0),
+  ];
+}
+
+function dailyCardHtml(): string {
+  const doneToday = dailyDoneToday();
+  const best = doneToday && progress.daily ? formatTime(progress.daily.bestMs) : '';
+  return `<div class="daily-card ${doneToday ? 'done' : ''}">
+    <span class="daily-ico" aria-hidden="true">${ICON.stopwatch}</span>
+    <span class="daily-copy">
+      <b>Испытание дня</b>
+      <small>${doneToday ? `Сегодня: ${best} · 3 поля на время` : '3 поля на время · новое каждый день'}</small>
+    </span>
+    <button type="button" class="daily-btn" id="btnDaily">${doneToday ? 'Улучшить' : 'Играть'}</button>
+  </div>`;
+}
+
+function startDaily(): void {
+  hideOverlay();
+  startLevel(dailyLevels()[0], 'daily-start');
+}
+
+function saveDailyResult(totalMs: number): void {
+  const date = todayKey();
+  const prev = progress.daily && progress.daily.date === date ? progress.daily.bestMs : Infinity;
+  progress.daily = { date, bestMs: Math.min(prev, totalMs) };
+  saveProgress(progress);
+}
+
 function renderHome(): void {
+  currentView = 'home';
+  dailyRun = null;
   stopClock();
   currentLevel = null;
   document.title = 'Пополам';
+  runChallengeCompletion();
   const done = completedCount();
   const pct = Math.round((done / LEVELS.length) * 100);
   const nextIdx = nextLevelIndex();
   const nextLevel = LEVELS[nextIdx];
   const stats = getUnlockStats(progress);
-  const stylesOpen = DESIGN_STYLES.filter((d) => isDesignUnlocked(d.id, stats)).length;
-  const linesOpen = LINE_STYLES.filter((s) => isLineUnlocked(s.id, stats)).length;
+  const stylesOpen = DESIGN_STYLES.filter(
+    (d) => isDesignUnlocked(d.id, stats) || hasEconomyItem(economy, 'style', d.id),
+  ).length;
+  const linesOpen = LINE_STYLES.filter(
+    (s) => isLineUnlocked(s.id, stats) || hasEconomyItem(economy, 'line', s.id),
+  ).length;
+  const tasksHome = buildHomeTasksModel(tracker, progress.tasksUi.seenCompletions);
+  const tasksNoteNew = tasksHome.unseen > 0 ? 'tasks-note-new' : '';
+  const coins = getCoins(progress);
   const nextReward = nextUnlockData(stats);
   const nextRewardText = nextReward
     ? `${nextReward.kind === 'style' ? 'Стиль' : 'Линия'} «${nextReward.name}» — ${describeUnlock(nextReward.rule, stats)}`
@@ -319,6 +512,31 @@ function renderHome(): void {
         <div class="home-progress">
           <div class="hp-row"><span>Пройдено</span><b>${done} из ${LEVELS.length}</b></div>
           <div class="bar"><i style="width:${pct}%"></i></div>
+          <button type="button" class="hp-row hp-coins-row" id="homeCoins" title="${
+            progress.demoUnlockAll ? 'В тестовом режиме монеты не начисляются' : 'Монеты за уровни и задания · открыть сундуки'
+          }">
+            <span class="coin-chip"><span class="coin-ico" aria-hidden="true">${ICON.coin}</span><span>Монеты</span></span>
+            <span class="hp-coins-right"><b class="coin-balance" id="coinBalance" data-coins="${coins}" aria-label="Баланс монет: ${coins}">${coins}</b><span class="coins-go">Сундуки →</span></span>
+          </button>
+        </div>
+
+        ${done >= DAILY_UNLOCK ? dailyCardHtml() : ''}
+
+        <div class="home-collection-row home-tasks-row">
+          <button class="lab-card tasks-card" id="btnTasks" aria-label="Задания и испытания">
+            <span class="collection-icon" aria-hidden="true">${ICON.tasks}</span>
+            <span class="collection-copy">
+              <b>Задания<span class="tasks-count-pill">${tasksHome.doneOnce}/${tasksHome.onceTotal}</span></b>
+              <small>Повторяемые сейчас: ${tasksHome.doneRepeat} из ${tasksHome.activeRepeat}</small>
+              <small class="collection-next ${tasksNoteNew}">${tasksHome.homeNote}</small>
+            </span>
+            ${
+              tasksHome.unseen > 0
+                ? `<span class="tasks-new-badge" aria-label="Новых выполнений: ${tasksHome.unseen}">${tasksHome.unseen}</span>`
+                : ''
+            }
+            <span class="collection-arrow" aria-hidden="true">→</span>
+          </button>
         </div>
 
         <div class="home-collection-row">
@@ -353,7 +571,11 @@ function renderHome(): void {
   $('#btnPlay').onclick = () => startLevel(nextIdx);
   $('#btnLevels').onclick = () => showLevelsModal();
   $('#btnAllLevels').onclick = () => showLevelsModal();
+  $('#btnTasks').onclick = () => renderTasksScreen(TASKS_TAB_NOW);
   $('#btnCollection').onclick = () => showCollectionModal('styles');
+  $('#homeCoins').onclick = () => showChestsModal();
+  const dailyBtn = document.getElementById('btnDaily');
+  if (dailyBtn) dailyBtn.onclick = () => startDaily();
 
   const testOff = document.getElementById('btnTestOff');
   if (testOff) {
@@ -382,6 +604,7 @@ let hintsUsed = 0;
 let invalidPath = false;
 let activePointerId: number | null = null;
 let resultTimeout = 0;
+let monolithFlashTimer = 0;
 
 let timerId: number | null = null;
 let clockRunning = false;
@@ -519,7 +742,7 @@ function panelMarkup(levelData: Level): string {
         ${items
           .map(
             (it) =>
-              `<div class="set-tile c-${it.ch.toLowerCase()}" data-color="${it.ch.toLowerCase()}" style="--c:${it.info.hex}"><b>${it.half}</b></div>`,
+              `<div class="set-tile c-${it.ch.toLowerCase()}" data-color="${it.ch.toLowerCase()}" style="--c:${it.info.hex}"><b>${it.half}</b><i class="tile-glyph">${glyphSvg(it.ch)}</i></div>`,
           )
           .join('')}
       </div>
@@ -555,13 +778,24 @@ function cutLayerMarkup(levelData: Level): string {
     </g>`;
 }
 
-function startLevel(index: number): void {
+function startLevel(index: number, mode: 'normal' | 'daily-start' | 'daily-continue' = 'normal'): void {
   window.clearTimeout(resultTimeout);
+  window.clearTimeout(monolithFlashTimer);
   hideOverlay();
   resetClock();
   stopClock();
 
-  currentIndex = Math.max(0, Math.min(LEVELS.length - 1, index));
+  if (mode === 'normal') {
+    dailyRun = null;
+  } else if (mode === 'daily-start') {
+    dailyRun = { levels: dailyLevels(), index: 0, splits: [], totalMs: 0 };
+  }
+  const clampedIndex = Math.max(0, Math.min(LEVELS.length - 1, index));
+  const inDaily = Boolean(dailyRun) && dailyRun!.levels[dailyRun!.index] === clampedIndex;
+  if (dailyRun && !inDaily) dailyRun = null;
+
+  currentView = 'game';
+  currentIndex = clampedIndex;
   currentLevel = LEVELS[currentIndex];
   level = currentLevel;
   currentPath = [];
@@ -571,23 +805,40 @@ function startLevel(index: number): void {
   invalidPath = false;
   activePointerId = null;
   renderedEdges = [];
+  lastHintFull = null;
+  attempt = {
+    undoCount: 0,
+    resetCount: 0,
+    invalidCount: 0,
+    strokes: 0,
+    startedAtNotch: null,
+  };
+  if (!inDaily && applyLevelStart(tracker, level.id, Boolean(progress.demoUnlockAll))) {
+    saveAll();
+  }
 
   const n = level.size;
-  document.title = `Пополам · Уровень ${level.id}`;
+  document.title =
+    inDaily && dailyRun
+      ? `Пополам · Испытание дня ${dailyRun.index + 1}/${dailyRun.levels.length}`
+      : `Пополам · Уровень ${level.id}`;
 
   app.innerHTML = `
-    <div class="phone game">
+    <div class="phone game${inDaily ? ' daily-game' : ''}">
       <header class="game-top">
         <button class="icon-btn" id="btnBack" aria-label="Назад">${ICON.back}</button>
         <div class="level-info">
-          <div class="level-name">Уровень ${level.id}</div>
-          <div class="level-sub">${n}×${n} · ${level.colors.length} цвета</div>
+          <div class="level-name">${inDaily && dailyRun ? `Испытание · ${dailyRun.index + 1} из ${dailyRun.levels.length}` : `Уровень ${level.id}`}</div>
+          <div class="level-sub">${n}×${n} · ${level.colors.length} цвета${isBlocksLevel(level) ? ' · монолиты' : ''}${inDaily ? ' · на время' : ''}</div>
         </div>
-        <div class="timer" id="timer">00:00</div>
+        <div class="top-right">
+          <button class="icon-btn sym-btn" id="btnSymbols" aria-label="Символы на клетках: форма дублирует цвет" aria-pressed="${settings.symbols}" title="Символы на клетках">${ICON.shapes}</button>
+          <div class="timer" id="timer">00:00</div>
+        </div>
       </header>
 
       <div class="game-main">
-        <div class="board-card">
+        <div class="board-card${level.id === 67 ? ' no-bg' : ''}">
           <div class="board-wrap" id="boardWrap" style="--n:${n}">
             <div class="board" id="board"></div>
             <svg class="cut-layer" id="cutLayer" data-style="${settings.lineStyle}" viewBox="0 0 ${n} ${n}" aria-hidden="true">${cutLayerMarkup(level)}</svg>
@@ -622,27 +873,47 @@ function startLevel(index: number): void {
   timerEl = $('#timer');
   cellEls = [];
 
-  // build board cells
+  // build board: обычные клетки + плиты-монолиты (mode === 'blocks')
+  cellEls = new Array(n * n);
   boardEl.style.setProperty('--n', String(n));
+  const { blockOf } = blockLookup(level);
   const frag = document.createDocumentFragment();
+  for (const plate of blockPlates(level)) {
+    const info = colorInfo(plate.color);
+    const el = document.createElement('div');
+    el.className = 'cell monolith';
+    el.style.setProperty('--c', info.hex);
+    el.style.gridRow = `${plate.row + 1} / span ${plate.rows}`;
+    el.style.gridColumn = `${plate.col + 1} / span ${plate.cols}`;
+    el.style.setProperty('--pc', String(plate.cols));
+    el.dataset.monolith = String(plate.index);
+    el.dataset.color = plate.color.toLowerCase();
+    el.innerHTML = `<i class="cell-glyph">${glyphSvg(plate.color)}</i>`;
+    for (const idx of plate.cells) cellEls[idx] = el;
+    frag.appendChild(el);
+  }
   for (let r = 0; r < n; r++) {
     for (let c = 0; c < n; c++) {
+      const idx = r * n + c;
+      if (blockOf[idx] >= 0) continue; // клетка уже внутри плиты
       const ch = level.rows[r][c];
       const info = colorInfo(ch);
       const cell = document.createElement('div');
       cell.className = 'cell';
       cell.style.setProperty('--c', info.hex);
-      cell.dataset.cell = String(r * n + c);
+      cell.dataset.cell = String(idx);
       cell.dataset.color = ch.toLowerCase();
-      cellEls.push(cell);
+      cell.innerHTML = `<i class="cell-glyph">${glyphSvg(ch)}</i>`;
+      cellEls[idx] = cell;
       frag.appendChild(cell);
     }
   }
   boardEl.appendChild(frag);
   lastCellVars = new Array(cellEls.length).fill('');
-  // реальный размер клетки в единицах сетки (темы меняют отступы/скругления)
+  // реальный размер одиночной клетки в единицах сетки: меряем не плиту-монолит
   const wr = wrapEl.getBoundingClientRect();
-  const cr = cellEls[0]?.getBoundingClientRect();
+  const probe = boardEl.querySelector<HTMLElement>('.cell:not(.monolith)') ?? cellEls.find(Boolean) ?? null;
+  const cr = probe?.getBoundingClientRect();
   cellUnitW = wr.width > 10 && cr ? (cr.width / wr.width) * n : 0.82;
   cellUnitH = wr.height > 10 && cr ? (cr.height / wr.height) * n : cellUnitW;
 
@@ -657,6 +928,17 @@ function startLevel(index: number): void {
   $('#btnUndo').onclick = onUndo;
   $('#btnReset').onclick = onReset;
   $('#btnHint').onclick = onHint;
+  const symBtn = $('#btnSymbols');
+  symBtn.onclick = () => {
+    settings.symbols = !settings.symbols;
+    applySymbols();
+    saveSettings(settings);
+    symBtn.setAttribute('aria-pressed', String(settings.symbols));
+    showToast(
+      settings.symbols ? 'Символы включены: форма подскажет цвет' : 'Символы на клетках выключены',
+      'info',
+    );
+  };
 
   renderLine();
   updateControls();
@@ -664,13 +946,29 @@ function startLevel(index: number): void {
   updateTimerText();
 }
 
+let lastHintFull: boolean | null = null;
+
 function updateControls(): void {
   const undoBtn = document.getElementById('btnUndo') as HTMLButtonElement | null;
   const resetBtn = document.getElementById('btnReset') as HTMLButtonElement | null;
   const hintBtn = document.getElementById('btnHint') as HTMLButtonElement | null;
   if (undoBtn) undoBtn.disabled = solved || currentPath.length <= 1;
   if (resetBtn) resetBtn.disabled = solved || currentPath.length === 0;
-  if (hintBtn) hintBtn.disabled = solved;
+  if (hintBtn) {
+    hintBtn.disabled = solved;
+    // после двух подсказок кнопка предлагает показать всё решение целиком
+    const full = hintsUsed >= 2 && !solved;
+    if (lastHintFull !== full) {
+      lastHintFull = full;
+      hintBtn.classList.toggle('full-solution', full);
+      const copy = hintBtn.querySelector('.hint-copy');
+      if (copy) {
+        copy.innerHTML = full
+          ? '<b>Решение</b><small>целиком · 1★</small>'
+          : '<b>Подсказка</b><small>+1 отрезок</small>';
+      }
+    }
+  }
 }
 
 // ---------- Line rendering ----------
@@ -954,6 +1252,8 @@ interface SolvedCell {
   /** Финальная позиция центра клетки в координатах сетки. */
   x: number;
   y: number;
+  /** Клетка внутри монолита: плита движется/масштабируется целиком и не сжимается по частям. */
+  locked?: boolean;
 }
 
 /**
@@ -964,6 +1264,7 @@ interface SolvedCell {
 function computeSolvedCells(validation: CutValidation, segs: CutSegmentBox[]): SolvedCell[] {
   const n = level.size;
   const total = n * n;
+  const { blockOf } = blockLookup(level);
   const cells: SolvedCell[] = [];
   for (let i = 0; i < total; i++) {
     const r = Math.floor(i / n);
@@ -979,6 +1280,7 @@ function computeSolvedCells(validation: CutValidation, segs: CutSegmentBox[]): S
       scale: 1,
       x: c + 0.5,
       y: r + 0.5,
+      locked: blockOf[i] >= 0,
     });
   }
 
@@ -1075,6 +1377,7 @@ function computeSolvedCells(validation: CutValidation, segs: CutSegmentBox[]): S
   };
 
   for (const cell of order) {
+    if (cell.locked) continue;
     const g = centroids[cell.side];
     const tx = cell.x + (g.x - cell.x) * SOLVED_COMPRESS;
     const ty = cell.y + (g.y - cell.y) * SOLVED_COMPRESS;
@@ -1086,6 +1389,7 @@ function computeSolvedCells(validation: CutValidation, segs: CutSegmentBox[]): S
   for (let pass = 0; pass < 4; pass++) {
     let changed = false;
     for (const cell of order) {
+      if (cell.locked) continue;
       const g = centroids[cell.side];
       const tx = cell.cx + (g.x - cell.cx) * (1 - SOLVED_COMPRESS);
       const ty = cell.cy + (g.y - cell.cy) * (1 - SOLVED_COMPRESS);
@@ -1134,18 +1438,43 @@ function buildSplitLayer(n: number, cells: SolvedCell[]): SVGSVGElement {
   ];
   let defs = '';
   let groups = '';
+  const { blockOf } = blockLookup(level);
+  const plates = blockPlates(level);
   for (const s of sides) {
     if (!s.cells.length) continue;
     const maskId = `${uid}-outline-${s.side}`;
-    const cellW = cellUnitW * s.cells[0].scale;
-    const cellH = cellUnitH * s.cells[0].scale;
+    // Силуэт половины: обычные клетки + цельные прямоугольники монолитов (без внутренних швов).
+    const forms: Array<{ x: number; y: number; w: number; h: number }> = [];
+    const seenBlocks = new Set<number>();
+    for (const cell of s.cells) {
+      const blockIndex = blockOf[cell.index] ?? -1;
+      if (blockIndex >= 0) {
+        if (seenBlocks.has(blockIndex)) continue;
+        seenBlocks.add(blockIndex);
+        const plate = plates[blockIndex];
+        if (!plate) continue;
+        forms.push({
+          x: plate.col + plate.cols / 2,
+          y: plate.row + plate.rows / 2,
+          w: cellUnitW * plate.cols * cell.scale,
+          h: cellUnitH * plate.rows * cell.scale,
+        });
+      } else {
+        forms.push({
+          x: cell.x,
+          y: cell.y,
+          w: cellUnitW * cell.scale,
+          h: cellUnitH * cell.scale,
+        });
+      }
+    }
     const rects = (ext: number): string =>
-      s.cells
-        .map((cell) => {
-          const w = cellW + ext * 2;
-          const h = cellH + ext * 2;
-          const x = cell.x - w / 2;
-          const y = cell.y - h / 2;
+      forms
+        .map((form) => {
+          const w = form.w + ext * 2;
+          const h = form.h + ext * 2;
+          const x = form.x - w / 2;
+          const y = form.y - h / 2;
           const rx = Math.max(0.02, ext);
           return `<rect x="${x.toFixed(4)}" y="${y.toFixed(4)}" width="${w.toFixed(4)}" height="${h.toFixed(4)}" rx="${rx.toFixed(4)}"/>`;
         })
@@ -1175,9 +1504,13 @@ function buildSplitLayer(n: number, cells: SolvedCell[]): SVGSVGElement {
 function updateLiveSplit(): void {
   if (!level || !cellEls.length) return;
   if (solved) return;
+  const { blockOf } = blockLookup(level);
 
   if (invalidPath || currentPath.length < 2) {
-    for (let i = 0; i < cellEls.length; i++) setCellSplit(i, 0, 1, 0, 0, 0);
+    for (let i = 0; i < cellEls.length; i++) {
+      if (blockOf[i] >= 0) continue;
+      setCellSplit(i, 0, 1, 0, 0, 0);
+    }
     return;
   }
 
@@ -1193,6 +1526,7 @@ function updateLiveSplit(): void {
       const px = c + 0.5;
       const py = r + 0.5;
       const idx = r * n + c;
+      if (blockOf[idx] >= 0) continue; // плита-монолит не раздвигается по частям
       const cut = nearestCut(px, py, currentPath);
       const placed = placeCell(
         px,
@@ -1335,10 +1669,12 @@ function onPointerDown(ev: PointerEvent): void {
   drawing = true;
   ensureClockStarted();
   sound.unlock();
+  attempt.strokes += 1;
 
   if (nearEndpoint) {
     // Линию можно начать с любой из двух одинаковых засечек.
     const origin = nearStart && (!nearEnd || distStart <= distEnd) ? start : end;
+    attempt.startedAtNotch = samePoint(origin, level.end) ? 'end' : 'start';
     currentPath = [[origin[0], origin[1]]];
     invalidPath = false;
     svgEl.classList.remove('invalid');
@@ -1379,6 +1715,11 @@ function applyStepTo(tx: number, ty: number): boolean {
       }
       break; // пересекать или заходить на дальнюю часть линии нельзя
     }
+    // МОНОЛИТ: по внутреннему шву слипшихся клеток резать нельзя — линия упирается и «трясёт» плиту.
+    if (isBlockedStep(level, last, candidate)) {
+      flashMonolith(blockAtStep(level, last, candidate));
+      break;
+    }
     if (isBoundary(candidate) && !isEndpoint(candidate)) break;
     if (currentPath.length >= 2 && currentPath.some((p) => samePoint(p, candidate))) break;
 
@@ -1387,6 +1728,23 @@ function applyStepTo(tx: number, ty: number): boolean {
     if (isEndpoint(candidate)) break;
   }
   return changed;
+}
+
+function flashMonolith(blockIndex: number): void {
+  if (blockIndex < 0) return;
+  const el = boardEl.querySelector<HTMLElement>(`.cell.monolith[data-monolith="${blockIndex}"]`);
+  if (!el) return;
+  el.classList.remove('nope');
+  void el.offsetWidth;
+  el.classList.add('nope');
+  window.setTimeout(() => el.classList.remove('nope'), 480);
+  if (typeof navigator.vibrate === 'function') navigator.vibrate(18);
+  setStatus('Монолит не разрезать — у него нет шва', 'hint');
+  window.clearTimeout(monolithFlashTimer);
+  monolithFlashTimer = window.setTimeout(() => {
+    const tip = currentPath[currentPath.length - 1];
+    if (!solved && !invalidPath && !(tip && isFinishOfPath(tip))) setStatus(DEFAULT_STATUS, '');
+  }, 1500);
 }
 
 function afterPathChanged(): void {
@@ -1401,10 +1759,13 @@ function afterPathChanged(): void {
       return;
     }
     invalidPath = true;
+    attempt.invalidCount += 1;
     svgEl.classList.add('invalid');
     setStatus(mismatchText(level, validation), 'error');
     highlightMismatchColors(
-      level.colors.filter((ch) => (validation.left[ch] ?? 0) !== (validation.right[ch] ?? 0)),
+      validation.reason === 'block'
+        ? []
+        : level.colors.filter((ch) => (validation.left[ch] ?? 0) !== (validation.right[ch] ?? 0)),
     );
     if (!wasInvalid) sound.invalid();
   } else {
@@ -1451,6 +1812,7 @@ function onPointerEnd(ev: PointerEvent): void {
 function onUndo(): void {
   if (solved || currentPath.length <= 1) return;
   currentPath.pop();
+  attempt.undoCount += 1;
   invalidPath = false;
   sound.back();
   afterPathChanged();
@@ -1458,15 +1820,36 @@ function onUndo(): void {
 
 function onReset(): void {
   if (solved) return;
-  if (currentPath.length > 0) sound.reset();
+  if (currentPath.length > 0) {
+    attempt.resetCount += 1;
+    sound.reset();
+  }
   currentPath = [];
   invalidPath = false;
   afterPathChanged();
 }
 
+/** После двух подсказок — одним нажатием дорисовать всё решение (оценка всё равно 1★). */
+function showFullSolution(): void {
+  const sol: Point[] = level.solution.map((p) => [p[0], p[1]]);
+  const missing = Math.max(1, sol.length - 1 - hintsUsed);
+  hintsUsed = Math.max(3, hintsUsed + missing);
+  currentPath = sol;
+  invalidPath = false;
+  svgEl.classList.remove('invalid');
+  sound.hint();
+  renderLine();
+  const validation = validateCut(level, currentPath);
+  if (validation.valid) onSolved(validation);
+}
+
 function onHint(): void {
   if (solved) return;
   ensureClockStarted();
+  if (hintsUsed >= 2) {
+    showFullSolution();
+    return;
+  }
   const next = withHint(level, currentPath);
   const samePath =
     next.length === currentPath.length && next.every((p, i) => samePoint(p, currentPath[i]));
@@ -1492,7 +1875,18 @@ function onHint(): void {
   renderLine();
 }
 
-function saveResult(levelData: Level, result: { timeMs: number; hints: number; stars: number }): void {
+function saveResult(levelData: Level, result: LevelResult): LevelCoinAward {
+  // Тестовый режим — песочница: не меняет completed, награды, монеты и статистику заданий.
+  if (progress.demoUnlockAll) {
+    return {
+      kind: 'test-mode',
+      awarded: 0,
+      balance: getCoins(progress),
+      stars: result.stars,
+      size: levelData.size,
+      maxForStars: levelCoinValue(levelData.size, result.stars),
+    };
+  }
   const key = String(levelData.id);
   const prev = progress.completed[key];
   const better =
@@ -1502,8 +1896,10 @@ function saveResult(levelData: Level, result: { timeMs: number; hints: number; s
     (result.stars === prev.stars && result.timeMs === prev.timeMs && result.hints < prev.hints);
   if (better) {
     progress.completed[key] = result;
-    saveProgress(progress);
   }
+  // Монеты: первое прохождение или улучшение звёзд; повтор без улучшения — 0.
+  const coinAward = awardLevelCoins(progress, levelData, prev, result);
+  return coinAward;
 }
 
 function onSolved(validation: CutValidation): void {
@@ -1540,24 +1936,137 @@ function onSolved(validation: CutValidation): void {
   const timeMs = elapsedMs;
   const hints = hintsUsed;
   const stars = starsForResult(hints);
+  const levelId = level.id;
+  if (dailyRun) {
+    // «Испытание дня»: прогресс кампании, задания и монеты не затрагиваются.
+    const run = dailyRun;
+    resultTimeout = window.setTimeout(() => {
+      if (!(currentLevel && currentLevel.id === levelId && solved) || !dailyRun) return;
+      run.splits.push(timeMs);
+      run.totalMs += timeMs;
+      if (run.index >= run.levels.length - 1) {
+        saveDailyResult(run.totalMs);
+        showDailyResultModal(run.splits, run.totalMs);
+        return;
+      }
+      run.index += 1;
+      showDailyInterlude(run.index + 1, run.levels.length, timeMs);
+      const nextIndex = run.levels[run.index];
+      window.setTimeout(() => {
+        if (!dailyRun || dailyRun !== run || !solved) return;
+        hideOverlay();
+        startLevel(nextIndex, 'daily-continue');
+      }, 950);
+    }, 1050);
+    return;
+  }
   const beforeStats = getUnlockStats(progress);
   const beforeOpen = new Set(
     allRewardCandidates()
       .filter((c) => isRuleMet(c.rule, beforeStats))
       .map((c) => `${c.kind}:${c.id}`),
   );
-  saveResult(level, { timeMs, hints, stars });
+  const coinAward = saveResult(level, { timeMs, hints, stars });
+  let newChallengeOnce: string[] = [];
+  let newChallengeRecurring: string[] = [];
+  let challengeCoinsAwarded = 0;
+  if (!progress.demoUnlockAll) {
+    const solveEvent: SolveEventData = {
+      levelId: level.id,
+      timeMs,
+      hints,
+      undoCount: attempt.undoCount,
+      resetCount: attempt.resetCount,
+      invalidCount: attempt.invalidCount,
+      strokes: attempt.strokes,
+      startedAtNotch: currentPath[0] && samePoint(currentPath[0], level.end) ? 'end' : 'start',
+      designStyle: settings.designStyle,
+      lineStyle: settings.lineStyle,
+      winStyle: settings.winStyle,
+      sound: settings.sound,
+      at: Date.now(),
+      demoUnlockAll: false,
+    };
+    const solveResult = applyLevelSolve(tracker, solveEvent);
+    newChallengeOnce = solveResult.newOnce;
+    newChallengeRecurring = solveResult.newRecurring;
+    for (const id of newChallengeOnce) {
+      const award = awardChallengeCoins(progress, id);
+      if (award.awarded > 0) challengeCoinsAwarded += award.awarded;
+    }
+    for (const key of newChallengeRecurring) {
+      const award = awardChallengeCoins(progress, key);
+      if (award.awarded > 0) challengeCoinsAwarded += award.awarded;
+    }
+    // Сохраняем completed, монеты и свежую статистику заданий одним снимком.
+    saveAll();
+  }
+  const finalCoinAward: LevelCoinAward = { ...coinAward, balance: getCoins(progress) };
   const afterStats = getUnlockStats(progress);
   const newRewards = allRewardCandidates()
     .filter((c) => isRuleMet(c.rule, afterStats) && !beforeOpen.has(`${c.kind}:${c.id}`))
     .map((c) => ({ kind: c.kind, id: c.id, name: c.name }));
 
-  const levelId = level.id;
   resultTimeout = window.setTimeout(() => {
     if (currentLevel && currentLevel.id === levelId && solved) {
-      showResultModal(level, timeMs, hints, stars, newRewards);
+      showResultModal(
+        level,
+        timeMs,
+        hints,
+        stars,
+        newRewards,
+        newChallengeOnce,
+        newChallengeRecurring,
+        finalCoinAward,
+        challengeCoinsAwarded,
+      );
     }
   }, 1300);
+}
+
+/** Короткая плашка между полями «Испытания дня». */
+function showDailyInterlude(step: number, total: number, lastMs: number): void {
+  showOverlay(`
+    <div class="daily-interlude">
+      <b>Поле ${step} из ${total}</b>
+      <span>Позади ${formatTime(lastMs)} · следующее поле уже готово</span>
+    </div>`);
+}
+
+function showDailyResultModal(splits: number[], totalMs: number): void {
+  const best = progress.daily?.bestMs ?? totalMs;
+  const record = totalMs <= best + 1;
+  const date = todayKey();
+  const dateLabel = `${date.slice(8, 10)}.${date.slice(5, 7)}`;
+  showOverlay(`
+    <div class="modal result-modal daily-modal">
+      <div class="result-badge daily">${ICON.stopwatch}</div>
+      <h2 class="modal-title">Испытание дня!</h2>
+      <div class="modal-sub">${splits.length} поля на время · ${dateLabel}</div>
+      <div class="daily-total"><span class="daily-total-ico">${ICON.stopwatch}</span><b>${formatTime(totalMs)}</b></div>
+      <div class="result-stats daily-splits">
+        ${splits.map((s, i) => `<div class="rstat"><b>${formatTime(s)}</b><span>поле ${i + 1}</span></div>`).join('')}
+      </div>
+      <p class="daily-note">${
+        record ? 'Лучшее время за сегодня!' : `Лучшее время за сегодня — ${formatTime(best)}.`
+      } Завтра будет новое испытание.</p>
+      <button class="btn btn-primary btn-with-ico" id="btnDailyHome">На главную${ICON.play}</button>
+      <div class="modal-links">
+        <button class="link-btn" id="btnDailyAgain">Ещё раз</button>
+        <span class="dot-sep">·</span>
+        <button class="link-btn" id="btnDailyLevels">Все уровни</button>
+      </div>
+    </div>`);
+  $('#btnDailyHome').onclick = () => {
+    hideOverlay();
+    renderHome();
+  };
+  $('#btnDailyAgain').onclick = () => startDaily();
+  $('#btnDailyLevels').onclick = () => {
+    hideOverlay();
+    renderHome();
+    showLevelsModal();
+  };
 }
 
 // ---------- Modals ----------
@@ -1624,20 +2133,77 @@ function starsMarkup(stars: number): string {
   return Array.from({ length: 3 }, (_, i) => `<span class="star ${i < stars ? 'on' : ''}">${ICON.star}</span>`).join('');
 }
 
+function coinRewardMarkup(award: LevelCoinAward): string {
+  let value = `+${award.awarded} ${plural(award.awarded, ['монета', 'монеты', 'монет'])}`;
+  let note = 'Первое прохождение уровня';
+  if (award.kind === 'improve') {
+    note = 'Доплата за улучшение результата';
+  } else if (award.kind === 'repeat') {
+    value = '0 монет';
+    note = 'Результат не улучшен — награда не начислена';
+  } else if (award.kind === 'test-mode') {
+    value = '0 монет';
+    note = 'Тестовый режим: монеты не начисляются';
+  }
+  return `<div class="coin-reward ${award.awarded > 0 ? 'earned' : 'zero'} kind-${award.kind}" id="resultCoins" data-kind="${award.kind}" data-award="${award.awarded}">
+      <span class="coin-reward-ico" aria-hidden="true">${ICON.coin}</span>
+      <span class="coin-reward-copy">
+        <small>Монеты за уровень</small>
+        <b id="resultCoinsValue">${value}</b>
+        <em>${note}</em>
+      </span>
+      <span class="coin-reward-bal" aria-label="Баланс монет: ${award.balance}"><span aria-hidden="true">${ICON.coin}</span><b id="resultBalance" data-coins="${award.balance}">${award.balance}</b></span>
+    </div>`;
+}
+
 function showResultModal(
   levelData: Level,
   timeMs: number,
   hints: number,
   stars: number,
   newRewards: Array<{ kind: 'style' | 'line'; id: string; name: string }> = [],
+  newChallengeOnce: string[] = [],
+  newChallengeRecurring: string[] = [],
+  levelAward: LevelCoinAward = {
+    kind: 'repeat',
+    awarded: 0,
+    balance: getCoins(progress),
+    stars,
+    size: levelData.size,
+    maxForStars: 0,
+  },
+  challengeCoinsAwarded = 0,
 ): void {
   const isLast = currentIndex >= LEVELS.length - 1;
+  const coinMarkup = coinRewardMarkup(levelAward);
   const rewardMarkup = newRewards.length
     ? `<div class="unlock-reward">
         <span class="unlock-reward-ico">${ICON.star}</span>
         <span class="unlock-reward-copy">
           <small>${newRewards.length > 1 ? 'Новые открытия' : 'Новое открытие'}</small>
           <b>${newRewards.map((r) => `${r.kind === 'style' ? 'Стиль' : 'Линия'} «${r.name}»`).join(' · ')}</b>
+        </span>
+      </div>`
+    : '';
+  const completedChallengeTitles = [
+    ...newChallengeOnce.map((id) => challengeTitle(id)),
+    ...newChallengeRecurring.map((key) => {
+      const at = key.indexOf('@');
+      return challengeTitle(at > 0 ? key.slice(0, at) : key);
+    }),
+  ];
+  const shownTitles = completedChallengeTitles.slice(0, 3);
+  const moreCount = completedChallengeTitles.length - shownTitles.length;
+  const challengeCoinsText =
+    challengeCoinsAwarded > 0
+      ? ` · +${challengeCoinsAwarded} ${plural(challengeCoinsAwarded, ['монета', 'монеты', 'монет'])}`
+      : '';
+  const tasksMarkup = completedChallengeTitles.length
+    ? `<div class="result-tasks-box">
+        <span class="result-tasks-ico" aria-hidden="true">${ICON.tasks}</span>
+        <span class="result-tasks-copy">
+          <small>${completedChallengeTitles.length > 1 ? `Выполнено заданий: ${completedChallengeTitles.length}` : 'Задание выполнено'}${challengeCoinsText}</small>
+          <b>${shownTitles.join(' · ')}${moreCount > 0 ? ` · ещё ${moreCount}` : ''}</b>
         </span>
       </div>`
     : '';
@@ -1653,7 +2219,9 @@ function showResultModal(
         <div class="rstat"><b>${stars}</b><span>${plural(stars, ['звезда', 'звезды', 'звёзд'])}</span></div>
       </div>
       <div class="result-rule">Звёзды: 0 подсказок — 3★ · 1–2 — 2★ · 3 и больше — 1★</div>
+      ${coinMarkup}
       ${rewardMarkup}
+      ${tasksMarkup}
       <button class="btn btn-primary btn-with-ico" id="btnNext">
         ${isLast ? 'К уровням' : 'Следующий уровень'}${ICON.play}
       </button>
@@ -1661,6 +2229,8 @@ function showResultModal(
         <button class="link-btn" id="btnReplay">Ещё раз</button>
         <span class="dot-sep">·</span>
         <button class="link-btn" id="btnModalLevels">Все уровни</button>
+        <span class="dot-sep">·</span>
+        <button class="link-btn" id="btnModalTasks">Задания</button>
       </div>
     </div>`);
 
@@ -1682,6 +2252,10 @@ function showResultModal(
     renderHome();
     showLevelsModal();
   };
+  $('#btnModalTasks').onclick = () => {
+    hideOverlay();
+    renderTasksScreen(TASKS_TAB_NOW);
+  };
 }
 
 function showLevelsModal(): void {
@@ -1694,7 +2268,9 @@ function showLevelsModal(): void {
     if (!unlocked) classes.push('locked');
     if (currentLevel && lvl.id === currentLevel.id) classes.push('current');
     const inner = unlocked
-      ? `<span class="lvl-num">${lvl.id}</span><span class="lvl-sub">${lvl.size}×${lvl.size}</span>${
+      ? `<span class="lvl-num">${lvl.id}${
+          isBlocksLevel(lvl) ? '<span class="mode-dot" role="img" aria-label="Монолиты" title="Монолиты"></span>' : ''
+        }</span><span class="lvl-sub">${lvl.size}×${lvl.size}</span>${
           result ? `<span class="lvl-stars">${'★'.repeat(result.stars)}</span>` : ''
         }`
       : `<span class="lvl-lock">${ICON.lock}</span><span class="lvl-sub">${lvl.size}×${lvl.size}</span>`;
@@ -1778,8 +2354,15 @@ function showLevelsModal(): void {
 }
 
 // ---------- Коллекция стилей и линий ----------
+function economySourceLabel(kind: ItemKind, id: string): string {
+  const source = economy.collection[`${kind}:${id}`];
+  if (source === 'craft') return 'Из Мастерской';
+  if (source === 'bundle') return 'Из набора';
+  return 'Из сундука';
+}
+
 function collectItemMarkup(
-  kind: 'style' | 'line',
+  kind: ItemKind,
   id: string,
   name: string,
   selected: boolean,
@@ -1787,22 +2370,53 @@ function collectItemMarkup(
   preview: string,
 ): string {
   const rule = kind === 'style' ? STYLE_UNLOCKS[id as DesignStyleId] : LINE_UNLOCKS[id as LineStyleId];
-  const locked = !isRuleMet(rule, stats);
-  const sub = locked ? describeUnlock(rule, stats) : selected ? 'Выбран' : 'Доступен';
-  return `<button type="button" class="collect-item ${locked ? 'locked' : ''} ${selected ? 'selected' : ''}" data-kind="${kind}" data-id="${id}" ${locked ? 'disabled' : ''} aria-label="${name}. ${sub}">
-      <span class="collect-preview">${preview}${locked ? `<span class="collect-lock">${ICON.lock}</span>` : ''}</span>
-      <span class="collect-info"><b>${name}</b><small>${sub}</small></span>
+  const ruleOpen = isRuleMet(rule, stats);
+  const economyOpen = hasEconomyItem(economy, kind, id);
+  const unlocked = ruleOpen || economyOpen;
+  const item = findItem(kind, id);
+  let sub = unlocked
+    ? selected
+      ? 'Выбран'
+      : economyOpen && !ruleOpen
+        ? economySourceLabel(kind, id)
+        : 'Доступен'
+    : describeUnlock(rule, stats);
+  let action: '' | 'craft' | 'voucher' = '';
+  let actionLabel = '';
+  let canAct = false;
+  if (!unlocked && item && item.inChestPool && !progress.demoUnlockAll) {
+    const voucherCount = kind === 'style' ? economy.vouchers.stylePicks : economy.vouchers.linePicks;
+    if (voucherCount > 0) {
+      action = 'voucher';
+      actionLabel = 'Открыть по набору';
+      canAct = true;
+    } else {
+      const cost = craftCost(kind, id);
+      action = 'craft';
+      actionLabel = `Открыть за ${cost} пыли`;
+      canAct = economy.dust >= cost;
+    }
+  }
+  if (!unlocked && !action) sub = describeUnlock(rule, stats);
+  const disabled = unlocked || action ? '' : 'disabled';
+  const actionMarkup = actionLabel
+    ? `<em class="collect-action ${canAct ? '' : 'poor'}">${actionLabel}</em>`
+    : '';
+  return `<button type="button" class="collect-item ${unlocked ? '' : 'locked'} ${action ? 'can-unlock' : ''} ${selected ? 'selected' : ''}" data-kind="${kind}" data-id="${id}" data-action="${action}" ${disabled} aria-label="${name}. ${sub}${actionLabel ? `. ${actionLabel}` : ''}">
+      <span class="collect-preview">${preview}${unlocked ? '' : `<span class="collect-lock">${ICON.lock}</span>`}</span>
+      <span class="collect-info"><b>${name}</b><small>${sub}</small>${actionMarkup}</span>
       <span class="collect-check" aria-hidden="true">${ICON.check}</span>
     </button>`;
 }
 
 function showCollectionModal(initialTab: 'styles' | 'lines' = 'styles'): void {
   const stats = getUnlockStats(progress);
-  const stylesOpen = DESIGN_STYLES.filter((d) => isDesignUnlocked(d.id, stats)).length;
-  const linesOpen = LINE_STYLES.filter((s) => isLineUnlocked(s.id, stats)).length;
   let tab = initialTab;
 
   const render = (): void => {
+    const counts = collectionOpenCounts(progress, economy);
+    const stylesOpen = counts.styles;
+    const linesOpen = counts.lines;
     const grid =
       tab === 'styles'
         ? DESIGN_STYLES.map((d) =>
@@ -1839,10 +2453,11 @@ function showCollectionModal(initialTab: 'styles' | 'lines' = 'styles'): void {
           <button type="button" class="ctab ${tab === 'styles' ? 'active' : ''}" data-tab="styles" role="tab" aria-selected="${tab === 'styles'}">Стили <span>${stylesOpen}/${DESIGN_STYLES.length}</span></button>
           <button type="button" class="ctab ${tab === 'lines' ? 'active' : ''}" data-tab="lines" role="tab" aria-selected="${tab === 'lines'}">Линии <span>${linesOpen}/${LINE_STYLES.length}</span></button>
         </div>
+        <div class="collection-dust" id="collectionDust" aria-label="Пыль: ${economy.dust}">Пыль: <b>${economy.dust}</b> · Мастерская открывает любой закрытый предмет за пыль из дубликатов</div>
         <div class="collection-note">${
           progress.demoUnlockAll
             ? 'Тестовый режим: все стили и линии открыты — можно выбрать любой вариант.'
-            : 'Новые стили и линии открываются за пройденные уровни и задания. Закрытые варианты видны сразу.'
+            : 'Новые стили и линии открываются за пройденные уровни и задания. Дубликаты из сундуков дают пыль — за неё можно открыть закрытый предмет.'
         }</div>
         <div class="collect-grid">${grid}</div>
       </div>`);
@@ -1868,9 +2483,37 @@ function showCollectionModal(initialTab: 'styles' | 'lines' = 'styles'): void {
     });
     overlayRoot.querySelectorAll<HTMLButtonElement>('.collect-item').forEach((btn) => {
       btn.onclick = () => {
-        if (btn.disabled) return;
-        const kind = btn.dataset.kind as 'style' | 'line';
+        const kind = btn.dataset.kind === 'line' ? 'line' : 'style';
         const id = btn.dataset.id ?? '';
+        const name = btn.querySelector('b')?.textContent ?? '';
+        const action = btn.dataset.action;
+        if (action === 'craft') {
+          const res = craftItem(progress, economy, kind, id);
+          if (res.ok) {
+            showToast(`«${name}» открыт!`, 'success');
+            render();
+          } else if (res.error === 'insufficient-dust') {
+            showToast(`Не хватает ${res.shortfall ?? 0} пыли`, 'info');
+          } else if (res.error === 'test-mode') {
+            showToast('Тестовый режим: экономика отключена', 'info');
+          } else {
+            render();
+          }
+          return;
+        }
+        if (action === 'voucher') {
+          const res = useVoucher(progress, economy, kind, id);
+          if (res.ok) {
+            showToast(`«${name}» открыт по набору!`, 'success');
+            render();
+          } else if (res.error === 'no-voucher') {
+            showToast('Выбор из набора уже использован', 'info');
+          } else {
+            render();
+          }
+          return;
+        }
+        if (btn.disabled) return;
         if (kind === 'style') {
           settings.designStyle = id as DesignStyleId;
           applyDesignStyle();
@@ -1891,6 +2534,252 @@ function showCollectionModal(initialTab: 'styles' | 'lines' = 'styles'): void {
   render();
 }
 
+// ---------- Сундуки, Мастерская, реклама и наборы ----------
+const RARITY_SEQUENCE: Rarity[] = ['common', 'rare', 'epic', 'legendary'];
+
+function chestOddsText(chest: ChestDef): string {
+  const weights = chestRollWeights(chest);
+  return RARITY_SEQUENCE.filter((rarity) => weights[rarity] > 0)
+    .map((rarity) => `${RARITIES[rarity].name} ${weights[rarity]}%`)
+    .join(' · ');
+}
+
+function chestCardMarkup(chest: ChestDef): string {
+  const test = Boolean(progress.demoUnlockAll);
+  const coins = getCoins(progress);
+  const poolComplete = chestClosedItems(chest, progress, economy).length === 0;
+  const pityLeft = getPityLeft(chest, economy);
+  const canAfford = coins >= chest.priceCoins;
+  const shortfall = Math.max(0, chest.priceCoins - coins);
+  const pityText =
+    pityLeft <= 0
+      ? 'Следующий сундук даст новый предмет!'
+      : `Гарантия нового предмета: через ${pityLeft} ${plural(pityLeft, ['сундук', 'сундука', 'сундуков'])}`;
+  const stateText = test
+    ? 'Тестовый режим: экономика отключена'
+    : poolComplete
+      ? 'Все предметы из этого сундука открыты'
+      : pityText;
+  const buttonText = test
+    ? 'Тестовый режим'
+    : poolComplete
+      ? 'Все предметы открыты'
+      : canAfford
+        ? `Открыть за ${chest.priceCoins}`
+        : `Не хватает ${shortfall} ${plural(shortfall, ['монеты', 'монет', 'монет'])}`;
+  const disabled = test || poolComplete ? 'disabled' : '';
+  return `<article class="chest-card ${poolComplete ? 'complete' : ''} ${test ? 'frozen' : ''}" data-chest-card="${chest.id}" style="--chest-accent:${chest.accent}">
+      <div class="chest-head">
+        <span class="chest-ico" aria-hidden="true">${ICON.chest}</span>
+        <div class="chest-title"><b>${chest.name}</b><small>${chest.tagline}</small></div>
+      </div>
+      <p class="chest-desc">${chest.description}</p>
+      <div class="chest-odds"><span>Шансы</span><b>${chestOddsText(chest)}</b></div>
+      <div class="chest-pity ${pityLeft <= 0 && !poolComplete && !test ? 'ready' : ''}">${stateText}</div>
+      <button type="button" class="chest-open-btn ${canAfford || test || poolComplete ? '' : 'poor'}" data-chest="${chest.id}" ${disabled}>
+        <span class="coin-ico" aria-hidden="true">${ICON.coin}</span>${buttonText}
+      </button>
+    </article>`;
+}
+
+function bundleCardMarkup(bundle: (typeof MVP_BUNDLES)[number]): string {
+  const parts: string[] = [];
+  if (bundle.contents.coins > 0) parts.push(`${bundle.contents.coins} монет`);
+  if (bundle.contents.stylePicks > 0) parts.push(`выбор стиля ×${bundle.contents.stylePicks}`);
+  if (bundle.contents.linePicks > 0) parts.push(`выбор линии ×${bundle.contents.linePicks}`);
+  if (bundle.contents.badges.length > 0) parts.push('значок в профиль');
+  return `<div class="bundle-card">
+      <div class="bundle-head"><b>${bundle.name}</b><span>$${bundle.priceUsd.toFixed(2)}</span></div>
+      <small>${bundle.tagline}</small>
+      <p class="bundle-contents">${parts.join(' · ')}</p>
+      <div class="bundle-buy" aria-disabled="true">Покупки в приложении для Android</div>
+    </div>`;
+}
+
+function showChestsModal(): void {
+  const coins = getCoins(progress);
+  const ad = getAdStatus(progress, economy);
+  const collectionComplete = isCollectionComplete(progress, economy);
+  const chestsMarkup = MVP_CHESTS.map(chestCardMarkup).join('');
+  const bundlesMarkup = MVP_BUNDLES.map(bundleCardMarkup).join('');
+  let adText: string;
+  if (ad.testMode) adText = 'Тестовый режим: реклама и экономика отключены.';
+  else if (collectionComplete) adText = 'Коллекция собрана — реклама больше не нужна и отключена.';
+  else if (ad.left <= 0) adText = 'На сегодня реклама всё — возвращайся завтра.';
+  else
+    adText = `До ${ADS_RULES.dailyCap} просмотров в день, сегодня осталось ${ad.left}. Реклама доступна в приложении для Android.`;
+
+  showOverlay(`
+    <div class="modal chests-modal">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title left">Сундуки</h2>
+          <div class="modal-sub left">Монеты: <b id="chestsCoins">${coins}</b> · Пыль: <b id="chestsDust">${economy.dust}</b></div>
+        </div>
+        <button class="icon-btn" id="btnChestsClose" aria-label="Закрыть">${ICON.close}</button>
+      </div>
+      ${
+        progress.demoUnlockAll
+          ? '<div class="chests-note test">Тестовый режим: экономика отключена — монеты, пыль и сундуки не меняются.</div>'
+          : collectionComplete
+            ? '<div class="chests-note done">Коллекция собрана: 42 из 42! Новые сундуки появятся с новыми коллекциями.</div>'
+            : '<div class="chests-note">Монеты выпадают за уровни, задания и рекламу. Сундуки дают стили и линии; дубликаты превращаются в пыль для Мастерской.</div>'
+      }
+      <div class="chests-list">${chestsMarkup}</div>
+      <div class="ad-card">
+        <div class="ad-head"><b>Реклама за монеты</b><span class="ad-pill">+${ADS_RULES.rewardCoins} монет</span></div>
+        <p>${adText}</p>
+      </div>
+      <div class="bundles-block">
+        <div class="chests-subtitle">Наборы</div>
+        <p class="bundles-note">Разовые покупки через Google Play. Без подписки и случайных предметов. Покупки доступны в приложении для Android.</p>
+        ${bundlesMarkup}
+      </div>
+    </div>`);
+
+  const close = (): void => {
+    hideOverlay();
+    renderHome();
+  };
+  $('#btnChestsClose').onclick = close;
+  const ov = overlayRoot.querySelector('.overlay');
+  if (ov) {
+    ov.addEventListener('pointerdown', (ev) => {
+      if (ev.target === ov) close();
+    });
+  }
+  overlayRoot.querySelectorAll<HTMLButtonElement>('.chest-open-btn').forEach((btn) => {
+    btn.onclick = () => handleOpenChest(btn.dataset.chest ?? '');
+  });
+}
+
+function handleOpenChest(chestId: string): void {
+  const result = openChest(progress, economy, chestId);
+  if (!result.ok) {
+    if (result.error === 'insufficient-funds') {
+      const shortfall = result.shortfall ?? 0;
+      showToast(`Не хватает ${shortfall} ${plural(shortfall, ['монеты', 'монет', 'монет'])}`, 'info');
+    } else if (result.error === 'pool-complete') {
+      showToast('Все предметы из этого сундука открыты', 'info');
+      showChestsModal();
+    } else if (result.error === 'test-mode') {
+      showToast('Тестовый режим: экономика отключена', 'info');
+    } else {
+      showToast('Сундук сейчас недоступен', 'error');
+    }
+    return;
+  }
+  showChestResultModal(result);
+}
+
+function chestResultPreview(item: EconomyItem): string {
+  if (item.kind === 'style') {
+    const design = DESIGN_STYLES.find((entry) => entry.id === item.id);
+    return `<span class="style-swatch chest-result-swatch" style="background:${design?.sw ?? '#9db4c8'}"></span>`;
+  }
+  return `<span class="line-swatch chest-result-swatch line-${item.id}"></span>`;
+}
+
+function showChestResultModal(result: OpenChestSuccess): void {
+  const item = result.item;
+  const rarity = RARITIES[result.rarity];
+  const isStyle = item.kind === 'style';
+  const kindLabel = isStyle ? 'Стиль оформления' : 'Стиль линии';
+  const note = result.isNew
+    ? result.guaranteed
+      ? 'Сработала гарантия: новый предмет!'
+      : 'Новый предмет коллекции'
+    : `Уже открыто — превращено в +${result.dustGained} пыли`;
+  const stillAvailable = isChestAvailable(result.chest, progress, economy);
+  const coins = getCoins(progress);
+  const shortfall = Math.max(0, result.chest.priceCoins - coins);
+  const canAgain = stillAvailable && coins >= result.chest.priceCoins;
+
+  showOverlay(`
+    <div class="modal chest-result-modal">
+      <div class="chest-result-top ${result.isNew ? 'new' : 'dup'}" style="--rarity:${rarity.color}">
+        <span class="chest-result-badge">${result.isNew ? 'Новое!' : 'Дубликат'}</span>
+        <div class="chest-result-preview">${chestResultPreview(item)}</div>
+        <div class="chest-result-kind">${kindLabel}</div>
+        <h2 class="modal-title">${item.name}</h2>
+        <div class="chest-result-rarity"><i aria-hidden="true"></i>${rarity.name}</div>
+        <div class="chest-result-note">${note}</div>
+      </div>
+      <div class="chest-result-balance">Монеты: <b>${result.coinsBalance}</b> · Пыль: <b>${result.dustBalance}</b></div>
+      ${
+        canAgain
+          ? `<button class="btn btn-primary btn-with-ico" id="btnChestAgain"><span class="coin-ico" aria-hidden="true">${ICON.coin}</span>Открыть ещё за ${result.chest.priceCoins}</button>`
+          : `<button class="btn btn-primary btn-with-ico" id="btnChestBack">${
+              stillAvailable
+                ? `Не хватает ${shortfall} ${plural(shortfall, ['монеты', 'монет', 'монет'])}`
+                : 'Все предметы открыты'
+            } · К сундукам</button>`
+      }
+      <div class="modal-links">
+        ${canAgain ? `<button class="link-btn" id="btnChestBack">К сундукам</button><span class="dot-sep">·</span>` : ''}
+        <button class="link-btn" id="btnChestTake">Забрать</button>
+      </div>
+    </div>`);
+
+  const again = document.getElementById('btnChestAgain');
+  if (again) again.onclick = () => handleOpenChest(result.chest.id);
+  const back = document.getElementById('btnChestBack');
+  if (back) back.onclick = () => showChestsModal();
+  $('#btnChestTake').onclick = () => {
+    hideOverlay();
+    renderHome();
+  };
+}
+
+// ---------- Задания ----------
+function renderTasksScreen(tab: string = TASKS_TAB_NOW): void {
+  currentView = 'tasks';
+  currentLevel = null;
+  stopClock();
+  tasksTab = tab;
+  document.title = 'Пополам · Задания';
+  runChallengeCompletion();
+  progress.tasksUi.seenCompletions = completionKeys(tracker);
+  progress.tasksUi.activeCategory = tab;
+  saveAll();
+  const now = Date.now();
+  const statuses = getChallengeStatuses(tracker, now);
+  app.innerHTML = tasksScreenMarkup({ statuses, tracker, activeTab: tab, now });
+  const back = document.getElementById('btnTasksBack');
+  if (back) back.onclick = () => renderHome();
+  app.querySelectorAll<HTMLButtonElement>('.task-chip').forEach((btn) => {
+    btn.onclick = () => switchTasksTab(btn.dataset.tab ?? TASKS_TAB_NOW);
+  });
+}
+
+function switchTasksTab(tab: string): void {
+  if (tab === tasksTab) return;
+  tasksTab = tab;
+  progress.tasksUi.activeCategory = tab;
+  saveAll();
+  const now = Date.now();
+  const statuses = getChallengeStatuses(tracker, now);
+  app.querySelectorAll<HTMLButtonElement>('.task-chip').forEach((btn) => {
+    const on = btn.dataset.tab === tab;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-selected', String(on));
+  });
+  const list = document.getElementById('tasksList');
+  if (list) list.innerHTML = tasksListMarkup(tab, statuses, tracker, now);
+  const scroller = document.getElementById('tasksScroll');
+  if (scroller) scroller.scrollTop = 0;
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') return;
+  if (currentView !== 'tasks') return;
+  const scroller = document.getElementById('tasksScroll');
+  const scrollTop = scroller ? scroller.scrollTop : 0;
+  renderTasksScreen(tasksTab);
+  const nextScroller = document.getElementById('tasksScroll');
+  if (nextScroller) nextScroller.scrollTop = scrollTop;
+});
+
 // ---------- Boot ----------
 document.addEventListener(
   'click',
@@ -1906,4 +2795,7 @@ document.addEventListener(
 
 applyDesignStyle();
 applyMotionStyle();
+applySymbols();
+runChallengeCompletion();
+saveAll();
 renderHome();

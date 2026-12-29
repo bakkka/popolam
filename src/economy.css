@@ -1,0 +1,490 @@
+/* ================= ЭКОНОМИКА: монеты, сундуки, пыль, наборы ================= */
+
+.hp-coins-row {
+  width: 100%;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.hp-coins-row:active {
+  transform: translateY(1px);
+}
+
+.hp-coins-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.hp-coins-right .coin-balance {
+  font-size: 15px;
+  font-weight: 800;
+  color: inherit;
+}
+
+.coins-go {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  opacity: 0.66;
+  white-space: nowrap;
+}
+
+/* ---------- Коллекция: пыль и Мастерская ---------- */
+
+.collection-dust {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: rgba(227, 154, 52, 0.13);
+  border: 1px solid rgba(227, 154, 52, 0.26);
+  color: #7a5a2a;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.collection-dust b {
+  font-size: 12px;
+  font-weight: 900;
+  color: #9a5412;
+}
+
+.collect-item.locked.can-unlock {
+  cursor: pointer;
+  border-color: #e6cfa8;
+}
+
+.collect-item.locked.can-unlock:active {
+  transform: translateY(1px);
+}
+
+.collect-action {
+  display: block;
+  margin-top: 2px;
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #b56a1f;
+}
+
+.collect-action.poor {
+  color: #9a8d79;
+}
+
+/* ---------- Модалка «Сундуки» ---------- */
+
+.chests-modal {
+  padding-bottom: 18px;
+}
+
+.chests-note {
+  margin-top: 9px;
+  padding: 8px 10px;
+  border-radius: 13px;
+  background: #f4ecdf;
+  color: #6e7c76;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.chests-note.test {
+  background: #fdf1d8;
+  color: #8a5a12;
+}
+
+.chests-note.done {
+  background: #e6f2ec;
+  color: #2f6b56;
+}
+
+.chests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.chest-card {
+  --chest-accent: #b07a45;
+  position: relative;
+  padding: 10px 11px 10px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fffaf2, #fbf3e7);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 5px 12px rgba(47, 76, 80, 0.09), inset 0 1px 0 #fff;
+  border-left: 4px solid var(--chest-accent);
+}
+
+.chest-card.complete,
+.chest-card.frozen {
+  opacity: 0.86;
+}
+
+.chest-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.chest-ico {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--chest-accent);
+  background: color-mix(in srgb, var(--chest-accent) 16%, #fff);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chest-accent) 26%, transparent);
+}
+
+.chest-ico svg {
+  width: 23px;
+  height: 23px;
+  display: block;
+}
+
+.chest-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chest-title b {
+  font-size: 14px;
+  font-weight: 900;
+  color: #2f454a;
+  line-height: 1.15;
+}
+
+.chest-title small {
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #7b8883;
+}
+
+.chest-desc {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.36;
+  font-weight: 600;
+  color: #6c7974;
+}
+
+.chest-odds {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 7px;
+  padding: 5px 8px;
+  border-radius: 10px;
+  background: rgba(47, 69, 74, 0.055);
+}
+
+.chest-odds span {
+  flex: none;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8a7b67;
+}
+
+.chest-odds b {
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #5e706d;
+}
+
+.chest-pity {
+  margin-top: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #7d7668;
+}
+
+.chest-pity.ready {
+  color: #b06016;
+}
+
+.chest-open-btn {
+  width: 100%;
+  height: 40px;
+  margin-top: 8px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 238, 196, 0.65);
+  background: linear-gradient(180deg, #f9bc58 0%, #eb992f 100%);
+  box-shadow: 0 4px 0 #b36a21, 0 7px 12px rgba(89, 48, 14, 0.18), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  color: #3f2711;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 900;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.chest-open-btn .coin-ico {
+  width: 17px;
+  height: 17px;
+}
+
+.chest-open-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #b36a21, 0 4px 8px rgba(89, 48, 14, 0.18);
+}
+
+.chest-open-btn.poor {
+  background: linear-gradient(180deg, #f3e7d2, #eadbc2);
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 3px 0 #cdbb9f, 0 5px 9px rgba(89, 70, 40, 0.1);
+  color: #7c6950;
+}
+
+.chest-open-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ---------- Реклама и наборы ---------- */
+
+.ad-card,
+.bundles-block {
+  margin-top: 11px;
+  padding: 10px 11px;
+  border-radius: 17px;
+  background: #f4ecdf;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.ad-head,
+.bundle-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ad-head b,
+.bundles-block .chests-subtitle {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: #3a4f51;
+}
+
+.ad-pill {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(227, 154, 52, 0.18);
+  color: #965110;
+  font-size: 10.5px;
+  font-weight: 900;
+}
+
+.ad-card p,
+.bundles-note {
+  margin: 5px 0 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #7e7769;
+}
+
+.bundles-block .chests-subtitle {
+  margin-bottom: 2px;
+}
+
+.bundle-card {
+  margin-top: 8px;
+  padding: 8px 9px 9px;
+  border-radius: 13px;
+  background: rgba(255, 250, 242, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.bundle-head b {
+  font-size: 12px;
+  font-weight: 900;
+  color: #314648;
+}
+
+.bundle-head span {
+  flex: none;
+  font-size: 12px;
+  font-weight: 900;
+  color: #965110;
+}
+
+.bundle-card small {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #7b8883;
+}
+
+.bundle-contents {
+  margin: 5px 0 0;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #4d686c;
+}
+
+.bundle-buy {
+  margin-top: 7px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(47, 69, 74, 0.07);
+  color: #7c8580;
+  font-size: 10px;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* ---------- Результат открытия сундука ---------- */
+
+.chest-result-modal {
+  text-align: center;
+}
+
+.chest-result-top {
+  --rarity: #8fa6b2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 0 2px;
+}
+
+.chest-result-badge {
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--rarity) 22%, #fff);
+  color: color-mix(in srgb, var(--rarity) 72%, #2f454a);
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.chest-result-top.dup .chest-result-badge {
+  background: rgba(47, 69, 74, 0.09);
+  color: #7b8883;
+}
+
+.chest-result-preview {
+  width: 104px;
+  height: 104px;
+  margin: 12px auto 8px;
+  border-radius: 28px;
+  display: grid;
+  place-items: center;
+  background: #f4ecdf;
+  border: 2px solid color-mix(in srgb, var(--rarity) 45%, #fff);
+  box-shadow: 0 10px 22px rgba(47, 76, 80, 0.14), inset 0 2px 0 #fff;
+  overflow: hidden;
+}
+
+.chest-result-swatch {
+  width: 84px !important;
+  height: 84px !important;
+  border-radius: 22px;
+}
+
+.chest-result-kind {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8a7b67;
+}
+
+.chest-result-modal .modal-title {
+  margin-top: 3px;
+  font-size: 28px;
+}
+
+.chest-result-rarity {
+  margin-top: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #5f6f6d;
+}
+
+.chest-result-rarity i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--rarity);
+  display: inline-block;
+}
+
+.chest-result-note {
+  margin-top: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #6c7974;
+}
+
+.chest-result-balance {
+  margin: 11px 0 12px;
+  padding: 7px 10px;
+  border-radius: 13px;
+  background: #f4ecdf;
+  color: #6f7c77;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.chest-result-balance b {
+  color: #2f454a;
+  font-weight: 900;
+}
+
+@media (max-width: 370px) {
+  .chest-card {
+    padding: 9px 9px 9px;
+  }
+  .chest-desc {
+    font-size: 10.5px;
+  }
+  .chest-open-btn {
+    font-size: 12.5px;
+  }
+  .chest-result-preview {
+    width: 88px;
+    height: 88px;
+  }
+  .chest-result-swatch {
+    width: 70px !important;
+    height: 70px !important;
+  }
+}

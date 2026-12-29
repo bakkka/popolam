@@ -205,7 +205,7 @@ async function dragSolution(page, lvl) {
     LEVELS.map((l) => [String(l.id), { timeMs: 1000, hints: 0, stars: 3 }]),
   );
   const { context, page, errors } = await openHome({ progress: { completed: completedAll } });
-  check('levels file has 190 levels', LEVELS.length === 190, String(LEVELS.length));
+  check('levels file has 195 levels', LEVELS.length === 195, String(LEVELS.length));
   const homeText = (await page.locator('.collection-card').innerText()).replace(/\s+/g, ' ');
   check('full progress home shows 21/21 and 21/21', homeText.includes('21 из 21 стилей') && homeText.includes('21 из 21 линий'), homeText);
   const { styles, lines } = await collectionState(page);
@@ -225,7 +225,7 @@ async function dragSolution(page, lvl) {
   await page.click('#btnLevels');
   await page.waitForSelector('.levels-modal');
   const last = page.locator('.level-btn[data-level="189"]');
-  check('level 190 visible in list', (await last.count()) === 1 && (await page.locator('.level-btn').count()) === 190);
+  check('level 190 visible in list', (await last.count()) === 1 && (await page.locator('.level-btn').count()) === 195);
   await last.click();
   await page.waitForSelector('#boardWrap');
   await page.waitForTimeout(200);
