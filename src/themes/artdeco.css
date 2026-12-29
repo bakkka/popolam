@@ -83,7 +83,6 @@
 
 :root[data-design="artdeco"] .brand-name {
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 21px;
   letter-spacing: 3.2px;
   color: #f8e2a6;
@@ -93,7 +92,6 @@
 :root[data-design="artdeco"] .brand-sub {
   font-family: var(--ad-cond);
   font-size: 9px;
-  font-weight: 700;
   letter-spacing: 1.8px;
   text-transform: uppercase;
   color: var(--ad-dim);
@@ -107,7 +105,6 @@
   color: #f3e2b4;
   font-family: var(--serif);
   font-size: 13.5px;
-  font-weight: 700;
   letter-spacing: 0.6px;
   box-shadow: inset 0 0 0 2px #0d0c0b, inset 0 0 0 3px rgba(212, 165, 72, 0.35), 0 4px 0 #000, 0 8px 12px rgba(0, 0, 0, 0.5);
 }
@@ -136,7 +133,6 @@
 
 :root[data-design="artdeco"] .home-title {
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 32px;
   letter-spacing: 5px;
   text-transform: uppercase;
@@ -152,7 +148,6 @@
 :root[data-design="artdeco"] .home-tagline {
   color: #d8c69c;
   font-family: var(--serif);
-  font-weight: 600;
 }
 
 /* Кнопки */
@@ -335,7 +330,6 @@
 
 :root[data-design="artdeco"] .level-name {
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 18px;
   letter-spacing: 1.6px;
   text-transform: uppercase;
@@ -357,7 +351,6 @@
   background: linear-gradient(180deg, #201c17, #0f0e0c);
   color: var(--ad-gold-hi);
   font-family: var(--serif);
-  font-weight: 700;
   letter-spacing: 1.2px;
   border: 1.5px solid var(--ad-gold);
   box-shadow: inset 0 0 0 2px #0d0c0b, inset 0 0 0 3px rgba(212, 165, 72, 0.32), 0 4px 0 #000, 0 8px 12px rgba(0, 0, 0, 0.5);
@@ -545,7 +538,6 @@
 
 :root[data-design="artdeco"] .set-tile b {
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 31px;
   color: #fbeecb;
   text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
@@ -617,7 +609,6 @@
 
 :root[data-design="artdeco"] .modal-title {
   font-family: var(--serif);
-  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 2.6px;
   color: transparent;

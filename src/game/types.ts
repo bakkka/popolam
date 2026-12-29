@@ -5,8 +5,15 @@ export type ColorKey = 'R' | 'Y' | 'T' | 'B' | 'P';
 
 export type Point = [number, number];
 
-/** Тип уровня. Не задан или 'classic' — обычный «Пополам»; 'blocks' — монолиты. */
-export type LevelMode = 'classic' | 'blocks';
+/** Тип уровня. Не задан или 'classic' — обычный «Пополам»; 'blocks' — монолиты; 'tri' — «Натрое». */
+export type LevelMode = 'classic' | 'blocks' | 'tri';
+
+/** Линия режима «Натрое»: пара засечек и эталонный путь между ними. */
+export interface TriCut {
+  start: Point;
+  end: Point;
+  solution: Point[];
+}
 
 export interface LevelMeta {
   attempts?: number;
@@ -35,6 +42,8 @@ export interface Level {
   difficulty?: number;
   /** Только для mode === 'blocks': массивы индексов клеток (r * size + c). */
   blocks?: number[][];
+  /** Только для mode === 'tri' («Натрое»): две линии разреза на три равные части. */
+  cuts?: TriCut[];
   /** Особый уровень без фона и рамки поля с самого старта. */
   noBg?: boolean;
   meta?: LevelMeta;
@@ -117,7 +126,7 @@ export interface ProgressMeta {
   statsStartedAt: number;
   migratedFromV1At?: number;
   v1Imported: boolean;
-  /** Версия порядка уровней (id): 2 — прогрессия 4×4 → 6×6 → 8×8. */
+  /** Версия порядка уровней (id): 3 — прогрессия 4×4 → 6×6 → 8×8 с 50 пятицветными уровнями. */
   levelOrder?: number;
 }
 

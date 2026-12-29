@@ -95,7 +95,6 @@
 
 :root[data-design="sumi"] .brand-name {
   font-family: var(--su-serif);
-  font-weight: 700;
   font-size: 23px;
   letter-spacing: 3.2px;
   color: #26211c;
@@ -105,7 +104,6 @@
   margin-top: 5px;
   font-family: var(--su-sans);
   font-size: 8px;
-  font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: #7f715d;
@@ -119,7 +117,6 @@
   background: rgba(248, 241, 228, 0.55);
   color: #2b251f;
   font-family: var(--su-serif);
-  font-weight: 700;
   font-size: 13px;
   letter-spacing: 0.3px;
   box-shadow:
@@ -146,7 +143,6 @@
 
 :root[data-design="sumi"] .home-title {
   font-family: var(--su-serif);
-  font-weight: 700;
   font-size: 36px;
   letter-spacing: 3.5px;
   color: #26211c;
@@ -157,7 +153,6 @@
 :root[data-design="sumi"] .home-tagline {
   font-family: var(--su-serif);
   font-style: italic;
-  font-weight: 400;
   font-size: 14.5px;
   line-height: 1.4;
   color: #3a3129;
@@ -225,7 +220,6 @@
 
 :root[data-design="sumi"] .play-copy b {
   font-family: var(--su-serif);
-  font-weight: 700;
   font-size: 24px;
   letter-spacing: 1px;
   color: #f6eddc;
@@ -234,7 +228,6 @@
 :root[data-design="sumi"] .play-copy small {
   font-family: var(--su-sans);
   font-size: 10px;
-  font-weight: 600;
   letter-spacing: 0.4px;
   color: #d9c7aa;
   opacity: 1;
@@ -248,7 +241,6 @@
   border: 2px solid #2b251f;
   color: #2b251f;
   font-family: var(--su-serif);
-  font-weight: 700;
   font-size: 15px;
   letter-spacing: 0.6px;
   box-shadow:
@@ -301,7 +293,6 @@
   align-items: center;
   font-family: var(--su-sans);
   font-size: 9px;
-  font-weight: 700;
   letter-spacing: 1.8px;
   text-transform: uppercase;
   color: #81725d;
@@ -310,7 +301,6 @@
 :root[data-design="sumi"] .hp-row b {
   font-family: var(--su-serif);
   font-size: 16px;
-  font-weight: 700;
   letter-spacing: 0.6px;
   text-transform: none;
   color: #2b251f;
@@ -384,7 +374,6 @@
 :root[data-design="sumi"] .lab-title {
   font-family: var(--su-serif);
   font-size: 13px;
-  font-weight: 700;
   letter-spacing: 0.5px;
   color: #2b251f;
 }
@@ -392,7 +381,6 @@
 :root[data-design="sumi"] .lab-title small {
   font-family: var(--su-sans);
   font-size: 8.5px;
-  font-weight: 700;
   letter-spacing: 0.3px;
   color: #8b7b65;
   margin-left: 4px;
@@ -407,7 +395,6 @@
   color: #2b251f;
   font-family: var(--su-sans);
   font-size: 9.5px;
-  font-weight: 700;
   letter-spacing: 0.5px;
   box-shadow: 2px 2px 0 rgba(43, 37, 31, 0.14);
 }
@@ -434,7 +421,6 @@
   width: 60px;
   font-family: var(--su-sans);
   font-size: 8px;
-  font-weight: 700;
   letter-spacing: 0.9px;
   text-transform: uppercase;
   color: #81725d;
@@ -449,7 +435,6 @@
   color: #2b251f;
   font-family: var(--su-serif);
   font-size: 11px;
-  font-weight: 700;
   box-shadow: none;
 }
 
@@ -476,7 +461,6 @@
 :root[data-design="sumi"] .home-foot {
   font-family: var(--su-sans);
   font-size: 8px;
-  font-weight: 700;
   letter-spacing: 1.7px;
   text-transform: uppercase;
   color: rgba(80, 68, 54, 0.62);
@@ -515,7 +499,6 @@
 
 :root[data-design="sumi"] .level-name {
   font-family: var(--su-serif);
-  font-weight: 700;
   font-size: 19px;
   letter-spacing: 1.6px;
   color: #26211c;
@@ -524,7 +507,6 @@
 :root[data-design="sumi"] .level-sub {
   font-family: var(--su-sans);
   font-size: 8.5px;
-  font-weight: 700;
   letter-spacing: 1.8px;
   text-transform: uppercase;
   color: #7f715d;
@@ -540,7 +522,6 @@
   color: #25211c;
   font-family: var(--su-mono);
   font-size: 15px;
-  font-weight: 700;
   letter-spacing: 1px;
   box-shadow: none;
   border-bottom: 1.5px solid rgba(37, 33, 28, 0.45);
@@ -677,7 +658,6 @@
 :root[data-design="sumi"] .status {
   font-family: var(--su-serif);
   font-style: italic;
-  font-weight: 400;
   font-size: 13.5px;
   line-height: 1.3;
   color: #3a3129;
@@ -686,17 +666,14 @@
 :root[data-design="sumi"] .status.error {
   color: #b5402d;
   font-style: normal;
-  font-weight: 700;
 }
 
 :root[data-design="sumi"] .status.success {
   color: #428373;
-  font-weight: 700;
 }
 
 :root[data-design="sumi"] .status.hint {
   color: #a73c29;
-  font-weight: 700;
 }
 
 /* ---------- Панель цветов: линейки и печати ---------- */
@@ -778,7 +755,6 @@
 :root[data-design="sumi"] .set-tile b {
   font-family: var(--su-serif);
   font-size: 28px;
-  font-weight: 700;
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
 }
 
@@ -829,7 +805,6 @@
 :root[data-design="sumi"] .half-label {
   font-family: var(--su-sans);
   font-size: 8.5px;
-  font-weight: 700;
   letter-spacing: 1.6px;
   color: #81725d;
   margin-bottom: 4px;
@@ -871,7 +846,6 @@
   color: #fbecdb;
   font-family: var(--su-serif);
   font-size: 19px;
-  font-weight: 700;
   padding-bottom: 1px;
   box-shadow:
     inset 0 0 0 1.5px rgba(255, 236, 214, 0.45),
@@ -920,7 +894,6 @@
 :root[data-design="sumi"] .panel-title {
   font-family: var(--su-serif);
   font-size: 15px;
-  font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: #2b251f;
@@ -930,7 +903,6 @@
   font-family: var(--su-serif);
   font-style: italic;
   font-size: 11px;
-  font-weight: 400;
   color: #746653;
 }
 
@@ -987,7 +959,6 @@
   color: #2b251f;
   font-family: var(--su-sans);
   font-size: 9.5px;
-  font-weight: 700;
   letter-spacing: 0.2px;
   box-shadow:
     inset 0 0 0 3px rgba(43, 37, 31, 0.06),
@@ -1058,7 +1029,6 @@
 
 :root[data-design="sumi"] .hint-copy b {
   font-family: var(--su-serif);
-  font-weight: 700;
   font-size: 17.5px;
   letter-spacing: 0.5px;
 }
@@ -1066,7 +1036,6 @@
 :root[data-design="sumi"] .hint-copy small {
   font-family: var(--su-sans);
   font-size: 9px;
-  font-weight: 600;
   letter-spacing: 0.2px;
   color: #d9c7aa;
   opacity: 1;
@@ -1094,7 +1063,6 @@
 
 :root[data-design="sumi"] .modal-title {
   font-family: var(--su-serif);
-  font-weight: 700;
   color: #25211c;
   letter-spacing: 1px;
 }
@@ -1102,7 +1070,6 @@
 :root[data-design="sumi"] .modal-sub {
   font-family: var(--su-serif);
   font-style: italic;
-  font-weight: 400;
   font-size: 13px;
   color: #746653;
 }
@@ -1152,14 +1119,12 @@
 
 :root[data-design="sumi"] .rstat b {
   font-family: var(--su-serif);
-  font-weight: 700;
   color: #25211c;
 }
 
 :root[data-design="sumi"] .rstat span {
   font-family: var(--su-sans);
   font-size: 8px;
-  font-weight: 700;
   letter-spacing: 1.2px;
   text-transform: uppercase;
   color: #81725d;
@@ -1169,7 +1134,6 @@
   height: 58px;
   border-radius: 14px 34px 16px 32px / 30px 14px 34px 16px;
   font-family: var(--su-serif);
-  font-weight: 700;
   font-size: 19px;
   letter-spacing: 0.6px;
 }
@@ -1177,7 +1141,6 @@
 :root[data-design="sumi"] .link-btn {
   font-family: var(--su-serif);
   font-style: italic;
-  font-weight: 700;
   font-size: 13.5px;
   color: #a73c29;
   text-decoration-color: rgba(167, 60, 41, 0.45);
@@ -1213,13 +1176,11 @@
 
 :root[data-design="sumi"] .lvl-num {
   font-family: var(--su-serif);
-  font-weight: 700;
 }
 
 :root[data-design="sumi"] .lvl-sub {
   font-family: var(--su-sans);
   font-size: 8px;
-  font-weight: 700;
   letter-spacing: 0.6px;
   color: #81725d;
 }
@@ -1267,7 +1228,6 @@
     0 10px 20px rgba(43, 37, 31, 0.28);
   font-family: var(--su-serif);
   font-size: 13px;
-  font-weight: 400;
   font-style: italic;
 }
 
@@ -1367,7 +1327,6 @@
 
 :root[data-design="sumi"] .ideas-section h3 {
   font-family: var(--su-serif);
-  font-weight: 700;
   letter-spacing: 1.2px;
   text-transform: uppercase;
   color: #2b251f;
@@ -1376,7 +1335,6 @@
 :root[data-design="sumi"] .ideas-section h3 span {
   font-family: var(--su-sans);
   font-size: 8.5px;
-  font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: #81725d;

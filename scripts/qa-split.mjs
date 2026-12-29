@@ -38,7 +38,7 @@ async function openContext({ design = 'classic', line = 'ribbon', winStyle, prog
       localStorage.setItem('popolam.settings.v1', JSON.stringify(st));
       localStorage.setItem(
         'popolam.progress.v1',
-        JSON.stringify({ ...(progress ?? { completed: {}, demoUnlockAll: true }), meta: { levelOrder: 2, ...((progress && progress.meta) || {}) } }),
+        JSON.stringify({ ...(progress ?? { completed: {}, demoUnlockAll: true }), meta: { levelOrder: 3, ...((progress && progress.meta) || {}) } }),
       );
     },
     { design, line, winStyle, progress },
@@ -308,14 +308,16 @@ function checkCellMotion(tag, info) {
 }
 
 // 1) Оформление победы по умолчанию — «Контур» вокруг сжатой группы
+const idxOfLevel = (pred) => LEVELS.findIndex(pred);
+const nonTri6 = (l) => l.size === 6 && l.mode !== 'tri' && l.mode !== 'blocks';
 const samples = [
   { idx: 0, tag: 'L1 4×4' },
   { idx: 1, tag: 'L2 4×4' },
-  { idx: 11, tag: 'L12 4×4 5 цветов' },
-  { idx: 42, tag: 'L43 6×6' },
-  { idx: 60, tag: 'L61 6×6' },
-  { idx: 100, tag: 'L101 6×6' },
-  { idx: 206, tag: 'L207 6×6 финал' },
+  { idx: idxOfLevel((l) => l.size === 4 && l.mode !== 'tri' && l.colors.includes('P')), tag: '5 цветов 4×4' },
+  { idx: idxOfLevel(nonTri6), tag: '6×6' },
+  { idx: idxOfLevel((l) => nonTri6(l) && l.id > 60), tag: '6×6 #2' },
+  { idx: idxOfLevel((l) => nonTri6(l) && l.id > 150), tag: '6×6 #3' },
+  { idx: idxOfLevel((l) => nonTri6(l) && l.colors.length === 4 && l.id > 250), tag: '6×6 финал' },
 ];
 for (const s of samples) {
   const lvl = LEVELS[s.idx];
@@ -348,8 +350,8 @@ for (const s of samples) {
 // 2) Режим «Контур» вокруг сжатой группы, без фона
 for (const s of [
   { idx: 0, tag: 'L1 4×4 [контур]' },
-  { idx: 42, tag: 'L43 6×6 [контур]' },
-  { idx: 206, design: 'neon', tag: 'L207 neon [контур]' },
+  { idx: idxOfLevel(nonTri6), tag: '6×6 [контур]' },
+  { idx: idxOfLevel((l) => nonTri6(l) && l.colors.length === 4 && l.id > 250), design: 'neon', tag: '6×6 neon [контур]' },
 ]) {
   const lvl = LEVELS[s.idx];
   const { context, page, errors } = await openContext({ design: s.design ?? 'classic', winStyle: 'outline' });

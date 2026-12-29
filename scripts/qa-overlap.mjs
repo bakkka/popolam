@@ -62,7 +62,7 @@ async function openCase(design, style, levelIndex) {
         'popolam.settings.v1',
         JSON.stringify({ designStyle: design, lineStyle: style, panelStyle: 'set', sound: false }),
       );
-      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: completedAll, meta: { levelOrder: 2 } }));
+      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: completedAll, meta: { levelOrder: 3 } }));
     },
     { design, style, levelIndex, completedAll },
   );

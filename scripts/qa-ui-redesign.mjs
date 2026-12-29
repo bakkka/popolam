@@ -34,7 +34,7 @@ async function open({ design = 'classic', width = 390, height = 844, coins = 125
         'popolam.settings.v1',
         JSON.stringify({ designStyle: design, lineStyle: 'ribbon', panelStyle: 'set', sound: false }),
       );
-      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed, coins, meta: { levelOrder: 2 } }));
+      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed, coins, meta: { levelOrder: 3 } }));
     },
     { design, coins, completedCount },
   );

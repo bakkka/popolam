@@ -101,14 +101,12 @@
 
 :root[data-design="knit"] .brand-sub {
   font-family: var(--knit-script);
-  font-weight: 700;
   color: #9b684c;
   font-size: 11px;
 }
 
 :root[data-design="knit"] .pill-btn {
   font-family: var(--knit-script);
-  font-weight: 700;
   color: #633924;
   border-radius: 14px 17px 13px 18px / 16px 13px 18px 14px;
   border: 2px solid var(--knit-line);
@@ -176,7 +174,6 @@
 
 :root[data-design="knit"] .home-tagline {
   font-family: var(--knit-script);
-  font-weight: 700;
   color: #6d432e;
   text-shadow: 0 1px 0 rgba(255, 250, 240, 0.8);
   font-size: 12.5px;
@@ -225,14 +222,12 @@
 
 :root[data-design="knit"] .play-copy b {
   font-family: Georgia, "Times New Roman", serif;
-  font-weight: 700;
   font-size: 23px;
   letter-spacing: 0.4px;
 }
 
 :root[data-design="knit"] .play-copy small {
   font-family: var(--knit-script);
-  font-weight: 700;
   font-size: 11.5px;
   opacity: 0.95;
   color: #f7dcc8;
@@ -242,7 +237,6 @@
 :root[data-design="knit"] .btn-soft {
   height: 46px;
   font-family: var(--knit-script);
-  font-weight: 700;
   font-size: 14.5px;
   color: #633924;
   border-radius: 16px 20px 16px 22px / 20px 16px 22px 18px;
@@ -281,7 +275,6 @@
 
 :root[data-design="knit"] .hp-row {
   font-family: var(--knit-script);
-  font-weight: 700;
   color: #916249;
   font-size: 12px;
 }
@@ -320,21 +313,18 @@
 
 :root[data-design="knit"] .lab-title {
   font-family: Georgia, "Times New Roman", serif;
-  font-weight: 700;
   font-size: 13px;
   color: #593220;
 }
 
 :root[data-design="knit"] .lab-title small {
   font-family: var(--knit-script);
-  font-weight: 700;
   color: #9d6b4f;
   font-size: 9.5px;
 }
 
 :root[data-design="knit"] .sound-toggle {
   font-family: var(--knit-script);
-  font-weight: 700;
   color: #633924;
   border: 1.5px solid var(--knit-line);
   border-radius: 11px 14px 11px 15px;
@@ -358,14 +348,12 @@
 
 :root[data-design="knit"] .pick-label {
   font-family: var(--knit-script);
-  font-weight: 700;
   color: #916249;
   font-size: 10px;
 }
 
 :root[data-design="knit"] .pick-opt {
   font-family: var(--knit-script);
-  font-weight: 700;
   font-size: 10px;
   color: #6b432c;
   border-radius: 9px 12px 9px 13px / 11px 9px 13px 10px;
@@ -388,7 +376,6 @@
 
 :root[data-design="knit"] .home-foot {
   font-family: Georgia, "Times New Roman", serif;
-  font-weight: 700;
   letter-spacing: 1.4px;
   color: rgba(104, 68, 44, 0.68);
   font-size: 10px;
@@ -422,7 +409,6 @@
 
 :root[data-design="knit"] .level-sub {
   font-family: var(--knit-script);
-  font-weight: 700;
   color: #9b684c;
   font-size: 10.5px;
 }
@@ -473,7 +459,6 @@
   border: 1.5px solid rgba(160, 115, 78, 0.45);
   border-radius: 7px;
   font-family: var(--knit-script);
-  font-weight: 700;
   font-size: 9.5px;
   color: #876048;
   white-space: nowrap;
@@ -596,7 +581,6 @@
 
 :root[data-design="knit"] .status {
   font-family: var(--knit-script);
-  font-weight: 700;
   color: #6d432e;
   font-size: 11.5px;
   text-shadow: 0 1px 0 rgba(255, 250, 240, 0.75);
@@ -666,7 +650,6 @@
 
 :root[data-design="knit"] .set-tile b {
   font-family: Georgia, "Times New Roman", serif;
-  font-weight: 700;
   font-size: 27px;
   color: #fffaf2;
   text-shadow: 0 2px 0 rgba(50, 26, 12, 0.45);
@@ -748,7 +731,6 @@
 /* нижние кнопки */
 :root[data-design="knit"] .ctrl-btn {
   font-family: var(--knit-script);
-  font-weight: 700;
   color: #633924;
   border-radius: 14px 17px 13px 18px / 16px 13px 18px 14px;
   border: 2px solid var(--knit-line);
@@ -805,14 +787,12 @@
 
 :root[data-design="knit"] .hint-copy b {
   font-family: Georgia, "Times New Roman", serif;
-  font-weight: 700;
   font-size: 17px;
   letter-spacing: 0.2px;
 }
 
 :root[data-design="knit"] .hint-copy small {
   font-family: var(--knit-script);
-  font-weight: 700;
   font-size: 10.5px;
   color: #f7dcc8;
   opacity: 0.95;
@@ -861,7 +841,6 @@
 :root[data-design="knit"] .modal-sub {
   font-family: var(--knit-script);
   color: #9d6b4f;
-  font-weight: 700;
 }
 
 :root[data-design="knit"] .result-badge {
@@ -911,7 +890,6 @@
 :root[data-design="knit"] .link-btn {
   font-family: var(--knit-script);
   color: #a84e37;
-  font-weight: 700;
 }
 
 :root[data-design="knit"] .dot-sep {
@@ -972,7 +950,6 @@
 
 :root[data-design="knit"] .toast {
   font-family: var(--knit-script);
-  font-weight: 700;
   background: rgba(74, 44, 26, 0.96);
   color: #fff2e1;
   border: 1.5px dashed rgba(255, 238, 219, 0.55);

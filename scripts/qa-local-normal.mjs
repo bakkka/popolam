@@ -4,7 +4,15 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const lvl = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data/levels.json'), 'utf8')).levels[0];
+const allLevels = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data/levels.json'), 'utf8')).levels;
+// Классический уровень 4×4 с тем же путём, что и самый первый уровень (now id 12): вниз, затем вправо.
+const baseSol = JSON.stringify(
+  JSON.parse(fs.readFileSync(path.resolve(__dirname, 'baseline/levels-1-195.json'), 'utf8')).levels[0].solution,
+);
+const lvl = allLevels.find(
+  (l) => l.size === 4 && l.mode !== 'blocks' && l.mode !== 'tri' && JSON.stringify(l.solution) === baseSol,
+);
+if (!lvl) throw new Error('classic 4×4 level with original path not found');
 const browser = await chromium.launch({
   executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
   headless: true,
@@ -22,9 +30,23 @@ page.on('console', (m) => {
   if (m.type() === 'error') errors.push(m.text());
 });
 page.on('pageerror', (e) => errors.push(String(e)));
+await page.addInitScript(() => {
+  localStorage.setItem(
+    'popolam.settings.v1',
+    JSON.stringify({ designStyle: 'classic', lineStyle: 'ribbon', panelStyle: 'set', winStyle: 'outline', sound: false, symbols: false }),
+  );
+  localStorage.setItem(
+    'popolam.progress.v1',
+    JSON.stringify({ completed: {}, demoUnlockAll: true, coins: 0, meta: { levelOrder: 3 } }),
+  );
+});
 await page.goto('http://localhost:5173/', { waitUntil: 'networkidle' });
-await page.click('#btnPlay');
+await page.click('#btnLevels');
+await page.waitForSelector('.levels-modal');
+await page.click(`.level-btn[data-id="${lvl.id}"]`);
 await page.waitForSelector('#boardWrap');
+await page.waitForTimeout(200);
+console.log('level:', lvl.id);
 const box = await page.locator('#boardWrap').boundingBox();
 const n = lvl.size;
 const pt = ([x, y]) => [box.x + (x / n) * box.width, box.y + (y / n) * box.height];

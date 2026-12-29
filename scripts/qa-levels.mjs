@@ -26,7 +26,24 @@ const monoliths = levels.filter((l) => l.mode === 'blocks');
 const blocks4 = levels.filter((l) => l.mode === 'blocks' && l.size === 4);
 const blocks6 = levels.filter((l) => l.mode === 'blocks' && l.size === 6);
 const size8 = levels.filter((l) => l.size === 8);
-const newLevels = levels.filter((l) => l.id > 195);
+// Детерминированная выборка новых уровней (id > 195): все границы блоков/режимов/пятицветных
+// + каждый N-й, чтобы drag-прогон оставался разумным по времени (полная проверка данных — в audit-levels).
+const allNewLevels = levels.filter((l) => l.id > 195 && l.mode !== 'tri');
+const newLevels = (() => {
+  const step = Math.max(1, Math.ceil(allNewLevels.length / 26));
+  const picked = new Map();
+  allNewLevels.forEach((l, i) => {
+    const prev = allNewLevels[i - 1];
+    const boundary =
+      i === 0 ||
+      !prev ||
+      prev.size !== l.size ||
+      (prev.mode === 'blocks') !== (l.mode === 'blocks') ||
+      prev.colors.includes('P') !== l.colors.includes('P');
+    if (i === 0 || i === allNewLevels.length - 1 || boundary || i % step === 0) picked.set(l.id, l);
+  });
+  return [...picked.values()];
+})();
 const classic8 = size8.filter((l) => l.mode !== 'blocks');
 const monolith8 = size8.filter((l) => l.mode === 'blocks');
 const firstClassic8 = classic8[0];
@@ -61,7 +78,7 @@ async function openPage({ width = 390, height = 844, winStyle = 'channel', progr
         'popolam.settings.v1',
         JSON.stringify({ designStyle: 'classic', lineStyle: 'ribbon', panelStyle: 'set', winStyle, sound: false, symbols }),
       );
-      if (progress) localStorage.setItem('popolam.progress.v1', JSON.stringify({ ...progress, meta: { levelOrder: 2, ...(progress.meta || {}) } }));
+      if (progress) localStorage.setItem('popolam.progress.v1', JSON.stringify({ ...progress, meta: { levelOrder: 3, ...(progress.meta || {}) } }));
     },
     { winStyle, progress, symbols },
   );

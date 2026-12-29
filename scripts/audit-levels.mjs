@@ -26,6 +26,25 @@ const issuesAll = [];
 const rows = [];
 const t0 = Date.now();
 for (const l of levels) {
+  if (l.mode === 'tri') {
+    // «Натрое»: две линии и три равные части; единственность подтверждена генератором (meta.solutions=1).
+    const ok = Array.isArray(l.cuts) && l.cuts.length === 2 && l.meta?.solutions === 1 && (l.size === 3 || l.size === 6);
+    rows.push({
+      id: l.id,
+      size: l.size,
+      colors: l.colors.length,
+      solutions: l.meta?.solutions ?? 1,
+      turns: pathTurns(l.solution),
+      steps: l.solution.length - 1,
+      ok,
+      issues: ok ? [] : ['некорректный tri-уровень'],
+      difficulty: l.difficulty ?? null,
+      chapter: l.chapter ?? null,
+      orientation: 'tri',
+    });
+    if (!ok) issuesAll.push({ id: l.id, issues: ['некорректный tri-уровень'] });
+    continue;
+  }
   const v = verifyLevel(l, { dfs: l.size <= 6, dfsMaxNodes: 2_000_000 });
   rows.push({ ...v, difficulty: l.difficulty ?? null, chapter: l.chapter ?? null, orientation: l.orientation ?? 'v' });
   if (!v.ok) issuesAll.push({ id: l.id, issues: v.issues });
@@ -73,23 +92,23 @@ challengeChecks.push({
   ok: firstBigIds.length === 1 && firstBigIds[0] === firstSixId && byId.get(firstSixId)?.size === 6,
 });
 const straight = levels.filter((l) => (rowById.get(l.id).turns ?? 99) <= 0);
-challengeChecks.push({ id: 'mech_straight_line', need: 'ровно 1 поле с 0 поворотов', value: straight.length, ok: straight.length === 1 });
+challengeChecks.push({ id: 'mech_straight_line', need: 'есть поле с 0 поворотов (условие min 1; теперь сюда входят и «Натрое»)', value: straight.length, ok: straight.length >= 1 });
 const le2 = levels.filter((l) => (rowById.get(l.id).turns ?? 99) <= 2);
 challengeChecks.push({ id: 'mech_turns_le2_all', need: 'не менее 4 полей с ≤2 поворотами (условие min 4)', value: le2.length, ok: le2.length >= 4, note: le2.map((l) => l.id).join(',') });
 const ge8turns = countWhere((l) => (rowById.get(l.id).turns ?? 0) >= 8);
 challengeChecks.push({ id: 'path_turns_eight', need: '≥ 10 полей с поворотами ≥ 8 (min_turns: 8)', value: ge8turns, ok: ge8turns >= 10 });
 const ge14steps = countWhere((l) => (rowById.get(l.id).steps ?? 0) >= 14);
 challengeChecks.push({ id: 'path_long_route', need: '≥ 20 полей с отрезками ≥ 14 (min_steps: 14)', value: ge14steps, ok: ge14steps >= 20 });
-const boss208 = rowById.get(208);
+const boss280 = rowById.get(280);
 const bossChallenges = ['speed_boss_75', 'speed_boss_50', 'mech_one_gesture_190', 'legend_exam_190'].map((id) => challenges.find((c) => c.id === id));
-const bossFiltersOk = bossChallenges.every((c) => JSON.stringify(c?.condition?.filter?.ids) === '[208]');
+const bossFiltersOk = bossChallenges.every((c) => JSON.stringify(c?.condition?.filter?.ids) === '[280]');
 challengeChecks.push({
-  id: 'boss_208',
-  need: 'уровень 208 (последнее классическое 6×6) существует, решение единственно; босс-задания ссылаются на 208',
-  value: `${boss208 ? boss208.size + '×' + boss208.size + ', solutions=' + boss208.solutions : 'нет'}; filtersOk=${bossFiltersOk}`,
-  ok: Boolean(boss208 && boss208.ok) && bossFiltersOk,
+  id: 'boss_280',
+  need: 'уровень 280 (последнее классическое 6×6) существует, решение единственно; босс-задания ссылаются на 280',
+  value: `${boss280 ? boss280.size + '×' + boss280.size + ', solutions=' + boss280.solutions : 'нет'}; filtersOk=${bossFiltersOk}`,
+  ok: Boolean(boss280 && boss280.ok) && boss280.mode !== 'tri' && bossFiltersOk,
 });
-const rank = (l) => (l.size === 4 ? (l.mode === 'blocks' ? 2 : 1) : l.size === 6 ? (l.mode === 'blocks' ? 4 : 3) : 5);
+const rank = (l) => (l.mode === 'tri' ? (l.size === 3 ? 1 : 3) : l.size === 4 ? (l.mode === 'blocks' ? 2 : 1) : l.size === 6 ? (l.mode === 'blocks' ? 4 : 3) : 5);
 let orderOk = true;
 let orderBad = '';
 for (let i = 1; i < levels.length; i++) {

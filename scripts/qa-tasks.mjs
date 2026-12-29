@@ -320,7 +320,7 @@ const REPEAT_TOTAL = catalog.filter((c) => c.recurrence !== 'once').length;
       '1': { timeMs: 1200, hints: 0, stars: 3 },
       '2': { timeMs: 1800, hints: 1, stars: 2 },
     };
-    localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed, demoUnlockAll: false, meta: { levelOrder: 2 } }));
+    localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed, demoUnlockAll: false, meta: { levelOrder: 3 } }));
   };
   const { context, page, errors } = await openPage({ init });
   const progress = await readProgress(page);
@@ -339,7 +339,7 @@ const REPEAT_TOTAL = catalog.filter((c) => c.recurrence !== 'once').length;
 // 6) Миграция v1 с demoUnlockAll: stats пустая, completed сохраняется
 {
   const init = () => {
-    localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: { '1': { timeMs: 1000, hints: 0, stars: 3 } }, demoUnlockAll: true, meta: { levelOrder: 2 } }));
+    localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: { '1': { timeMs: 1000, hints: 0, stars: 3 } }, demoUnlockAll: true, meta: { levelOrder: 3 } }));
   };
   const { context, page, errors } = await openPage({ init });
   const progress = await readProgress(page);

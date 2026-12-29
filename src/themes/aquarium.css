@@ -66,7 +66,6 @@
 
 :root[data-design="aquarium"] .brand-name {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   color: #063b57;
   letter-spacing: 2.6px;
   text-shadow: 0 1.5px 0 rgba(255, 255, 255, 0.5), 0 5px 10px rgba(4, 64, 96, 0.16);
@@ -74,14 +73,12 @@
 
 :root[data-design="aquarium"] .brand-sub {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   color: #0b5772;
   letter-spacing: 0.8px;
 }
 
 :root[data-design="aquarium"] .pill-btn {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   color: #08405c;
   border-radius: 16px;
   border: 2px solid rgba(255, 255, 255, 0.85);
@@ -141,7 +138,6 @@
 
 :root[data-design="aquarium"] .home-title {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   color: #f4ffff;
   letter-spacing: 0.6px;
   text-shadow: 0 2px 0 rgba(0, 43, 78, 0.5), 0 6px 14px rgba(0, 30, 60, 0.35);
@@ -149,7 +145,6 @@
 
 :root[data-design="aquarium"] .home-tagline {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   color: #e8fcff;
   text-shadow: 0 1px 2px rgba(0, 35, 70, 0.55);
 }
@@ -178,7 +173,6 @@
 
 :root[data-design="aquarium"] .play-copy b {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   font-size: 24px;
   letter-spacing: 0.3px;
   text-shadow: 0 2px 3px rgba(120, 40, 30, 0.28);
@@ -186,7 +180,6 @@
 
 :root[data-design="aquarium"] .play-copy small {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   color: #fff0dc;
   opacity: 0.95;
 }
@@ -196,7 +189,6 @@
   height: 46px;
   border-radius: 22px;
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   font-size: 15.5px;
   color: #f2ffff;
   border: 2px solid rgba(200, 248, 252, 0.62);
@@ -241,14 +233,12 @@
 
 :root[data-design="aquarium"] .hp-row {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   color: #c9f2f7;
   font-size: 12.5px;
 }
 
 :root[data-design="aquarium"] .hp-row b {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   color: #ffe08a;
   font-size: 15.5px;
   text-shadow: 0 1px 2px rgba(0, 25, 55, 0.5);
@@ -278,7 +268,6 @@
 
 :root[data-design="aquarium"] .lab-title {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   font-size: 13px;
   color: #f2ffff;
   text-shadow: 0 1px 2px rgba(0, 25, 55, 0.5);
@@ -286,13 +275,11 @@
 
 :root[data-design="aquarium"] .lab-title small {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   color: #9fdfe9;
 }
 
 :root[data-design="aquarium"] .sound-toggle {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   color: #eafeff;
   border: 1.5px solid rgba(200, 248, 252, 0.62);
   border-radius: 15px;
@@ -317,14 +304,12 @@
 
 :root[data-design="aquarium"] .pick-label {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   color: #a9e6ee;
   font-size: 11px;
 }
 
 :root[data-design="aquarium"] .pick-opt {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   font-size: 11px;
   color: #dff8fc;
   border-radius: 12px;
@@ -347,7 +332,6 @@
 
 :root[data-design="aquarium"] .home-foot {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   font-style: italic;
   letter-spacing: 0.6px;
   color: rgba(200, 240, 248, 0.82);
@@ -376,7 +360,6 @@
 
 :root[data-design="aquarium"] .level-name {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   color: #f4ffff;
   letter-spacing: 0.4px;
   text-shadow: 0 2px 3px rgba(0, 30, 60, 0.5);
@@ -384,14 +367,12 @@
 
 :root[data-design="aquarium"] .level-sub {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   color: #c4f2f8;
   text-shadow: 0 1px 2px rgba(0, 30, 60, 0.45);
 }
 
 :root[data-design="aquarium"] .timer {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   color: #ffe9b8;
   border-radius: 16px;
   border: 2px solid rgba(200, 248, 252, 0.6);
@@ -561,7 +542,6 @@
 
 :root[data-design="aquarium"] .status {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   color: #dcf8fc;
   font-size: 12.5px;
   text-shadow: 0 1px 3px rgba(0, 25, 55, 0.6);
@@ -642,7 +622,6 @@
 
 :root[data-design="aquarium"] .set-tile b {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   font-size: 28px;
   color: #ffffff;
   text-shadow: 0 2px 3px rgba(0, 25, 55, 0.6);
@@ -730,7 +709,6 @@
 /* нижние кнопки */
 :root[data-design="aquarium"] .ctrl-btn {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   color: #f2ffff;
   border-radius: 18px;
   border: 2px solid rgba(200, 248, 252, 0.62);
@@ -777,14 +755,12 @@
 
 :root[data-design="aquarium"] .hint-copy b {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   font-size: 18px;
   text-shadow: 0 1px 2px rgba(120, 40, 30, 0.28);
 }
 
 :root[data-design="aquarium"] .hint-copy small {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   color: #fff0dc;
   opacity: 0.95;
 }
@@ -821,14 +797,12 @@
 
 :root[data-design="aquarium"] .modal-title {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   color: #f6ffff;
   text-shadow: 0 2px 4px rgba(0, 30, 60, 0.5);
 }
 
 :root[data-design="aquarium"] .modal-sub {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   color: #a9e6ee;
 }
 
@@ -856,7 +830,6 @@
 
 :root[data-design="aquarium"] .rstat b {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   color: #ffe08a;
   text-shadow: 0 1px 2px rgba(0, 25, 55, 0.5);
 }
@@ -869,7 +842,6 @@
 :root[data-design="aquarium"] .btn-with-ico {
   border-radius: 22px;
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   font-size: 19px;
   color: #fffaf0;
   border: 2px solid rgba(255, 238, 212, 0.86);
@@ -881,7 +853,6 @@
 
 :root[data-design="aquarium"] .link-btn {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   color: #ffd569;
 }
 
@@ -942,7 +913,6 @@
 
 :root[data-design="aquarium"] .toast {
   font-family: Candara, "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 700;
   background: rgba(6, 52, 92, 0.96);
   color: #eafcff;
   border: 1.5px solid rgba(186, 246, 250, 0.5);

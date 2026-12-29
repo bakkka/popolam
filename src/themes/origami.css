@@ -88,7 +88,6 @@
 
 :root[data-design="origami"] .brand-name {
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 20px;
   letter-spacing: 3.4px;
   color: var(--or-ink);
@@ -97,7 +96,6 @@
 :root[data-design="origami"] .brand-sub {
   font-family: var(--serif);
   font-size: 11px;
-  font-weight: 600;
   letter-spacing: 0.6px;
   color: var(--or-ink-soft);
 }
@@ -109,7 +107,6 @@
   background: linear-gradient(180deg, #fffdf8 0%, #f0e7d3 100%);
   color: var(--or-indigo-deep);
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 14px;
   box-shadow: 3px 3px 0 rgba(63, 90, 143, 0.22), 0 6px 12px rgba(46, 58, 78, 0.1);
 }
@@ -148,7 +145,6 @@
 
 :root[data-design="origami"] .home-title {
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 31px;
   letter-spacing: 7px;
   text-transform: uppercase;
@@ -160,7 +156,6 @@
 :root[data-design="origami"] .home-tagline {
   color: #5b6a80;
   font-family: var(--serif);
-  font-weight: 600;
   font-size: 14.5px;
 }
 
@@ -211,7 +206,6 @@
   color: var(--or-ink);
   border: 1px solid var(--or-line-2);
   font-family: var(--serif);
-  font-weight: 700;
   box-shadow: 0 4px 0 #d3c5aa, 0 10px 16px rgba(46, 58, 78, 0.1);
 }
 
@@ -230,12 +224,10 @@
 :root[data-design="origami"] .hp-row {
   color: #6c7a8e;
   font-family: var(--serif);
-  font-weight: 600;
 }
 
 :root[data-design="origami"] .hp-row b {
   color: var(--or-indigo-deep);
-  font-weight: 700;
 }
 
 :root[data-design="origami"] .bar {
@@ -352,7 +344,6 @@
 
 :root[data-design="origami"] .level-name {
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 20px;
   letter-spacing: 0.8px;
   color: var(--or-ink);
@@ -370,7 +361,6 @@
   background: linear-gradient(180deg, #fffdf8, #f0e7d3);
   color: var(--or-indigo-deep);
   font-family: Consolas, "Lucida Console", monospace;
-  font-weight: 700;
   border: 1px solid var(--or-line-2);
   box-shadow: 2px 3px 0 #d3c5aa, 0 8px 14px rgba(46, 58, 78, 0.12);
 }
@@ -542,7 +532,6 @@
 
 :root[data-design="origami"] .set-tile b {
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 30px;
   color: #fffaf0;
   text-shadow: 0 1.5px 0 rgba(30, 24, 16, 0.3);
@@ -566,7 +555,6 @@
   border: 1px solid var(--or-line-2);
   box-shadow: 0 4px 0 #d3c5aa, 0 8px 14px rgba(46, 58, 78, 0.12);
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 11px;
 }
 
@@ -610,7 +598,6 @@
 
 :root[data-design="origami"] .modal-title {
   font-family: var(--serif);
-  font-weight: 700;
   color: var(--or-ink);
   letter-spacing: 0.6px;
 }

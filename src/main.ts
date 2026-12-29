@@ -47,6 +47,7 @@ import './themes/fireflies.css';
 import './themes/tiki.css';
 import './themes/cinema.css';
 import './themes/vitrage.css';
+import './modes.css';
 import levelsJson from './data/levels.json';
 import type { ColorKey, CutValidation, Level, LevelResult, LevelsFile, Point, Progress } from './game/types';
 import { colorInfo } from './game/colors';
@@ -77,6 +78,16 @@ import { sound } from './game/audio';
 import { clearExtraLine, isExtraLineStyle, renderExtraLine } from './game/lines-extra';
 import { clearNewLine, isNewLineStyle, renderNewLine } from './game/new-lines';
 import { clearNewLine20, isNewLine20Style, renderNewLine20 } from './game/new-lines-20';
+import {
+  TRI_DEFAULT_STATUS,
+  isTriLevel,
+  triLines,
+  triMismatchText,
+  validateTriCut,
+  withHintForLine,
+  type TriLineState,
+  type TriValidation,
+} from './game/tri';
 import {
   LINE_UNLOCKS,
   STYLE_UNLOCKS,
@@ -469,7 +480,7 @@ function dailyLevels(dateKey: string = todayKey()): number[] {
   }
   const rng = mulberry32(h >>> 0);
   const pool = LEVELS.map((lvl, index) => ({ lvl, index })).filter(
-    ({ lvl }) => !isBlocksLevel(lvl) && lvl.size <= 6,
+    ({ lvl }) => !isBlocksLevel(lvl) && !isTriLevel(lvl) && lvl.size <= 6,
   );
   const group = (test: (lvl: Level) => boolean): number[] =>
     pool.filter(({ lvl }) => test(lvl)).map(({ index }) => index);
@@ -652,6 +663,11 @@ function renderHome(): void {
 
 // ---------- Game state ----------
 let currentPath: Point[] = [];
+/** «Натрое»: пути двух линий; currentPath всегда указывает на активную (triPaths[triActive]). */
+let triPaths: [Point[], Point[]] = [[], []];
+let triActive = 0;
+let triInvalid = false;
+let svgOtherEl: SVGSVGElement | null = null;
 let drawing = false;
 let solved = false;
 let hintsUsed = 0;
@@ -736,6 +752,7 @@ let timerEl: HTMLElement;
 let level: Level;
 
 const DEFAULT_STATUS = 'Веди линию от любой засечки к другой';
+let defaultStatus = DEFAULT_STATUS;
 
 function updateTimerText(): void {
   if (timerEl) timerEl.textContent = formatTime(elapsedMs);
@@ -803,20 +820,21 @@ function colorTotal(levelData: Level): Record<string, number> {
   return totals;
 }
 
-function panelMarkup(levelData: Level): string {
+function panelMarkup(levelData: Level, parts = 2): string {
   const totals = colorTotal(levelData);
   const order = COLOR_ORDER.filter((c) => levelData.colors.includes(c));
   const items = order.map((ch) => {
     const info = colorInfo(ch);
-    return { ch, info, half: Math.floor((totals[ch] ?? 0) / 2) };
+    return { ch, info, share: Math.floor((totals[ch] ?? 0) / parts) };
   });
+  const label = parts === 3 ? 'Поровну в каждой из трёх частей' : 'Поровну в каждой половине';
 
-  return `<section class="color-panel panel-set" aria-label="Поровну в каждой половине">
+  return `<section class="color-panel panel-set${parts === 3 ? ' tri-panel' : ''}" aria-label="${label}">
       <div class="${items.length >= 5 ? 'set-row five' : 'set-row'}" data-colors="${items.length}">
         ${items
           .map(
             (it) =>
-              `<div class="set-tile c-${it.ch.toLowerCase()}" data-color="${it.ch.toLowerCase()}"><b>${it.half}</b><i class="tile-glyph">${glyphSvg(it.ch)}</i></div>`,
+              `<div class="set-tile c-${it.ch.toLowerCase()}" data-color="${it.ch.toLowerCase()}"><b>${it.share}</b><i class="tile-glyph">${glyphSvg(it.ch)}</i></div>`,
           )
           .join('')}
       </div>
@@ -856,6 +874,58 @@ function cutLayerMarkup(levelData: Level): string {
     </g>`;
 }
 
+/**
+ * Разметка поля «Натрое»: четыре засечки двух линий (цветные диски с номерами 1 и 2)
+ * и слои активной линии. Неактивная линия рисуется в отдельном SVG-слое (tri-other-layer).
+ */
+function triCutLayerMarkup(levelData: Level): string {
+  const lines = triLines(levelData);
+  const n = levelData.size;
+  const nr = n >= 8 ? 0.27 : n <= 3 ? 0.2 : 0.225;
+  const pairs = lines
+    .map((ln, k) => {
+      const marks = [ln.start, ln.end]
+        .map(
+          (p) =>
+            `<g class="tri-notch tri-line-${k}" transform="translate(${p[0]} ${p[1]})"><circle class="tri-notch-disc" r="${nr}"/><text class="tri-notch-num" text-anchor="middle" dominant-baseline="central">${k + 1}</text></g>`,
+        )
+        .join('');
+      return `<g class="tri-pair tri-pair-${k}">${marks}</g>`;
+    })
+    .join('');
+  return `
+    <g class="line-group">
+      <polyline id="lineHalo" points="" fill="none" style="display:none"/>
+      <polyline id="lineMain" points="" fill="none" style="display:none"/>
+    </g>
+    <g class="segments" id="segmentsLayer"></g>
+    <g id="tipHandle" class="tip-handle" style="display:none">
+      <circle class="tip-pulse" r="0.31"/>
+      <circle class="tip-body" r="0.2"/>
+      <path class="tip-grip" d="M-0.075 -0.035 H0.075 M-0.075 0.035 H0.075"/>
+      <g class="tip-scissors">
+        <circle cx="-0.055" cy="-0.068" r="0.036"/>
+        <circle cx="0.055" cy="-0.068" r="0.036"/>
+        <path d="M-0.038 -0.036 L0.058 0.078 M0.038 -0.036 L-0.058 0.078"/>
+        <circle class="tip-pivot" cx="0" cy="0.014" r="0.015"/>
+      </g>
+      <circle class="tip-core" r="0.06"/>
+    </g>
+    <g class="markers tri-markers">${pairs}</g>`;
+}
+
+/** Второй SVG-слой для неактивной линии «Натрое» (встроенные стили рисуются своими polyline/segments). */
+function triOtherLayerMarkup(levelData: Level): string {
+  const n = levelData.size;
+  return `<svg class="cut-layer tri-other-layer" id="cutLayerOther" data-style="${settings.lineStyle}" viewBox="0 0 ${n} ${n}" aria-hidden="true">
+      <g class="line-group">
+        <polyline class="other-halo" points="" fill="none" style="display:none"/>
+        <polyline class="other-main" points="" fill="none" style="display:none"/>
+      </g>
+      <g class="segments tri-other-segs"></g>
+    </svg>`;
+}
+
 function startLevel(index: number, mode: 'normal' | 'daily-start' | 'daily-continue' = 'normal'): void {
   window.clearTimeout(resultTimeout);
   window.clearTimeout(monolithFlashTimer);
@@ -876,7 +946,11 @@ function startLevel(index: number, mode: 'normal' | 'daily-start' | 'daily-conti
   currentIndex = clampedIndex;
   currentLevel = LEVELS[currentIndex];
   level = currentLevel;
+  const triMode = isTriLevel(level);
   currentPath = [];
+  triPaths = [[], []];
+  triActive = 0;
+  triInvalid = false;
   drawing = false;
   solved = false;
   hintsUsed = 0;
@@ -884,6 +958,7 @@ function startLevel(index: number, mode: 'normal' | 'daily-start' | 'daily-conti
   activePointerId = null;
   renderedEdges = [];
   lastHintExhausted = false;
+  defaultStatus = triMode ? TRI_DEFAULT_STATUS : DEFAULT_STATUS;
   attempt = {
     undoCount: 0,
     resetCount: 0,
@@ -902,12 +977,12 @@ function startLevel(index: number, mode: 'normal' | 'daily-start' | 'daily-conti
       : `Пополам · Уровень ${level.id}`;
 
   app.innerHTML = `
-    <div class="phone game${inDaily ? ' daily-game' : ''}">
+    <div class="phone game${inDaily ? ' daily-game' : ''}${triMode ? ' tri-game' : ''}">
       <header class="game-top">
         <button class="icon-btn" id="btnBack" aria-label="Назад">${ICON.back}</button>
         <div class="level-info">
           <div class="level-name">${inDaily && dailyRun ? `Испытание · ${dailyRun.index + 1} из ${dailyRun.levels.length}` : `Уровень ${level.id}`}</div>
-          <div class="level-sub">${n}×${n} · ${level.colors.length} ${plural(level.colors.length, ['цвет', 'цвета', 'цветов'])}${isBlocksLevel(level) ? ' · монолиты' : ''}${inDaily ? ' · на время' : ''}</div>
+          <div class="level-sub">${n}×${n} · ${level.colors.length} ${plural(level.colors.length, ['цвет', 'цвета', 'цветов'])}${triMode ? ' · Натрое · три части' : ''}${isBlocksLevel(level) ? ' · монолиты' : ''}${inDaily ? ' · на время' : ''}</div>
         </div>
         <div class="top-right">
           <button class="icon-btn sym-btn" id="btnSymbols" aria-label="Символы на клетках: форма дублирует цвет" aria-pressed="${settings.symbols}" title="Символы на клетках">${ICON.shapes}</button>
@@ -917,15 +992,16 @@ function startLevel(index: number, mode: 'normal' | 'daily-start' | 'daily-conti
 
       <div class="game-main">
         <div class="board-card${level.noBg ? ' no-bg' : ''}">
-          <div class="board-wrap" id="boardWrap" data-n="${n}" style="--n:${n}">
+          <div class="board-wrap" id="boardWrap" data-n="${n}" data-mode="${triMode ? 'tri' : ''}" style="--n:${n}">
             <div class="board" id="board"></div>
-            <svg class="cut-layer" id="cutLayer" data-style="${settings.lineStyle}" viewBox="0 0 ${n} ${n}" aria-hidden="true">${cutLayerMarkup(level)}</svg>
+            <svg class="cut-layer" id="cutLayer" data-style="${settings.lineStyle}" viewBox="0 0 ${n} ${n}" aria-hidden="true">${triMode ? triCutLayerMarkup(level) : cutLayerMarkup(level)}</svg>
+            ${triMode ? triOtherLayerMarkup(level) : ''}
           </div>
         </div>
 
-        <div class="status" id="status">${DEFAULT_STATUS}</div>
+        <div class="status" id="status">${defaultStatus}</div>
 
-        ${panelMarkup(level)}
+        ${triMode ? panelMarkup(level, 3) : panelMarkup(level)}
       </div>
 
       <footer class="game-controls">
@@ -942,6 +1018,7 @@ function startLevel(index: number, mode: 'normal' | 'daily-start' | 'daily-conti
   boardEl = $('#board');
   svgEl = $('#cutLayer') as unknown as SVGSVGElement;
   svgEl.style.zIndex = '3';
+  svgOtherEl = triMode ? ((document.getElementById('cutLayerOther') as unknown as SVGSVGElement | null) ?? null) : null;
   lineHalo = $('#lineHalo') as unknown as SVGPolylineElement;
   lineMain = $('#lineMain') as unknown as SVGPolylineElement;
   segmentsLayer = $('#segmentsLayer') as unknown as SVGGElement;
@@ -1017,7 +1094,7 @@ function startLevel(index: number, mode: 'normal' | 'daily-start' | 'daily-conti
 
   renderLine();
   updateControls();
-  setStatus(DEFAULT_STATUS, '');
+  setStatus(defaultStatus, '');
   updateTimerText();
 }
 
@@ -1029,8 +1106,10 @@ function updateControls(): void {
   const undoBtn = document.getElementById('btnUndo') as HTMLButtonElement | null;
   const resetBtn = document.getElementById('btnReset') as HTMLButtonElement | null;
   const hintBtn = document.getElementById('btnHint') as HTMLButtonElement | null;
-  if (undoBtn) undoBtn.disabled = solved || currentPath.length <= 1;
-  if (resetBtn) resetBtn.disabled = solved || currentPath.length === 0;
+  const tri = Boolean(level && isTriLevel(level));
+  const otherLen = tri ? triPaths[1 - triActive].length : 0;
+  if (undoBtn) undoBtn.disabled = solved || (currentPath.length <= 1 && otherLen <= 1);
+  if (resetBtn) resetBtn.disabled = solved || (currentPath.length === 0 && otherLen === 0);
   if (hintBtn) {
     const exhausted = hintsUsed >= MAX_HINTS_PER_LEVEL;
     hintBtn.disabled = solved || exhausted;
@@ -1320,7 +1399,7 @@ interface SolvedCell {
   index: number;
   r: number;
   c: number;
-  side: 0 | 1;
+  side: number;
   cx: number;
   cy: number;
   rotDeg: number;
@@ -1337,7 +1416,7 @@ interface SolvedCell {
  * чем на SOLVED_COMPRESS по пути к центроиду), оставаясь на своей стороне линии.
  * Сдвиг каждой клетки ограничивается зазором от линии и от других клеток.
  */
-function computeSolvedCells(validation: CutValidation, segs: CutSegmentBox[]): SolvedCell[] {
+function computeSolvedCells(validation: { side: Int8Array }, segs: CutSegmentBox[]): SolvedCell[] {
   const n = level.size;
   const total = n * n;
   const { blockOf } = blockLookup(level);
@@ -1349,7 +1428,7 @@ function computeSolvedCells(validation: CutValidation, segs: CutSegmentBox[]): S
       index: i,
       r,
       c,
-      side: validation.side[i] === 0 ? 0 : 1,
+      side: validation.side[i] === 0 ? 0 : Math.max(1, validation.side[i]),
       cx: c + 0.5,
       cy: r + 0.5,
       rotDeg: 0,
@@ -1360,14 +1439,18 @@ function computeSolvedCells(validation: CutValidation, segs: CutSegmentBox[]): S
     });
   }
 
-  const centroids: Array<{ x: number; y: number }> = [0, 1].map((side) => {
+  // Центр тяжести каждой части: 2 половины в классике или 3 области в «Натрое».
+  const sideValues = Array.from(new Set(cells.map((cell) => cell.side))).sort((a, b) => a - b);
+  const centroids = new Map<number, { x: number; y: number }>();
+  for (const side of sideValues) {
     const group = cells.filter((cell) => cell.side === side);
     const cnt = Math.max(1, group.length);
-    return {
+    centroids.set(side, {
       x: group.reduce((sum, cell) => sum + cell.cx, 0) / cnt,
       y: group.reduce((sum, cell) => sum + cell.cy, 0) / cnt,
-    };
-  });
+    });
+  }
+  const centroidOf = (side: number): { x: number; y: number } => centroids.get(side) ?? { x: 0, y: 0 };
 
   const scale = Math.max(
     0.84,
@@ -1403,8 +1486,10 @@ function computeSolvedCells(validation: CutValidation, segs: CutSegmentBox[]): S
   };
 
   const order = [...cells].sort((a, b) => {
-    const da = Math.hypot(a.cx - centroids[a.side].x, a.cy - centroids[a.side].y);
-    const db = Math.hypot(b.cx - centroids[b.side].x, b.cy - centroids[b.side].y);
+    const ca = centroidOf(a.side);
+    const cb = centroidOf(b.side);
+    const da = Math.hypot(a.cx - ca.x, a.cy - ca.y);
+    const db = Math.hypot(b.cx - cb.x, b.cy - cb.y);
     return da - db || a.index - b.index;
   });
 
@@ -1454,7 +1539,7 @@ function computeSolvedCells(validation: CutValidation, segs: CutSegmentBox[]): S
 
   for (const cell of order) {
     if (cell.locked) continue;
-    const g = centroids[cell.side];
+    const g = centroidOf(cell.side);
     const tx = cell.x + (g.x - cell.x) * SOLVED_COMPRESS;
     const ty = cell.y + (g.y - cell.y) * SOLVED_COMPRESS;
     moveCellToward(cell, tx, ty);
@@ -1466,7 +1551,7 @@ function computeSolvedCells(validation: CutValidation, segs: CutSegmentBox[]): S
     let changed = false;
     for (const cell of order) {
       if (cell.locked) continue;
-      const g = centroids[cell.side];
+      const g = centroidOf(cell.side);
       const tx = cell.cx + (g.x - cell.cx) * (1 - SOLVED_COMPRESS);
       const ty = cell.cy + (g.y - cell.cy) * (1 - SOLVED_COMPRESS);
       const before = Math.hypot(cell.x - tx, cell.y - ty);
@@ -1494,10 +1579,11 @@ function buildSplitLayer(n: number, cells: SolvedCell[]): SVGSVGElement {
   const pad = GROUP_PAD;
   const line = GROUP_LINE;
   const innerPad = Math.max(0.004, pad - line);
-  const sides: Array<{ side: 0 | 1; cells: SolvedCell[] }> = [
-    { side: 0, cells: cells.filter((cell) => cell.side === 0) },
-    { side: 1, cells: cells.filter((cell) => cell.side === 1) },
-  ];
+  const sideValues = Array.from(new Set(cells.map((cell) => cell.side))).sort((a, b) => a - b);
+  const sides: Array<{ side: number; cells: SolvedCell[] }> = sideValues.map((side) => ({
+    side,
+    cells: cells.filter((cell) => cell.side === side),
+  }));
   let defs = '';
   let groups = '';
   const { blockOf } = blockLookup(level);
@@ -1604,7 +1690,103 @@ function updateLiveSplit(): void {
   }
 }
 
+/**
+ * Рисует линию в произвольный SVG-слой (используется для неактивной линии «Натрое»):
+ * поддерживает встроенные стили (classic/ribbon/thread/dashed) и все дополнительные.
+ */
+function renderStaticLine(
+  svg: SVGSVGElement,
+  style: LineStyleId,
+  path: Point[],
+  opts: { solved: boolean; invalid: boolean; drawing: boolean },
+): void {
+  const hasLine = path.length >= 2;
+  svg.dataset.style = style;
+  const lineGroup = svg.querySelector('.line-group') as SVGGElement | null;
+  const segs = svg.querySelector('.segments') as SVGGElement | null;
+  if (isExtraLineStyle(style)) {
+    if (lineGroup) lineGroup.style.display = 'none';
+    if (segs) segs.style.display = 'none';
+    clearNewLine(svg);
+    clearNewLine20(svg);
+    renderExtraLine(svg, style, path, opts);
+    return;
+  }
+  if (isNewLineStyle(style)) {
+    if (lineGroup) lineGroup.style.display = 'none';
+    if (segs) segs.style.display = 'none';
+    clearExtraLine(svg);
+    clearNewLine20(svg);
+    renderNewLine(svg, style, path, opts);
+    return;
+  }
+  if (isNewLine20Style(style)) {
+    if (lineGroup) lineGroup.style.display = 'none';
+    if (segs) segs.style.display = 'none';
+    clearExtraLine(svg);
+    clearNewLine(svg);
+    renderNewLine20(svg, style, path, opts);
+    return;
+  }
+  clearExtraLine(svg);
+  clearNewLine(svg);
+  clearNewLine20(svg);
+  svg.classList.toggle('invalid', opts.invalid);
+  svg.classList.toggle('success', opts.solved);
+  const classic = style === 'classic';
+  if (lineGroup) lineGroup.style.display = classic && hasLine ? 'inline' : 'none';
+  if (segs) {
+    segs.style.display = classic ? 'none' : 'inline';
+    segs.innerHTML = '';
+  }
+  if (classic) {
+    const pts = path.map((p) => `${p[0]},${p[1]}`).join(' ');
+    for (const el of Array.from(svg.querySelectorAll<SVGPolylineElement>('.line-group polyline'))) {
+      if (hasLine) {
+        el.setAttribute('points', pts);
+        el.style.display = '';
+      } else {
+        el.style.display = 'none';
+      }
+    }
+  } else if (segs && hasLine) {
+    for (let i = 0; i + 1 < path.length; i++) {
+      segs.appendChild(createSegmentEl(path[i], path[i + 1], style as SegmentStyleId, 0));
+    }
+  }
+}
+
+/** Подсветка пары засечек активной линии «Натрое». */
+function updateTriMarkers(): void {
+  if (!svgEl) return;
+  svgEl.querySelectorAll<SVGGElement>('.tri-pair').forEach((g, k) => {
+    g.classList.toggle('is-active', k === triActive);
+  });
+}
+
+/** Рисует неактивную линию «Натрое» в отдельном слое. */
+function renderTriOther(): void {
+  if (!isTriLevel(level) || !svgOtherEl) return;
+  const other = triPaths[1 - triActive];
+  renderStaticLine(svgOtherEl, settings.lineStyle, other, {
+    solved,
+    invalid: triInvalid && !solved,
+    drawing: false,
+  });
+  updateTriMarkers();
+}
+
+/** Переключает активную линию «Натрое» (currentPath начинает указывать на её путь). */
+function setTriActive(k: number): void {
+  if (!isTriLevel(level)) return;
+  triActive = k === 1 ? 1 : 0;
+  currentPath = triPaths[triActive];
+  renderedEdges = [];
+  if (segmentsLayer) segmentsLayer.innerHTML = '';
+}
+
 function renderLine(): void {
+  if (level && isTriLevel(level)) renderTriOther();
   const style = settings.lineStyle;
   const hasLine = currentPath.length >= 2;
   const isClassic = style === 'classic';
@@ -1704,16 +1886,22 @@ function eventToGrid(ev: PointerEvent): { gx: number; gy: number } {
 }
 
 function isEndpoint(p: Point): boolean {
-  return (
-    (p[0] === level.start[0] && p[1] === level.start[1]) ||
-    (p[0] === level.end[0] && p[1] === level.end[1])
-  );
+  if (isTriLevel(level)) {
+    const ln = triLines(level)[triActive];
+    return samePoint(p, ln.start) || samePoint(p, ln.end);
+  }
+  return samePoint(p, level.start) || samePoint(p, level.end);
 }
 
 /** Конец пути — это вторая засечка (не та, с которой начали вести линию). */
 function isFinishOfPath(p: Point): boolean {
   if (currentPath.length < 2) return false;
   const origin = currentPath[0];
+  if (isTriLevel(level)) {
+    const ln = triLines(level)[triActive];
+    const target = samePoint(origin, ln.start) ? ln.end : ln.start;
+    return p[0] === target[0] && p[1] === target[1];
+  }
   const target = samePoint(origin, level.start) ? level.end : level.start;
   return p[0] === target[0] && p[1] === target[1];
 }
@@ -1723,10 +1911,89 @@ function isBoundary(p: Point): boolean {
   return p[0] === 0 || p[0] === n || p[1] === 0 || p[1] === n;
 }
 
+/** Проведена ли линия «Натрое» целиком: от одной своей засечки до другой. */
+function triPathComplete(path: Point[], lineState: TriLineState): boolean {
+  if (path.length < 2) return false;
+  const first = path[0];
+  const last = path[path.length - 1];
+  return (
+    (samePoint(first, lineState.start) && samePoint(last, lineState.end)) ||
+    (samePoint(first, lineState.end) && samePoint(last, lineState.start))
+  );
+}
+
+/** Текст статуса «Натрое», когда обе линии ещё не завершены. */
+function triStatusText(): string {
+  const lines = triLines(level);
+  const other = 1 - triActive;
+  const activeDone = triPathComplete(triPaths[triActive], lines[triActive]);
+  const otherDone = triPathComplete(triPaths[other], lines[other]);
+  if (activeDone && !otherDone) return `Линия ${triActive + 1} готова! Проведи линию ${other + 1}`;
+  if (!activeDone && otherDone) return `Линия ${other + 1} готова! Заверши линию ${triActive + 1}`;
+  return defaultStatus;
+}
+
+/** Нажатие на поле в режиме «Натрое»: выбор линии по ближайшей засечке или кончику линии. */
+function onTriPointerDown(ev: PointerEvent, gx: number, gy: number): void {
+  const lines = triLines(level);
+  let best: { line: number; notch: Point | null; dist: number } | null = null;
+  for (let k = 0; k < 2; k++) {
+    const ln = lines[k];
+    const consider = (notch: Point | null, dist: number): void => {
+      if (dist > 0.58) return;
+      if (!best || dist < best.dist) best = { line: k, notch, dist };
+    };
+    consider(ln.start, Math.hypot(gx - ln.start[0], gy - ln.start[1]));
+    consider(ln.end, Math.hypot(gx - ln.end[0], gy - ln.end[1]));
+    const path = triPaths[k];
+    const tip = path[path.length - 1];
+    if (path.length >= 2 && tip) consider(null, Math.hypot(gx - tip[0], gy - tip[1]));
+  }
+  if (!best) return;
+  const choice: { line: number; notch: Point | null; dist: number } = best;
+
+  ev.preventDefault();
+  activePointerId = ev.pointerId;
+  try {
+    wrapEl.setPointerCapture(ev.pointerId);
+  } catch {
+    // ignore
+  }
+  drawing = true;
+  ensureClockStarted();
+  sound.unlock();
+  attempt.strokes += 1;
+
+  if (choice.notch) {
+    // Старт линии заново с любой из её двух засечек (или переначало уже проведённой линии).
+    setTriActive(choice.line);
+    const origin = choice.notch;
+    triPaths[triActive] = [[origin[0], origin[1]]];
+    currentPath = triPaths[triActive];
+    attempt.startedAtNotch = samePoint(origin, lines[triActive].end) ? 'end' : 'start';
+    invalidPath = false;
+    triInvalid = false;
+    svgEl.classList.remove('invalid');
+    setStatus(triStatusText(), '');
+    sound.start();
+  } else {
+    // Продолжаем линию с её кончика (если это другая линия — переключаемся на неё).
+    if (choice.line !== triActive) setTriActive(choice.line);
+    invalidPath = false;
+    triInvalid = false;
+    svgEl.classList.remove('invalid');
+  }
+  renderLine();
+}
+
 function onPointerDown(ev: PointerEvent): void {
   if (solved || !level) return;
   if (ev.button !== undefined && ev.button !== 0 && ev.pointerType === 'mouse') return;
   const { gx, gy } = eventToGrid(ev);
+  if (isTriLevel(level)) {
+    onTriPointerDown(ev, gx, gy);
+    return;
+  }
   const start = level.start;
   const end = level.end;
   const tip = currentPath[currentPath.length - 1];
@@ -1760,7 +2027,7 @@ function onPointerDown(ev: PointerEvent): void {
     currentPath = [[origin[0], origin[1]]];
     invalidPath = false;
     svgEl.classList.remove('invalid');
-    setStatus(DEFAULT_STATUS, '');
+    setStatus(defaultStatus, '');
     sound.start();
   }
   renderLine();
@@ -1797,6 +2064,11 @@ function applyStepTo(tx: number, ty: number): boolean {
       }
       break; // пересекать или заходить на дальнюю часть линии нельзя
     }
+    // «Натрое»: линия не может проходить через узлы второй линии.
+    if (isTriLevel(level)) {
+      const other = triPaths[1 - triActive];
+      if (other.some((p) => p[0] === nx && p[1] === ny)) break;
+    }
     // МОНОЛИТ: по внутреннему шву слипшихся клеток резать нельзя — линия упирается и «трясёт» плиту.
     if (isBlockedStep(level, last, candidate)) {
       flashMonolith(blockAtStep(level, last, candidate));
@@ -1825,14 +2097,46 @@ function flashMonolith(blockIndex: number): void {
   window.clearTimeout(monolithFlashTimer);
   monolithFlashTimer = window.setTimeout(() => {
     const tip = currentPath[currentPath.length - 1];
-    if (!solved && !invalidPath && !(tip && isFinishOfPath(tip))) setStatus(DEFAULT_STATUS, '');
+    if (!solved && !invalidPath && !(tip && isFinishOfPath(tip))) setStatus(defaultStatus, '');
   }, 1500);
+}
+
+/** Состояние после изменения пути в «Натрое»: проверка только когда готовы обе линии. */
+function afterTriPathChanged(wasInvalid: boolean): void {
+  const lines = triLines(level);
+  const other = 1 - triActive;
+  const activeDone = triPathComplete(triPaths[triActive], lines[triActive]);
+  const otherDone = triPathComplete(triPaths[other], lines[other]);
+  if (activeDone && otherDone) {
+    const validation = validateTriCut(level, [triPaths[0], triPaths[1]]);
+    if (validation.valid) {
+      triInvalid = false;
+      svgEl.classList.remove('invalid');
+      onSolved(validation);
+      return;
+    }
+    triInvalid = true;
+    invalidPath = true;
+    attempt.invalidCount += 1;
+    svgEl.classList.add('invalid');
+    setStatus(triMismatchText(validation), 'error');
+    highlightMismatchColors(validation.mismatch);
+    if (!wasInvalid) sound.invalid();
+    scheduleRenderLine();
+    return;
+  }
+  setStatus(triStatusText(), activeDone || otherDone ? 'hint' : '');
+  scheduleRenderLine();
 }
 
 function afterPathChanged(): void {
   const wasInvalid = invalidPath;
   invalidPath = false;
   svgEl.classList.remove('invalid');
+  if (isTriLevel(level)) {
+    afterTriPathChanged(wasInvalid);
+    return;
+  }
   const tip = currentPath[currentPath.length - 1];
   if (tip && isFinishOfPath(tip)) {
     const validation = validateCut(level, currentPath);
@@ -1851,7 +2155,7 @@ function afterPathChanged(): void {
     );
     if (!wasInvalid) sound.invalid();
   } else {
-    setStatus(DEFAULT_STATUS, '');
+    setStatus(defaultStatus, '');
   }
   scheduleRenderLine();
 }
@@ -1892,7 +2196,27 @@ function onPointerEnd(ev: PointerEvent): void {
 
 // ---------- Actions ----------
 function onUndo(): void {
-  if (solved || currentPath.length <= 1) return;
+  if (solved) return;
+  if (isTriLevel(level)) {
+    // «Натрое»: отменяем последний отрезок активной линии; если в ней нечего отменять —
+    // переключаемся на вторую линию.
+    if (triPaths[triActive].length <= 1) {
+      const other = 1 - triActive;
+      if (triPaths[other].length <= 1) return;
+      setTriActive(other);
+    }
+    triPaths[triActive].pop();
+    currentPath = triPaths[triActive];
+    attempt.undoCount += 1;
+    invalidPath = false;
+    triInvalid = false;
+    svgEl.classList.remove('invalid');
+    sound.back();
+    afterPathChanged();
+    renderLine();
+    return;
+  }
+  if (currentPath.length <= 1) return;
   currentPath.pop();
   attempt.undoCount += 1;
   invalidPath = false;
@@ -1902,6 +2226,23 @@ function onUndo(): void {
 
 function onReset(): void {
   if (solved) return;
+  if (isTriLevel(level)) {
+    if (triPaths[0].length > 0 || triPaths[1].length > 0) {
+      attempt.resetCount += 1;
+      sound.reset();
+    }
+    triPaths = [[], []];
+    triActive = 0;
+    currentPath = triPaths[0];
+    renderedEdges = [];
+    if (segmentsLayer) segmentsLayer.innerHTML = '';
+    invalidPath = false;
+    triInvalid = false;
+    svgEl.classList.remove('invalid');
+    afterPathChanged();
+    renderLine();
+    return;
+  }
   if (currentPath.length > 0) {
     attempt.resetCount += 1;
     sound.reset();
@@ -1911,11 +2252,58 @@ function onReset(): void {
   afterPathChanged();
 }
 
+/** Подсказка «Натрое»: продлевает на один отрезок ту линию, которая ещё не совпадает с решением. */
+function onTriHint(): void {
+  const lines = triLines(level);
+  let target = -1;
+  let next: Point[] = [];
+  for (const k of [triActive, 1 - triActive]) {
+    const path = triPaths[k];
+    const candidate = withHintForLine(path, lines[k]);
+    const same = candidate.length === path.length && candidate.every((p, i) => samePoint(p, path[i]));
+    if (!same) {
+      target = k;
+      next = candidate;
+      break;
+    }
+  }
+  if (target === -1) return;
+  const prev = triPaths[target];
+  const hadWrongTail = !prev.every((p, i) => i < next.length && samePoint(p, next[i]));
+  if (target !== triActive) setTriActive(target);
+  triPaths[target] = next;
+  currentPath = next;
+  hintsUsed++;
+  invalidPath = false;
+  triInvalid = false;
+  svgEl.classList.remove('invalid');
+  const activeDone = triPathComplete(currentPath, lines[triActive]);
+  const other = 1 - triActive;
+  const otherDone = triPathComplete(triPaths[other], lines[other]);
+  if (activeDone && otherDone) {
+    const validation = validateTriCut(level, [triPaths[0], triPaths[1]]);
+    if (validation.valid) {
+      onSolved(validation);
+      return;
+    }
+  }
+  sound.hint();
+  setStatus(
+    hadWrongTail ? 'Подсказка: путь исправлен, добавлен отрезок' : 'Подсказка: добавлен один отрезок',
+    'hint',
+  );
+  renderLine();
+}
+
 function onHint(): void {
   if (solved) return;
   // Максимум две подсказки на уровень: третьего нажатия и автопоказа решения нет.
   if (hintsUsed >= MAX_HINTS_PER_LEVEL) return;
   ensureClockStarted();
+  if (isTriLevel(level)) {
+    onTriHint();
+    return;
+  }
   const next = withHint(level, currentPath);
   const samePath =
     next.length === currentPath.length && next.every((p, i) => samePoint(p, currentPath[i]));
@@ -1987,18 +2375,22 @@ function saveResult(levelData: Level, result: LevelResult): LevelCoinAward {
   return coinAward;
 }
 
-function onSolved(validation: CutValidation): void {
+function onSolved(validation: CutValidation | TriValidation): void {
   solved = true;
   drawing = false;
   invalidPath = false;
+  triInvalid = false;
   stopClock();
   sound.success();
   svgEl.classList.remove('invalid');
   svgEl.classList.add('success');
-  const segs = cutSegmentBoxes(currentPath);
+  const triMode = isTriLevel(level);
+  // «Натрое»: клетки отодвигаются от обеих линий разреза; в классике — от одной.
+  const cutPaths = triMode ? triPaths : [currentPath];
+  const segs = cutPaths.flatMap((p) => cutSegmentBoxes(p));
   const solvedCells = computeSolvedCells(validation, segs);
   for (const cell of solvedCells) {
-    cellEls[cell.index].classList.add(cell.side === 0 ? 'side-0' : 'side-1');
+    cellEls[cell.index].classList.add(`side-${cell.side}`);
     const txPct = ((cell.x - cell.cx) / cellUnitW) * 100;
     const tyPct = ((cell.y - cell.cy) / cellUnitH) * 100;
     setCellFinal(cell.index, txPct, tyPct, cell.rotDeg, cell.scale);
@@ -2007,14 +2399,16 @@ function onSolved(validation: CutValidation): void {
   wrapEl.appendChild(buildSplitLayer(level.size, solvedCells));
   (wrapEl.closest('.board-card') as HTMLElement | null)?.classList.add('solved');
   wrapEl.classList.add('solved');
-  setStatus(
-    hintsUsed === 0
+  const successText = triMode
+    ? hintsUsed === 0
+      ? 'Натрое! Три равные части готовы'
+      : 'Натрое! Уровень пройден'
+    : hintsUsed === 0
       ? 'Поровну! Отличный разрез'
       : hintsUsed <= 2
         ? 'Поровну! Уровень пройден'
-        : 'Поровну! Решено с подсказками',
-    'success',
-  );
+        : 'Поровну! Решено с подсказками';
+  setStatus(successText, 'success');
   renderLine();
   launchCelebration();
 
@@ -2064,7 +2458,11 @@ function onSolved(validation: CutValidation): void {
       resetCount: attempt.resetCount,
       invalidCount: attempt.invalidCount,
       strokes: attempt.strokes,
-      startedAtNotch: currentPath[0] && samePoint(currentPath[0], level.end) ? 'end' : 'start',
+      startedAtNotch: triMode
+        ? (attempt.startedAtNotch ?? 'start')
+        : currentPath[0] && samePoint(currentPath[0], level.end)
+          ? 'end'
+          : 'start',
       designStyle: settings.designStyle,
       lineStyle: settings.lineStyle,
       winStyle: settings.winStyle,
@@ -2262,6 +2660,7 @@ function showResultModal(
   },
   challengeCoinsAwarded = 0,
 ): void {
+  const triMode = isTriLevel(levelData);
   const isLast = currentIndex >= LEVELS.length - 1;
   const coinMarkup = coinRewardMarkup(levelAward);
   const rewardMarkup = newRewards.length
@@ -2296,10 +2695,10 @@ function showResultModal(
       </div>`
     : '';
   showOverlay(`
-    <div class="modal result-modal">
+    <div class="modal result-modal${triMode ? ' tri-result-modal' : ''}">
       <div class="result-badge">${ICON.check}</div>
-      <h2 class="modal-title">Поровну!</h2>
-      <div class="modal-sub">Уровень ${levelData.id} · ${levelData.size}×${levelData.size}</div>
+      <h2 class="modal-title">${triMode ? 'Натрое!' : 'Поровну!'}</h2>
+      <div class="modal-sub">Уровень ${levelData.id} · ${levelData.size}×${levelData.size}${triMode ? ' · Натрое' : ''}</div>
       <div class="result-stars">${starsMarkup(stars)}</div>
       <div class="result-stats">
         <div class="rstat"><b>${formatTime(timeMs)}</b><span>время</span></div>
@@ -2351,6 +2750,7 @@ function levelBtnMarkup(lvl: Level, index: number): string {
   const result = progress.completed[String(lvl.id)];
   const unlocked = isUnlocked(index);
   const blocks = isBlocksLevel(lvl);
+  const tri = isTriLevel(lvl);
   const big = lvl.size >= 8;
   const chapter = getChapter(lvl.chapter);
   const diff = Math.max(1, Math.min(10, Math.round(lvl.difficulty ?? 1)));
@@ -2360,8 +2760,10 @@ function levelBtnMarkup(lvl: Level, index: number): string {
   if (!unlocked) classes.push('locked');
   if (currentLevel && lvl.id === currentLevel.id) classes.push('current');
   if (blocks) classes.push('is-blocks');
+  if (tri) classes.push('is-tri');
   if (big) classes.push('is-big');
   const dots =
+    (tri ? '<span class="tri-dot" role="img" aria-label="Натрое — две линии, три части" title="Натрое — две линии, три части"></span>' : '') +
     (blocks ? '<span class="mode-dot" role="img" aria-label="Монолиты" title="Монолиты"></span>' : '') +
     (big ? '<span class="big-dot" role="img" aria-label="Большое поле 8×8" title="Большое поле 8×8"></span>' : '');
   const diffPips = `<span class="lvl-diff" aria-hidden="true">${'<i></i>'.repeat(pips)}${'<i class="off"></i>'.repeat(5 - pips)}</span>`;
@@ -2371,7 +2773,8 @@ function levelBtnMarkup(lvl: Level, index: number): string {
       }`
     : `<span class="lvl-lock">${ICON.lock}</span><span class="lvl-sub">${lvl.size}×${lvl.size}</span>`;
   const title = `Уровень ${lvl.id} · ${lvl.size}×${lvl.size} · ${lvl.colors.length} ${plural(lvl.colors.length, ['цвет', 'цвета', 'цветов'])}${
-    blocks ? ' · монолиты' : ''
+    tri ? ' · Натрое (две линии, три части)' : ''
+  }${blocks ? ' · монолиты' : ''
   }${big ? ' · большое поле' : ''} · сложность ${diff}/10 (${difficultyLabel(diff)}) · глава «${chapter.title}»`;
   return `<button class="${classes.join(' ')}" data-level="${index}" data-id="${lvl.id}" ${
     unlocked ? '' : 'aria-disabled="true"'
@@ -2414,6 +2817,7 @@ function showLevelsModal(): void {
         <span class="test-mode-arrow">${testOn ? 'Выйти' : 'Включить'}</span>
       </button>
       <div class="levels-legend" aria-label="Обозначения">
+        <span><i class="tri-dot"></i>«Натрое» — две линии, три части</span>
         <span><i class="mode-dot"></i>монолиты — плиту нельзя разрезать</span>
         <span><i class="big-dot"></i>8×8 — большое поле</span>
         <span><i class="lvl-diff"><i></i><i></i><i></i><i class="off"></i><i class="off"></i></i>сложность</span>
@@ -2519,7 +2923,39 @@ function showCollectionModal(initialTab: 'styles' | 'lines' = 'styles'): void {
   const stats = getUnlockStats(progress);
   let tab = initialTab;
 
-  const render = (): void => {
+  // Модалка создаётся один раз; переключение вкладок «Стили»/«Линии» и обновления
+  // после Мастерской/набора меняют только содержимое внутри — без пересоздания окна.
+  showOverlay(`
+    <div class="modal collection-modal">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title left">Стили и линии</h2>
+          <div class="modal-sub left" id="collectionSub"></div>
+        </div>
+        <button class="icon-btn" id="btnCollectionClose" aria-label="Закрыть">${ICON.close}</button>
+      </div>
+      <div class="collection-tabs" role="tablist">
+        <button type="button" class="ctab" data-tab="styles" role="tab">Стили <span></span></button>
+        <button type="button" class="ctab" data-tab="lines" role="tab">Линии <span></span></button>
+      </div>
+      <div class="collection-dust" id="collectionDust"></div>
+      <div class="collection-note" id="collectionNote"></div>
+      <div class="collect-grid" id="collectGrid"></div>
+    </div>`);
+
+  const close = (): void => {
+    hideOverlay();
+    renderHome();
+  };
+  $('#btnCollectionClose').onclick = close;
+  const ov = overlayRoot.querySelector('.overlay');
+  if (ov) {
+    ov.addEventListener('pointerdown', (ev) => {
+      if (ev.target === ov) close();
+    });
+  }
+
+  const renderGrid = (): void => {
     const counts = collectionOpenCounts(progress, economy);
     const stylesOpen = counts.styles;
     const linesOpen = counts.lines;
@@ -2546,47 +2982,30 @@ function showCollectionModal(initialTab: 'styles' | 'lines' = 'styles'): void {
             ),
           ).join('');
 
-    showOverlay(`
-      <div class="modal collection-modal">
-        <div class="modal-head">
-          <div>
-            <h2 class="modal-title left">Стили и линии</h2>
-            <div class="modal-sub left">Открыто ${stylesOpen} из ${DESIGN_STYLES.length} стилей · ${linesOpen} из ${LINE_STYLES.length} линий</div>
-          </div>
-          <button class="icon-btn" id="btnCollectionClose" aria-label="Закрыть">${ICON.close}</button>
-        </div>
-        <div class="collection-tabs" role="tablist">
-          <button type="button" class="ctab ${tab === 'styles' ? 'active' : ''}" data-tab="styles" role="tab" aria-selected="${tab === 'styles'}">Стили <span>${stylesOpen}/${DESIGN_STYLES.length}</span></button>
-          <button type="button" class="ctab ${tab === 'lines' ? 'active' : ''}" data-tab="lines" role="tab" aria-selected="${tab === 'lines'}">Линии <span>${linesOpen}/${LINE_STYLES.length}</span></button>
-        </div>
-        <div class="collection-dust" id="collectionDust" aria-label="Пыль: ${economy.dust}">Пыль: <b>${economy.dust}</b> · Мастерская открывает любой закрытый предмет за пыль из дубликатов</div>
-        <div class="collection-note">${
-          progress.demoUnlockAll
-            ? 'Тестовый режим: все стили и линии открыты — можно выбрать любой вариант.'
-            : 'Новые стили и линии открываются за пройденные уровни и задания. Дубликаты из сундуков дают пыль — за неё можно открыть закрытый предмет.'
-        }</div>
-        <div class="collect-grid">${grid}</div>
-      </div>`);
-
-    const close = (): void => {
-      hideOverlay();
-      renderHome();
-    };
-    $('#btnCollectionClose').onclick = close;
-    const ov = overlayRoot.querySelector('.overlay');
-    if (ov) {
-      ov.addEventListener('pointerdown', (ev) => {
-        if (ev.target === ov) close();
-      });
+    const subEl = document.getElementById('collectionSub');
+    if (subEl) subEl.textContent = `Открыто ${stylesOpen} из ${DESIGN_STYLES.length} стилей · ${linesOpen} из ${LINE_STYLES.length} линий`;
+    const dustEl = document.getElementById('collectionDust');
+    if (dustEl) {
+      dustEl.setAttribute('aria-label', `Пыль: ${economy.dust}`);
+      dustEl.innerHTML = `Пыль: <b>${economy.dust}</b> · Мастерская открывает любой закрытый предмет за пыль из дубликатов`;
+    }
+    const noteEl = document.getElementById('collectionNote');
+    if (noteEl) {
+      noteEl.textContent = progress.demoUnlockAll
+        ? 'Тестовый режим: все стили и линии открыты — можно выбрать любой вариант.'
+        : 'Новые стили и линии открываются за пройденные уровни и задания. Дубликаты из сундуков дают пыль — за неё можно открыть закрытый предмет.';
     }
     overlayRoot.querySelectorAll<HTMLButtonElement>('.ctab').forEach((btn) => {
-      btn.onclick = () => {
-        const next = btn.dataset.tab === 'lines' ? 'lines' : 'styles';
-        if (next === tab) return;
-        tab = next;
-        render();
-      };
+      const isStyles = btn.dataset.tab === 'styles';
+      const on = btn.dataset.tab === tab;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', String(on));
+      const span = btn.querySelector('span');
+      if (span) span.textContent = isStyles ? `${stylesOpen}/${DESIGN_STYLES.length}` : `${linesOpen}/${LINE_STYLES.length}`;
     });
+    const gridEl = document.getElementById('collectGrid');
+    if (gridEl) gridEl.innerHTML = grid;
+
     overlayRoot.querySelectorAll<HTMLButtonElement>('.collect-item').forEach((btn) => {
       btn.onclick = () => {
         const kind = btn.dataset.kind === 'line' ? 'line' : 'style';
@@ -2597,13 +3016,13 @@ function showCollectionModal(initialTab: 'styles' | 'lines' = 'styles'): void {
           const res = craftItem(progress, economy, kind, id);
           if (res.ok) {
             showToast(`«${name}» открыт!`, 'success');
-            render();
+            renderGrid();
           } else if (res.error === 'insufficient-dust') {
             showToast(`Не хватает ${res.shortfall ?? 0} пыли`, 'info');
           } else if (res.error === 'test-mode') {
             showToast('Тестовый режим: экономика отключена', 'info');
           } else {
-            render();
+            renderGrid();
           }
           return;
         }
@@ -2611,11 +3030,11 @@ function showCollectionModal(initialTab: 'styles' | 'lines' = 'styles'): void {
           const res = useVoucher(progress, economy, kind, id);
           if (res.ok) {
             showToast(`«${name}» открыт по набору!`, 'success');
-            render();
+            renderGrid();
           } else if (res.error === 'no-voucher') {
             showToast('Выбор из набора уже использован', 'info');
           } else {
-            render();
+            renderGrid();
           }
           return;
         }
@@ -2637,8 +3056,20 @@ function showCollectionModal(initialTab: 'styles' | 'lines' = 'styles'): void {
     });
   };
 
-  render();
+  overlayRoot.querySelectorAll<HTMLButtonElement>('.ctab').forEach((btn) => {
+    btn.onclick = () => {
+      const next = btn.dataset.tab === 'lines' ? 'lines' : 'styles';
+      if (next === tab) return;
+      tab = next;
+      renderGrid();
+      const modal = overlayRoot.querySelector('.collection-modal') as HTMLElement | null;
+      if (modal) modal.scrollTop = 0;
+    };
+  });
+
+  renderGrid();
 }
+
 
 // ---------- Сундуки, Мастерская, реклама и наборы ----------
 const RARITY_SEQUENCE: Rarity[] = ['common', 'rare', 'epic', 'legendary'];

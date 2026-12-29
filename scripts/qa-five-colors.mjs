@@ -51,8 +51,8 @@ const wrong8 = five.find((l) => l.size === 8 && straightPImbalanced(l)) ?? five8
 
 // ---------- 1. Данные ----------
 {
-  check('levels file has 272 levels', levels.length === 272, String(levels.length));
-  check('14 five-color levels: 2× 4×4, 6× 6×6, 6× 8×8', five.length === 14 && five.filter((l) => l.size === 4).length === 2 && five.filter((l) => l.size === 6).length === 6 && five.filter((l) => l.size === 8).length === 6, five.map((l) => `${l.id}:${l.size}`).join(','));
+  check('levels file has 364 levels', levels.length === 364, String(levels.length));
+  check('50 five-color levels: 2× 4×4, 24× 6×6, 24× 8×8', five.length === 50 && five.filter((l) => l.size === 4).length === 2 && five.filter((l) => l.size === 6).length === 24 && five.filter((l) => l.size === 8).length === 24, `total=${five.length}, 4=${five.filter((l) => l.size === 4).length}, 6=${five.filter((l) => l.size === 6).length}, 8=${five.filter((l) => l.size === 8).length}`);
   check('all five-color levels list R,Y,T,B,P and classic mode', five.every((l) => l.mode !== 'blocks' && l.colors.length === 5 && ['R', 'Y', 'T', 'B', 'P'].every((c) => l.colors.includes(c))));
   const parityOk = five.every((l) => {
     const totals = {};
@@ -60,8 +60,8 @@ const wrong8 = five.find((l) => l.size === 8 && straightPImbalanced(l)) ?? five8
     return ['R', 'Y', 'T', 'B', 'P'].every((c) => totals[c] > 0 && totals[c] % 2 === 0);
   });
   check('every color (including P) appears an even positive number of times', parityOk);
-  check('challenges meta has 5 colors for exactly 14 levels', metaLevels.filter((m) => m.colors === 5).length === 14 && metaLevels.filter((m) => m.colors === 5).every((m) => m.id === levels.find((l) => l.id === m.id)?.id));
-  check('five-color levels embedded in size blocks (not after 8×8): 4×4 ≤42, 6×6 43–229, 8×8 ≥230', five.filter((l) => l.size === 4).every((l) => l.id <= 42) && five.filter((l) => l.size === 6).every((l) => l.id >= 43 && l.id <= 229) && five.filter((l) => l.size === 8).every((l) => l.id >= 230));
+  check('challenges meta has 5 colors for exactly 50 levels', metaLevels.filter((m) => m.colors === 5).length === 50 && metaLevels.filter((m) => m.colors === 5).every((m) => m.id === levels.find((l) => l.id === m.id)?.id));
+  check('five-color levels embedded in size blocks (not after 8×8): 4×4 ≤44, 6×6 45–282, 8×8 ≥304', five.filter((l) => l.size === 4).every((l) => l.id <= 44) && five.filter((l) => l.size === 6).every((l) => l.id >= 45 && l.id <= 282) && five.filter((l) => l.size === 8).every((l) => l.id >= 304));
   check('41 design styles detected', designIds.length === 41, String(designIds.length));
 }
 
@@ -87,7 +87,7 @@ async function openPage({ width = 390, height = 844, testMode = true, progress =
         'popolam.settings.v1',
         JSON.stringify({ designStyle: 'classic', lineStyle: 'ribbon', panelStyle: 'set', sound: false, symbols: false }),
       );
-      const p = progress ?? { completed: {}, demoUnlockAll: testMode, meta: { levelOrder: 2 } };
+      const p = progress ?? { completed: {}, demoUnlockAll: testMode, meta: { levelOrder: 3 } };
       localStorage.setItem('popolam.progress.v1', JSON.stringify(p));
     },
     { testMode, progress },
@@ -309,10 +309,10 @@ for (const [w, h] of [
   const firstId = five4.id; // 12
   const completed = {};
   for (let id = 1; id < firstId; id++) completed[String(id)] = { timeMs: 1200, hints: 0, stars: 3 };
-  const progress = { completed, demoUnlockAll: false, coins: 0, meta: { levelOrder: 2 } };
+  const progress = { completed, demoUnlockAll: false, coins: 0, meta: { levelOrder: 3 } };
   const { context, page, errors } = await openPage({ testMode: false, progress });
   const home = (await page.locator('#btnPlay').innerText()).replace(/\s+/g, ' ');
-  check(`normal progress opens five-color level #${firstId} next`, home.includes(`Уровень ${firstId} из 272`), home);
+  check(`normal progress opens five-color level #${firstId} next`, home.includes(`Уровень ${firstId} из 364`), home);
   await page.click('#btnPlay');
   await page.waitForSelector('#boardWrap');
   await page.waitForTimeout(160);
@@ -334,7 +334,7 @@ for (const [w, h] of [
   await page.click('#btnNext');
   await page.waitForSelector('#boardWrap');
   await page.waitForTimeout(160);
-  check('next level after five-color #12 opens #13', (await page.locator('.level-name').innerText()).includes('Уровень 13'));
+  check(`next level after five-color #${firstId} opens #${firstId + 1}`, (await page.locator('.level-name').innerText()).includes(`Уровень ${firstId + 1}`));
   check('no errors in five-color campaign scenario', errors.length === 0, errors.join('; '));
   await context.close();
 }

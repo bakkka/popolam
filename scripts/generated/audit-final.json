@@ -1,7 +1,7 @@
 {
  "mode": "final",
- "total": 272,
- "auditMs": 10679,
+ "total": 364,
+ "auditMs": 10076,
  "invalid": [],
  "duplicates": {
   "canonicalRelabel": [],
@@ -18,37 +18,37 @@
   {
    "id": "path_first_big",
    "need": "задание «Первое большое поле» указывает на первое поле 6×6",
-   "value": "ids=[43] (первое 6×6 — id 43)",
+   "value": "ids=[45] (первое 6×6 — id 45)",
    "ok": true
   },
   {
    "id": "mech_straight_line",
-   "need": "ровно 1 поле с 0 поворотов",
-   "value": 1,
+   "need": "есть поле с 0 поворотов (условие min 1; теперь сюда входят и «Натрое»)",
+   "value": 4,
    "ok": true
   },
   {
    "id": "mech_turns_le2_all",
    "need": "не менее 4 полей с ≤2 поворотами (условие min 4)",
-   "value": 4,
+   "value": 9,
    "ok": true,
-   "note": "1,2,3,43"
+   "note": "1,2,3,4,5,49,50,51,52"
   },
   {
    "id": "path_turns_eight",
    "need": "≥ 10 полей с поворотами ≥ 8 (min_turns: 8)",
-   "value": 127,
+   "value": 158,
    "ok": true
   },
   {
    "id": "path_long_route",
    "need": "≥ 20 полей с отрезками ≥ 14 (min_steps: 14)",
-   "value": 83,
+   "value": 108,
    "ok": true
   },
   {
-   "id": "boss_208",
-   "need": "уровень 208 (последнее классическое 6×6) существует, решение единственно; босс-задания ссылаются на 208",
+   "id": "boss_280",
+   "need": "уровень 280 (последнее классическое 6×6) существует, решение единственно; босс-задания ссылаются на 280",
    "value": "6×6, solutions=1; filtersOk=true",
    "ok": true
   },
@@ -61,20 +61,20 @@
   {
    "id": "all_unique",
    "need": "у всех уровней ровно 1 решение",
-   "value": "272/272",
+   "value": "364/364",
    "ok": true
   }
  ],
  "baselineDiff": [],
  "metaDiff": [
-  "#33.meta.turns (старый #191): 9 → 4",
-  "#33.meta.baseSolutions (старый #191): 1 → \"1\"",
-  "#41.meta.turns (старый #192): 9 → 6",
-  "#41.meta.blockShapes (старый #192): [\"1x2\"] → [\"2x1\"]",
-  "#214.meta.turns (старый #193): 12 → 8",
-  "#220.meta.turns (старый #194): 13 → 8",
-  "#220.meta.blockShapes (старый #194): [\"2x2\",\"2x2\",\"2x1\"] → [\"2x2\",\"2x2\",\"1x2\"]",
-  "#222.meta.turns (старый #195): 14 → 8"
+  "#35.meta.turns (старый #191): 9 → 4",
+  "#35.meta.baseSolutions (старый #191): 1 → \"1\"",
+  "#43.meta.turns (старый #192): 9 → 6",
+  "#43.meta.blockShapes (старый #192): [\"1x2\"] → [\"2x1\"]",
+  "#288.meta.turns (старый #193): 12 → 8",
+  "#294.meta.turns (старый #194): 13 → 8",
+  "#294.meta.blockShapes (старый #194): [\"2x2\",\"2x2\",\"2x1\"] → [\"2x2\",\"2x2\",\"1x2\"]",
+  "#296.meta.turns (старый #195): 14 → 8"
  ],
  "econChecks": [
   {
@@ -154,105 +154,119 @@
   }
  ],
  "stats": {
-  "total": 272,
+  "total": 364,
   "bySize": {
+   "3": 2,
    "4": 42,
-   "6": 187,
-   "8": 43
+   "6": 259,
+   "8": 61
   },
   "bySizeMode": {
    "4×4 3ц classic": 17,
+   "3×3 3ц classic": 1,
+   "3×3 2ц classic": 1,
    "4×4 5ц classic": 2,
    "4×4 4ц classic": 13,
    "4×4 3ц blocks": 5,
    "4×4 4ц blocks": 5,
-   "6×6 4ц classic": 160,
-   "6×6 5ц classic": 6,
+   "6×6 3ц classic": 32,
+   "6×6 4ц classic": 174,
+   "6×6 2ц classic": 8,
+   "6×6 5ц classic": 24,
    "6×6 4ц blocks": 15,
    "6×6 3ц blocks": 6,
    "8×8 4ц classic": 25,
-   "8×8 5ц classic": 6,
+   "8×8 5ц classic": 24,
    "8×8 4ц blocks": 12
   },
   "byColors": {
-   "3": 28,
-   "4": 230,
-   "5": 14
+   "2": 9,
+   "3": 61,
+   "4": 244,
+   "5": 50
   },
   "turns": {
-   "0": 1,
-   "2": 3,
-   "4": 39,
-   "6": 102,
-   "8": 100,
-   "10": 18,
-   "12": 8,
-   "14": 1
+   "0": 4,
+   "2": 5,
+   "3": 7,
+   "4": 47,
+   "5": 10,
+   "6": 127,
+   "7": 6,
+   "8": 118,
+   "10": 29,
+   "12": 9,
+   "14": 2
   },
   "steps": {
+   "3": 2,
    "4": 1,
-   "6": 4,
+   "6": 5,
    "7": 9,
-   "8": 6,
-   "9": 7,
-   "10": 42,
-   "11": 30,
-   "12": 48,
-   "13": 42,
-   "14": 52,
-   "15": 6,
-   "16": 16,
-   "18": 6,
-   "20": 1,
-   "22": 2
+   "8": 14,
+   "9": 19,
+   "10": 56,
+   "11": 37,
+   "12": 64,
+   "13": 49,
+   "14": 66,
+   "15": 9,
+   "16": 20,
+   "18": 7,
+   "20": 2,
+   "22": 4
   },
   "orientation": {
    "4 v": 17,
    "4 h": 15,
+   "3 v": 2,
    "4b v": 5,
    "4b h": 5,
-   "6 v": 83,
-   "6 h": 83,
+   "6 v": 146,
+   "6 h": 92,
    "6b v": 12,
    "6b h": 9,
-   "8 h": 20,
-   "8 v": 11,
+   "8 h": 28,
+   "8 v": 21,
    "8b v": 12
   },
   "chapters": {
    "1": {
-    "count": 16,
+    "count": 17,
     "sizes": {
-     "4": 16
+     "3": 2,
+     "4": 15
     },
     "modes": {
-     "classic": 16
+     "classic": 17
     },
     "colors": {
-     "3": 13,
+     "2": 1,
+     "3": 14,
      "4": 1,
-     "5": 2
+     "5": 1
     },
-    "stepsMin": 4,
+    "stepsMin": 3,
     "stepsMax": 8,
     "turnsMin": 0,
     "turnsMax": 6,
     "diffMin": 1,
     "diffMax": 2.4,
-    "stepsAvg": 6.8,
-    "turnsAvg": 3.8
+    "stepsAvg": 6.3,
+    "turnsAvg": 3.3
    },
    "2": {
-    "count": 16,
+    "count": 17,
     "sizes": {
-     "4": 16
+     "4": 17
     },
     "modes": {
-     "classic": 16
+     "classic": 17
     },
     "colors": {
      "3": 4,
-     "4": 12
+     "4": 12,
+     "5": 1
     },
     "stepsMin": 7,
     "stepsMax": 10,
@@ -260,8 +274,8 @@
     "turnsMax": 6,
     "diffMin": 2.4,
     "diffMax": 3.3,
-    "stepsAvg": 9,
-    "turnsAvg": 5.5
+    "stepsAvg": 8.9,
+    "turnsAvg": 5.4
    },
    "3": {
     "count": 10,
@@ -285,67 +299,71 @@
     "turnsAvg": 5.8
    },
    "4": {
-    "count": 56,
+    "count": 80,
     "sizes": {
-     "6": 56
+     "6": 80
     },
     "modes": {
-     "classic": 56
+     "classic": 80
     },
     "colors": {
-     "4": 54,
-     "5": 2
+     "2": 8,
+     "3": 15,
+     "4": 49,
+     "5": 8
     },
-    "stepsMin": 10,
-    "stepsMax": 12,
-    "turnsMin": 2,
-    "turnsMax": 8,
-    "diffMin": 4.1,
-    "diffMax": 5.7,
-    "stepsAvg": 10.7,
-    "turnsAvg": 5.4
+    "stepsMin": 6,
+    "stepsMax": 15,
+    "turnsMin": 0,
+    "turnsMax": 10,
+    "diffMin": 3.2,
+    "diffMax": 5.5,
+    "stepsAvg": 10.6,
+    "turnsAvg": 5.3
    },
    "5": {
-    "count": 55,
+    "count": 79,
     "sizes": {
-     "6": 55
+     "6": 79
     },
     "modes": {
-     "classic": 55
+     "classic": 79
     },
     "colors": {
-     "4": 54,
-     "5": 1
+     "3": 16,
+     "4": 59,
+     "5": 4
     },
-    "stepsMin": 11,
-    "stepsMax": 14,
-    "turnsMin": 4,
-    "turnsMax": 8,
+    "stepsMin": 8,
+    "stepsMax": 15,
+    "turnsMin": 3,
+    "turnsMax": 10,
     "diffMin": 5.7,
-    "diffMax": 6.4,
-    "stepsAvg": 12.3,
-    "turnsAvg": 6.9
+    "diffMax": 6.2,
+    "stepsAvg": 11.9,
+    "turnsAvg": 6.6
    },
    "6": {
-    "count": 55,
+    "count": 79,
     "sizes": {
-     "6": 55
+     "6": 79
     },
     "modes": {
-     "classic": 55
+     "classic": 79
     },
     "colors": {
-     "4": 52,
-     "5": 3
+     "3": 1,
+     "4": 66,
+     "5": 12
     },
-    "stepsMin": 13,
-    "stepsMax": 14,
-    "turnsMin": 6,
-    "turnsMax": 8,
-    "diffMin": 6.4,
-    "diffMax": 6.9,
-    "stepsAvg": 13.6,
-    "turnsAvg": 7.6
+    "stepsMin": 8,
+    "stepsMax": 15,
+    "turnsMin": 3,
+    "turnsMax": 10,
+    "diffMin": 6.2,
+    "diffMax": 7.2,
+    "stepsAvg": 12.9,
+    "turnsAvg": 7.2
    },
    "7": {
     "count": 21,
@@ -369,17 +387,17 @@
     "turnsAvg": 9
    },
    "8": {
-    "count": 43,
+    "count": 61,
     "sizes": {
-     "8": 43
+     "8": 61
     },
     "modes": {
-     "classic": 31,
+     "classic": 49,
      "blocks": 12
     },
     "colors": {
      "4": 37,
-     "5": 6
+     "5": 24
     },
     "stepsMin": 12,
     "stepsMax": 22,
@@ -387,7 +405,7 @@
     "turnsMax": 14,
     "diffMin": 7.2,
     "diffMax": 10,
-    "stepsAvg": 15.2,
+    "stepsAvg": 15.3,
     "turnsAvg": 8.7
    }
   },
@@ -406,16 +424,16 @@
   "classicBlocks": 0,
   "nonBitmap": 0,
   "difficulty": {
-   "1": 11,
+   "1": 13,
    "2": 15,
-   "3": 9,
-   "4": 22,
-   "5": 59,
-   "6": 93,
-   "7": 18,
-   "8": 19,
-   "9": 17,
-   "10": 9
+   "3": 13,
+   "4": 34,
+   "5": 89,
+   "6": 116,
+   "7": 25,
+   "8": 25,
+   "9": 22,
+   "10": 12
   }
  },
  "rows": [
@@ -534,8 +552,34 @@
    "chapter": 1
   },
   {
-   "ok": true,
    "id": 4,
+   "size": 3,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 0,
+   "steps": 3,
+   "ok": true,
+   "issues": [],
+   "difficulty": 1,
+   "chapter": 1,
+   "orientation": "tri"
+  },
+  {
+   "id": 5,
+   "size": 3,
+   "colors": 2,
+   "solutions": 1,
+   "turns": 0,
+   "steps": 3,
+   "ok": true,
+   "issues": [],
+   "difficulty": 1.2,
+   "chapter": 1,
+   "orientation": "tri"
+  },
+  {
+   "ok": true,
+   "id": 6,
    "size": 4,
    "mode": "classic",
    "orientation": "h",
@@ -573,7 +617,7 @@
   },
   {
    "ok": true,
-   "id": 5,
+   "id": 7,
    "size": 4,
    "mode": "classic",
    "orientation": "v",
@@ -611,7 +655,7 @@
   },
   {
    "ok": true,
-   "id": 6,
+   "id": 8,
    "size": 4,
    "mode": "classic",
    "orientation": "v",
@@ -649,7 +693,7 @@
   },
   {
    "ok": true,
-   "id": 7,
+   "id": 9,
    "size": 4,
    "mode": "classic",
    "orientation": "v",
@@ -687,7 +731,7 @@
   },
   {
    "ok": true,
-   "id": 8,
+   "id": 10,
    "size": 4,
    "mode": "classic",
    "orientation": "h",
@@ -725,7 +769,7 @@
   },
   {
    "ok": true,
-   "id": 9,
+   "id": 11,
    "size": 4,
    "mode": "classic",
    "orientation": "h",
@@ -763,7 +807,7 @@
   },
   {
    "ok": true,
-   "id": 10,
+   "id": 12,
    "size": 4,
    "mode": "classic",
    "orientation": "v",
@@ -801,7 +845,7 @@
   },
   {
    "ok": true,
-   "id": 11,
+   "id": 13,
    "size": 4,
    "mode": "classic",
    "orientation": "h",
@@ -839,7 +883,7 @@
   },
   {
    "ok": true,
-   "id": 12,
+   "id": 14,
    "size": 4,
    "mode": "classic",
    "orientation": "v",
@@ -883,7 +927,7 @@
   },
   {
    "ok": true,
-   "id": 13,
+   "id": 15,
    "size": 4,
    "mode": "classic",
    "orientation": "h",
@@ -921,7 +965,7 @@
   },
   {
    "ok": true,
-   "id": 14,
+   "id": 16,
    "size": 4,
    "mode": "classic",
    "orientation": "v",
@@ -959,7 +1003,7 @@
   },
   {
    "ok": true,
-   "id": 15,
+   "id": 17,
    "size": 4,
    "mode": "classic",
    "orientation": "v",
@@ -1000,7 +1044,7 @@
   },
   {
    "ok": true,
-   "id": 16,
+   "id": 18,
    "size": 4,
    "mode": "classic",
    "orientation": "h",
@@ -1040,11 +1084,11 @@
    },
    "issues": [],
    "difficulty": 2.4,
-   "chapter": 1
+   "chapter": 2
   },
   {
    "ok": true,
-   "id": 17,
+   "id": 19,
    "size": 4,
    "mode": "classic",
    "orientation": "v",
@@ -1082,7 +1126,7 @@
   },
   {
    "ok": true,
-   "id": 18,
+   "id": 20,
    "size": 4,
    "mode": "classic",
    "orientation": "v",
@@ -1120,7 +1164,7 @@
   },
   {
    "ok": true,
-   "id": 19,
+   "id": 21,
    "size": 4,
    "mode": "classic",
    "orientation": "v",
@@ -1161,7 +1205,7 @@
   },
   {
    "ok": true,
-   "id": 20,
+   "id": 22,
    "size": 4,
    "mode": "classic",
    "orientation": "h",
@@ -1202,7 +1246,7 @@
   },
   {
    "ok": true,
-   "id": 21,
+   "id": 23,
    "size": 4,
    "mode": "classic",
    "orientation": "h",
@@ -1240,7 +1284,7 @@
   },
   {
    "ok": true,
-   "id": 22,
+   "id": 24,
    "size": 4,
    "mode": "classic",
    "orientation": "h",
@@ -1278,7 +1322,7 @@
   },
   {
    "ok": true,
-   "id": 23,
+   "id": 25,
    "size": 4,
    "mode": "classic",
    "orientation": "v",
@@ -1319,7 +1363,7 @@
   },
   {
    "ok": true,
-   "id": 24,
+   "id": 26,
    "size": 4,
    "mode": "classic",
    "orientation": "h",
@@ -1360,113 +1404,31 @@
   },
   {
    "ok": true,
-   "id": 25,
-   "size": 4,
-   "mode": "classic",
-   "orientation": "h",
-   "colors": 4,
-   "colorsList": [
-    "Y",
-    "T",
-    "B",
-    "R"
-   ],
-   "totals": {
-    "Y": 4,
-    "T": 4,
-    "B": 4,
-    "R": 4
-   },
-   "halves": {
-    "Y": 2,
-    "T": 2,
-    "B": 2,
-    "R": 2
-   },
-   "steps": 10,
-   "turns": 4,
-   "solutions": 1,
-   "baseSolutions": null,
-   "blocks": 0,
-   "anchors": 0,
-   "blockShapes": [],
-   "dfs": {
-    "found": 1,
-    "nodes": 79,
-    "aborted": false
-   },
-   "issues": [],
-   "difficulty": 2.9,
-   "chapter": 2
-  },
-  {
-   "ok": true,
-   "id": 26,
-   "size": 4,
-   "mode": "classic",
-   "orientation": "v",
-   "colors": 4,
-   "colorsList": [
-    "T",
-    "B",
-    "Y",
-    "R"
-   ],
-   "totals": {
-    "T": 4,
-    "B": 4,
-    "Y": 4,
-    "R": 4
-   },
-   "halves": {
-    "T": 2,
-    "B": 2,
-    "Y": 2,
-    "R": 2
-   },
-   "steps": 10,
-   "turns": 4,
-   "solutions": 1,
-   "baseSolutions": null,
-   "blocks": 0,
-   "anchors": 0,
-   "blockShapes": [],
-   "dfs": {
-    "found": 1,
-    "nodes": 79,
-    "aborted": false
-   },
-   "issues": [],
-   "difficulty": 2.9,
-   "chapter": 2
-  },
-  {
-   "ok": true,
    "id": 27,
    "size": 4,
    "mode": "classic",
    "orientation": "h",
    "colors": 4,
    "colorsList": [
-    "B",
-    "R",
+    "Y",
     "T",
-    "Y"
+    "B",
+    "R"
    ],
    "totals": {
-    "B": 4,
-    "R": 4,
+    "Y": 4,
     "T": 4,
-    "Y": 4
+    "B": 4,
+    "R": 4
    },
    "halves": {
-    "B": 2,
-    "R": 2,
+    "Y": 2,
     "T": 2,
-    "Y": 2
+    "B": 2,
+    "R": 2
    },
-   "steps": 9,
-   "turns": 6,
+   "steps": 10,
+   "turns": 4,
    "solutions": 1,
    "baseSolutions": null,
    "blocks": 0,
@@ -1478,7 +1440,7 @@
     "aborted": false
    },
    "issues": [],
-   "difficulty": 3.1,
+   "difficulty": 2.9,
    "chapter": 2
   },
   {
@@ -1506,6 +1468,88 @@
     "Y": 2,
     "R": 2
    },
+   "steps": 10,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": 2.9,
+   "chapter": 2
+  },
+  {
+   "ok": true,
+   "id": 29,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 4,
+   "colorsList": [
+    "B",
+    "R",
+    "T",
+    "Y"
+   ],
+   "totals": {
+    "B": 4,
+    "R": 4,
+    "T": 4,
+    "Y": 4
+   },
+   "halves": {
+    "B": 2,
+    "R": 2,
+    "T": 2,
+    "Y": 2
+   },
+   "steps": 9,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 79,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": 3.1,
+   "chapter": 2
+  },
+  {
+   "ok": true,
+   "id": 30,
+   "size": 4,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 4,
+   "colorsList": [
+    "T",
+    "B",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "T": 4,
+    "B": 4,
+    "Y": 4,
+    "R": 4
+   },
+   "halves": {
+    "T": 2,
+    "B": 2,
+    "Y": 2,
+    "R": 2
+   },
    "steps": 9,
    "turns": 6,
    "solutions": 1,
@@ -1524,7 +1568,7 @@
   },
   {
    "ok": true,
-   "id": 29,
+   "id": 31,
    "size": 4,
    "mode": "classic",
    "orientation": "v",
@@ -1565,7 +1609,7 @@
   },
   {
    "ok": true,
-   "id": 30,
+   "id": 32,
    "size": 4,
    "mode": "classic",
    "orientation": "h",
@@ -1606,7 +1650,7 @@
   },
   {
    "ok": true,
-   "id": 31,
+   "id": 33,
    "size": 4,
    "mode": "classic",
    "orientation": "v",
@@ -1647,7 +1691,7 @@
   },
   {
    "ok": true,
-   "id": 32,
+   "id": 34,
    "size": 4,
    "mode": "classic",
    "orientation": "h",
@@ -1688,7 +1732,7 @@
   },
   {
    "ok": true,
-   "id": 33,
+   "id": 35,
    "size": 4,
    "mode": "blocks",
    "orientation": "v",
@@ -1728,7 +1772,7 @@
   },
   {
    "ok": true,
-   "id": 34,
+   "id": 36,
    "size": 4,
    "mode": "blocks",
    "orientation": "v",
@@ -1768,7 +1812,7 @@
   },
   {
    "ok": true,
-   "id": 35,
+   "id": 37,
    "size": 4,
    "mode": "blocks",
    "orientation": "h",
@@ -1808,7 +1852,7 @@
   },
   {
    "ok": true,
-   "id": 36,
+   "id": 38,
    "size": 4,
    "mode": "blocks",
    "orientation": "v",
@@ -1851,7 +1895,7 @@
   },
   {
    "ok": true,
-   "id": 37,
+   "id": 39,
    "size": 4,
    "mode": "blocks",
    "orientation": "v",
@@ -1892,7 +1936,7 @@
   },
   {
    "ok": true,
-   "id": 38,
+   "id": 40,
    "size": 4,
    "mode": "blocks",
    "orientation": "h",
@@ -1933,7 +1977,7 @@
   },
   {
    "ok": true,
-   "id": 39,
+   "id": 41,
    "size": 4,
    "mode": "blocks",
    "orientation": "h",
@@ -1976,7 +2020,7 @@
   },
   {
    "ok": true,
-   "id": 40,
+   "id": 42,
    "size": 4,
    "mode": "blocks",
    "orientation": "v",
@@ -2020,7 +2064,7 @@
   },
   {
    "ok": true,
-   "id": 41,
+   "id": 43,
    "size": 4,
    "mode": "blocks",
    "orientation": "h",
@@ -2063,7 +2107,7 @@
   },
   {
    "ok": true,
-   "id": 42,
+   "id": 44,
    "size": 4,
    "mode": "blocks",
    "orientation": "h",
@@ -2105,8 +2149,161 @@
    "chapter": 3
   },
   {
+   "id": 45,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 6,
+   "steps": 10,
    "ok": true,
-   "id": 43,
+   "issues": [],
+   "difficulty": 3.2,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "id": 46,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 6,
+   "steps": 10,
+   "ok": true,
+   "issues": [],
+   "difficulty": 3.2,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "id": 47,
+   "size": 6,
+   "colors": 4,
+   "solutions": 1,
+   "turns": 8,
+   "steps": 10,
+   "ok": true,
+   "issues": [],
+   "difficulty": 3.7,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "id": 48,
+   "size": 6,
+   "colors": 4,
+   "solutions": 1,
+   "turns": 10,
+   "steps": 12,
+   "ok": true,
+   "issues": [],
+   "difficulty": 3.9,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "id": 49,
+   "size": 6,
+   "colors": 2,
+   "solutions": 1,
+   "turns": 0,
+   "steps": 6,
+   "ok": true,
+   "issues": [],
+   "difficulty": 4,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "ok": true,
+   "id": 50,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 5,
+   "colorsList": [
+    "R",
+    "P",
+    "Y",
+    "B",
+    "T"
+   ],
+   "totals": {
+    "R": 8,
+    "P": 6,
+    "Y": 8,
+    "B": 6,
+    "T": 8
+   },
+   "halves": {
+    "R": 4,
+    "P": 3,
+    "Y": 4,
+    "B": 3,
+    "T": 4
+   },
+   "steps": 8,
+   "turns": 2,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": 4.1,
+   "chapter": 4
+  },
+  {
+   "ok": true,
+   "id": 51,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 5,
+   "colorsList": [
+    "Y",
+    "R",
+    "T",
+    "B",
+    "P"
+   ],
+   "totals": {
+    "Y": 6,
+    "R": 8,
+    "T": 8,
+    "B": 6,
+    "P": 8
+   },
+   "halves": {
+    "Y": 3,
+    "R": 4,
+    "T": 4,
+    "B": 3,
+    "P": 4
+   },
+   "steps": 9,
+   "turns": 2,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": 4.1,
+   "chapter": 4
+  },
+  {
+   "ok": true,
+   "id": 52,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -2146,8 +2343,78 @@
    "chapter": 4
   },
   {
+   "id": 53,
+   "size": 6,
+   "colors": 2,
+   "solutions": 1,
+   "turns": 5,
+   "steps": 12,
    "ok": true,
-   "id": 44,
+   "issues": [],
+   "difficulty": 4.5,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "id": 54,
+   "size": 6,
+   "colors": 2,
+   "solutions": 1,
+   "turns": 5,
+   "steps": 12,
+   "ok": true,
+   "issues": [],
+   "difficulty": 4.5,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "ok": true,
+   "id": 55,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 5,
+   "colorsList": [
+    "P",
+    "T",
+    "B",
+    "R",
+    "Y"
+   ],
+   "totals": {
+    "P": 6,
+    "T": 8,
+    "B": 8,
+    "R": 6,
+    "Y": 8
+   },
+   "halves": {
+    "P": 3,
+    "T": 4,
+    "B": 4,
+    "R": 3,
+    "Y": 4
+   },
+   "steps": 8,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": 4.6,
+   "chapter": 4
+  },
+  {
+   "ok": true,
+   "id": 56,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -2188,7 +2455,7 @@
   },
   {
    "ok": true,
-   "id": 45,
+   "id": 57,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -2229,7 +2496,7 @@
   },
   {
    "ok": true,
-   "id": 46,
+   "id": 58,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -2270,7 +2537,7 @@
   },
   {
    "ok": true,
-   "id": 47,
+   "id": 59,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -2311,7 +2578,7 @@
   },
   {
    "ok": true,
-   "id": 48,
+   "id": 60,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -2352,7 +2619,7 @@
   },
   {
    "ok": true,
-   "id": 49,
+   "id": 61,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -2393,7 +2660,7 @@
   },
   {
    "ok": true,
-   "id": 50,
+   "id": 62,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -2434,7 +2701,7 @@
   },
   {
    "ok": true,
-   "id": 51,
+   "id": 63,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -2475,7 +2742,7 @@
   },
   {
    "ok": true,
-   "id": 52,
+   "id": 64,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -2516,7 +2783,7 @@
   },
   {
    "ok": true,
-   "id": 53,
+   "id": 65,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -2557,7 +2824,7 @@
   },
   {
    "ok": true,
-   "id": 54,
+   "id": 66,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -2598,7 +2865,7 @@
   },
   {
    "ok": true,
-   "id": 55,
+   "id": 67,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -2641,8 +2908,47 @@
    "chapter": 4
   },
   {
+   "id": 68,
+   "size": 6,
+   "colors": 2,
+   "solutions": 1,
+   "turns": 6,
+   "steps": 11,
    "ok": true,
-   "id": 56,
+   "issues": [],
+   "difficulty": 4.6,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "id": 69,
+   "size": 6,
+   "colors": 2,
+   "solutions": 1,
+   "turns": 7,
+   "steps": 14,
+   "ok": true,
+   "issues": [],
+   "difficulty": 4.6,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "id": 70,
+   "size": 6,
+   "colors": 2,
+   "solutions": 1,
+   "turns": 6,
+   "steps": 11,
+   "ok": true,
+   "issues": [],
+   "difficulty": 4.7,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "ok": true,
+   "id": 71,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -2683,7 +2989,7 @@
   },
   {
    "ok": true,
-   "id": 57,
+   "id": 72,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -2724,7 +3030,77 @@
   },
   {
    "ok": true,
-   "id": 58,
+   "id": 73,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 5,
+   "colorsList": [
+    "Y",
+    "B",
+    "R",
+    "T",
+    "P"
+   ],
+   "totals": {
+    "Y": 8,
+    "B": 8,
+    "R": 8,
+    "T": 6,
+    "P": 6
+   },
+   "halves": {
+    "Y": 4,
+    "B": 4,
+    "R": 4,
+    "T": 3,
+    "P": 3
+   },
+   "steps": 11,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": 4.9,
+   "chapter": 4
+  },
+  {
+   "id": 74,
+   "size": 6,
+   "colors": 2,
+   "solutions": 1,
+   "turns": 6,
+   "steps": 9,
+   "ok": true,
+   "issues": [],
+   "difficulty": 4.9,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "id": 75,
+   "size": 6,
+   "colors": 2,
+   "solutions": 1,
+   "turns": 8,
+   "steps": 15,
+   "ok": true,
+   "issues": [],
+   "difficulty": 4.9,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "ok": true,
+   "id": 76,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -2765,7 +3141,7 @@
   },
   {
    "ok": true,
-   "id": 59,
+   "id": 77,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -2806,7 +3182,7 @@
   },
   {
    "ok": true,
-   "id": 60,
+   "id": 78,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -2847,7 +3223,7 @@
   },
   {
    "ok": true,
-   "id": 61,
+   "id": 79,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -2888,7 +3264,7 @@
   },
   {
    "ok": true,
-   "id": 62,
+   "id": 80,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -2929,7 +3305,7 @@
   },
   {
    "ok": true,
-   "id": 63,
+   "id": 81,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -2970,7 +3346,7 @@
   },
   {
    "ok": true,
-   "id": 64,
+   "id": 82,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -3011,7 +3387,7 @@
   },
   {
    "ok": true,
-   "id": 65,
+   "id": 83,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -3052,7 +3428,7 @@
   },
   {
    "ok": true,
-   "id": 66,
+   "id": 84,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -3093,7 +3469,7 @@
   },
   {
    "ok": true,
-   "id": 67,
+   "id": 85,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -3133,8 +3509,47 @@
    "chapter": 4
   },
   {
+   "id": 86,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 4,
+   "steps": 9,
    "ok": true,
-   "id": 68,
+   "issues": [],
+   "difficulty": 5,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "id": 87,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 10,
+   "steps": 14,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "id": 88,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 5,
+   "steps": 10,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.2,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "ok": true,
+   "id": 89,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -3175,7 +3590,7 @@
   },
   {
    "ok": true,
-   "id": 69,
+   "id": 90,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -3216,7 +3631,7 @@
   },
   {
    "ok": true,
-   "id": 70,
+   "id": 91,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -3257,7 +3672,7 @@
   },
   {
    "ok": true,
-   "id": 71,
+   "id": 92,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -3298,7 +3713,7 @@
   },
   {
    "ok": true,
-   "id": 72,
+   "id": 93,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -3339,7 +3754,103 @@
   },
   {
    "ok": true,
-   "id": 73,
+   "id": 94,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 5,
+   "colorsList": [
+    "Y",
+    "R",
+    "T",
+    "B",
+    "P"
+   ],
+   "totals": {
+    "Y": 8,
+    "R": 6,
+    "T": 6,
+    "B": 8,
+    "P": 8
+   },
+   "halves": {
+    "Y": 4,
+    "R": 3,
+    "T": 3,
+    "B": 4,
+    "P": 4
+   },
+   "steps": 12,
+   "turns": 4,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 153745,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": 5.3,
+   "chapter": 4
+  },
+  {
+   "id": 95,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 3,
+   "steps": 8,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.3,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "id": 96,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 4,
+   "steps": 9,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.3,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "id": 97,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 7,
+   "steps": 10,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.3,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "id": 98,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 8,
+   "steps": 14,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.3,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "ok": true,
+   "id": 99,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -3380,7 +3891,7 @@
   },
   {
    "ok": true,
-   "id": 74,
+   "id": 100,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -3421,7 +3932,7 @@
   },
   {
    "ok": true,
-   "id": 75,
+   "id": 101,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -3462,7 +3973,7 @@
   },
   {
    "ok": true,
-   "id": 76,
+   "id": 102,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -3503,7 +4014,7 @@
   },
   {
    "ok": true,
-   "id": 77,
+   "id": 103,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -3544,7 +4055,7 @@
   },
   {
    "ok": true,
-   "id": 78,
+   "id": 104,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -3585,7 +4096,7 @@
   },
   {
    "ok": true,
-   "id": 79,
+   "id": 105,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -3626,7 +4137,7 @@
   },
   {
    "ok": true,
-   "id": 80,
+   "id": 106,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -3667,7 +4178,7 @@
   },
   {
    "ok": true,
-   "id": 81,
+   "id": 107,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -3708,7 +4219,7 @@
   },
   {
    "ok": true,
-   "id": 82,
+   "id": 108,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -3749,7 +4260,7 @@
   },
   {
    "ok": true,
-   "id": 83,
+   "id": 109,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -3790,7 +4301,7 @@
   },
   {
    "ok": true,
-   "id": 84,
+   "id": 110,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -3831,7 +4342,7 @@
   },
   {
    "ok": true,
-   "id": 85,
+   "id": 111,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -3872,7 +4383,7 @@
   },
   {
    "ok": true,
-   "id": 86,
+   "id": 112,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -3913,7 +4424,7 @@
   },
   {
    "ok": true,
-   "id": 87,
+   "id": 113,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -3957,7 +4468,103 @@
   },
   {
    "ok": true,
-   "id": 88,
+   "id": 114,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 5,
+   "colorsList": [
+    "P",
+    "R",
+    "B",
+    "T",
+    "Y"
+   ],
+   "totals": {
+    "P": 8,
+    "R": 8,
+    "B": 8,
+    "T": 6,
+    "Y": 6
+   },
+   "halves": {
+    "P": 4,
+    "R": 4,
+    "B": 4,
+    "T": 3,
+    "Y": 3
+   },
+   "steps": 11,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": 5.4,
+   "chapter": 4
+  },
+  {
+   "id": 115,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 5,
+   "steps": 10,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.4,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "id": 116,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 3,
+   "steps": 10,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.4,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "id": 117,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 6,
+   "steps": 11,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.4,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "id": 118,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 5,
+   "steps": 12,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.4,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "ok": true,
+   "id": 119,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -3998,7 +4605,7 @@
   },
   {
    "ok": true,
-   "id": 89,
+   "id": 120,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -4039,7 +4646,7 @@
   },
   {
    "ok": true,
-   "id": 90,
+   "id": 121,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -4080,7 +4687,7 @@
   },
   {
    "ok": true,
-   "id": 91,
+   "id": 122,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -4120,8 +4727,34 @@
    "chapter": 4
   },
   {
+   "id": 123,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 3,
+   "steps": 8,
    "ok": true,
-   "id": 92,
+   "issues": [],
+   "difficulty": 5.5,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "id": 124,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 6,
+   "steps": 13,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.5,
+   "chapter": 4,
+   "orientation": "tri"
+  },
+  {
+   "ok": true,
+   "id": 125,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -4158,11 +4791,11 @@
    },
    "issues": [],
    "difficulty": 5.7,
-   "chapter": 4
+   "chapter": 5
   },
   {
    "ok": true,
-   "id": 93,
+   "id": 126,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -4199,11 +4832,11 @@
    },
    "issues": [],
    "difficulty": 5.7,
-   "chapter": 4
+   "chapter": 5
   },
   {
    "ok": true,
-   "id": 94,
+   "id": 127,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -4240,11 +4873,11 @@
    },
    "issues": [],
    "difficulty": 5.7,
-   "chapter": 4
+   "chapter": 5
   },
   {
    "ok": true,
-   "id": 95,
+   "id": 128,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -4281,11 +4914,11 @@
    },
    "issues": [],
    "difficulty": 5.7,
-   "chapter": 4
+   "chapter": 5
   },
   {
    "ok": true,
-   "id": 96,
+   "id": 129,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -4322,11 +4955,11 @@
    },
    "issues": [],
    "difficulty": 5.7,
-   "chapter": 4
+   "chapter": 5
   },
   {
    "ok": true,
-   "id": 97,
+   "id": 130,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -4363,11 +4996,11 @@
    },
    "issues": [],
    "difficulty": 5.7,
-   "chapter": 4
+   "chapter": 5
   },
   {
    "ok": true,
-   "id": 98,
+   "id": 131,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -4404,11 +5037,11 @@
    },
    "issues": [],
    "difficulty": 5.7,
-   "chapter": 4
+   "chapter": 5
   },
   {
    "ok": true,
-   "id": 99,
+   "id": 132,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -4449,7 +5082,7 @@
   },
   {
    "ok": true,
-   "id": 100,
+   "id": 133,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -4490,7 +5123,7 @@
   },
   {
    "ok": true,
-   "id": 101,
+   "id": 134,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -4531,7 +5164,7 @@
   },
   {
    "ok": true,
-   "id": 102,
+   "id": 135,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -4572,7 +5205,7 @@
   },
   {
    "ok": true,
-   "id": 103,
+   "id": 136,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -4613,7 +5246,7 @@
   },
   {
    "ok": true,
-   "id": 104,
+   "id": 137,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -4654,7 +5287,7 @@
   },
   {
    "ok": true,
-   "id": 105,
+   "id": 138,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -4695,7 +5328,103 @@
   },
   {
    "ok": true,
-   "id": 106,
+   "id": 139,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 5,
+   "colorsList": [
+    "P",
+    "R",
+    "T",
+    "Y",
+    "B"
+   ],
+   "totals": {
+    "P": 6,
+    "R": 8,
+    "T": 8,
+    "Y": 8,
+    "B": 6
+   },
+   "halves": {
+    "P": 3,
+    "R": 4,
+    "T": 4,
+    "Y": 4,
+    "B": 3
+   },
+   "steps": 12,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": 5.7,
+   "chapter": 5
+  },
+  {
+   "id": 140,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 4,
+   "steps": 8,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.7,
+   "chapter": 5,
+   "orientation": "tri"
+  },
+  {
+   "id": 141,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 3,
+   "steps": 8,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.7,
+   "chapter": 5,
+   "orientation": "tri"
+  },
+  {
+   "id": 142,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 4,
+   "steps": 9,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.7,
+   "chapter": 5,
+   "orientation": "tri"
+  },
+  {
+   "id": 143,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 5,
+   "steps": 12,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.7,
+   "chapter": 5,
+   "orientation": "tri"
+  },
+  {
+   "ok": true,
+   "id": 144,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -4736,7 +5465,7 @@
   },
   {
    "ok": true,
-   "id": 107,
+   "id": 145,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -4777,7 +5506,7 @@
   },
   {
    "ok": true,
-   "id": 108,
+   "id": 146,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -4818,7 +5547,7 @@
   },
   {
    "ok": true,
-   "id": 109,
+   "id": 147,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -4859,7 +5588,7 @@
   },
   {
    "ok": true,
-   "id": 110,
+   "id": 148,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -4900,7 +5629,7 @@
   },
   {
    "ok": true,
-   "id": 111,
+   "id": 149,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -4941,7 +5670,7 @@
   },
   {
    "ok": true,
-   "id": 112,
+   "id": 150,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -4982,7 +5711,7 @@
   },
   {
    "ok": true,
-   "id": 113,
+   "id": 151,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -5023,7 +5752,7 @@
   },
   {
    "ok": true,
-   "id": 114,
+   "id": 152,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -5064,7 +5793,7 @@
   },
   {
    "ok": true,
-   "id": 115,
+   "id": 153,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -5105,7 +5834,7 @@
   },
   {
    "ok": true,
-   "id": 116,
+   "id": 154,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -5146,7 +5875,168 @@
   },
   {
    "ok": true,
-   "id": 117,
+   "id": 155,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 5,
+   "colorsList": [
+    "R",
+    "P",
+    "Y",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "R": 8,
+    "P": 8,
+    "Y": 6,
+    "T": 8,
+    "B": 6
+   },
+   "halves": {
+    "R": 4,
+    "P": 4,
+    "Y": 3,
+    "T": 4,
+    "B": 3
+   },
+   "steps": 11,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": 5.8,
+   "chapter": 5
+  },
+  {
+   "id": 156,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 6,
+   "steps": 9,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.8,
+   "chapter": 5,
+   "orientation": "tri"
+  },
+  {
+   "id": 157,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 8,
+   "steps": 12,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.8,
+   "chapter": 5,
+   "orientation": "tri"
+  },
+  {
+   "id": 158,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 7,
+   "steps": 12,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.8,
+   "chapter": 5,
+   "orientation": "tri"
+  },
+  {
+   "id": 159,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 5,
+   "steps": 8,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.9,
+   "chapter": 5,
+   "orientation": "tri"
+  },
+  {
+   "id": 160,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 6,
+   "steps": 9,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.9,
+   "chapter": 5,
+   "orientation": "tri"
+  },
+  {
+   "id": 161,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 6,
+   "steps": 10,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.9,
+   "chapter": 5,
+   "orientation": "tri"
+  },
+  {
+   "id": 162,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 7,
+   "steps": 12,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.9,
+   "chapter": 5,
+   "orientation": "tri"
+  },
+  {
+   "id": 163,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 10,
+   "steps": 13,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.9,
+   "chapter": 5,
+   "orientation": "tri"
+  },
+  {
+   "id": 164,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 8,
+   "steps": 13,
+   "ok": true,
+   "issues": [],
+   "difficulty": 5.9,
+   "chapter": 5,
+   "orientation": "tri"
+  },
+  {
+   "ok": true,
+   "id": 165,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -5187,7 +6077,7 @@
   },
   {
    "ok": true,
-   "id": 118,
+   "id": 166,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -5228,7 +6118,7 @@
   },
   {
    "ok": true,
-   "id": 119,
+   "id": 167,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -5269,7 +6159,7 @@
   },
   {
    "ok": true,
-   "id": 120,
+   "id": 168,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -5309,8 +6199,34 @@
    "chapter": 5
   },
   {
+   "id": 169,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 3,
+   "steps": 10,
    "ok": true,
-   "id": 121,
+   "issues": [],
+   "difficulty": 6,
+   "chapter": 5,
+   "orientation": "tri"
+  },
+  {
+   "id": 170,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 7,
+   "steps": 14,
+   "ok": true,
+   "issues": [],
+   "difficulty": 6,
+   "chapter": 5,
+   "orientation": "tri"
+  },
+  {
+   "ok": true,
+   "id": 171,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -5351,7 +6267,7 @@
   },
   {
    "ok": true,
-   "id": 122,
+   "id": 172,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -5392,7 +6308,7 @@
   },
   {
    "ok": true,
-   "id": 123,
+   "id": 173,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -5433,7 +6349,7 @@
   },
   {
    "ok": true,
-   "id": 124,
+   "id": 174,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -5474,7 +6390,7 @@
   },
   {
    "ok": true,
-   "id": 125,
+   "id": 175,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -5515,7 +6431,7 @@
   },
   {
    "ok": true,
-   "id": 126,
+   "id": 176,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -5556,7 +6472,7 @@
   },
   {
    "ok": true,
-   "id": 127,
+   "id": 177,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -5597,7 +6513,7 @@
   },
   {
    "ok": true,
-   "id": 128,
+   "id": 178,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -5638,7 +6554,7 @@
   },
   {
    "ok": true,
-   "id": 129,
+   "id": 179,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -5679,7 +6595,7 @@
   },
   {
    "ok": true,
-   "id": 130,
+   "id": 180,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -5720,7 +6636,7 @@
   },
   {
    "ok": true,
-   "id": 131,
+   "id": 181,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -5761,7 +6677,7 @@
   },
   {
    "ok": true,
-   "id": 132,
+   "id": 182,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -5802,7 +6718,7 @@
   },
   {
    "ok": true,
-   "id": 133,
+   "id": 183,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -5843,7 +6759,7 @@
   },
   {
    "ok": true,
-   "id": 134,
+   "id": 184,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -5887,7 +6803,64 @@
   },
   {
    "ok": true,
-   "id": 135,
+   "id": 185,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 5,
+   "colorsList": [
+    "R",
+    "P",
+    "T",
+    "B",
+    "Y"
+   ],
+   "totals": {
+    "R": 8,
+    "P": 6,
+    "T": 6,
+    "B": 8,
+    "Y": 8
+   },
+   "halves": {
+    "R": 4,
+    "P": 3,
+    "T": 3,
+    "B": 4,
+    "Y": 4
+   },
+   "steps": 13,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": 6.1,
+   "chapter": 5
+  },
+  {
+   "id": 186,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 6,
+   "steps": 15,
+   "ok": true,
+   "issues": [],
+   "difficulty": 6.1,
+   "chapter": 5,
+   "orientation": "tri"
+  },
+  {
+   "ok": true,
+   "id": 187,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -5928,7 +6901,7 @@
   },
   {
    "ok": true,
-   "id": 136,
+   "id": 188,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -5969,7 +6942,7 @@
   },
   {
    "ok": true,
-   "id": 137,
+   "id": 189,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -6010,7 +6983,7 @@
   },
   {
    "ok": true,
-   "id": 138,
+   "id": 190,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -6051,7 +7024,7 @@
   },
   {
    "ok": true,
-   "id": 139,
+   "id": 191,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -6092,7 +7065,7 @@
   },
   {
    "ok": true,
-   "id": 140,
+   "id": 192,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -6133,7 +7106,7 @@
   },
   {
    "ok": true,
-   "id": 141,
+   "id": 193,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -6174,7 +7147,7 @@
   },
   {
    "ok": true,
-   "id": 142,
+   "id": 194,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -6215,7 +7188,7 @@
   },
   {
    "ok": true,
-   "id": 143,
+   "id": 195,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -6256,7 +7229,7 @@
   },
   {
    "ok": true,
-   "id": 144,
+   "id": 196,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -6297,7 +7270,7 @@
   },
   {
    "ok": true,
-   "id": 145,
+   "id": 197,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -6338,7 +7311,7 @@
   },
   {
    "ok": true,
-   "id": 146,
+   "id": 198,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -6379,7 +7352,7 @@
   },
   {
    "ok": true,
-   "id": 147,
+   "id": 199,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -6420,7 +7393,7 @@
   },
   {
    "ok": true,
-   "id": 148,
+   "id": 200,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -6461,7 +7434,7 @@
   },
   {
    "ok": true,
-   "id": 149,
+   "id": 201,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -6502,7 +7475,7 @@
   },
   {
    "ok": true,
-   "id": 150,
+   "id": 202,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -6543,7 +7516,7 @@
   },
   {
    "ok": true,
-   "id": 151,
+   "id": 203,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -6584,7 +7557,77 @@
   },
   {
    "ok": true,
-   "id": 152,
+   "id": 204,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 5,
+   "colorsList": [
+    "T",
+    "B",
+    "Y",
+    "R",
+    "P"
+   ],
+   "totals": {
+    "T": 8,
+    "B": 8,
+    "Y": 8,
+    "R": 6,
+    "P": 6
+   },
+   "halves": {
+    "T": 4,
+    "B": 4,
+    "Y": 4,
+    "R": 3,
+    "P": 3
+   },
+   "steps": 12,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": 6.2,
+   "chapter": 6
+  },
+  {
+   "id": 205,
+   "size": 6,
+   "colors": 4,
+   "solutions": 1,
+   "turns": 5,
+   "steps": 10,
+   "ok": true,
+   "issues": [],
+   "difficulty": 6.2,
+   "chapter": 6,
+   "orientation": "tri"
+  },
+  {
+   "id": 206,
+   "size": 6,
+   "colors": 3,
+   "solutions": 1,
+   "turns": 6,
+   "steps": 9,
+   "ok": true,
+   "issues": [],
+   "difficulty": 6.3,
+   "chapter": 6,
+   "orientation": "tri"
+  },
+  {
+   "ok": true,
+   "id": 207,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -6621,11 +7664,11 @@
    },
    "issues": [],
    "difficulty": 6.4,
-   "chapter": 5
+   "chapter": 6
   },
   {
    "ok": true,
-   "id": 153,
+   "id": 208,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -6662,11 +7705,11 @@
    },
    "issues": [],
    "difficulty": 6.4,
-   "chapter": 5
+   "chapter": 6
   },
   {
    "ok": true,
-   "id": 154,
+   "id": 209,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -6707,7 +7750,7 @@
   },
   {
    "ok": true,
-   "id": 155,
+   "id": 210,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -6748,7 +7791,7 @@
   },
   {
    "ok": true,
-   "id": 156,
+   "id": 211,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -6789,7 +7832,7 @@
   },
   {
    "ok": true,
-   "id": 157,
+   "id": 212,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -6830,7 +7873,7 @@
   },
   {
    "ok": true,
-   "id": 158,
+   "id": 213,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -6871,7 +7914,7 @@
   },
   {
    "ok": true,
-   "id": 159,
+   "id": 214,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -6912,7 +7955,7 @@
   },
   {
    "ok": true,
-   "id": 160,
+   "id": 215,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -6953,7 +7996,7 @@
   },
   {
    "ok": true,
-   "id": 161,
+   "id": 216,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -6994,7 +8037,7 @@
   },
   {
    "ok": true,
-   "id": 162,
+   "id": 217,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -7035,7 +8078,7 @@
   },
   {
    "ok": true,
-   "id": 163,
+   "id": 218,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -7076,7 +8119,7 @@
   },
   {
    "ok": true,
-   "id": 164,
+   "id": 219,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -7117,7 +8160,7 @@
   },
   {
    "ok": true,
-   "id": 165,
+   "id": 220,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -7158,7 +8201,90 @@
   },
   {
    "ok": true,
-   "id": 166,
+   "id": 221,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 5,
+   "colorsList": [
+    "T",
+    "P",
+    "Y",
+    "B",
+    "R"
+   ],
+   "totals": {
+    "T": 6,
+    "P": 8,
+    "Y": 8,
+    "B": 8,
+    "R": 6
+   },
+   "halves": {
+    "T": 3,
+    "P": 4,
+    "Y": 4,
+    "B": 4,
+    "R": 3
+   },
+   "steps": 14,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": 6.4,
+   "chapter": 6
+  },
+  {
+   "id": 222,
+   "size": 6,
+   "colors": 4,
+   "solutions": 1,
+   "turns": 6,
+   "steps": 9,
+   "ok": true,
+   "issues": [],
+   "difficulty": 6.4,
+   "chapter": 6,
+   "orientation": "tri"
+  },
+  {
+   "id": 223,
+   "size": 6,
+   "colors": 4,
+   "solutions": 1,
+   "turns": 3,
+   "steps": 10,
+   "ok": true,
+   "issues": [],
+   "difficulty": 6.4,
+   "chapter": 6,
+   "orientation": "tri"
+  },
+  {
+   "id": 224,
+   "size": 6,
+   "colors": 4,
+   "solutions": 1,
+   "turns": 5,
+   "steps": 12,
+   "ok": true,
+   "issues": [],
+   "difficulty": 6.4,
+   "chapter": 6,
+   "orientation": "tri"
+  },
+  {
+   "ok": true,
+   "id": 225,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -7199,7 +8325,7 @@
   },
   {
    "ok": true,
-   "id": 167,
+   "id": 226,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -7240,7 +8366,7 @@
   },
   {
    "ok": true,
-   "id": 168,
+   "id": 227,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -7281,7 +8407,7 @@
   },
   {
    "ok": true,
-   "id": 169,
+   "id": 228,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -7322,7 +8448,7 @@
   },
   {
    "ok": true,
-   "id": 170,
+   "id": 229,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -7363,7 +8489,7 @@
   },
   {
    "ok": true,
-   "id": 171,
+   "id": 230,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -7404,7 +8530,7 @@
   },
   {
    "ok": true,
-   "id": 172,
+   "id": 231,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -7445,7 +8571,7 @@
   },
   {
    "ok": true,
-   "id": 173,
+   "id": 232,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -7486,7 +8612,7 @@
   },
   {
    "ok": true,
-   "id": 174,
+   "id": 233,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -7527,7 +8653,7 @@
   },
   {
    "ok": true,
-   "id": 175,
+   "id": 234,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -7568,7 +8694,7 @@
   },
   {
    "ok": true,
-   "id": 176,
+   "id": 235,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -7609,7 +8735,7 @@
   },
   {
    "ok": true,
-   "id": 177,
+   "id": 236,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -7650,7 +8776,7 @@
   },
   {
    "ok": true,
-   "id": 178,
+   "id": 237,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -7691,7 +8817,7 @@
   },
   {
    "ok": true,
-   "id": 179,
+   "id": 238,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -7732,7 +8858,7 @@
   },
   {
    "ok": true,
-   "id": 180,
+   "id": 239,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -7773,7 +8899,7 @@
   },
   {
    "ok": true,
-   "id": 181,
+   "id": 240,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -7814,7 +8940,7 @@
   },
   {
    "ok": true,
-   "id": 182,
+   "id": 241,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -7855,7 +8981,7 @@
   },
   {
    "ok": true,
-   "id": 183,
+   "id": 242,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -7896,7 +9022,7 @@
   },
   {
    "ok": true,
-   "id": 184,
+   "id": 243,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -7937,7 +9063,7 @@
   },
   {
    "ok": true,
-   "id": 185,
+   "id": 244,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -7978,7 +9104,7 @@
   },
   {
    "ok": true,
-   "id": 186,
+   "id": 245,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -8019,7 +9145,7 @@
   },
   {
    "ok": true,
-   "id": 187,
+   "id": 246,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -8063,7 +9189,7 @@
   },
   {
    "ok": true,
-   "id": 188,
+   "id": 247,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -8107,7 +9233,261 @@
   },
   {
    "ok": true,
-   "id": 189,
+   "id": 248,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 5,
+   "colorsList": [
+    "P",
+    "Y",
+    "T",
+    "R",
+    "B"
+   ],
+   "totals": {
+    "P": 8,
+    "Y": 6,
+    "T": 6,
+    "R": 8,
+    "B": 8
+   },
+   "halves": {
+    "P": 4,
+    "Y": 3,
+    "T": 3,
+    "R": 4,
+    "B": 4
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": 6.5,
+   "chapter": 6
+  },
+  {
+   "ok": true,
+   "id": 249,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 5,
+   "colorsList": [
+    "T",
+    "P",
+    "R",
+    "Y",
+    "B"
+   ],
+   "totals": {
+    "T": 8,
+    "P": 6,
+    "R": 8,
+    "Y": 8,
+    "B": 6
+   },
+   "halves": {
+    "T": 4,
+    "P": 3,
+    "R": 4,
+    "Y": 4,
+    "B": 3
+   },
+   "steps": 13,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": 6.5,
+   "chapter": 6
+  },
+  {
+   "id": 250,
+   "size": 6,
+   "colors": 4,
+   "solutions": 1,
+   "turns": 6,
+   "steps": 9,
+   "ok": true,
+   "issues": [],
+   "difficulty": 6.5,
+   "chapter": 6,
+   "orientation": "tri"
+  },
+  {
+   "id": 251,
+   "size": 6,
+   "colors": 4,
+   "solutions": 1,
+   "turns": 6,
+   "steps": 9,
+   "ok": true,
+   "issues": [],
+   "difficulty": 6.5,
+   "chapter": 6,
+   "orientation": "tri"
+  },
+  {
+   "ok": true,
+   "id": 252,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 5,
+   "colorsList": [
+    "P",
+    "Y",
+    "T",
+    "B",
+    "R"
+   ],
+   "totals": {
+    "P": 8,
+    "Y": 6,
+    "T": 8,
+    "B": 6,
+    "R": 8
+   },
+   "halves": {
+    "P": 4,
+    "Y": 3,
+    "T": 4,
+    "B": 3,
+    "R": 4
+   },
+   "steps": 12,
+   "turns": 10,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": 6.6,
+   "chapter": 6
+  },
+  {
+   "id": 253,
+   "size": 6,
+   "colors": 4,
+   "solutions": 1,
+   "turns": 7,
+   "steps": 10,
+   "ok": true,
+   "issues": [],
+   "difficulty": 6.6,
+   "chapter": 6,
+   "orientation": "tri"
+  },
+  {
+   "id": 254,
+   "size": 6,
+   "colors": 4,
+   "solutions": 1,
+   "turns": 3,
+   "steps": 8,
+   "ok": true,
+   "issues": [],
+   "difficulty": 6.7,
+   "chapter": 6,
+   "orientation": "tri"
+  },
+  {
+   "id": 255,
+   "size": 6,
+   "colors": 4,
+   "solutions": 1,
+   "turns": 6,
+   "steps": 11,
+   "ok": true,
+   "issues": [],
+   "difficulty": 6.7,
+   "chapter": 6,
+   "orientation": "tri"
+  },
+  {
+   "ok": true,
+   "id": 256,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 5,
+   "colorsList": [
+    "B",
+    "Y",
+    "T",
+    "R",
+    "P"
+   ],
+   "totals": {
+    "B": 8,
+    "Y": 8,
+    "T": 6,
+    "R": 8,
+    "P": 6
+   },
+   "halves": {
+    "B": 4,
+    "Y": 4,
+    "T": 3,
+    "R": 4,
+    "P": 3
+   },
+   "steps": 15,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": 6.8,
+   "chapter": 6
+  },
+  {
+   "id": 257,
+   "size": 6,
+   "colors": 4,
+   "solutions": 1,
+   "turns": 5,
+   "steps": 10,
+   "ok": true,
+   "issues": [],
+   "difficulty": 6.8,
+   "chapter": 6,
+   "orientation": "tri"
+  },
+  {
+   "ok": true,
+   "id": 258,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -8148,7 +9528,7 @@
   },
   {
    "ok": true,
-   "id": 190,
+   "id": 259,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -8189,7 +9569,7 @@
   },
   {
    "ok": true,
-   "id": 191,
+   "id": 260,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -8230,7 +9610,7 @@
   },
   {
    "ok": true,
-   "id": 192,
+   "id": 261,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -8271,7 +9651,7 @@
   },
   {
    "ok": true,
-   "id": 193,
+   "id": 262,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -8312,7 +9692,7 @@
   },
   {
    "ok": true,
-   "id": 194,
+   "id": 263,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -8353,7 +9733,7 @@
   },
   {
    "ok": true,
-   "id": 195,
+   "id": 264,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -8394,7 +9774,7 @@
   },
   {
    "ok": true,
-   "id": 196,
+   "id": 265,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -8435,7 +9815,7 @@
   },
   {
    "ok": true,
-   "id": 197,
+   "id": 266,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -8476,7 +9856,7 @@
   },
   {
    "ok": true,
-   "id": 198,
+   "id": 267,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -8517,7 +9897,7 @@
   },
   {
    "ok": true,
-   "id": 199,
+   "id": 268,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -8558,7 +9938,7 @@
   },
   {
    "ok": true,
-   "id": 200,
+   "id": 269,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -8599,7 +9979,7 @@
   },
   {
    "ok": true,
-   "id": 201,
+   "id": 270,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -8640,7 +10020,7 @@
   },
   {
    "ok": true,
-   "id": 202,
+   "id": 271,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -8681,7 +10061,7 @@
   },
   {
    "ok": true,
-   "id": 203,
+   "id": 272,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -8722,7 +10102,7 @@
   },
   {
    "ok": true,
-   "id": 204,
+   "id": 273,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -8763,7 +10143,7 @@
   },
   {
    "ok": true,
-   "id": 205,
+   "id": 274,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -8804,7 +10184,7 @@
   },
   {
    "ok": true,
-   "id": 206,
+   "id": 275,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -8845,7 +10225,7 @@
   },
   {
    "ok": true,
-   "id": 207,
+   "id": 276,
    "size": 6,
    "mode": "classic",
    "orientation": "h",
@@ -8886,7 +10266,7 @@
   },
   {
    "ok": true,
-   "id": 208,
+   "id": 277,
    "size": 6,
    "mode": "classic",
    "orientation": "v",
@@ -8930,7 +10310,165 @@
   },
   {
    "ok": true,
-   "id": 209,
+   "id": 278,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 5,
+   "colorsList": [
+    "Y",
+    "P",
+    "R",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "Y": 8,
+    "P": 6,
+    "R": 6,
+    "T": 8,
+    "B": 8
+   },
+   "halves": {
+    "Y": 4,
+    "P": 3,
+    "R": 3,
+    "T": 4,
+    "B": 4
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": 6.9,
+   "chapter": 6
+  },
+  {
+   "ok": true,
+   "id": 279,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 5,
+   "colorsList": [
+    "T",
+    "Y",
+    "B",
+    "P",
+    "R"
+   ],
+   "totals": {
+    "T": 6,
+    "Y": 8,
+    "B": 8,
+    "P": 8,
+    "R": 6
+   },
+   "halves": {
+    "T": 3,
+    "Y": 4,
+    "B": 4,
+    "P": 4,
+    "R": 3
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 113087,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": 6.9,
+   "chapter": 6
+  },
+  {
+   "ok": true,
+   "id": 280,
+   "size": 6,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 5,
+   "colorsList": [
+    "Y",
+    "B",
+    "T",
+    "R",
+    "P"
+   ],
+   "totals": {
+    "Y": 6,
+    "B": 8,
+    "T": 6,
+    "R": 8,
+    "P": 8
+   },
+   "halves": {
+    "Y": 3,
+    "B": 4,
+    "T": 3,
+    "R": 4,
+    "P": 4
+   },
+   "steps": 13,
+   "turns": 10,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": {
+    "found": 1,
+    "nodes": 124190,
+    "aborted": false
+   },
+   "issues": [],
+   "difficulty": 7,
+   "chapter": 6
+  },
+  {
+   "id": 281,
+   "size": 6,
+   "colors": 4,
+   "solutions": 1,
+   "turns": 8,
+   "steps": 10,
+   "ok": true,
+   "issues": [],
+   "difficulty": 7,
+   "chapter": 6,
+   "orientation": "tri"
+  },
+  {
+   "id": 282,
+   "size": 6,
+   "colors": 4,
+   "solutions": 1,
+   "turns": 4,
+   "steps": 9,
+   "ok": true,
+   "issues": [],
+   "difficulty": 7.2,
+   "chapter": 6,
+   "orientation": "tri"
+  },
+  {
+   "ok": true,
+   "id": 283,
    "size": 6,
    "mode": "blocks",
    "orientation": "v",
@@ -8974,7 +10512,7 @@
   },
   {
    "ok": true,
-   "id": 210,
+   "id": 284,
    "size": 6,
    "mode": "blocks",
    "orientation": "h",
@@ -9015,7 +10553,7 @@
   },
   {
    "ok": true,
-   "id": 211,
+   "id": 285,
    "size": 6,
    "mode": "blocks",
    "orientation": "v",
@@ -9059,7 +10597,7 @@
   },
   {
    "ok": true,
-   "id": 212,
+   "id": 286,
    "size": 6,
    "mode": "blocks",
    "orientation": "v",
@@ -9100,7 +10638,7 @@
   },
   {
    "ok": true,
-   "id": 213,
+   "id": 287,
    "size": 6,
    "mode": "blocks",
    "orientation": "v",
@@ -9144,7 +10682,7 @@
   },
   {
    "ok": true,
-   "id": 214,
+   "id": 288,
    "size": 6,
    "mode": "blocks",
    "orientation": "v",
@@ -9188,7 +10726,7 @@
   },
   {
    "ok": true,
-   "id": 215,
+   "id": 289,
    "size": 6,
    "mode": "blocks",
    "orientation": "h",
@@ -9232,7 +10770,7 @@
   },
   {
    "ok": true,
-   "id": 216,
+   "id": 290,
    "size": 6,
    "mode": "blocks",
    "orientation": "v",
@@ -9276,7 +10814,7 @@
   },
   {
    "ok": true,
-   "id": 217,
+   "id": 291,
    "size": 6,
    "mode": "blocks",
    "orientation": "v",
@@ -9321,7 +10859,7 @@
   },
   {
    "ok": true,
-   "id": 218,
+   "id": 292,
    "size": 6,
    "mode": "blocks",
    "orientation": "h",
@@ -9362,7 +10900,7 @@
   },
   {
    "ok": true,
-   "id": 219,
+   "id": 293,
    "size": 6,
    "mode": "blocks",
    "orientation": "v",
@@ -9403,7 +10941,7 @@
   },
   {
    "ok": true,
-   "id": 220,
+   "id": 294,
    "size": 6,
    "mode": "blocks",
    "orientation": "h",
@@ -9448,7 +10986,7 @@
   },
   {
    "ok": true,
-   "id": 221,
+   "id": 295,
    "size": 6,
    "mode": "blocks",
    "orientation": "h",
@@ -9493,7 +11031,7 @@
   },
   {
    "ok": true,
-   "id": 222,
+   "id": 296,
    "size": 6,
    "mode": "blocks",
    "orientation": "v",
@@ -9538,7 +11076,7 @@
   },
   {
    "ok": true,
-   "id": 223,
+   "id": 297,
    "size": 6,
    "mode": "blocks",
    "orientation": "v",
@@ -9579,7 +11117,7 @@
   },
   {
    "ok": true,
-   "id": 224,
+   "id": 298,
    "size": 6,
    "mode": "blocks",
    "orientation": "v",
@@ -9623,7 +11161,7 @@
   },
   {
    "ok": true,
-   "id": 225,
+   "id": 299,
    "size": 6,
    "mode": "blocks",
    "orientation": "h",
@@ -9668,7 +11206,7 @@
   },
   {
    "ok": true,
-   "id": 226,
+   "id": 300,
    "size": 6,
    "mode": "blocks",
    "orientation": "h",
@@ -9713,7 +11251,7 @@
   },
   {
    "ok": true,
-   "id": 227,
+   "id": 301,
    "size": 6,
    "mode": "blocks",
    "orientation": "h",
@@ -9755,7 +11293,7 @@
   },
   {
    "ok": true,
-   "id": 228,
+   "id": 302,
    "size": 6,
    "mode": "blocks",
    "orientation": "v",
@@ -9799,7 +11337,7 @@
   },
   {
    "ok": true,
-   "id": 229,
+   "id": 303,
    "size": 6,
    "mode": "blocks",
    "orientation": "h",
@@ -9844,7 +11382,7 @@
   },
   {
    "ok": true,
-   "id": 230,
+   "id": 304,
    "size": 8,
    "mode": "classic",
    "orientation": "h",
@@ -9881,7 +11419,7 @@
   },
   {
    "ok": true,
-   "id": 231,
+   "id": 305,
    "size": 8,
    "mode": "classic",
    "orientation": "v",
@@ -9918,7 +11456,7 @@
   },
   {
    "ok": true,
-   "id": 232,
+   "id": 306,
    "size": 8,
    "mode": "classic",
    "orientation": "h",
@@ -9955,7 +11493,7 @@
   },
   {
    "ok": true,
-   "id": 233,
+   "id": 307,
    "size": 8,
    "mode": "classic",
    "orientation": "v",
@@ -9992,7 +11530,7 @@
   },
   {
    "ok": true,
-   "id": 234,
+   "id": 308,
    "size": 8,
    "mode": "classic",
    "orientation": "v",
@@ -10029,7 +11567,7 @@
   },
   {
    "ok": true,
-   "id": 235,
+   "id": 309,
    "size": 8,
    "mode": "classic",
    "orientation": "v",
@@ -10069,7 +11607,7 @@
   },
   {
    "ok": true,
-   "id": 236,
+   "id": 310,
    "size": 8,
    "mode": "classic",
    "orientation": "v",
@@ -10109,7 +11647,127 @@
   },
   {
    "ok": true,
-   "id": 237,
+   "id": 311,
+   "size": 8,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 5,
+   "colorsList": [
+    "T",
+    "P",
+    "R",
+    "Y",
+    "B"
+   ],
+   "totals": {
+    "T": 14,
+    "P": 12,
+    "R": 12,
+    "Y": 14,
+    "B": 12
+   },
+   "halves": {
+    "T": 7,
+    "P": 6,
+    "R": 6,
+    "Y": 7,
+    "B": 6
+   },
+   "steps": 12,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": null,
+   "issues": [],
+   "difficulty": 7.2,
+   "chapter": 8
+  },
+  {
+   "ok": true,
+   "id": 312,
+   "size": 8,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 5,
+   "colorsList": [
+    "B",
+    "Y",
+    "R",
+    "T",
+    "P"
+   ],
+   "totals": {
+    "B": 12,
+    "Y": 14,
+    "R": 14,
+    "T": 12,
+    "P": 12
+   },
+   "halves": {
+    "B": 6,
+    "Y": 7,
+    "R": 7,
+    "T": 6,
+    "P": 6
+   },
+   "steps": 12,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": null,
+   "issues": [],
+   "difficulty": 7.2,
+   "chapter": 8
+  },
+  {
+   "ok": true,
+   "id": 313,
+   "size": 8,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 5,
+   "colorsList": [
+    "T",
+    "P",
+    "Y",
+    "B",
+    "R"
+   ],
+   "totals": {
+    "T": 14,
+    "P": 12,
+    "Y": 12,
+    "B": 12,
+    "R": 14
+   },
+   "halves": {
+    "T": 7,
+    "P": 6,
+    "Y": 6,
+    "B": 6,
+    "R": 7
+   },
+   "steps": 12,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": null,
+   "issues": [],
+   "difficulty": 7.2,
+   "chapter": 8
+  },
+  {
+   "ok": true,
+   "id": 314,
    "size": 8,
    "mode": "blocks",
    "orientation": "v",
@@ -10148,7 +11806,7 @@
   },
   {
    "ok": true,
-   "id": 238,
+   "id": 315,
    "size": 8,
    "mode": "classic",
    "orientation": "h",
@@ -10185,7 +11843,47 @@
   },
   {
    "ok": true,
-   "id": 239,
+   "id": 316,
+   "size": 8,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 5,
+   "colorsList": [
+    "Y",
+    "B",
+    "T",
+    "R",
+    "P"
+   ],
+   "totals": {
+    "Y": 12,
+    "B": 14,
+    "T": 12,
+    "R": 14,
+    "P": 12
+   },
+   "halves": {
+    "Y": 6,
+    "B": 7,
+    "T": 6,
+    "R": 7,
+    "P": 6
+   },
+   "steps": 14,
+   "turns": 6,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": null,
+   "issues": [],
+   "difficulty": 7.7,
+   "chapter": 8
+  },
+  {
+   "ok": true,
+   "id": 317,
    "size": 8,
    "mode": "blocks",
    "orientation": "v",
@@ -10225,7 +11923,7 @@
   },
   {
    "ok": true,
-   "id": 240,
+   "id": 318,
    "size": 8,
    "mode": "blocks",
    "orientation": "v",
@@ -10265,7 +11963,7 @@
   },
   {
    "ok": true,
-   "id": 241,
+   "id": 319,
    "size": 8,
    "mode": "classic",
    "orientation": "h",
@@ -10302,7 +12000,7 @@
   },
   {
    "ok": true,
-   "id": 242,
+   "id": 320,
    "size": 8,
    "mode": "classic",
    "orientation": "h",
@@ -10339,7 +12037,7 @@
   },
   {
    "ok": true,
-   "id": 243,
+   "id": 321,
    "size": 8,
    "mode": "classic",
    "orientation": "h",
@@ -10376,7 +12074,7 @@
   },
   {
    "ok": true,
-   "id": 244,
+   "id": 322,
    "size": 8,
    "mode": "classic",
    "orientation": "v",
@@ -10413,7 +12111,7 @@
   },
   {
    "ok": true,
-   "id": 245,
+   "id": 323,
    "size": 8,
    "mode": "classic",
    "orientation": "h",
@@ -10450,7 +12148,7 @@
   },
   {
    "ok": true,
-   "id": 246,
+   "id": 324,
    "size": 8,
    "mode": "classic",
    "orientation": "v",
@@ -10487,7 +12185,7 @@
   },
   {
    "ok": true,
-   "id": 247,
+   "id": 325,
    "size": 8,
    "mode": "classic",
    "orientation": "h",
@@ -10524,7 +12222,7 @@
   },
   {
    "ok": true,
-   "id": 248,
+   "id": 326,
    "size": 8,
    "mode": "classic",
    "orientation": "h",
@@ -10564,7 +12262,247 @@
   },
   {
    "ok": true,
-   "id": 249,
+   "id": 327,
+   "size": 8,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 5,
+   "colorsList": [
+    "R",
+    "B",
+    "T",
+    "Y",
+    "P"
+   ],
+   "totals": {
+    "R": 12,
+    "B": 14,
+    "T": 12,
+    "Y": 14,
+    "P": 12
+   },
+   "halves": {
+    "R": 6,
+    "B": 7,
+    "T": 6,
+    "Y": 7,
+    "P": 6
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": null,
+   "issues": [],
+   "difficulty": 8.2,
+   "chapter": 8
+  },
+  {
+   "ok": true,
+   "id": 328,
+   "size": 8,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 5,
+   "colorsList": [
+    "T",
+    "P",
+    "Y",
+    "R",
+    "B"
+   ],
+   "totals": {
+    "T": 14,
+    "P": 12,
+    "Y": 12,
+    "R": 14,
+    "B": 12
+   },
+   "halves": {
+    "T": 7,
+    "P": 6,
+    "Y": 6,
+    "R": 7,
+    "B": 6
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": null,
+   "issues": [],
+   "difficulty": 8.2,
+   "chapter": 8
+  },
+  {
+   "ok": true,
+   "id": 329,
+   "size": 8,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 5,
+   "colorsList": [
+    "T",
+    "B",
+    "Y",
+    "R",
+    "P"
+   ],
+   "totals": {
+    "T": 12,
+    "B": 14,
+    "Y": 12,
+    "R": 14,
+    "P": 12
+   },
+   "halves": {
+    "T": 6,
+    "B": 7,
+    "Y": 6,
+    "R": 7,
+    "P": 6
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": null,
+   "issues": [],
+   "difficulty": 8.2,
+   "chapter": 8
+  },
+  {
+   "ok": true,
+   "id": 330,
+   "size": 8,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 5,
+   "colorsList": [
+    "B",
+    "P",
+    "R",
+    "T",
+    "Y"
+   ],
+   "totals": {
+    "B": 14,
+    "P": 12,
+    "R": 12,
+    "T": 14,
+    "Y": 12
+   },
+   "halves": {
+    "B": 7,
+    "P": 6,
+    "R": 6,
+    "T": 7,
+    "Y": 6
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": null,
+   "issues": [],
+   "difficulty": 8.2,
+   "chapter": 8
+  },
+  {
+   "ok": true,
+   "id": 331,
+   "size": 8,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 5,
+   "colorsList": [
+    "R",
+    "Y",
+    "P",
+    "T",
+    "B"
+   ],
+   "totals": {
+    "R": 12,
+    "Y": 14,
+    "P": 12,
+    "T": 14,
+    "B": 12
+   },
+   "halves": {
+    "R": 6,
+    "Y": 7,
+    "P": 6,
+    "T": 7,
+    "B": 6
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": null,
+   "issues": [],
+   "difficulty": 8.2,
+   "chapter": 8
+  },
+  {
+   "ok": true,
+   "id": 332,
+   "size": 8,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 5,
+   "colorsList": [
+    "Y",
+    "P",
+    "R",
+    "B",
+    "T"
+   ],
+   "totals": {
+    "Y": 14,
+    "P": 12,
+    "R": 12,
+    "B": 12,
+    "T": 14
+   },
+   "halves": {
+    "Y": 7,
+    "P": 6,
+    "R": 6,
+    "B": 6,
+    "T": 7
+   },
+   "steps": 14,
+   "turns": 8,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": null,
+   "issues": [],
+   "difficulty": 8.2,
+   "chapter": 8
+  },
+  {
+   "ok": true,
+   "id": 333,
    "size": 8,
    "mode": "classic",
    "orientation": "h",
@@ -10601,7 +12539,7 @@
   },
   {
    "ok": true,
-   "id": 250,
+   "id": 334,
    "size": 8,
    "mode": "classic",
    "orientation": "h",
@@ -10641,7 +12579,7 @@
   },
   {
    "ok": true,
-   "id": 251,
+   "id": 335,
    "size": 8,
    "mode": "blocks",
    "orientation": "v",
@@ -10681,7 +12619,7 @@
   },
   {
    "ok": true,
-   "id": 252,
+   "id": 336,
    "size": 8,
    "mode": "blocks",
    "orientation": "v",
@@ -10721,7 +12659,7 @@
   },
   {
    "ok": true,
-   "id": 253,
+   "id": 337,
    "size": 8,
    "mode": "blocks",
    "orientation": "v",
@@ -10762,7 +12700,7 @@
   },
   {
    "ok": true,
-   "id": 254,
+   "id": 338,
    "size": 8,
    "mode": "classic",
    "orientation": "h",
@@ -10799,7 +12737,7 @@
   },
   {
    "ok": true,
-   "id": 255,
+   "id": 339,
    "size": 8,
    "mode": "classic",
    "orientation": "h",
@@ -10836,7 +12774,7 @@
   },
   {
    "ok": true,
-   "id": 256,
+   "id": 340,
    "size": 8,
    "mode": "classic",
    "orientation": "h",
@@ -10873,7 +12811,7 @@
   },
   {
    "ok": true,
-   "id": 257,
+   "id": 341,
    "size": 8,
    "mode": "classic",
    "orientation": "h",
@@ -10910,7 +12848,7 @@
   },
   {
    "ok": true,
-   "id": 258,
+   "id": 342,
    "size": 8,
    "mode": "classic",
    "orientation": "v",
@@ -10947,7 +12885,7 @@
   },
   {
    "ok": true,
-   "id": 259,
+   "id": 343,
    "size": 8,
    "mode": "classic",
    "orientation": "v",
@@ -10984,7 +12922,7 @@
   },
   {
    "ok": true,
-   "id": 260,
+   "id": 344,
    "size": 8,
    "mode": "classic",
    "orientation": "h",
@@ -11024,7 +12962,167 @@
   },
   {
    "ok": true,
-   "id": 261,
+   "id": 345,
+   "size": 8,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 5,
+   "colorsList": [
+    "T",
+    "B",
+    "Y",
+    "P",
+    "R"
+   ],
+   "totals": {
+    "T": 12,
+    "B": 14,
+    "Y": 12,
+    "P": 12,
+    "R": 14
+   },
+   "halves": {
+    "T": 6,
+    "B": 7,
+    "Y": 6,
+    "P": 6,
+    "R": 7
+   },
+   "steps": 16,
+   "turns": 10,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": null,
+   "issues": [],
+   "difficulty": 9.1,
+   "chapter": 8
+  },
+  {
+   "ok": true,
+   "id": 346,
+   "size": 8,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 5,
+   "colorsList": [
+    "B",
+    "P",
+    "Y",
+    "R",
+    "T"
+   ],
+   "totals": {
+    "B": 14,
+    "P": 12,
+    "Y": 12,
+    "R": 12,
+    "T": 14
+   },
+   "halves": {
+    "B": 7,
+    "P": 6,
+    "Y": 6,
+    "R": 6,
+    "T": 7
+   },
+   "steps": 16,
+   "turns": 10,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": null,
+   "issues": [],
+   "difficulty": 9.1,
+   "chapter": 8
+  },
+  {
+   "ok": true,
+   "id": 347,
+   "size": 8,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 5,
+   "colorsList": [
+    "T",
+    "Y",
+    "R",
+    "B",
+    "P"
+   ],
+   "totals": {
+    "T": 12,
+    "Y": 14,
+    "R": 14,
+    "B": 12,
+    "P": 12
+   },
+   "halves": {
+    "T": 6,
+    "Y": 7,
+    "R": 7,
+    "B": 6,
+    "P": 6
+   },
+   "steps": 16,
+   "turns": 10,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": null,
+   "issues": [],
+   "difficulty": 9.1,
+   "chapter": 8
+  },
+  {
+   "ok": true,
+   "id": 348,
+   "size": 8,
+   "mode": "classic",
+   "orientation": "v",
+   "colors": 5,
+   "colorsList": [
+    "B",
+    "P",
+    "T",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "B": 14,
+    "P": 12,
+    "T": 12,
+    "Y": 12,
+    "R": 14
+   },
+   "halves": {
+    "B": 7,
+    "P": 6,
+    "T": 6,
+    "Y": 6,
+    "R": 7
+   },
+   "steps": 16,
+   "turns": 10,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": null,
+   "issues": [],
+   "difficulty": 9.1,
+   "chapter": 8
+  },
+  {
+   "ok": true,
+   "id": 349,
    "size": 8,
    "mode": "blocks",
    "orientation": "v",
@@ -11063,7 +13161,7 @@
   },
   {
    "ok": true,
-   "id": 262,
+   "id": 350,
    "size": 8,
    "mode": "classic",
    "orientation": "v",
@@ -11100,7 +13198,47 @@
   },
   {
    "ok": true,
-   "id": 263,
+   "id": 351,
+   "size": 8,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 5,
+   "colorsList": [
+    "B",
+    "P",
+    "Y",
+    "T",
+    "R"
+   ],
+   "totals": {
+    "B": 14,
+    "P": 12,
+    "Y": 12,
+    "T": 12,
+    "R": 14
+   },
+   "halves": {
+    "B": 7,
+    "P": 6,
+    "Y": 6,
+    "T": 6,
+    "R": 7
+   },
+   "steps": 18,
+   "turns": 10,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": null,
+   "issues": [],
+   "difficulty": 9.6,
+   "chapter": 8
+  },
+  {
+   "ok": true,
+   "id": 352,
    "size": 8,
    "mode": "blocks",
    "orientation": "v",
@@ -11140,7 +13278,7 @@
   },
   {
    "ok": true,
-   "id": 264,
+   "id": 353,
    "size": 8,
    "mode": "blocks",
    "orientation": "v",
@@ -11181,7 +13319,7 @@
   },
   {
    "ok": true,
-   "id": 265,
+   "id": 354,
    "size": 8,
    "mode": "blocks",
    "orientation": "v",
@@ -11222,7 +13360,7 @@
   },
   {
    "ok": true,
-   "id": 266,
+   "id": 355,
    "size": 8,
    "mode": "blocks",
    "orientation": "v",
@@ -11262,7 +13400,7 @@
   },
   {
    "ok": true,
-   "id": 267,
+   "id": 356,
    "size": 8,
    "mode": "blocks",
    "orientation": "v",
@@ -11303,7 +13441,7 @@
   },
   {
    "ok": true,
-   "id": 268,
+   "id": 357,
    "size": 8,
    "mode": "classic",
    "orientation": "h",
@@ -11340,7 +13478,7 @@
   },
   {
    "ok": true,
-   "id": 269,
+   "id": 358,
    "size": 8,
    "mode": "classic",
    "orientation": "h",
@@ -11380,7 +13518,7 @@
   },
   {
    "ok": true,
-   "id": 270,
+   "id": 359,
    "size": 8,
    "mode": "classic",
    "orientation": "h",
@@ -11417,7 +13555,47 @@
   },
   {
    "ok": true,
-   "id": 271,
+   "id": 360,
+   "size": 8,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 5,
+   "colorsList": [
+    "Y",
+    "B",
+    "R",
+    "T",
+    "P"
+   ],
+   "totals": {
+    "Y": 12,
+    "B": 14,
+    "R": 14,
+    "T": 12,
+    "P": 12
+   },
+   "halves": {
+    "Y": 6,
+    "B": 7,
+    "R": 7,
+    "T": 6,
+    "P": 6
+   },
+   "steps": 20,
+   "turns": 10,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": null,
+   "issues": [],
+   "difficulty": 10,
+   "chapter": 8
+  },
+  {
+   "ok": true,
+   "id": 361,
    "size": 8,
    "mode": "classic",
    "orientation": "h",
@@ -11454,7 +13632,47 @@
   },
   {
    "ok": true,
-   "id": 272,
+   "id": 362,
+   "size": 8,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 5,
+   "colorsList": [
+    "Y",
+    "R",
+    "P",
+    "B",
+    "T"
+   ],
+   "totals": {
+    "Y": 14,
+    "R": 12,
+    "P": 12,
+    "B": 14,
+    "T": 12
+   },
+   "halves": {
+    "Y": 7,
+    "R": 6,
+    "P": 6,
+    "B": 7,
+    "T": 6
+   },
+   "steps": 22,
+   "turns": 12,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": null,
+   "issues": [],
+   "difficulty": 10,
+   "chapter": 8
+  },
+  {
+   "ok": true,
+   "id": 363,
    "size": 8,
    "mode": "classic",
    "orientation": "v",
@@ -11476,6 +13694,46 @@
     "T": 10,
     "Y": 6,
     "R": 6
+   },
+   "steps": 22,
+   "turns": 14,
+   "solutions": 1,
+   "baseSolutions": null,
+   "blocks": 0,
+   "anchors": 0,
+   "blockShapes": [],
+   "dfs": null,
+   "issues": [],
+   "difficulty": 10,
+   "chapter": 8
+  },
+  {
+   "ok": true,
+   "id": 364,
+   "size": 8,
+   "mode": "classic",
+   "orientation": "h",
+   "colors": 5,
+   "colorsList": [
+    "B",
+    "T",
+    "P",
+    "Y",
+    "R"
+   ],
+   "totals": {
+    "B": 14,
+    "T": 12,
+    "P": 12,
+    "Y": 12,
+    "R": 14
+   },
+   "halves": {
+    "B": 7,
+    "T": 6,
+    "P": 6,
+    "Y": 6,
+    "R": 7
    },
    "steps": 22,
    "turns": 14,

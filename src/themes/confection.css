@@ -82,7 +82,6 @@
 
 :root[data-design="confection"] .brand-name {
   font-family: var(--serif);
-  font-weight: 900;
   font-size: 21px;
   letter-spacing: 2.6px;
   color: var(--cf-raspberry);
@@ -92,7 +91,6 @@
 :root[data-design="confection"] .brand-sub {
   font-family: var(--serif);
   font-size: 11px;
-  font-weight: 700;
   letter-spacing: 0.3px;
   color: #9a6279;
 }
@@ -104,7 +102,6 @@
   background: linear-gradient(180deg, #ffffff 0%, #ffe4ee 100%);
   color: var(--cf-raspberry-deep);
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 14px;
   box-shadow: 0 4px 0 #f4a9c0, 0 8px 14px rgba(200, 90, 130, 0.22);
 }
@@ -134,7 +131,6 @@
 
 :root[data-design="confection"] .home-title {
   font-family: var(--serif);
-  font-weight: 900;
   font-size: 38px;
   letter-spacing: 0.4px;
   color: var(--cf-raspberry);
@@ -143,7 +139,6 @@
 
 :root[data-design="confection"] .home-tagline {
   color: #86566a;
-  font-weight: 600;
 }
 
 /* Кнопки: глазурь и мята */
@@ -194,7 +189,6 @@
   color: #0d4a46;
   border: 2px solid rgba(255, 255, 255, 0.85);
   font-family: var(--serif);
-  font-weight: 700;
   box-shadow: 0 5px 0 var(--cf-mint-deep), 0 10px 16px rgba(30, 120, 110, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.55);
 }
 
@@ -257,7 +251,6 @@
   color: var(--cf-cocoa);
   font-family: var(--serif);
   font-size: 15.5px;
-  font-weight: 900;
 }
 
 :root[data-design="confection"] .collection-copy small {
@@ -312,7 +305,6 @@
 :root[data-design="confection"] .home-foot {
   color: rgba(122, 70, 92, 0.66);
   font-family: var(--serif);
-  font-weight: 700;
   letter-spacing: 0.6px;
 }
 
@@ -334,7 +326,6 @@
 
 :root[data-design="confection"] .level-name {
   font-family: var(--serif);
-  font-weight: 900;
   font-size: 19px;
   color: var(--cf-cocoa);
   text-shadow: 0 1.5px 0 #ffffff;
@@ -342,7 +333,6 @@
 
 :root[data-design="confection"] .level-sub {
   font-family: var(--serif);
-  font-weight: 700;
   color: #9a6279;
   letter-spacing: 0.3px;
 }
@@ -353,7 +343,6 @@
   background: linear-gradient(180deg, #ffffff, #ffe9f1);
   color: var(--cf-raspberry-deep);
   font-family: Consolas, "Lucida Console", monospace;
-  font-weight: 700;
   border: 2px solid #ffffff;
   box-shadow: 0 4px 0 var(--cf-pink-2), 0 8px 14px rgba(200, 90, 130, 0.2), inset 0 0 0 1.5px rgba(255, 143, 174, 0.35);
 }
@@ -470,7 +459,6 @@
 
 :root[data-design="confection"] .status {
   color: #80566a;
-  font-weight: 700;
 }
 
 :root[data-design="confection"] .status.success {
@@ -531,7 +519,6 @@
 
 :root[data-design="confection"] .set-tile b {
   font-family: var(--serif);
-  font-weight: 900;
   font-size: 30px;
   color: #ffffff;
   text-shadow: 0 2px 0 rgba(140, 40, 80, 0.35);
@@ -560,7 +547,6 @@
   border: 2px solid #ffffff;
   box-shadow: 0 5px 0 var(--cf-pink-2), 0 10px 16px rgba(200, 90, 130, 0.2), inset 0 0 0 1.5px rgba(255, 143, 174, 0.3);
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 10.5px;
 }
 
@@ -608,7 +594,6 @@
 
 :root[data-design="confection"] .modal-title {
   font-family: var(--serif);
-  font-weight: 900;
   color: var(--cf-raspberry);
   text-shadow: 0 2px 0 #ffffff, 0 4px 0 rgba(232, 74, 122, 0.18);
 }
@@ -735,7 +720,6 @@
 :root[data-design="confection"] .collection-item-copy b {
   color: var(--cf-cocoa);
   font-family: var(--serif);
-  font-weight: 900;
 }
 
 :root[data-design="confection"] .collection-item-copy small {
@@ -763,7 +747,6 @@
   border: 2px solid #ffffff;
   border-radius: 18px;
   font-family: var(--serif);
-  font-weight: 700;
   box-shadow: 0 5px 0 var(--cf-raspberry-deep), 0 10px 24px rgba(150, 50, 86, 0.36);
 }
 
@@ -834,7 +817,7 @@
   box-shadow: inset 0 0 0 2px #ffffff, 0 2px 0 #ffc4d8;
 }
 :root[data-design="confection"] .collect-lock { background: rgba(140, 60, 90, 0.42); color: #ffffff; }
-:root[data-design="confection"] .collect-info b { color: var(--cf-cocoa); font-family: var(--serif); font-weight: 900; }
+:root[data-design="confection"] .collect-info b { color: var(--cf-cocoa); font-family: var(--serif); }
 :root[data-design="confection"] .collect-info small { color: #8a5a6c; }
 :root[data-design="confection"] .collect-item.locked .collect-info b { color: #a58394; }
 :root[data-design="confection"] .collect-item.locked .collect-info small { color: var(--cf-raspberry-deep); }

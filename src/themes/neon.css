@@ -83,7 +83,6 @@
 
 :root[data-design="neon"] .brand-name {
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 21px;
   letter-spacing: 2.6px;
   color: #ffffff;
@@ -93,7 +92,6 @@
 :root[data-design="neon"] .brand-sub {
   font-family: Consolas, "Lucida Console", monospace;
   font-size: 9.5px;
-  font-weight: 700;
   letter-spacing: 1.1px;
   text-transform: uppercase;
   color: var(--neon-lime);
@@ -108,7 +106,6 @@
   color: #c9f8ff;
   font-family: var(--serif);
   font-size: 12.5px;
-  font-weight: 700;
   letter-spacing: 0.8px;
   text-transform: uppercase;
   box-shadow: 0 0 14px rgba(0, 240, 255, 0.3), inset 0 0 10px rgba(0, 240, 255, 0.14), 0 4px 0 #05021a;
@@ -138,7 +135,6 @@
 
 :root[data-design="neon"] .home-title {
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 33px;
   letter-spacing: 5px;
   text-transform: uppercase;
@@ -149,7 +145,6 @@
 
 :root[data-design="neon"] .home-tagline {
   color: #cdbdf0;
-  font-weight: 600;
 }
 
 /* Кнопки */
@@ -327,7 +322,6 @@
 
 :root[data-design="neon"] .level-name {
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 17px;
   letter-spacing: 1.6px;
   text-transform: uppercase;
@@ -347,7 +341,6 @@
   background: linear-gradient(180deg, #231350, #0f0729);
   color: var(--neon-cyan);
   font-family: Consolas, "Lucida Console", monospace;
-  font-weight: 700;
   border: 1.5px solid rgba(0, 240, 255, 0.65);
   box-shadow: 0 4px 0 #05021a, 0 0 14px rgba(0, 240, 255, 0.26), inset 0 1px 0 rgba(180, 245, 255, 0.22);
   text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
@@ -531,7 +524,6 @@
 
 :root[data-design="neon"] .set-tile b {
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 29px;
   color: #0c0524;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
@@ -615,7 +607,6 @@
 
 :root[data-design="neon"] .modal-title {
   font-family: var(--serif);
-  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1.6px;
   color: #ffffff;

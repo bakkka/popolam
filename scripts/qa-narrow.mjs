@@ -5,7 +5,7 @@ for (const panel of ['set']) {
   const page = await ctx.newPage();
   await page.addInitScript(({panel}) => {
     localStorage.setItem('popolam.settings.v1', JSON.stringify({ lineStyle: 'ribbon', panelStyle: panel, sound: true }));
-    localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true, meta: { levelOrder: 2 } }));
+    localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true, meta: { levelOrder: 3 } }));
   }, {panel});
   await page.goto('http://localhost:5173/', { waitUntil: 'networkidle' });
   const homeOverflow = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, sh: document.documentElement.scrollHeight, iw: innerWidth, ih: innerHeight }));

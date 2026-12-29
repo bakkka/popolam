@@ -32,7 +32,7 @@ async function openPage({ width = 390, height = 844, progress = null, economy = 
     await page.addInitScript(
       ({ progress, economy, settings }) => {
         if (progress && !localStorage.getItem('popolam.progress.v1')) {
-          localStorage.setItem('popolam.progress.v1', JSON.stringify({ ...progress, meta: { levelOrder: 2, ...(progress.meta || {}) } }));
+          localStorage.setItem('popolam.progress.v1', JSON.stringify({ ...progress, meta: { levelOrder: 3, ...(progress.meta || {}) } }));
         }
         if (economy && !localStorage.getItem('popolam.economy.v1')) {
           localStorage.setItem('popolam.economy.v1', JSON.stringify(economy));
@@ -317,7 +317,7 @@ const read = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem
       };
       // Набор «Друг» при уже открытых всех стилях/линиях → оба выбора заменяются на 300 монет (600)
       const progressFull = freshProgress();
-      for (let id = 1; id <= 272; id++) progressFull.completed[String(id)] = { timeMs: 1000, hints: 0, stars: 3 };
+      for (let id = 1; id <= 364; id++) progressFull.completed[String(id)] = { timeMs: 1000, hints: 0, stars: 3 };
       const econFull = eco.emptyEconomyState();
       const bundleFull = eco.applyBundlePurchase(progressFull, econFull, 'popolam_friend');
       results.bundleFallback = {

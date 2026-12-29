@@ -92,7 +92,6 @@
 
 :root[data-design="clay"] .brand-name {
   font-family: var(--cl-serif);
-  font-weight: 700;
   font-size: 23px;
   letter-spacing: 2.4px;
   color: #4b2b19;
@@ -102,7 +101,6 @@
 :root[data-design="clay"] .brand-sub {
   font-family: var(--cl-hand);
   font-size: 10.5px;
-  font-weight: 700;
   color: #996247;
   letter-spacing: 0.1px;
   margin-top: 5px;
@@ -116,7 +114,6 @@
   border: 1.5px solid var(--cl-frame);
   color: #573423;
   font-family: var(--cl-serif);
-  font-weight: 700;
   font-size: 13px;
   letter-spacing: 0.2px;
   box-shadow:
@@ -153,7 +150,6 @@
 
 :root[data-design="clay"] .home-title {
   font-family: var(--cl-serif);
-  font-weight: 700;
   font-size: 37px;
   letter-spacing: 0.6px;
   color: #4b2b19;
@@ -163,7 +159,6 @@
 
 :root[data-design="clay"] .home-tagline {
   font-family: var(--cl-hand);
-  font-weight: 700;
   font-size: 13px;
   line-height: 1.42;
   color: var(--cl-ink-soft);
@@ -218,7 +213,6 @@
 
 :root[data-design="clay"] .play-copy b {
   font-family: var(--cl-serif);
-  font-weight: 700;
   font-size: 24px;
   letter-spacing: 0.4px;
 }
@@ -226,7 +220,6 @@
 :root[data-design="clay"] .play-copy small {
   font-family: var(--cl-hand);
   font-size: 11px;
-  font-weight: 700;
   color: #5e3714;
   opacity: 0.92;
   margin-top: 4px;
@@ -239,7 +232,6 @@
   border: 1.5px solid var(--cl-frame);
   color: #573423;
   font-family: var(--cl-serif);
-  font-weight: 700;
   font-size: 15.5px;
   letter-spacing: 0.5px;
   box-shadow:
@@ -284,7 +276,6 @@
   z-index: 1;
   font-family: var(--cl-serif);
   font-size: 13px;
-  font-weight: 700;
   color: #8a6047;
   letter-spacing: 0.3px;
 }
@@ -292,7 +283,6 @@
 :root[data-design="clay"] .hp-row b {
   font-family: var(--cl-serif);
   font-size: 16px;
-  font-weight: 700;
   color: var(--cl-rust);
 }
 
@@ -329,7 +319,6 @@
 :root[data-design="clay"] .lab-title {
   font-family: var(--cl-serif);
   font-size: 13px;
-  font-weight: 700;
   color: #4a2a18;
   letter-spacing: 0.3px;
 }
@@ -337,7 +326,6 @@
 :root[data-design="clay"] .lab-title small {
   font-family: var(--cl-hand);
   font-size: 9.5px;
-  font-weight: 700;
   color: #a06e51;
   letter-spacing: 0;
 }
@@ -353,7 +341,6 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.85);
   font-family: var(--cl-serif);
   font-size: 11px;
-  font-weight: 700;
 }
 
 :root[data-design="clay"] .sound-toggle svg {
@@ -376,7 +363,6 @@
   width: 60px;
   font-family: var(--cl-serif);
   font-size: 8.5px;
-  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: #9c7459;
@@ -391,7 +377,6 @@
   color: #573423;
   font-family: var(--cl-serif);
   font-size: 11px;
-  font-weight: 700;
   box-shadow:
     0 2px 0 rgba(189, 144, 106, 0.7),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
@@ -419,7 +404,6 @@
 :root[data-design="clay"] .home-foot {
   font-family: var(--cl-serif);
   font-size: 9.5px;
-  font-weight: 700;
   letter-spacing: 1.4px;
   text-transform: uppercase;
   color: rgba(112, 70, 45, 0.62);
@@ -462,7 +446,6 @@
 
 :root[data-design="clay"] .level-name {
   font-family: var(--cl-serif);
-  font-weight: 700;
   font-size: 19px;
   letter-spacing: 1px;
   color: #4b2b19;
@@ -472,7 +455,6 @@
 :root[data-design="clay"] .level-sub {
   font-family: var(--cl-hand);
   font-size: 10.5px;
-  font-weight: 700;
   color: #996247;
   letter-spacing: 0.2px;
   margin-top: 2px;
@@ -488,7 +470,6 @@
   color: var(--cl-rust);
   font-family: var(--cl-serif);
   font-size: 15px;
-  font-weight: 700;
   letter-spacing: 0.5px;
   box-shadow:
     0 3px 0 var(--cl-frame-deep),
@@ -655,7 +636,6 @@
 :root[data-design="clay"] .status {
   font-family: var(--cl-hand);
   font-size: 11.5px;
-  font-weight: 700;
   line-height: 1.35;
   color: var(--cl-ink-soft);
 }
@@ -743,7 +723,6 @@
 :root[data-design="clay"] .set-tile b {
   font-family: var(--cl-serif);
   font-size: 29px;
-  font-weight: 700;
   text-shadow: 0 1.5px 0 rgba(0, 0, 0, 0.2);
 }
 
@@ -765,7 +744,6 @@
 :root[data-design="clay"] .half-label {
   font-family: var(--cl-serif);
   font-size: 9px;
-  font-weight: 700;
   letter-spacing: 1.4px;
   color: #a06e51;
 }
@@ -793,7 +771,6 @@
   width: 28px;
   height: 28px;
   font-family: var(--cl-serif);
-  font-weight: 700;
   color: #fff6e6;
   background: radial-gradient(circle at 36% 28%, #e08a66, #c97452 55%, #a9553a 100%);
   border: 1.5px solid rgba(255, 236, 214, 0.6);
@@ -816,7 +793,6 @@
 
 :root[data-design="clay"] .panel-title {
   font-family: var(--cl-serif);
-  font-weight: 700;
   color: #4a2a18;
 }
 
@@ -871,7 +847,6 @@
   color: #573423;
   font-family: var(--cl-serif);
   font-size: 9.5px;
-  font-weight: 700;
   letter-spacing: 0.2px;
   box-shadow:
     0 4px 0 var(--cl-frame-deep),
@@ -934,7 +909,6 @@
 
 :root[data-design="clay"] .hint-copy b {
   font-family: var(--cl-serif);
-  font-weight: 700;
   font-size: 17px;
   letter-spacing: 0.2px;
 }
@@ -942,7 +916,6 @@
 :root[data-design="clay"] .hint-copy small {
   font-family: var(--cl-hand);
   font-size: 9px;
-  font-weight: 700;
   color: #5e3714;
   opacity: 0.9;
   margin-top: 2px;
@@ -968,7 +941,6 @@
 
 :root[data-design="clay"] .modal-title {
   font-family: var(--cl-serif);
-  font-weight: 700;
   color: #4a2a18;
   letter-spacing: 0.4px;
 }
@@ -1014,7 +986,6 @@
 
 :root[data-design="clay"] .rstat b {
   font-family: var(--cl-serif);
-  font-weight: 700;
   color: var(--cl-rust);
 }
 
@@ -1028,7 +999,6 @@
   height: 58px;
   border-radius: 26px 32px 26px 34px / 32px 26px 36px 26px;
   font-family: var(--cl-serif);
-  font-weight: 700;
   font-size: 19px;
   letter-spacing: 0.3px;
 }
@@ -1041,7 +1011,6 @@
 :root[data-design="clay"] .link-btn {
   font-family: var(--cl-hand);
   font-size: 12px;
-  font-weight: 700;
   color: var(--cl-rust);
   text-decoration-color: rgba(163, 76, 46, 0.45);
   text-underline-offset: 3px;
@@ -1078,13 +1047,11 @@
 
 :root[data-design="clay"] .lvl-num {
   font-family: var(--cl-serif);
-  font-weight: 700;
 }
 
 :root[data-design="clay"] .lvl-sub {
   font-family: var(--cl-hand);
   font-size: 8px;
-  font-weight: 700;
   color: #a06e51;
   letter-spacing: 0;
 }
@@ -1136,7 +1103,6 @@
     0 10px 20px rgba(60, 30, 12, 0.3);
   font-family: var(--cl-serif);
   font-size: 12.5px;
-  font-weight: 700;
 }
 
 :root[data-design="clay"] .toast.error {
@@ -1237,7 +1203,6 @@
 
 :root[data-design="clay"] .ideas-section h3 {
   font-family: var(--cl-serif);
-  font-weight: 700;
   letter-spacing: 0.3px;
   color: #4a2a18;
 }
@@ -1245,7 +1210,6 @@
 :root[data-design="clay"] .ideas-section h3 span {
   font-family: var(--cl-hand);
   font-size: 10px;
-  font-weight: 700;
   color: #a06e51;
 }
 

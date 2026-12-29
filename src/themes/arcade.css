@@ -82,7 +82,6 @@
 
 :root[data-design="arcade"] .brand-name {
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 21px;
   letter-spacing: 1.6px;
   color: var(--arc-yellow);
@@ -92,7 +91,6 @@
 :root[data-design="arcade"] .brand-sub {
   font-family: var(--serif);
   font-size: 9.5px;
-  font-weight: 700;
   letter-spacing: 0.6px;
   text-transform: uppercase;
   color: #8fe9ff;
@@ -106,7 +104,6 @@
   color: #9ff3ff;
   font-family: var(--serif);
   font-size: 13px;
-  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.4px;
   box-shadow: 0 4px 0 var(--arc-deep), inset 0 0 0 2px rgba(56, 232, 255, 0.18), 0 8px 12px rgba(0, 0, 16, 0.5);
@@ -140,7 +137,6 @@
 
 :root[data-design="arcade"] .home-title {
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 32px;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -152,7 +148,6 @@
 :root[data-design="arcade"] .home-tagline {
   color: #a9e6ff;
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 13px;
   line-height: 1.5;
 }
@@ -197,7 +192,6 @@
   color: #7fe9ff;
   border: 2px solid var(--arc-cyan);
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 15px;
   letter-spacing: 0.6px;
   text-transform: uppercase;
@@ -220,7 +214,6 @@
   color: #9fe9ff;
   font-family: var(--serif);
   font-size: 12.5px;
-  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.4px;
 }
@@ -355,7 +348,6 @@
 
 :root[data-design="arcade"] .level-name {
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 16.5px;
   letter-spacing: 0.6px;
   text-transform: uppercase;
@@ -375,7 +367,6 @@
   background: linear-gradient(180deg, #151c54, #0d1238);
   color: var(--arc-green);
   font-family: var(--serif);
-  font-weight: 700;
   border: 2px solid var(--arc-cyan);
   box-shadow: 0 4px 0 var(--arc-deep), 0 8px 12px rgba(0, 0, 16, 0.5), inset 0 0 0 2px rgba(56, 232, 255, 0.14);
   text-shadow: 0 0 8px rgba(46, 230, 166, 0.55);
@@ -499,7 +490,6 @@
 :root[data-design="arcade"] .status {
   color: #9fe0ff;
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 12.5px;
 }
 
@@ -565,7 +555,6 @@
 
 :root[data-design="arcade"] .set-tile b {
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 29px;
   color: #0e1338;
   text-shadow: 0 1.5px 0 rgba(255, 255, 255, 0.45);
@@ -591,7 +580,6 @@
   border: 2px solid var(--arc-blue);
   box-shadow: 0 5px 0 var(--arc-deep), 0 10px 14px rgba(0, 0, 16, 0.5), inset 0 0 0 2px rgba(56, 232, 255, 0.16);
   font-family: var(--arc-label);
-  font-weight: 700;
   font-size: 10px;
   letter-spacing: 0.2px;
 }
@@ -653,7 +641,6 @@
 
 :root[data-design="arcade"] .modal-title {
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 27px;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -832,7 +819,6 @@
   border: 2px solid var(--arc-cyan);
   border-radius: 8px;
   font-family: var(--serif);
-  font-weight: 700;
   box-shadow: 0 5px 0 var(--arc-deep), 0 10px 22px rgba(0, 0, 16, 0.6), inset 0 0 0 2px #0c1136;
 }
 

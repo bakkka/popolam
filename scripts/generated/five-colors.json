@@ -1,7 +1,7 @@
 {
  "mode": "five-colors",
  "seed": 20261230,
- "generatedAt": "2026-12-29T15:08:55.968Z",
+ "generatedAt": "2026-12-29T17:20:25.086Z",
  "levels": [
   {
    "size": 4,
@@ -1525,6 +1525,4308 @@
     53,
     60,
     45
+   ]
+  },
+  {
+   "size": 6,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "RRRPPY",
+    "RRRBBY",
+    "TYTTBY",
+    "TYYYTY",
+    "TTPBTP",
+    "BPPBRR"
+   ],
+   "start": [
+    2,
+    0
+   ],
+   "end": [
+    4,
+    6
+   ],
+   "solution": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "meta": {
+    "steps": 8,
+    "turns": 2,
+    "counts": {
+     "R": 4,
+     "Y": 4,
+     "T": 4,
+     "B": 3,
+     "P": 3
+    }
+   },
+   "bucket": "entry",
+   "countsPerHalf": [
+    4,
+    4,
+    4,
+    3,
+    3
+   ],
+   "tag": "blob"
+  },
+  {
+   "size": 6,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "YYRTBB",
+    "RTPPPB",
+    "BBYRPR",
+    "PPYRTR",
+    "BPYRTY",
+    "RPTTTT"
+   ],
+   "start": [
+    0,
+    2
+   ],
+   "end": [
+    6,
+    5
+   ],
+   "solution": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "meta": {
+    "steps": 9,
+    "turns": 2,
+    "counts": {
+     "R": 4,
+     "Y": 3,
+     "T": 4,
+     "B": 3,
+     "P": 4
+    }
+   },
+   "bucket": "entry",
+   "countsPerHalf": [
+    4,
+    3,
+    4,
+    3,
+    4
+   ],
+   "tag": "blob"
+  },
+  {
+   "size": 6,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "PTTPBR",
+    "PTTBBR",
+    "BRRPBR",
+    "BYYPTT",
+    "YYRPTY",
+    "BBTYYY"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    2,
+    6
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "meta": {
+    "steps": 8,
+    "turns": 4,
+    "counts": {
+     "R": 3,
+     "Y": 4,
+     "T": 4,
+     "B": 4,
+     "P": 3
+    }
+   },
+   "bucket": "entry",
+   "countsPerHalf": [
+    3,
+    4,
+    4,
+    4,
+    3
+   ],
+   "tag": "blob"
+  },
+  {
+   "size": 6,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "YYYBBB",
+    "RRRTTT",
+    "RPPPBB",
+    "YRRBBT",
+    "YRRYBT",
+    "YYPPPT"
+   ],
+   "start": [
+    0,
+    3
+   ],
+   "end": [
+    6,
+    2
+   ],
+   "solution": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "meta": {
+    "steps": 11,
+    "turns": 4,
+    "counts": {
+     "R": 4,
+     "Y": 4,
+     "T": 3,
+     "B": 4,
+     "P": 3
+    }
+   },
+   "bucket": "easy",
+   "countsPerHalf": [
+    4,
+    4,
+    3,
+    4,
+    3
+   ],
+   "tag": "blob"
+  },
+  {
+   "size": 6,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "YRRTBB",
+    "BRRYYB",
+    "BPRPBT",
+    "BPTPPT",
+    "BPTPYY",
+    "YPTRYY"
+   ],
+   "start": [
+    1,
+    0
+   ],
+   "end": [
+    3,
+    6
+   ],
+   "solution": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "meta": {
+    "steps": 12,
+    "turns": 4,
+    "counts": {
+     "R": 3,
+     "Y": 4,
+     "T": 3,
+     "B": 4,
+     "P": 4
+    }
+   },
+   "bucket": "easy",
+   "countsPerHalf": [
+    3,
+    4,
+    3,
+    4,
+    4
+   ],
+   "tag": "blob"
+  },
+  {
+   "size": 6,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "PPPPRR",
+    "RBBBBT",
+    "RRRYYT",
+    "BBBTPT",
+    "RBYTYR",
+    "PYYTPP"
+   ],
+   "start": [
+    0,
+    2
+   ],
+   "end": [
+    6,
+    5
+   ],
+   "solution": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "meta": {
+    "steps": 11,
+    "turns": 6,
+    "counts": {
+     "R": 4,
+     "Y": 3,
+     "T": 3,
+     "B": 4,
+     "P": 4
+    }
+   },
+   "bucket": "easy",
+   "countsPerHalf": [
+    4,
+    3,
+    3,
+    4,
+    4
+   ],
+   "tag": "blob"
+  },
+  {
+   "size": 6,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "PRTTTT",
+    "PPPYTB",
+    "RBPYBB",
+    "BBYYRR",
+    "PYTTTR",
+    "YYYRRR"
+   ],
+   "start": [
+    3,
+    0
+   ],
+   "end": [
+    5,
+    6
+   ],
+   "solution": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "meta": {
+    "steps": 12,
+    "turns": 6,
+    "counts": {
+     "R": 4,
+     "Y": 4,
+     "T": 4,
+     "B": 3,
+     "P": 3
+    }
+   },
+   "bucket": "easy",
+   "countsPerHalf": [
+    4,
+    4,
+    4,
+    3,
+    3
+   ],
+   "tag": "blob"
+  },
+  {
+   "size": 6,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "RRRPPP",
+    "YPTBBP",
+    "RRBTTB",
+    "RPYYTY",
+    "RTBYRY",
+    "TTTBPP"
+   ],
+   "start": [
+    0,
+    2
+   ],
+   "end": [
+    6,
+    5
+   ],
+   "solution": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "meta": {
+    "steps": 11,
+    "turns": 8,
+    "counts": {
+     "R": 4,
+     "Y": 3,
+     "T": 4,
+     "B": 3,
+     "P": 4
+    }
+   },
+   "bucket": "medium",
+   "countsPerHalf": [
+    4,
+    3,
+    4,
+    3,
+    4
+   ],
+   "tag": "blob"
+  },
+  {
+   "size": 6,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "RPPPTT",
+    "BPTPYY",
+    "BTTPRY",
+    "BYBRRY",
+    "BYYRRB",
+    "YRBRBT"
+   ],
+   "start": [
+    3,
+    0
+   ],
+   "end": [
+    2,
+    6
+   ],
+   "solution": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "meta": {
+    "steps": 13,
+    "turns": 6,
+    "counts": {
+     "R": 4,
+     "Y": 4,
+     "T": 3,
+     "B": 4,
+     "P": 3
+    }
+   },
+   "bucket": "medium",
+   "countsPerHalf": [
+    4,
+    4,
+    3,
+    4,
+    3
+   ],
+   "tag": "blob"
+  },
+  {
+   "size": 6,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "TBBYYB",
+    "TYYRYB",
+    "RYPRRT",
+    "RRTTPT",
+    "YYTTPB",
+    "PPPBBB"
+   ],
+   "start": [
+    0,
+    2
+   ],
+   "end": [
+    6,
+    4
+   ],
+   "solution": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ]
+   ],
+   "meta": {
+    "steps": 12,
+    "turns": 8,
+    "counts": {
+     "R": 3,
+     "Y": 4,
+     "T": 4,
+     "B": 4,
+     "P": 3
+    }
+   },
+   "bucket": "medium",
+   "countsPerHalf": [
+    3,
+    4,
+    4,
+    4,
+    3
+   ],
+   "tag": "blob"
+  },
+  {
+   "size": 6,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "TPYYBB",
+    "TTYYYR",
+    "RBBBBR",
+    "RPPTTR",
+    "RPPYTB",
+    "PPPYYB"
+   ],
+   "start": [
+    3,
+    0
+   ],
+   "end": [
+    3,
+    6
+   ],
+   "solution": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "meta": {
+    "steps": 14,
+    "turns": 6,
+    "counts": {
+     "R": 3,
+     "Y": 4,
+     "T": 3,
+     "B": 4,
+     "P": 4
+    }
+   },
+   "bucket": "medium",
+   "countsPerHalf": [
+    3,
+    4,
+    3,
+    4,
+    4
+   ],
+   "tag": "blob"
+  },
+  {
+   "size": 6,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "PPPYYY",
+    "PPPTRR",
+    "BPYTRR",
+    "BBYTBB",
+    "BBTYBT",
+    "RRRRTP"
+   ],
+   "start": [
+    0,
+    3
+   ],
+   "end": [
+    6,
+    4
+   ],
+   "solution": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ]
+   ],
+   "meta": {
+    "steps": 13,
+    "turns": 8,
+    "counts": {
+     "R": 4,
+     "Y": 3,
+     "T": 3,
+     "B": 4,
+     "P": 4
+    }
+   },
+   "bucket": "medium",
+   "countsPerHalf": [
+    4,
+    3,
+    3,
+    4,
+    4
+   ],
+   "tag": "blob"
+  },
+  {
+   "size": 6,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "TPPPPR",
+    "TYYTBR",
+    "BBRTBB",
+    "YBRRTR",
+    "YYRYTR",
+    "YTTPPY"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    3,
+    6
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "meta": {
+    "steps": 13,
+    "turns": 8,
+    "counts": {
+     "R": 4,
+     "Y": 4,
+     "T": 4,
+     "B": 3,
+     "P": 3
+    }
+   },
+   "bucket": "hard",
+   "countsPerHalf": [
+    4,
+    4,
+    4,
+    3,
+    3
+   ],
+   "tag": "blob"
+  },
+  {
+   "size": 6,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "PYPTBT",
+    "PYYRBB",
+    "PRBRRR",
+    "TBBPTT",
+    "YYPPTT",
+    "RYRPRT"
+   ],
+   "start": [
+    0,
+    4
+   ],
+   "end": [
+    6,
+    2
+   ],
+   "solution": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "meta": {
+    "steps": 12,
+    "turns": 10,
+    "counts": {
+     "R": 4,
+     "Y": 3,
+     "T": 4,
+     "B": 3,
+     "P": 4
+    }
+   },
+   "bucket": "hard",
+   "countsPerHalf": [
+    4,
+    3,
+    4,
+    3,
+    4
+   ],
+   "tag": "blob"
+  },
+  {
+   "size": 6,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "BBYYTT",
+    "RBPTBT",
+    "RPPTTP",
+    "RBBBYP",
+    "RRRRYP",
+    "BRYYYY"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    1,
+    6
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ]
+   ],
+   "meta": {
+    "steps": 15,
+    "turns": 6,
+    "counts": {
+     "R": 4,
+     "Y": 4,
+     "T": 3,
+     "B": 4,
+     "P": 3
+    }
+   },
+   "bucket": "hard",
+   "countsPerHalf": [
+    4,
+    4,
+    3,
+    4,
+    3
+   ],
+   "tag": "blob"
+  },
+  {
+   "size": 6,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "YPPRRT",
+    "YYRTRT",
+    "YRBBBT",
+    "YRPPBP",
+    "YYPTYB",
+    "BBTTTB"
+   ],
+   "start": [
+    0,
+    4
+   ],
+   "end": [
+    6,
+    4
+   ],
+   "solution": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ]
+   ],
+   "meta": {
+    "steps": 14,
+    "turns": 8,
+    "counts": {
+     "R": 3,
+     "Y": 4,
+     "T": 4,
+     "B": 4,
+     "P": 3
+    }
+   },
+   "bucket": "expert",
+   "countsPerHalf": [
+    3,
+    4,
+    4,
+    4,
+    3
+   ],
+   "tag": "blob"
+  },
+  {
+   "size": 6,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "TTYBYP",
+    "RYYBYP",
+    "RRYBYP",
+    "PRRBYP",
+    "BPPPTT",
+    "BBBRTT"
+   ],
+   "start": [
+    3,
+    0
+   ],
+   "end": [
+    5,
+    6
+   ],
+   "solution": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "meta": {
+    "steps": 14,
+    "turns": 8,
+    "counts": {
+     "R": 3,
+     "Y": 4,
+     "T": 3,
+     "B": 4,
+     "P": 4
+    }
+   },
+   "bucket": "expert",
+   "countsPerHalf": [
+    3,
+    4,
+    3,
+    4,
+    4
+   ],
+   "tag": "blob"
+  },
+  {
+   "size": 6,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "YYBTTR",
+    "BRYBTR",
+    "PPPPPR",
+    "PPYPBR",
+    "TTTYRY",
+    "RRBBBB"
+   ],
+   "start": [
+    0,
+    2
+   ],
+   "end": [
+    6,
+    5
+   ],
+   "solution": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "meta": {
+    "steps": 13,
+    "turns": 10,
+    "counts": {
+     "R": 4,
+     "Y": 3,
+     "T": 3,
+     "B": 4,
+     "P": 4
+    }
+   },
+   "bucket": "expert",
+   "countsPerHalf": [
+    4,
+    3,
+    3,
+    4,
+    4
+   ],
+   "tag": "blob"
+  },
+  {
+   "size": 8,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "TPPPRYYY",
+    "PPTBPPPY",
+    "PYTBBPPY",
+    "RRRBBPYY",
+    "TRBRTTTB",
+    "YYYRTRTB",
+    "TYYYRRTB",
+    "RRTTTBBB"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    4,
+    8
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "meta": {
+    "steps": 12,
+    "turns": 6,
+    "counts": {
+     "R": 6,
+     "Y": 7,
+     "T": 7,
+     "B": 6,
+     "P": 6
+    }
+   },
+   "bucket": "entry",
+   "tag": "recolor-split-8x8",
+   "baseId": 234,
+   "splitColor": "R",
+   "recolorTarget": [
+    12,
+    7,
+    7,
+    6
+   ],
+   "recolorMoves": 3,
+   "dpCalls": 3,
+   "patchA": [
+    3,
+    2,
+    1,
+    9,
+    8,
+    16
+   ],
+   "patchB": [
+    21,
+    29,
+    22,
+    14,
+    13,
+    12
+   ]
+  },
+  {
+   "size": 8,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "BYYYYRRR",
+    "YYTTPPRR",
+    "YRRPBBBR",
+    "YRRRTPBR",
+    "BBRRBPYT",
+    "BBBTBYYT",
+    "PPTTYYYT",
+    "PPPPPTTT"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    4,
+    8
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "meta": {
+    "steps": 12,
+    "turns": 6,
+    "counts": {
+     "R": 7,
+     "Y": 7,
+     "T": 6,
+     "B": 6,
+     "P": 6
+    }
+   },
+   "bucket": "entry",
+   "tag": "recolor-split-8x8",
+   "baseId": 236,
+   "splitColor": "B",
+   "recolorTarget": [
+    7,
+    7,
+    6,
+    12
+   ],
+   "recolorMoves": 3,
+   "dpCalls": 3,
+   "patchA": [
+    59,
+    58,
+    57,
+    49,
+    56,
+    48
+   ],
+   "patchB": [
+    60,
+    37,
+    19,
+    13,
+    29,
+    12
+   ]
+  },
+  {
+   "size": 8,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "TPPPYBBB",
+    "PPPBTTYB",
+    "YTRBTTTB",
+    "YTBBTYTB",
+    "TTRBBYYR",
+    "TYRPPYPR",
+    "YRRRPPPR",
+    "YYRTRRRR"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    4,
+    8
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "meta": {
+    "steps": 12,
+    "turns": 6,
+    "counts": {
+     "R": 7,
+     "Y": 6,
+     "T": 7,
+     "B": 6,
+     "P": 6
+    }
+   },
+   "bucket": "entry",
+   "tag": "recolor-split-8x8",
+   "baseId": 237,
+   "splitColor": "Y",
+   "recolorTarget": [
+    7,
+    12,
+    7,
+    6
+   ],
+   "recolorMoves": 3,
+   "dpCalls": 3,
+   "patchA": [
+    3,
+    2,
+    1,
+    10,
+    9,
+    8
+   ],
+   "patchB": [
+    43,
+    44,
+    52,
+    53,
+    54,
+    46
+   ]
+  },
+  {
+   "size": 8,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "YYBBBTTT",
+    "BTTTBYYT",
+    "BRTBPPPT",
+    "BRRBBYYT",
+    "YRRPPPPR",
+    "YBRTBYPR",
+    "PBRTBRYR",
+    "YYPPPRRR"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    4,
+    8
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "meta": {
+    "steps": 14,
+    "turns": 6,
+    "counts": {
+     "R": 7,
+     "Y": 6,
+     "T": 6,
+     "B": 7,
+     "P": 6
+    }
+   },
+   "bucket": "entry",
+   "tag": "recolor-split-8x8",
+   "baseId": 239,
+   "splitColor": "Y",
+   "recolorTarget": [
+    7,
+    12,
+    6,
+    7
+   ],
+   "recolorMoves": 3,
+   "dpCalls": 13,
+   "patchA": [
+    36,
+    35,
+    37,
+    58,
+    59,
+    48
+   ],
+   "patchB": [
+    60,
+    38,
+    20,
+    46,
+    22,
+    21
+   ]
+  },
+  {
+   "size": 8,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "RBBBBTTT",
+    "RRYYBPPT",
+    "BYYYYPPT",
+    "BBYBBBPT",
+    "RTTBBRYY",
+    "RTRTTPRY",
+    "PPPTRRRY",
+    "BPPPRYYY"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    4,
+    8
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "meta": {
+    "steps": 14,
+    "turns": 8,
+    "counts": {
+     "R": 6,
+     "Y": 7,
+     "T": 6,
+     "B": 7,
+     "P": 6
+    }
+   },
+   "bucket": "medium",
+   "tag": "recolor-split-8x8",
+   "baseId": 240,
+   "splitColor": "R",
+   "recolorTarget": [
+    12,
+    7,
+    6,
+    7
+   ],
+   "recolorMoves": 3,
+   "dpCalls": 15,
+   "patchA": [
+    59,
+    58,
+    57,
+    50,
+    49,
+    48
+   ],
+   "patchB": [
+    21,
+    22,
+    14,
+    13,
+    30,
+    45
+   ]
+  },
+  {
+   "size": 8,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "TPYPRTYY",
+    "PTTYRRYT",
+    "PPBRRRYT",
+    "PBYYRBBT",
+    "PPPPTBTT",
+    "RPPYTBTB",
+    "RRYYYTTB",
+    "RRRRBBBB"
+   ],
+   "start": [
+    0,
+    4
+   ],
+   "end": [
+    8,
+    4
+   ],
+   "solution": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     4
+    ]
+   ],
+   "meta": {
+    "steps": 14,
+    "turns": 8,
+    "counts": {
+     "R": 7,
+     "Y": 6,
+     "T": 7,
+     "B": 6,
+     "P": 6
+    }
+   },
+   "bucket": "medium",
+   "tag": "recolor-split-8x8",
+   "baseId": 241,
+   "splitColor": "Y",
+   "recolorTarget": [
+    7,
+    12,
+    7,
+    6
+   ],
+   "recolorMoves": 3,
+   "dpCalls": 4,
+   "patchA": [
+    3,
+    2,
+    10,
+    1,
+    24,
+    8
+   ],
+   "patchB": [
+    12,
+    4,
+    20,
+    13,
+    21,
+    28
+   ]
+  },
+  {
+   "size": 8,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "TBBTTTTB",
+    "BYYRTBRP",
+    "BYPRRPPP",
+    "BYPRRPYP",
+    "TTPPYRBT",
+    "YTPPBBBR",
+    "YTTBBBRR",
+    "YYYYRRRR"
+   ],
+   "start": [
+    0,
+    4
+   ],
+   "end": [
+    8,
+    4
+   ],
+   "solution": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     4
+    ]
+   ],
+   "meta": {
+    "steps": 14,
+    "turns": 8,
+    "counts": {
+     "R": 7,
+     "Y": 6,
+     "T": 6,
+     "B": 7,
+     "P": 6
+    }
+   },
+   "bucket": "medium",
+   "tag": "recolor-split-8x8",
+   "baseId": 243,
+   "splitColor": "T",
+   "recolorTarget": [
+    7,
+    6,
+    12,
+    7
+   ],
+   "recolorMoves": 3,
+   "dpCalls": 8,
+   "patchA": [
+    59,
+    58,
+    50,
+    42,
+    43,
+    57
+   ],
+   "patchB": [
+    18,
+    19,
+    20,
+    28,
+    29,
+    21
+   ]
+  },
+  {
+   "size": 8,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "BPRRRBBR",
+    "PPPBTBRR",
+    "PTTTTYTB",
+    "PTBBYYYB",
+    "PPRRRYBT",
+    "YPPPPYBT",
+    "YRRRBBBT",
+    "YYYYTTTT"
+   ],
+   "start": [
+    0,
+    4
+   ],
+   "end": [
+    8,
+    4
+   ],
+   "solution": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     4
+    ]
+   ],
+   "meta": {
+    "steps": 14,
+    "turns": 8,
+    "counts": {
+     "R": 6,
+     "Y": 6,
+     "T": 7,
+     "B": 7,
+     "P": 6
+    }
+   },
+   "bucket": "medium",
+   "tag": "recolor-split-8x8",
+   "baseId": 244,
+   "splitColor": "R",
+   "recolorTarget": [
+    12,
+    6,
+    7,
+    7
+   ],
+   "recolorMoves": 3,
+   "dpCalls": 6,
+   "patchA": [
+    3,
+    2,
+    1,
+    9,
+    8,
+    17
+   ],
+   "patchB": [
+    4,
+    12,
+    13,
+    21,
+    29,
+    37
+   ]
+  },
+  {
+   "size": 8,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "RYYYRPPP",
+    "YYRRRRTP",
+    "YBBTTTTP",
+    "YBBPPTBP",
+    "TRRPTBRR",
+    "TYYPRRYB",
+    "TYYPPYYB",
+    "TTTTBBBB"
+   ],
+   "start": [
+    0,
+    4
+   ],
+   "end": [
+    8,
+    4
+   ],
+   "solution": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     4
+    ]
+   ],
+   "meta": {
+    "steps": 14,
+    "turns": 8,
+    "counts": {
+     "R": 6,
+     "Y": 7,
+     "T": 7,
+     "B": 6,
+     "P": 6
+    }
+   },
+   "bucket": "medium",
+   "tag": "recolor-split-8x8",
+   "baseId": 245,
+   "splitColor": "R",
+   "recolorTarget": [
+    12,
+    7,
+    7,
+    6
+   ],
+   "recolorMoves": 3,
+   "dpCalls": 6,
+   "patchA": [
+    59,
+    58,
+    57,
+    56,
+    48,
+    40
+   ],
+   "patchB": [
+    35,
+    27,
+    28,
+    29,
+    30,
+    38
+   ]
+  },
+  {
+   "size": 8,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "YPPPPPPR",
+    "BPYRRRYR",
+    "BBBTTYRR",
+    "BTYTRRYR",
+    "YTTPPBPR",
+    "YTYBPBBT",
+    "YRYYBPBT",
+    "BYYTTTTT"
+   ],
+   "start": [
+    6,
+    0
+   ],
+   "end": [
+    2,
+    8
+   ],
+   "solution": [
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     8
+    ]
+   ],
+   "meta": {
+    "steps": 14,
+    "turns": 8,
+    "counts": {
+     "R": 6,
+     "Y": 7,
+     "T": 7,
+     "B": 6,
+     "P": 6
+    }
+   },
+   "bucket": "medium",
+   "tag": "recolor-split-8x8",
+   "baseId": 246,
+   "splitColor": "B",
+   "recolorTarget": [
+    6,
+    7,
+    7,
+    12
+   ],
+   "recolorMoves": 2,
+   "dpCalls": 2,
+   "patchA": [
+    5,
+    4,
+    3,
+    2,
+    1,
+    9
+   ],
+   "patchB": [
+    6,
+    36,
+    44,
+    38,
+    35,
+    53
+   ]
+  },
+  {
+   "size": 8,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "TBBBBYYY",
+    "BBYYTTPY",
+    "TBRYYYPY",
+    "TRRTPPPY",
+    "TRRRBPTR",
+    "TPRTBBBR",
+    "TPPYBBRR",
+    "BPPPTRRR"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    4,
+    8
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "meta": {
+    "steps": 16,
+    "turns": 10,
+    "counts": {
+     "R": 7,
+     "Y": 6,
+     "T": 6,
+     "B": 7,
+     "P": 6
+    }
+   },
+   "bucket": "hard",
+   "tag": "recolor-split-8x8",
+   "baseId": 248,
+   "splitColor": "T",
+   "recolorTarget": [
+    7,
+    6,
+    12,
+    7
+   ],
+   "recolorMoves": 3,
+   "dpCalls": 4,
+   "patchA": [
+    59,
+    58,
+    57,
+    49,
+    50,
+    41
+   ],
+   "patchB": [
+    29,
+    28,
+    37,
+    30,
+    22,
+    14
+   ]
+  },
+  {
+   "size": 8,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "BPPPPYYY",
+    "PPBYBPBY",
+    "PBRYTRRY",
+    "RRRYYYRY",
+    "BTTBBBPT",
+    "BTPBBPRT",
+    "BTTYRRPT",
+    "RRTBTTTT"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    4,
+    8
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "meta": {
+    "steps": 16,
+    "turns": 10,
+    "counts": {
+     "R": 6,
+     "Y": 6,
+     "T": 7,
+     "B": 7,
+     "P": 6
+    }
+   },
+   "bucket": "hard",
+   "tag": "recolor-split-8x8",
+   "baseId": 249,
+   "splitColor": "R",
+   "recolorTarget": [
+    12,
+    6,
+    7,
+    7
+   ],
+   "recolorMoves": 3,
+   "dpCalls": 3,
+   "patchA": [
+    3,
+    2,
+    1,
+    9,
+    8,
+    16
+   ],
+   "patchB": [
+    4,
+    13,
+    38,
+    45,
+    54,
+    42
+   ]
+  },
+  {
+   "size": 8,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "TYYYRRRR",
+    "TTBRTYTR",
+    "PPYYRRTR",
+    "YPRRRYYR",
+    "TBBPPPYB",
+    "TBTPPYYB",
+    "TBBRPTYB",
+    "YPPPTBBB"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    4,
+    8
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "meta": {
+    "steps": 16,
+    "turns": 10,
+    "counts": {
+     "R": 7,
+     "Y": 7,
+     "T": 6,
+     "B": 6,
+     "P": 6
+    }
+   },
+   "bucket": "hard",
+   "tag": "recolor-split-8x8",
+   "baseId": 251,
+   "splitColor": "T",
+   "recolorTarget": [
+    7,
+    7,
+    12,
+    6
+   ],
+   "recolorMoves": 3,
+   "dpCalls": 4,
+   "patchA": [
+    59,
+    58,
+    57,
+    17,
+    25,
+    16
+   ],
+   "patchB": [
+    36,
+    35,
+    44,
+    37,
+    43,
+    52
+   ]
+  },
+  {
+   "size": 8,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "BPPPPTTT",
+    "YPPRBYPT",
+    "YPRRRYPT",
+    "YBBRRPYT",
+    "BTTBRPYR",
+    "BTBBRYBR",
+    "BTTTBPYR",
+    "YYYBBRRR"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    4,
+    8
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "meta": {
+    "steps": 16,
+    "turns": 10,
+    "counts": {
+     "R": 7,
+     "Y": 6,
+     "T": 6,
+     "B": 7,
+     "P": 6
+    }
+   },
+   "bucket": "hard",
+   "tag": "recolor-split-8x8",
+   "baseId": 252,
+   "splitColor": "Y",
+   "recolorTarget": [
+    7,
+    12,
+    6,
+    7
+   ],
+   "recolorMoves": 3,
+   "dpCalls": 3,
+   "patchA": [
+    3,
+    2,
+    10,
+    1,
+    9,
+    17
+   ],
+   "patchB": [
+    4,
+    14,
+    29,
+    53,
+    22,
+    37
+   ]
+  },
+  {
+   "size": 8,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "BPPPBBYY",
+    "PTTYRRBY",
+    "YRTTTRBB",
+    "YRYPYYRB",
+    "YBBPBBYR",
+    "TBTRPPPR",
+    "TBBPPPYR",
+    "TTTTRRRR"
+   ],
+   "start": [
+    0,
+    4
+   ],
+   "end": [
+    8,
+    4
+   ],
+   "solution": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     4
+    ]
+   ],
+   "meta": {
+    "steps": 18,
+    "turns": 10,
+    "counts": {
+     "R": 7,
+     "Y": 6,
+     "T": 6,
+     "B": 7,
+     "P": 6
+    }
+   },
+   "bucket": "hard",
+   "tag": "recolor-split-8x8",
+   "baseId": 254,
+   "splitColor": "Y",
+   "recolorTarget": [
+    7,
+    12,
+    6,
+    7
+   ],
+   "recolorMoves": 3,
+   "dpCalls": 5,
+   "patchA": [
+    28,
+    27,
+    24,
+    16,
+    8,
+    1
+   ],
+   "patchB": [
+    30,
+    38,
+    46,
+    45,
+    37,
+    53
+   ]
+  },
+  {
+   "size": 8,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "YBBBYYYB",
+    "YRRTYBBP",
+    "RRPPRRRP",
+    "BTYPBTTP",
+    "RBBPYBYY",
+    "RPTTBBPT",
+    "RPPPBYYT",
+    "RRRRTTTT"
+   ],
+   "start": [
+    0,
+    4
+   ],
+   "end": [
+    8,
+    4
+   ],
+   "solution": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     4
+    ]
+   ],
+   "meta": {
+    "steps": 20,
+    "turns": 10,
+    "counts": {
+     "R": 7,
+     "Y": 6,
+     "T": 6,
+     "B": 7,
+     "P": 6
+    }
+   },
+   "bucket": "expert",
+   "tag": "recolor-split-8x8",
+   "baseId": 256,
+   "splitColor": "Y",
+   "recolorTarget": [
+    7,
+    12,
+    6,
+    7
+   ],
+   "recolorMoves": 3,
+   "dpCalls": 3,
+   "patchA": [
+    28,
+    27,
+    26,
+    57,
+    59,
+    58
+   ],
+   "patchB": [
+    22,
+    14,
+    13,
+    30,
+    18,
+    53
+   ]
+  },
+  {
+   "size": 8,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "YRPPRYYR",
+    "PYRBRPYR",
+    "PBTYBBBY",
+    "PTYRBRTY",
+    "RYRRBPPB",
+    "TYTTTPPB",
+    "TYYYPPRB",
+    "TTTTBBBB"
+   ],
+   "start": [
+    0,
+    4
+   ],
+   "end": [
+    8,
+    4
+   ],
+   "solution": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     4
+    ]
+   ],
+   "meta": {
+    "steps": 22,
+    "turns": 12,
+    "counts": {
+     "R": 6,
+     "Y": 7,
+     "T": 6,
+     "B": 7,
+     "P": 6
+    }
+   },
+   "bucket": "expert",
+   "tag": "recolor-split-8x8",
+   "baseId": 257,
+   "splitColor": "R",
+   "recolorTarget": [
+    12,
+    7,
+    6,
+    7
+   ],
+   "recolorMoves": 3,
+   "dpCalls": 3,
+   "patchA": [
+    3,
+    2,
+    1,
+    24,
+    41,
+    16
+   ],
+   "patchB": [
+    52,
+    53,
+    44,
+    45,
+    46,
+    38
+   ]
+  },
+  {
+   "size": 8,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "BTPTBBBT",
+    "PYTRRPTB",
+    "PBRRBRTP",
+    "PRBRBBYB",
+    "TRBYBTTB",
+    "YTYYYPPR",
+    "YTTPPPPR",
+    "YYYYRRRR"
+   ],
+   "start": [
+    0,
+    4
+   ],
+   "end": [
+    8,
+    4
+   ],
+   "solution": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     4
+    ]
+   ],
+   "meta": {
+    "steps": 22,
+    "turns": 14,
+    "counts": {
+     "R": 7,
+     "Y": 6,
+     "T": 6,
+     "B": 7,
+     "P": 6
+    }
+   },
+   "bucket": "expert",
+   "tag": "recolor-split-8x8",
+   "baseId": 258,
+   "splitColor": "T",
+   "recolorTarget": [
+    7,
+    6,
+    12,
+    7
+   ],
+   "recolorMoves": 3,
+   "dpCalls": 3,
+   "patchA": [
+    3,
+    2,
+    1,
+    58,
+    16,
+    41
+   ],
+   "patchB": [
+    38,
+    46,
+    54,
+    30,
+    45,
+    53
    ]
   }
  ]

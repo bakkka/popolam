@@ -372,7 +372,6 @@
   .brand-name {
     font-family: var(--n20-font-display);
     color: var(--n20-page-ink);
-    font-weight: var(--n20-brand-weight);
     letter-spacing: var(--n20-brand-tracking);
     text-transform: var(--n20-brand-transform);
     text-shadow: var(--n20-brand-shadow);
@@ -392,7 +391,6 @@
     border-radius: var(--n20-pill-radius);
     box-shadow: var(--n20-pill-shadow);
     font-family: var(--n20-font-ui);
-    font-weight: var(--n20-pill-weight, 800);
     letter-spacing: var(--n20-pill-tracking, 0px);
     text-transform: var(--n20-pill-transform, none);
   }
@@ -426,7 +424,6 @@
   .home-title {
     font-family: var(--n20-font-display);
     color: var(--n20-title-ink, var(--n20-page-ink));
-    font-weight: var(--n20-title-weight, 800);
     letter-spacing: var(--n20-title-spacing, 0.2px);
     text-transform: var(--n20-title-transform, none);
     text-shadow: var(--n20-title-shadow, none);
@@ -436,14 +433,12 @@
   .home-tagline {
     color: var(--n20-page-soft);
     font-family: var(--n20-tagline-font, var(--n20-font-body));
-    font-weight: var(--n20-tagline-weight, 600);
     line-height: var(--n20-tagline-leading, 1.4);
   }
 
   /* ---------- Главная: кнопки ---------- */
   .btn-primary {
     font-family: var(--n20-btn-font);
-    font-weight: var(--n20-btn-weight);
     letter-spacing: var(--n20-btn-tracking);
     text-transform: var(--n20-btn-transform);
     background: var(--n20-btn-bg);
@@ -480,7 +475,6 @@
     font-family: var(--n20-play-title-font, var(--n20-font-display));
     letter-spacing: var(--n20-play-title-tracking, 0.2px);
     text-transform: var(--n20-play-title-transform, none);
-    font-weight: var(--n20-play-title-weight, 900);
   }
 
   .play-copy small {
@@ -491,7 +485,6 @@
 
   .btn-soft {
     font-family: var(--n20-btn-font);
-    font-weight: var(--n20-soft-weight, 800);
     letter-spacing: var(--n20-soft-tracking, 0px);
     text-transform: var(--n20-soft-transform, none);
     background: var(--n20-soft-bg);
@@ -614,7 +607,6 @@
   .collection-copy b {
     color: var(--n20-card-ink);
     font-family: var(--n20-font-display);
-    font-weight: var(--n20-collection-title-weight, 700);
     letter-spacing: var(--n20-collection-title-spacing, 0px);
   }
 
@@ -711,7 +703,6 @@
   .level-name {
     font-family: var(--n20-font-display);
     color: var(--n20-page-ink);
-    font-weight: var(--n20-level-weight, 900);
     letter-spacing: var(--n20-level-tracking, 0.2px);
     text-transform: var(--n20-level-transform, none);
     text-shadow: var(--n20-level-shadow, none);
@@ -862,7 +853,6 @@
   .status {
     color: var(--n20-page-soft);
     font-family: var(--n20-font-ui);
-    font-weight: var(--n20-status-weight, 700);
     letter-spacing: var(--n20-status-tracking, 0px);
   }
 
@@ -911,7 +901,6 @@
   .set-tile b {
     color: var(--tile-ink, #ffffff);
     font-family: var(--n20-tile-font);
-    font-weight: var(--n20-tile-num-weight);
     text-shadow: var(--n20-tile-num-shadow);
   }
 
@@ -953,7 +942,6 @@
     border-radius: var(--n20-ctrl-radius);
     box-shadow: var(--n20-ctrl-shadow);
     font-family: var(--n20-font-ui);
-    font-weight: var(--n20-ctrl-weight, 800);
     letter-spacing: var(--n20-ctrl-tracking, 0px);
     text-transform: var(--n20-ctrl-transform, none);
   }
@@ -1007,7 +995,6 @@
   .modal-title {
     font-family: var(--n20-font-display);
     color: var(--n20-modal-ink);
-    font-weight: var(--n20-title-weight, 800);
     letter-spacing: var(--n20-modal-title-tracking, var(--n20-display-spacing));
     text-transform: var(--n20-display-transform);
     text-shadow: var(--n20-modal-title-shadow, none);
@@ -1200,7 +1187,6 @@
 
   .lvl-num {
     font-family: var(--n20-tier-font);
-    font-weight: var(--n20-tier-weight, 900);
   }
 
   .lvl-sub {
@@ -1384,7 +1370,6 @@
   .chest-title b {
     color: var(--n20-card-ink);
     font-family: var(--n20-display-in-card-font, var(--n20-font-display));
-    font-weight: 900;
   }
 
   .chest-title small,
@@ -1582,7 +1567,6 @@
   .tasks-heading {
     color: var(--n20-page-ink);
     font-family: var(--n20-font-display);
-    font-weight: var(--n20-title-weight, 800);
     letter-spacing: var(--n20-display-spacing);
     text-transform: var(--n20-display-transform);
     text-shadow: var(--n20-page-title-shadow, none);
@@ -1616,7 +1600,6 @@
     border-radius: var(--n20-chip-radius);
     box-shadow: var(--n20-chip-shadow);
     font-family: var(--n20-font-ui);
-    font-weight: var(--n20-chip-weight, 800);
   }
 
   .task-chip.active {
@@ -1634,7 +1617,6 @@
   .tasks-cat-intro b {
     color: var(--n20-page-ink);
     font-family: var(--n20-font-display);
-    font-weight: var(--n20-title-weight, 800);
     letter-spacing: var(--n20-display-spacing);
     text-transform: var(--n20-display-transform);
   }

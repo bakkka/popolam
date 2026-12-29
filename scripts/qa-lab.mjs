@@ -61,7 +61,7 @@ for (const design of designs) {
         'popolam.settings.v1',
         JSON.stringify({ designStyle: design, lineStyle: 'ribbon', panelStyle: 'set', sound: true }),
       );
-      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: completedAll, meta: { levelOrder: 2 } }));
+      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: completedAll, meta: { levelOrder: 3 } }));
     },
     { design, completedAll },
   );

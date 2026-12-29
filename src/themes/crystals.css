@@ -95,7 +95,6 @@
 
 :root[data-design="crystals"] .brand-name {
   font-family: var(--cr-head);
-  font-weight: 700;
   font-size: 22px;
   letter-spacing: 2.2px;
   line-height: 1;
@@ -106,7 +105,6 @@
   margin-top: 5px;
   font-family: "Segoe UI", Tahoma, Arial, sans-serif;
   font-size: 7.5px;
-  font-weight: 700;
   letter-spacing: 1.2px;
   text-transform: uppercase;
   color: #5d6c6e;
@@ -121,7 +119,6 @@
   background: rgba(255, 255, 255, 0.62);
   color: #222f32;
   font-family: var(--cr-head);
-  font-weight: 700;
   font-size: 11px;
   letter-spacing: 0.3px;
   box-shadow: 2px 2px 0 rgba(43, 57, 60, 0.2);
@@ -167,7 +164,6 @@
 
 :root[data-design="crystals"] .home-title {
   font-family: var(--cr-head);
-  font-weight: 700;
   font-size: 35px;
   letter-spacing: 1.2px;
   color: var(--cr-ink);
@@ -178,7 +174,6 @@
 :root[data-design="crystals"] .home-tagline {
   font-family: var(--cr-note);
   font-style: italic;
-  font-weight: 600;
   font-size: 13.5px;
   line-height: 1.4;
   color: #3a4b4e;
@@ -232,7 +227,6 @@
 
 :root[data-design="crystals"] .play-copy b {
   font-family: var(--cr-head);
-  font-weight: 700;
   font-size: 23px;
   letter-spacing: 0.3px;
 }
@@ -240,7 +234,6 @@
 :root[data-design="crystals"] .play-copy small {
   font-family: var(--cr-note);
   font-size: 11px;
-  font-weight: 700;
   letter-spacing: 0.1px;
   color: #5d3a12;
   opacity: 0.95;
@@ -254,7 +247,6 @@
   border: 1.5px solid #2c3a3d;
   color: #1f2b2e;
   font-family: var(--cr-head);
-  font-weight: 700;
   font-size: 15px;
   letter-spacing: 0.4px;
   box-shadow:
@@ -288,7 +280,6 @@
   align-items: center;
   font-family: var(--cr-mono);
   font-size: 8.5px;
-  font-weight: 700;
   letter-spacing: 1.2px;
   text-transform: uppercase;
   color: #405154;
@@ -297,7 +288,6 @@
 :root[data-design="crystals"] .hp-row b {
   font-family: var(--cr-head);
   font-size: 15px;
-  font-weight: 700;
   letter-spacing: 0.3px;
   text-transform: none;
   color: #1f2b2e;
@@ -331,7 +321,6 @@
 
 :root[data-design="crystals"] .lab-title {
   font-family: var(--cr-head);
-  font-weight: 700;
   font-size: 12.5px;
   letter-spacing: 0.4px;
   color: #1f2b2e;
@@ -340,7 +329,6 @@
 :root[data-design="crystals"] .lab-title small {
   font-family: var(--cr-mono);
   font-size: 8px;
-  font-weight: 700;
   letter-spacing: 0.2px;
   color: var(--cr-muted);
   margin-left: 4px;
@@ -356,7 +344,6 @@
   color: #dff6f2;
   font-family: var(--cr-mono);
   font-size: 8.5px;
-  font-weight: 700;
   letter-spacing: 0.1px;
   box-shadow:
     0 2px 0 var(--cr-steel),
@@ -389,7 +376,6 @@
   width: 58px;
   font-family: var(--cr-mono);
   font-size: 7.5px;
-  font-weight: 700;
   letter-spacing: 0.6px;
   text-transform: uppercase;
   color: var(--cr-muted);
@@ -409,7 +395,6 @@
   color: #263639;
   font-family: var(--cr-head);
   font-size: 9.5px;
-  font-weight: 700;
   letter-spacing: 0.2px;
   box-shadow:
     0 2px 0 #c3cdca,
@@ -446,7 +431,6 @@
 :root[data-design="crystals"] .home-foot {
   font-family: var(--cr-mono);
   font-size: 7.5px;
-  font-weight: 700;
   letter-spacing: 1.3px;
   text-transform: uppercase;
   color: rgba(58, 74, 77, 0.68);
@@ -489,7 +473,6 @@
 
 :root[data-design="crystals"] .level-name {
   font-family: var(--cr-head);
-  font-weight: 700;
   font-size: 19px;
   letter-spacing: 0.4px;
   color: #1b2528;
@@ -499,7 +482,6 @@
   margin-top: 3px;
   font-family: var(--cr-mono);
   font-size: 8px;
-  font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: #5d6c6e;
@@ -515,7 +497,6 @@
   color: #1f2b2e;
   font-family: var(--cr-mono);
   font-size: 14px;
-  font-weight: 700;
   letter-spacing: 0.6px;
   box-shadow: 2px 2px 0 rgba(43, 57, 60, 0.2);
 }
@@ -681,24 +662,20 @@
 :root[data-design="crystals"] .status {
   font-family: var(--cr-note);
   font-size: 12.5px;
-  font-weight: 600;
   line-height: 1.3;
   color: var(--cr-ink-2);
 }
 
 :root[data-design="crystals"] .status.error {
   color: #c33d57;
-  font-weight: 700;
 }
 
 :root[data-design="crystals"] .status.success {
   color: #0f7a70;
-  font-weight: 700;
 }
 
 :root[data-design="crystals"] .status.hint {
   color: var(--cr-amber-deep);
-  font-weight: 700;
 }
 
 /* ---------- Панель цветов: светлые карточки-реестры ---------- */
@@ -769,7 +746,6 @@
 :root[data-design="crystals"] .set-tile b {
   font-family: var(--cr-head);
   font-size: 23px;
-  font-weight: 700;
   letter-spacing: 0;
   color: var(--c-num);
   transform: none;
@@ -800,7 +776,6 @@
 :root[data-design="crystals"] .half-label {
   font-family: var(--cr-mono);
   font-size: 7.5px;
-  font-weight: 700;
   letter-spacing: 1.1px;
   color: #405154;
 }
@@ -850,7 +825,6 @@
   color: var(--cr-cyan);
   font-family: var(--cr-head);
   font-size: 20px;
-  font-weight: 700;
   padding-bottom: 1px;
   box-shadow:
     0 3px 0 var(--cr-steel),
@@ -877,7 +851,6 @@
 
 :root[data-design="crystals"] .panel-title {
   font-family: var(--cr-head);
-  font-weight: 700;
   font-size: 14.5px;
   letter-spacing: 0.2px;
   color: #1f2b2e;
@@ -886,7 +859,6 @@
 :root[data-design="crystals"] .panel-sub {
   font-family: var(--cr-mono);
   font-size: 8.5px;
-  font-weight: 700;
   letter-spacing: 0.6px;
   text-transform: uppercase;
   color: var(--cr-muted);
@@ -960,7 +932,6 @@
   color: #263639;
   font-family: var(--cr-head);
   font-size: 8.5px;
-  font-weight: 700;
   letter-spacing: 0.2px;
   box-shadow:
     0 4px 0 var(--cr-steel-2),
@@ -1027,7 +998,6 @@
 
 :root[data-design="crystals"] .hint-copy b {
   font-family: var(--cr-head);
-  font-weight: 700;
   font-size: 16.5px;
   letter-spacing: 0.2px;
 }
@@ -1036,7 +1006,6 @@
   margin-top: 2px;
   font-family: var(--cr-note);
   font-size: 9px;
-  font-weight: 700;
   letter-spacing: 0.1px;
   color: #5d3a12;
   opacity: 0.95;
@@ -1062,7 +1031,6 @@
 
 :root[data-design="crystals"] .modal-title {
   font-family: var(--cr-head);
-  font-weight: 700;
   letter-spacing: 0.4px;
   color: #1f2b2e;
 }
@@ -1070,7 +1038,6 @@
 :root[data-design="crystals"] .modal-sub {
   font-family: var(--cr-mono);
   font-size: 9px;
-  font-weight: 700;
   letter-spacing: 0.8px;
   text-transform: uppercase;
   color: var(--cr-muted);
@@ -1119,14 +1086,12 @@
 
 :root[data-design="crystals"] .rstat b {
   font-family: var(--cr-head);
-  font-weight: 700;
   color: #1f2b2e;
 }
 
 :root[data-design="crystals"] .rstat span {
   font-family: var(--cr-mono);
   font-size: 7.5px;
-  font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
   color: var(--cr-muted);
@@ -1136,14 +1101,12 @@
   height: 58px;
   border-radius: 14px;
   font-family: var(--cr-head);
-  font-weight: 700;
   font-size: 19px;
   letter-spacing: 0.2px;
 }
 
 :root[data-design="crystals"] .link-btn {
   font-family: var(--cr-head);
-  font-weight: 700;
   font-size: 11.5px;
   letter-spacing: 0.3px;
   color: #147a73;
@@ -1188,14 +1151,12 @@
 
 :root[data-design="crystals"] .lvl-num {
   font-family: var(--cr-head);
-  font-weight: 700;
   font-size: 19px;
 }
 
 :root[data-design="crystals"] .lvl-sub {
   font-family: var(--cr-mono);
   font-size: 7.5px;
-  font-weight: 700;
   letter-spacing: 0.4px;
   color: #5d6c6e;
 }
@@ -1251,7 +1212,6 @@
     0 12px 22px rgba(10, 18, 20, 0.4);
   font-family: var(--cr-head);
   font-size: 12px;
-  font-weight: 700;
   letter-spacing: 0.2px;
 }
 
@@ -1393,7 +1353,6 @@
 
 :root[data-design="crystals"] .ideas-section h3 {
   font-family: var(--cr-head);
-  font-weight: 700;
   letter-spacing: 0.3px;
   color: #1f2b2e;
 }
@@ -1401,7 +1360,6 @@
 :root[data-design="crystals"] .ideas-section h3 span {
   font-family: var(--cr-mono);
   font-size: 8px;
-  font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
   color: var(--cr-muted);

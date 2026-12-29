@@ -34,7 +34,7 @@ async function openPage(completed = null) {
   });
   if (completed) {
     await page.addInitScript((completed) => {
-      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed, meta: { levelOrder: 2 } }));
+      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed, meta: { levelOrder: 3 } }));
     }, completed);
   }
   await page.goto(BASE, { waitUntil: 'networkidle' });

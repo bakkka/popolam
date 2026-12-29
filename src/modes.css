@@ -1,0 +1,677 @@
+/* =====================================================================
+ *  Новые режимы «Пополам»: «Натрое» (tri) и «Хамелеоны» (wild)
+ *  Все стили изолированы классами .mode-*, .tri-*, .wild-* и не меняют
+ *  внешний вид классических 258 уровней.
+ * ===================================================================== */
+
+/* ---------- Карточки новых режимов на главной ---------- */
+.home-modes {
+  width: 100%;
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.mode-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 8px 9px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  text-align: left;
+  box-shadow: 0 6px 16px rgba(47, 76, 80, 0.12), inset 0 1px 0 #fff;
+  transition: transform 0.15s ease;
+}
+
+.mode-card:active {
+  transform: translateY(2px);
+}
+
+.mode-tri {
+  background: linear-gradient(180deg, #eef7f5, #d9ecea);
+}
+
+.mode-wild {
+  background: linear-gradient(180deg, #efedfb, #ddd8f5);
+}
+
+.mode-ico {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #fffaf2;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.mode-tri .mode-ico {
+  background: linear-gradient(180deg, #5aa6ad, #3a7f89);
+  box-shadow: 0 3px 0 #2b5f68, inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.mode-wild .mode-ico {
+  background: linear-gradient(155deg, #6d5bd0 0%, #46389a 55%, #2a2a66 100%);
+  box-shadow: 0 3px 0 #241d58, inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.mode-ico svg {
+  width: 21px;
+  height: 21px;
+  display: block;
+}
+
+.mode-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mode-copy b {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: #2c5159;
+  line-height: 1.1;
+}
+
+.mode-copy small {
+  font-size: 10px;
+  font-weight: 800;
+  color: #63807f;
+  line-height: 1.25;
+}
+
+.mode-wild .mode-copy b {
+  color: #3a2f7a;
+}
+
+.mode-wild .mode-copy small {
+  color: #6e68a3;
+}
+
+@media (max-width: 380px) {
+  .mode-card {
+    padding: 7px 7px;
+    gap: 6px;
+  }
+  .mode-ico {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+  }
+  .mode-ico svg {
+    width: 18px;
+    height: 18px;
+  }
+  .mode-copy b {
+    font-size: 13px;
+  }
+  .mode-copy small {
+    font-size: 9px;
+  }
+}
+
+@media (max-height: 740px) {
+  .home-modes {
+    margin-top: 8px;
+  }
+  .mode-card {
+    min-height: 48px;
+    padding: 6px 8px;
+    border-radius: 17px;
+  }
+}
+
+/* ---------- Модалки списков уровней новых режимов ---------- */
+.tri-modal .icon-btn,
+.wild-modal .icon-btn {
+  width: 38px;
+  height: 38px;
+  background: #f3ebde;
+  box-shadow: inset 0 2px 4px rgba(83, 62, 38, 0.07);
+}
+
+.tri-rules {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 11px;
+  border-radius: 18px;
+  background: #f3ebde;
+  box-shadow: inset 0 2px 4px rgba(83, 62, 38, 0.07);
+}
+
+.tri-rules span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #5c6e6c;
+  line-height: 1.3;
+}
+
+.tri-rules b {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 900;
+  color: #fffaf2;
+  background: linear-gradient(180deg, #5aa6ad, #3a7f89);
+}
+
+.wild-rules b {
+  background: linear-gradient(155deg, #6d5bd0, #3f338c);
+}
+
+.rule-q {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin: 0 2px;
+  flex: none;
+  border-radius: 50%;
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #f4f0ff;
+  background: linear-gradient(155deg, #51429f, #2a2a66);
+  box-shadow: inset 0 0 0 1.5px rgba(216, 206, 255, 0.55), 0 1px 0 rgba(20, 16, 60, 0.35);
+}
+
+.tri-grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.tri-grid .level-btn {
+  height: 68px;
+  border-radius: 18px;
+}
+
+.tri-grid .lvl-num {
+  font-size: 21px;
+}
+
+.tri-grid .lvl-sub {
+  font-size: 10px;
+}
+
+.wild-chip {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+  padding: 1px 5px;
+  border-radius: 8px;
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0;
+  color: #f4f0ff;
+  background: linear-gradient(155deg, #6d5bd0, #3f338c 60%, #2a2a66);
+  box-shadow: 0 1px 0 rgba(20, 16, 60, 0.4);
+  vertical-align: middle;
+}
+
+/* ---------- «Натрое»: засечки ① ②, второй слой линии ---------- */
+.cut-layer .tri-markers .tri-pair {
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+
+.cut-layer .tri-markers .tri-pair.is-active {
+  opacity: 1;
+}
+
+.cut-layer .tri-markers .tri-notch-disc {
+  stroke: #fffaf2;
+  stroke-width: 0.055;
+}
+
+.cut-layer .tri-markers .tri-line-0 .tri-notch-disc {
+  fill: #2f8591;
+}
+
+.cut-layer .tri-markers .tri-line-1 .tri-notch-disc {
+  fill: #d4852a;
+}
+
+.cut-layer .tri-markers .tri-notch-num {
+  font-family: inherit;
+  font-size: 0.27px;
+  font-weight: 900;
+  fill: #fffaf2;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cut-layer.tri-other-layer {
+  z-index: 2;
+}
+
+.tri-other-layer .line-group polyline {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tri-other-layer .other-halo {
+  stroke: rgba(255, 250, 240, 0.97);
+  stroke-width: 0.21;
+}
+
+.tri-other-layer .other-main {
+  stroke: #2f484d;
+  stroke-width: 0.095;
+  transition: stroke 0.2s;
+}
+
+.tri-other-layer.invalid .other-main {
+  stroke: #c7544a;
+}
+
+.tri-other-layer.success .other-main {
+  stroke: #2f6f79;
+}
+
+.tri-game .level-name,
+.wild-game .level-name {
+  font-size: 16px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.tri-game .level-sub,
+.wild-game .level-sub {
+  white-space: nowrap;
+}
+
+/* ---------- «Хамелеоны»: таинственные клетки ---------- */
+.board .cell.wild {
+  background:
+    radial-gradient(circle at 24% 24%, rgba(244, 240, 255, 0.9) 0 2.4%, rgba(244, 240, 255, 0) 4%),
+    radial-gradient(circle at 80% 20%, rgba(244, 240, 255, 0.7) 0 1.8%, rgba(244, 240, 255, 0) 3.2%),
+    radial-gradient(circle at 26% 78%, rgba(186, 230, 253, 0.65) 0 1.9%, rgba(186, 230, 253, 0) 3.4%),
+    radial-gradient(circle at 76% 74%, rgba(216, 206, 255, 0.55) 0 1.6%, rgba(216, 206, 255, 0) 3%),
+    radial-gradient(95% 75% at 30% 18%, rgba(160, 140, 255, 0.6) 0%, rgba(160, 140, 255, 0) 58%),
+    radial-gradient(80% 65% at 78% 88%, rgba(94, 234, 212, 0.32) 0%, rgba(94, 234, 212, 0) 60%),
+    linear-gradient(155deg, #2a2257 0%, #3a2c72 46%, #1d244e 100%) !important;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -5px 0 rgba(0, 0, 0, 0.3),
+    inset 0 -12px 16px rgba(0, 0, 0, 0.22),
+    0 4px 0 rgba(18, 18, 52, 0.55),
+    0 8px 14px rgba(24, 26, 62, 0.3),
+    0 0 14px rgba(139, 120, 255, 0.3) !important;
+  animation: wildMystery 3.6s ease-in-out infinite;
+}
+
+@keyframes wildMystery {
+  0%,
+  100% {
+    filter: brightness(1) saturate(1);
+  }
+  50% {
+    filter: brightness(1.18) saturate(1.12);
+  }
+}
+
+@keyframes wildPick {
+  0%,
+  100% {
+    filter: brightness(1.04);
+  }
+  50% {
+    filter: brightness(1.3);
+  }
+}
+
+/* Клетка стала интерактивной после проведения линии: мягкое золотистое кольцо и пульс */
+.board .cell.wild.pickable {
+  cursor: pointer;
+}
+
+.board .cell.wild.pickable:not(.assigned) {
+  outline: 2px solid rgba(253, 224, 130, 0.95);
+  outline-offset: 1px;
+  animation: wildPick 1.25s ease-in-out infinite;
+}
+
+/* Назначенный цвет: клетка окрашивается в выбранный цвет, «?» остаётся маленькой меткой в углу */
+.board .cell.wild.assigned {
+  background:
+    radial-gradient(120% 85% at 28% 12%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 46%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 42%, rgba(0, 0, 0, 0.06) 100%),
+    var(--c, #8a7bd8) !important;
+  background-size: 100% 100% !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    inset 2px 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 -5px 0 rgba(0, 0, 0, 0.12),
+    inset 0 -12px 16px rgba(0, 0, 0, 0.1),
+    0 4px 0 rgba(42, 66, 70, 0.2),
+    0 8px 14px rgba(42, 76, 80, 0.16),
+    inset 0 0 0 2px rgba(255, 250, 242, 0.78) !important;
+  animation: none !important;
+  outline: none;
+}
+
+.board .cell.wild.assigned.pickable {
+  cursor: pointer;
+}
+
+.board .cell.wild.assigned.pickable:not(:disabled):active {
+  filter: brightness(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board .cell.wild,
+  .board .cell.wild.pickable:not(.assigned) {
+    animation: none !important;
+  }
+}
+
+.cell .wild-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 68%;
+  height: 68%;
+  transform: translate(-50%, -50%);
+  display: block;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cell .wild-badge svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* У назначенной клетки «?» уменьшается и переезжает в правый верхний угол как метка */
+.board .cell.wild.assigned .wild-badge {
+  left: auto;
+  top: 6%;
+  right: 6%;
+  width: 34%;
+  height: 34%;
+  transform: none;
+  opacity: 0.96;
+}
+
+/* Панель цветов «Хамелеонов» */
+.panel-set.wild-panel {
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 10px 11px;
+}
+
+.wild-panel .set-row {
+  gap: 7px;
+}
+
+.wild-panel .set-tile {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+}
+
+.wild-panel .set-tile b {
+  font-size: 26px;
+}
+
+.wild-panel .set-tile.c-wild {
+  --c-num: #f4f0ff;
+  background:
+    radial-gradient(circle at 26% 24%, rgba(244, 240, 255, 0.85) 0 3%, rgba(244, 240, 255, 0) 5%),
+    radial-gradient(circle at 78% 72%, rgba(186, 230, 253, 0.6) 0 2.4%, rgba(186, 230, 253, 0) 4.2%),
+    radial-gradient(95% 75% at 30% 18%, rgba(160, 140, 255, 0.6) 0%, rgba(160, 140, 255, 0) 58%),
+    linear-gradient(155deg, #2a2257 0%, #3a2c72 46%, #1d244e 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -5px 0 rgba(0, 0, 0, 0.26),
+    0 3px 0 rgba(18, 18, 52, 0.5),
+    0 7px 11px rgba(24, 26, 62, 0.25);
+}
+
+.wild-panel .set-tile.c-wild b {
+  text-shadow: 0 2px 3px rgba(10, 10, 30, 0.6);
+}
+
+.wild-tile-glyph {
+  position: absolute;
+  z-index: 2;
+  top: 5px;
+  right: 7px;
+  font-style: normal;
+  font-weight: 900;
+  font-size: 14px;
+  line-height: 1;
+  color: #f4f0ff;
+  text-shadow: 0 1px 0 rgba(10, 10, 30, 0.55);
+  pointer-events: none;
+}
+
+.wild-note {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #74837f;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.wild-note b {
+  color: #a8641b;
+  font-weight: 900;
+}
+
+.wild-q {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  margin: 0 1px;
+  border-radius: 50%;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 900;
+  color: #f4f0ff;
+  background: linear-gradient(155deg, #5b4bb2, #2a2a66);
+  box-shadow: inset 0 0 0 1.3px rgba(216, 206, 255, 0.55);
+  vertical-align: -2px;
+}
+
+/* Всплывающая палитра выбора цвета таинственной клетки */
+#wild-picker-root {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  font-family: inherit;
+}
+
+.wild-picker-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: auto;
+  background: rgba(16, 20, 38, 0.26);
+}
+
+.wild-picker {
+  position: fixed;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 11px 11px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #fffaf2, #fbf4e9);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 18px 40px rgba(16, 30, 44, 0.36), inset 0 2px 0 #fff;
+  max-width: calc(100vw - 16px);
+  animation: popIn var(--modal-dur, 0.24s) var(--modal-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+.wild-picker-title {
+  font-size: 12px;
+  font-weight: 900;
+  color: #33585c;
+  text-align: center;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.wild-picker-row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.wild-pick-btn {
+  width: 58px;
+  padding: 5px 2px 6px;
+  border-radius: 15px;
+  border: 2px solid transparent;
+  background: #f4ecdf;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  box-shadow: inset 0 2px 4px rgba(83, 62, 38, 0.07);
+  transition: transform 0.12s ease;
+}
+
+.wild-pick-btn:active {
+  transform: translateY(2px);
+}
+
+.wild-pick-btn.current {
+  border-color: var(--amber, #eead4d);
+  background: #fff6e6;
+  box-shadow: 0 0 0 3px rgba(238, 173, 77, 0.18);
+}
+
+.wild-pick-swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--c);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 -3px 0 rgba(0, 0, 0, 0.16), 0 2px 0 rgba(0, 0, 0, 0.14);
+}
+
+.wild-pick-swatch svg {
+  width: 62%;
+  height: 62%;
+  display: block;
+}
+
+.wild-pick-btn span {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #5c6e6c;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.wild-pick-btn.current span {
+  color: #8a5314;
+}
+
+.result-extra-note {
+  margin-top: -6px;
+  margin-bottom: 10px;
+  color: #5a4a8a;
+}
+
+.tri-result-modal .modal-links,
+.wild-result-modal .modal-links {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+
+.tri-result-modal .link-btn,
+.wild-result-modal .link-btn {
+  white-space: nowrap;
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .wild-panel {
+    gap: 2px;
+    padding: 4px 8px 5px;
+  }
+  .wild-panel .set-row {
+    gap: 5px;
+  }
+  .wild-panel .set-tile {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+  .wild-panel .set-tile b {
+    font-size: 19px;
+  }
+  .wild-tile-glyph {
+    top: 2px;
+    right: 4px;
+    font-size: 11px;
+  }
+  .wild-note {
+    display: none;
+  }
+  .tri-game .level-name,
+  .wild-game .level-name {
+    font-size: 18px;
+  }
+  .tri-grid .level-btn {
+    height: 58px;
+  }
+  .wild-picker {
+    padding: 7px 9px 8px;
+    gap: 5px;
+    border-radius: 16px;
+  }
+  .wild-pick-btn {
+    width: 50px;
+    padding: 4px 2px 5px;
+  }
+  .wild-pick-swatch {
+    width: 24px;
+    height: 24px;
+  }
+  .wild-pick-btn span {
+    font-size: 8.5px;
+  }
+}
+
+/* Маркер уровней «Натрое» в общем списке уровней */
+.level-btn .tri-dot,
+.levels-legend .tri-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-left: 4px;
+  vertical-align: middle;
+  border-radius: 2px;
+  background: linear-gradient(90deg, currentColor 0 30%, transparent 30% 70%, currentColor 70% 100%);
+  opacity: 0.78;
+}
+.levels-legend .tri-dot {
+  margin-left: 0;
+}
+

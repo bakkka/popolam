@@ -96,7 +96,6 @@
 
 :root[data-design="bauhaus"] .brand-name {
   font-family: var(--bh-display);
-  font-weight: 400;
   font-size: 25px;
   letter-spacing: 1.2px;
   line-height: 0.95;
@@ -107,7 +106,6 @@
   margin-top: 5px;
   font-family: var(--bh-cond);
   font-size: 7.5px;
-  font-weight: 700;
   letter-spacing: 1.1px;
   text-transform: uppercase;
   color: var(--bh-ink);
@@ -123,7 +121,6 @@
   color: var(--bh-ink);
   font-family: var(--bh-cond);
   font-size: 10.5px;
-  font-weight: 700;
   letter-spacing: 0.8px;
   text-transform: uppercase;
   box-shadow: 3px 3px 0 var(--bh-ink);
@@ -156,7 +153,6 @@
 
 :root[data-design="bauhaus"] .home-title {
   font-family: var(--bh-display);
-  font-weight: 400;
   font-size: 37px;
   line-height: 1;
   letter-spacing: 2px;
@@ -178,7 +174,6 @@
   box-shadow: 4px 4px 0 var(--bh-yellow);
   font-family: var(--bh-cond);
   font-size: 10.5px;
-  font-weight: 700;
   line-height: 1.35;
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -242,7 +237,6 @@
 
 :root[data-design="bauhaus"] .play-copy b {
   font-family: var(--bh-display);
-  font-weight: 400;
   font-size: 25px;
   letter-spacing: 1.4px;
   text-transform: uppercase;
@@ -252,7 +246,6 @@
 :root[data-design="bauhaus"] .play-copy small {
   font-family: var(--bh-cond);
   font-size: 9.5px;
-  font-weight: 700;
   letter-spacing: 1.1px;
   text-transform: uppercase;
   color: var(--bh-ink);
@@ -267,7 +260,6 @@
   border: 3px solid var(--bh-ink);
   color: var(--bh-ink);
   font-family: var(--bh-display);
-  font-weight: 400;
   font-size: 16px;
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -293,7 +285,6 @@
   align-items: center;
   font-family: var(--bh-cond);
   font-size: 9.5px;
-  font-weight: 700;
   letter-spacing: 1.2px;
   text-transform: uppercase;
   color: var(--bh-ink);
@@ -302,7 +293,6 @@
 :root[data-design="bauhaus"] .hp-row b {
   font-family: var(--bh-display);
   font-size: 17px;
-  font-weight: 400;
   letter-spacing: 1px;
   color: var(--bh-ink);
 }
@@ -349,7 +339,6 @@
 :root[data-design="bauhaus"] .lab-title {
   font-family: var(--bh-display);
   font-size: 12px;
-  font-weight: 400;
   letter-spacing: 1.1px;
   text-transform: uppercase;
   color: var(--bh-paper);
@@ -360,7 +349,6 @@
 :root[data-design="bauhaus"] .lab-title small {
   font-family: var(--bh-cond);
   font-size: 7.5px;
-  font-weight: 700;
   letter-spacing: 0.6px;
   text-transform: uppercase;
   color: var(--bh-yellow);
@@ -377,7 +365,6 @@
   color: var(--bh-ink);
   font-family: var(--bh-cond);
   font-size: 8px;
-  font-weight: 700;
   letter-spacing: 0.4px;
   text-transform: uppercase;
   box-shadow: 2px 2px 0 var(--bh-red);
@@ -411,7 +398,6 @@
   padding-left: 0;
   font-family: var(--bh-cond);
   font-size: 8px;
-  font-weight: 700;
   letter-spacing: 0.8px;
   text-transform: uppercase;
   color: var(--bh-ink);
@@ -432,7 +418,6 @@
   color: var(--bh-ink);
   font-family: var(--bh-cond);
   font-size: 8.5px;
-  font-weight: 700;
   letter-spacing: 0.3px;
   text-transform: uppercase;
   box-shadow: 2px 2px 0 var(--bh-ink);
@@ -460,7 +445,6 @@
 :root[data-design="bauhaus"] .home-foot {
   font-family: var(--bh-cond);
   font-size: 7.5px;
-  font-weight: 700;
   letter-spacing: 1.6px;
   text-transform: uppercase;
   color: rgba(22, 19, 15, 0.68);
@@ -496,7 +480,6 @@
 
 :root[data-design="bauhaus"] .level-name {
   font-family: var(--bh-display);
-  font-weight: 400;
   font-size: 20px;
   letter-spacing: 1.2px;
   text-transform: uppercase;
@@ -507,7 +490,6 @@
   margin-top: 3px;
   font-family: var(--bh-cond);
   font-size: 8.5px;
-  font-weight: 700;
   letter-spacing: 1.4px;
   text-transform: uppercase;
   color: var(--bh-ink-soft);
@@ -522,7 +504,6 @@
   color: var(--bh-yellow);
   font-family: var(--bh-mono);
   font-size: 15px;
-  font-weight: 700;
   letter-spacing: 1px;
   box-shadow: 3px 3px 0 var(--bh-red);
 }
@@ -672,7 +653,6 @@
   margin-top: 3px;
   font-family: var(--bh-cond);
   font-size: 10.5px;
-  font-weight: 700;
   letter-spacing: 0.6px;
   text-transform: uppercase;
   line-height: 1.35;
@@ -777,7 +757,6 @@
 :root[data-design="bauhaus"] .set-tile b {
   font-family: var(--bh-display);
   font-size: 26px;
-  font-weight: 400;
   letter-spacing: 0;
   color: var(--c-num);
   transform: translateY(1px);
@@ -809,7 +788,6 @@
   color: var(--bh-paper);
   font-family: var(--bh-cond);
   font-size: 8px;
-  font-weight: 700;
   letter-spacing: 1.3px;
   line-height: 1.2;
 }
@@ -852,7 +830,6 @@
   color: var(--bh-yellow);
   font-family: var(--bh-display);
   font-size: 19px;
-  font-weight: 400;
   padding-bottom: 1px;
   box-shadow: 3px 3px 0 var(--bh-yellow);
 }
@@ -875,7 +852,6 @@
 :root[data-design="bauhaus"] .panel-title {
   font-family: var(--bh-display);
   font-size: 15px;
-  font-weight: 400;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--bh-paper);
@@ -884,7 +860,6 @@
 :root[data-design="bauhaus"] .panel-sub {
   font-family: var(--bh-cond);
   font-size: 8px;
-  font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: var(--bh-yellow);
@@ -951,7 +926,6 @@
   color: var(--bh-ink);
   font-family: var(--bh-cond);
   font-size: 8px;
-  font-weight: 700;
   letter-spacing: 0.2px;
   text-transform: uppercase;
   box-shadow: 3px 3px 0 var(--bh-ink);
@@ -1029,7 +1003,6 @@
 
 :root[data-design="bauhaus"] .hint-copy b {
   font-family: var(--bh-display);
-  font-weight: 400;
   font-size: 16px;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -1040,7 +1013,6 @@
   padding-right: 8px;
   font-family: var(--bh-cond);
   font-size: 7.5px;
-  font-weight: 700;
   letter-spacing: 0.4px;
   text-transform: uppercase;
   opacity: 0.85;
@@ -1065,7 +1037,6 @@
 
 :root[data-design="bauhaus"] .modal-title {
   font-family: var(--bh-display);
-  font-weight: 400;
   font-size: 31px;
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -1080,7 +1051,6 @@
   margin-top: 6px;
   font-family: var(--bh-cond);
   font-size: 9.5px;
-  font-weight: 700;
   letter-spacing: 1.2px;
   text-transform: uppercase;
   color: var(--bh-ink-soft);
@@ -1129,7 +1099,6 @@
 
 :root[data-design="bauhaus"] .rstat b {
   font-family: var(--bh-display);
-  font-weight: 400;
   font-size: 19px;
   letter-spacing: 0.5px;
   color: var(--bh-ink);
@@ -1139,7 +1108,6 @@
   margin-top: 3px;
   font-family: var(--bh-cond);
   font-size: 7.5px;
-  font-weight: 700;
   letter-spacing: 0.7px;
   text-transform: uppercase;
   color: var(--bh-ink-soft);
@@ -1149,7 +1117,6 @@
   height: 58px;
   border-radius: 0;
   font-family: var(--bh-display);
-  font-weight: 400;
   font-size: 19px;
   letter-spacing: 1.2px;
   text-transform: uppercase;
@@ -1162,7 +1129,6 @@
 :root[data-design="bauhaus"] .link-btn {
   font-family: var(--bh-cond);
   font-size: 10px;
-  font-weight: 700;
   letter-spacing: 0.9px;
   text-transform: uppercase;
   color: #cf2f1c;
@@ -1202,7 +1168,6 @@
 
 :root[data-design="bauhaus"] .lvl-num {
   font-family: var(--bh-display);
-  font-weight: 400;
   font-size: 19px;
   letter-spacing: 0.5px;
 }
@@ -1210,7 +1175,6 @@
 :root[data-design="bauhaus"] .lvl-sub {
   font-family: var(--bh-cond);
   font-size: 7.5px;
-  font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
   color: var(--bh-ink-soft);
@@ -1263,7 +1227,6 @@
   box-shadow: 4px 4px 0 var(--bh-red);
   font-family: var(--bh-cond);
   font-size: 10px;
-  font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
 }
@@ -1398,7 +1361,6 @@
 
 :root[data-design="bauhaus"] .ideas-section h3 {
   font-family: var(--bh-display);
-  font-weight: 400;
   letter-spacing: 1.2px;
   text-transform: uppercase;
   color: var(--bh-ink);
@@ -1407,7 +1369,6 @@
 :root[data-design="bauhaus"] .ideas-section h3 span {
   font-family: var(--bh-cond);
   font-size: 8px;
-  font-weight: 700;
   letter-spacing: 0.8px;
   text-transform: uppercase;
   color: var(--bh-ink-soft);

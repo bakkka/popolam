@@ -79,7 +79,6 @@
 
 :root[data-design="winter"] .brand-name {
   font-family: var(--w-label);
-  font-weight: 700;
   font-size: 21px;
   letter-spacing: 2.8px;
   color: #f6fbff;
@@ -89,7 +88,6 @@
 :root[data-design="winter"] .brand-sub {
   font-family: var(--w-label);
   font-size: 9.5px;
-  font-weight: 700;
   letter-spacing: 1.2px;
   text-transform: uppercase;
   color: #a9c8e8;
@@ -103,7 +101,6 @@
   color: #f2f9ff;
   font-family: var(--w-label);
   font-size: 12.5px;
-  font-weight: 700;
   letter-spacing: 0.6px;
   box-shadow: 0 4px 0 #081a38, 0 8px 14px rgba(2, 12, 32, 0.5), inset 0 1px 0 rgba(220, 240, 255, 0.4);
 }
@@ -136,7 +133,6 @@
 
 :root[data-design="winter"] .home-title {
   font-family: var(--serif);
-  font-weight: 400;
   font-size: 50px;
   line-height: 0.95;
   letter-spacing: 1.5px;
@@ -147,7 +143,6 @@
 
 :root[data-design="winter"] .home-tagline {
   color: #cfe4f8;
-  font-weight: 600;
 }
 
 /* Кнопки */
@@ -321,7 +316,6 @@
 
 :root[data-design="winter"] .level-name {
   font-family: var(--w-label);
-  font-weight: 700;
   font-size: 18px;
   letter-spacing: 0.8px;
   color: #f8fcff;
@@ -340,7 +334,6 @@
   background: linear-gradient(180deg, rgba(120, 176, 226, 0.34), rgba(40, 86, 144, 0.36));
   color: #f6fbff;
   font-family: Consolas, "Lucida Console", monospace;
-  font-weight: 700;
   border: 1px solid rgba(180, 224, 255, 0.55);
   box-shadow: 0 4px 0 rgba(6, 24, 52, 0.65), 0 8px 14px rgba(2, 12, 32, 0.45), inset 0 1px 0 rgba(230, 244, 255, 0.35);
 }
@@ -520,7 +513,6 @@
 
 :root[data-design="winter"] .set-tile b {
   font-family: var(--w-label);
-  font-weight: 700;
   font-size: 29px;
   color: #ffffff;
   text-shadow: 0 2px 0 rgba(8, 28, 64, 0.6);
@@ -592,7 +584,6 @@
 
 :root[data-design="winter"] .modal-title {
   font-family: var(--serif);
-  font-weight: 400;
   font-size: 44px;
   line-height: 0.95;
   color: #f8fcff;

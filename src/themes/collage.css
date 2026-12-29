@@ -91,7 +91,6 @@
 
 :root[data-design="collage"] .brand-name {
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 21px;
   letter-spacing: 2.6px;
   color: var(--col-navy);
@@ -101,7 +100,6 @@
 :root[data-design="collage"] .brand-sub {
   font-family: var(--col-script);
   font-size: 10px;
-  font-weight: 700;
   color: #5a4a3a;
 }
 
@@ -112,7 +110,6 @@
   background: linear-gradient(180deg, #fffdf8 0%, #f1e7d3 100%);
   color: var(--col-navy);
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 14px;
   box-shadow: 3px 3px 0 rgba(35, 50, 77, 0.22), 0 8px 12px rgba(47, 42, 38, 0.16);
 }
@@ -166,7 +163,6 @@
 :root[data-design="collage"] .home-title {
   display: inline-block;
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 38px;
   color: var(--col-navy);
   letter-spacing: 0.3px;
@@ -179,7 +175,6 @@
 :root[data-design="collage"] .home-tagline {
   font-family: var(--col-script);
   font-size: 12.5px;
-  font-weight: 700;
   line-height: 1.45;
   color: #4a3e33;
 }
@@ -213,7 +208,6 @@
   color: var(--col-navy);
   border: 2px dashed rgba(35, 50, 77, 0.36);
   font-family: var(--serif);
-  font-weight: 700;
   box-shadow: 3px 4px 0 rgba(35, 50, 77, 0.2), 0 10px 16px rgba(47, 42, 38, 0.16);
 }
 
@@ -303,7 +297,6 @@
 :root[data-design="collage"] .collection-copy .collection-next {
   color: var(--col-red-deep);
   font-family: var(--col-script);
-  font-weight: 700;
   font-size: 10px;
 }
 
@@ -354,7 +347,6 @@
   color: rgba(60, 44, 28, 0.62);
   font-family: var(--col-script);
   font-size: 11px;
-  font-weight: 700;
   letter-spacing: 0;
 }
 
@@ -377,7 +369,6 @@
 
 :root[data-design="collage"] .level-name {
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 19px;
   color: var(--col-navy);
   text-shadow: 1.5px 1.5px 0 rgba(255, 250, 238, 0.7);
@@ -385,7 +376,6 @@
 
 :root[data-design="collage"] .level-sub {
   font-family: var(--col-script);
-  font-weight: 700;
   font-size: 10.5px;
   color: #51443a;
   letter-spacing: 0;
@@ -397,7 +387,6 @@
   background: linear-gradient(180deg, #fffdf8, #f1e7d3);
   color: var(--col-navy);
   font-family: Consolas, "Lucida Console", monospace;
-  font-weight: 700;
   border: 2px dashed rgba(35, 50, 77, 0.36);
   box-shadow: 3px 3px 0 rgba(35, 50, 77, 0.2), 0 8px 12px rgba(47, 42, 38, 0.16);
 }
@@ -544,7 +533,6 @@
   color: #4a3e33;
   font-family: var(--col-script);
   font-size: 11.5px;
-  font-weight: 700;
 }
 
 :root[data-design="collage"] .status.success {
@@ -606,7 +594,6 @@
 
 :root[data-design="collage"] .set-tile b {
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 30px;
   color: #fffaf0;
   text-shadow: 0 2px 0 rgba(40, 24, 14, 0.4);
@@ -630,7 +617,6 @@
   border: 2px dashed rgba(35, 50, 77, 0.36);
   box-shadow: 3px 4px 0 rgba(35, 50, 77, 0.2), 0 8px 12px rgba(47, 42, 38, 0.16);
   font-family: var(--serif);
-  font-weight: 700;
   font-size: 10.5px;
 }
 
@@ -691,7 +677,6 @@
 
 :root[data-design="collage"] .modal-title {
   font-family: var(--serif);
-  font-weight: 700;
   color: var(--col-navy);
 }
 
@@ -846,7 +831,6 @@
   border: 2px solid #fbf6ea;
   border-radius: 12px;
   font-family: var(--col-script);
-  font-weight: 700;
   box-shadow: 3px 4px 0 rgba(47, 42, 38, 0.4), 0 10px 24px rgba(30, 24, 18, 0.4);
 }
 
