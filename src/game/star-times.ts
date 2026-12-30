@@ -19,11 +19,12 @@ for (const row of (raw as StarTimesFile).levels ?? []) {
   }
 }
 
-/** Запасные нормативы, если для уровня нет записи в star-times.json. */
-function fallbackStarTimes(level: Pick<Level, 'size' | 'difficulty' | 'mode'>): StarTimes {
-  const base = level.size === 4 ? 18 : level.size === 6 ? 55 : 110;
+/** Запасные нормативы, если для уровня нет записи в star-times.json (например, хардкор 9×9/10×10). */
+export function fallbackStarTimes(level: Pick<Level, 'size' | 'difficulty' | 'mode'>): StarTimes {
+  const base =
+    level.size <= 4 ? 18 : level.size <= 6 ? 55 : level.size <= 8 ? 110 : level.size === 9 ? 125 : 155;
   const diff = Math.max(1, Math.min(10, level.difficulty ?? 1));
-  const mult = level.mode === 'tri' ? 1.45 : level.mode === 'blocks' ? 1.25 : 1;
+  const mult = level.mode === 'tri' ? 1.35 : level.mode === 'blocks' ? 1.2 : 1;
   const three = Math.round(base * (0.55 + diff * 0.11) * mult) * 1000;
   return { three, two: Math.round((three * 1.8) / 1000) * 1000, one: Math.round((three * 2.8) / 1000) * 1000 };
 }

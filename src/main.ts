@@ -8,12 +8,13 @@ import './modes.css';
 import { loadThemeCss, preloadAllThemeCss } from './themes/registry';
 import { loadLineCss, preloadAllLineCss } from './game/line-css';
 import levelsJson from './data/levels.json';
+import hardcoreJson from './data/hardcore-levels.json';
 import type { ColorKey, CutValidation, Level, LevelResult, LevelsFile, Point, Progress } from './game/types';
 import { colorInfo } from './game/colors';
 import { blockAtStep, blockLookup, blockPlates, isBlockedStep, isBlocksLevel } from './game/blocks';
 import { difficultyLabel, getChapter, groupByChapters } from './game/chapters';
 import { formatTime, mismatchText, plural, samePoint, validateCut } from './game/board';
-import { starTimesForLevel, starsForTime, type StarTimes } from './game/star-times';
+import { fallbackStarTimes, starTimesForLevel, starsForTime, type StarTimes } from './game/star-times';
 import { loadProgress, saveProgress } from './game/storage';
 import { awardChallengeCoins, awardLevelCoins, getCoins, levelCoinValue, type LevelCoinAward } from './game/coins';
 import {
@@ -101,6 +102,53 @@ import {
 
 const DATA = levelsJson as unknown as LevelsFile;
 const LEVELS: Level[] = DATA.levels;
+const HARDCORE_DATA = hardcoreJson as unknown as LevelsFile;
+const HARDCORE_LEVELS: Level[] = HARDCORE_DATA.levels;
+const HARDCORE_KEY = 'popolam.hardcore.v1';
+
+interface HardcoreProgress {
+  completed: Record<string, LevelResult>;
+}
+
+function loadHardcoreProgress(): HardcoreProgress {
+  try {
+    const raw = localStorage.getItem(HARDCORE_KEY);
+    if (!raw) return { completed: {} };
+    const parsed = JSON.parse(raw) as { completed?: Record<string, unknown> };
+    const completed: Record<string, LevelResult> = {};
+    for (const [key, value] of Object.entries(parsed?.completed ?? {})) {
+      if (!value || typeof value !== 'object') continue;
+      const v = value as { timeMs?: unknown; stars?: unknown };
+      const timeMs = typeof v.timeMs === 'number' && Number.isFinite(v.timeMs) ? Math.max(0, v.timeMs) : 0;
+      const starsNum = typeof v.stars === 'number' && Number.isFinite(v.stars) ? Math.round(v.stars) : 0;
+      completed[key] = { timeMs, stars: Math.max(0, Math.min(3, starsNum)) };
+    }
+    return { completed };
+  } catch {
+    return { completed: {} };
+  }
+}
+
+function saveHardcoreProgress(): void {
+  try {
+    localStorage.setItem(HARDCORE_KEY, JSON.stringify(hardcoreProgress));
+  } catch {
+    // ignore
+  }
+}
+
+let hardcoreProgress: HardcoreProgress = loadHardcoreProgress();
+type PlayMode = 'campaign' | 'hardcore';
+let playMode: PlayMode = 'campaign';
+
+function hardcoreCompletedCount(): number {
+  return HARDCORE_LEVELS.filter((lvl) => hardcoreProgress.completed[String(lvl.id)]).length;
+}
+
+function hardcoreUnlocked(index: number): boolean {
+  if (index === 0) return true;
+  return Boolean(hardcoreProgress.completed[String(HARDCORE_LEVELS[index - 1].id)]);
+}
 const COLOR_ORDER: ColorKey[] = ['R', 'Y', 'T', 'B', 'P'];
 /** Палитра кубиков в герое главного экрана под выбранный дизайн (P — пятый цвет стиля). */
 const HERO_PALETTES: Record<DesignStyleId, Record<ColorKey, string>> = {
@@ -193,6 +241,7 @@ const ICON = {
   bulb: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 6c-9 0-16 7-16 15.5 0 5.4 2.8 9.3 6.2 12 1.2 1 2 2.5 2.2 4.1l.3 2.4h14.6l.3-2.4c.2-1.6 1-3.1 2.2-4.1 3.4-2.7 6.2-6.6 6.2-12C40 13 33 6 24 6z" fill="#f0aa38"/><path d="M19 43h10M20.5 46h7" stroke="#bc7823" stroke-width="3" stroke-linecap="round"/><path d="M17 24c2.5-4 5-6 7-6s4.5 2 7 6" stroke="#fff2cf" stroke-width="3.5" stroke-linecap="round"/></svg>`,
   close: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`,
   star: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.3 1.4 6.4L12 16.7 6.2 20l1.4-6.4L2.7 9.3l6.5-.7z"/></svg>`,
+  hardcore: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.4 2.2c.5 2.8-1.6 4.6-2.6 6.4-.8 1.4-.7 2.8.4 3.5 1.2.8 2.8.2 3-1.6 2 1.5 3.3 3.8 3.3 6.2 0 3.3-2.7 5.7-6 5.7s-6-2.4-6-5.7c0-2.7 1.4-4.6 2.8-6.5 1.4-1.9 2.6-3.4 2.6-5.6 1 .1 1.9.9 2.5 2.6z"/></svg>`,
   check: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   lock: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="10" rx="2.6" stroke="currentColor" stroke-width="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
   backspace: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5.5h10a2 2 0 012 2v9a2 2 0 01-2 2H9l-6-6.5L9 5.5z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M11.5 9.5l5 5M16.5 9.5l-5 5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>`,
@@ -448,6 +497,7 @@ function nextUnlockData(stats: UnlockStats): RewardCandidate | null {
 
 function renderHome(): void {
   currentView = 'home';
+  playMode = 'campaign';
   pausedLineAnims.clear();
   stopClock();
   currentLevel = null;
@@ -501,7 +551,14 @@ function renderHome(): void {
             <span class="play-ico">${ICON.play}</span>
             <span class="play-copy"><b>Играть</b><small>Уровень ${nextLevel.id} из ${LEVELS.length}</small></span>
           </button>
-          <button class="btn btn-soft" id="btnLevels">Все уровни</button>
+          <div class="home-actions-row">
+            <button class="btn btn-soft" id="btnLevels">Все уровни</button>
+            <button class="btn btn-soft btn-hardcore" id="btnHardcore" aria-label="Хардкор: ${hardcoreCompletedCount()} из ${HARDCORE_LEVELS.length}">
+              <span class="hc-ico" aria-hidden="true">${ICON.hardcore}</span>
+              <span>Хардкор</span>
+              <small>${hardcoreCompletedCount()}/${HARDCORE_LEVELS.length}</small>
+            </button>
+          </div>
         </div>
 
         <div class="home-progress">
@@ -560,6 +617,7 @@ function renderHome(): void {
 
   $('#btnPlay').onclick = () => startLevel(nextIdx);
   $('#btnLevels').onclick = () => showLevelsModal();
+  $('#btnHardcore').onclick = () => showHardcoreModal();
   $('#btnTasks').onclick = () => renderTasksScreen(TASKS_TAB_NOW);
   $('#btnCollection').onclick = () => showCollectionModal('styles');
   $('#homeCoins').onclick = () => showChestsModal();
@@ -920,11 +978,13 @@ function startLevel(index: number): void {
   resetClock();
   stopClock();
 
-  const clampedIndex = Math.max(0, Math.min(LEVELS.length - 1, index));
+  const hardcore = playMode === 'hardcore';
+  const list = hardcore ? HARDCORE_LEVELS : LEVELS;
+  const clampedIndex = Math.max(0, Math.min(list.length - 1, index));
 
   currentView = 'game';
   currentIndex = clampedIndex;
-  currentLevel = LEVELS[currentIndex];
+  currentLevel = list[currentIndex];
   level = currentLevel;
   solutionPathLen = Math.max(0.0001, pathLength(level.solution));
   const triMode = isTriLevel(level);
@@ -949,19 +1009,19 @@ function startLevel(index: number): void {
     strokes: 0,
     startedAtNotch: null,
   };
-  if (applyLevelStart(tracker, level.id, Boolean(progress.demoUnlockAll))) {
+  if (!hardcore && applyLevelStart(tracker, level.id, Boolean(progress.demoUnlockAll))) {
     saveAll();
   }
 
   const n = level.size;
-  document.title = `Пополам · Уровень ${level.id}`;
+  document.title = hardcore ? `Пополам · Хардкор ${level.id}` : `Пополам · Уровень ${level.id}`;
 
   app.innerHTML = `
-    <div class="phone game${triMode ? ' tri-game' : ''}">
+    <div class="phone game${triMode ? ' tri-game' : ''}${hardcore ? ' hardcore-game' : ''}">
       <header class="game-top">
         <button class="icon-btn" id="btnBack" aria-label="Назад">${ICON.back}</button>
         <div class="level-info">
-          <div class="level-name">Уровень ${level.id}</div>
+          <div class="level-name">${hardcore ? `Хардкор · ${level.id} из ${HARDCORE_LEVELS.length}` : `Уровень ${level.id}`}</div>
           <div class="level-sub">${n}×${n} · ${level.colors.length} ${plural(level.colors.length, ['цвет', 'цвета', 'цветов'])}${triMode ? ' · Натрое · три части' : ''}${isBlocksLevel(level) ? ' · монолиты' : ''}</div>
         </div>
         <div class="top-right">
@@ -1053,7 +1113,10 @@ function startLevel(index: number): void {
   wrapEl.addEventListener('pointercancel', onPointerEnd);
   wrapEl.addEventListener('lostpointercapture', onPointerEnd);
 
-  $('#btnBack').onclick = () => renderHome();
+  $('#btnBack').onclick = () => {
+    renderHome();
+    if (hardcore) showHardcoreModal();
+  };
   $('#btnUndo').onclick = onUndo;
   $('#btnReset').onclick = onReset;
   const symBtn = $('#btnSymbols');
@@ -2296,9 +2359,27 @@ function onSolved(validation: CutValidation | TriValidation): void {
   launchCelebration();
 
   const timeMs = elapsedMs;
-  const starTimes = starTimesForLevel(level);
+  const hardcore = playMode === 'hardcore';
+  const starTimes = hardcore ? fallbackStarTimes(level) : starTimesForLevel(level);
   const stars = starsForTime(timeMs, starTimes);
   const levelId = level.id;
+  if (hardcore) {
+    const prev = hardcoreProgress.completed[String(levelId)];
+    const better =
+      !prev ||
+      stars > prev.stars ||
+      (stars === prev.stars && timeMs < prev.timeMs);
+    if (better) {
+      hardcoreProgress.completed[String(levelId)] = { timeMs, stars };
+      saveHardcoreProgress();
+    }
+    resultTimeout = window.setTimeout(() => {
+      if (currentLevel && currentLevel.id === levelId && solved) {
+        showHardcoreResultModal(level, timeMs, starTimes, stars, prev);
+      }
+    }, 1300);
+    return;
+  }
   const beforeStats = getUnlockStats(progress);
   const beforeOpen = new Set(
     allRewardCandidates()
@@ -2590,6 +2671,144 @@ function showResultModal(
     hideOverlay();
     renderTasksScreen(TASKS_TAB_NOW);
   };
+}
+
+function showHardcoreResultModal(
+  levelData: Level,
+  timeMs: number,
+  starTimes: StarTimes,
+  stars: number,
+  prev?: LevelResult,
+): void {
+  const triMode = isTriLevel(levelData);
+  const isLast = currentIndex >= HARDCORE_LEVELS.length - 1;
+  const record = Boolean(prev && timeMs < prev.timeMs && stars >= prev.stars);
+  const bestText = !prev
+    ? 'Первое прохождение уровня хардкора'
+    : record
+      ? `Новый рекорд времени! Было ${formatTime(prev.timeMs)}`
+      : `Лучшее время: ${formatTime(Math.min(prev.timeMs, timeMs))}`;
+  showOverlay(`
+    <div class="modal result-modal hardcore-result-modal${triMode ? ' tri-result-modal' : ''}">
+      <div class="result-badge">${ICON.check}</div>
+      <h2 class="modal-title">${triMode ? 'Натрое!' : 'Поровну!'}</h2>
+      <div class="modal-sub">Хардкор · уровень ${levelData.id} из ${HARDCORE_LEVELS.length} · ${levelData.size}×${levelData.size}${triMode ? ' · Натрое' : ''}${isBlocksLevel(levelData) ? ' · монолиты' : ''}</div>
+      <div class="result-stars">${starsMarkup(stars)}</div>
+      <div class="result-stats">
+        <div class="rstat"><b>${formatTime(timeMs)}</b><span>время</span></div>
+        <div class="rstat"><b>${formatTime(starTimes.three)}</b><span>на 3★</span></div>
+        <div class="rstat"><b>${stars}</b><span>${plural(stars, ['звезда', 'звезды', 'звёзд'])}</span></div>
+      </div>
+      <div class="result-rule">Звёзды по времени: 3★ — до ${formatTime(starTimes.three)} · 2★ — до ${formatTime(starTimes.two)} · 1★ — до ${formatTime(starTimes.one)}${stars === 0 ? ' · медленнее — без звёзд' : ''}</div>
+      <div class="hardcore-result-note">${bestText}</div>
+      <button class="btn btn-primary btn-with-ico" id="btnHcNext">
+        ${isLast ? 'К хардкору' : 'Следующий уровень'}${ICON.play}
+      </button>
+      <div class="modal-links">
+        <button class="link-btn" id="btnHcReplay">Ещё раз</button>
+        <span class="dot-sep">·</span>
+        <button class="link-btn" id="btnHcList">Все уровни хардкора</button>
+        <span class="dot-sep">·</span>
+        <button class="link-btn" id="btnHcHome">На главную</button>
+      </div>
+    </div>`);
+  $('#btnHcNext').onclick = () => {
+    if (isLast) {
+      renderHome();
+      showHardcoreModal();
+    } else {
+      startLevel(currentIndex + 1);
+    }
+  };
+  $('#btnHcReplay').onclick = () => startLevel(currentIndex);
+  $('#btnHcList').onclick = () => {
+    renderHome();
+    showHardcoreModal();
+  };
+  $('#btnHcHome').onclick = () => renderHome();
+}
+
+function hardcoreLevelBtnMarkup(lvl: Level, index: number): string {
+  const result = hardcoreProgress.completed[String(lvl.id)];
+  const unlocked = hardcoreUnlocked(index);
+  const tri = isTriLevel(lvl);
+  const blocks = isBlocksLevel(lvl);
+  const diff = Math.max(1, Math.min(10, Math.round(lvl.difficulty ?? 1)));
+  const pips = Math.max(1, Math.min(5, Math.ceil(diff / 2)));
+  const classes = ['level-btn', `size-${lvl.size}`, 'hc-level-btn'];
+  if (result) classes.push('completed');
+  if (!unlocked) classes.push('locked');
+  if (currentLevel && currentView === 'game' && lvl.id === currentLevel.id) classes.push('current');
+  const dots =
+    (tri ? '<span class="tri-dot" role="img" aria-label="Натрое"></span>' : '') +
+    (blocks ? '<span class="mode-dot" role="img" aria-label="Монолиты"></span>' : '');
+  const diffPips = `<span class="lvl-diff" aria-hidden="true">${'<i></i>'.repeat(pips)}${'<i class="off"></i>'.repeat(5 - pips)}</span>`;
+  const inner = unlocked
+    ? `<span class="lvl-num">${lvl.id}${dots}</span><span class="lvl-sub">${lvl.size}×${lvl.size}</span>${diffPips}${
+        result ? `<span class="lvl-stars">${'★'.repeat(result.stars)}</span>` : ''
+      }`
+    : `<span class="lvl-lock">${ICON.lock}</span><span class="lvl-sub">${lvl.size}×${lvl.size}</span>`;
+  const title = `Хардкор ${lvl.id} · ${lvl.size}×${lvl.size} · ${lvl.colors.length} ${plural(lvl.colors.length, ['цвет', 'цвета', 'цветов'])}${
+    tri ? ' · Натрое' : ''
+  }${blocks ? ' · монолиты' : ''} · сложность ${diff}/10${result ? ` · лучшее время ${formatTime(result.timeMs)}` : ''}`;
+  return `<button type="button" class="${classes.join(' ')}" data-hc-index="${index}" data-id="${lvl.id}" ${
+    unlocked ? '' : 'aria-disabled="true"'
+  } aria-label="${title}" title="${title}">${inner}</button>`;
+}
+
+function showHardcoreModal(): void {
+  const done = hardcoreCompletedCount();
+  const modes = { classic: 0, blocks: 0, tri: 0 };
+  for (const lvl of HARDCORE_LEVELS) {
+    if (isTriLevel(lvl)) modes.tri++;
+    else if (isBlocksLevel(lvl)) modes.blocks++;
+    else modes.classic++;
+  }
+  showOverlay(`
+    <div class="modal levels-modal hardcore-modal">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title left">Хардкор</h2>
+          <div class="modal-sub left">Пройдено ${done} из ${HARDCORE_LEVELS.length} · поля 10×10 и 9×9</div>
+        </div>
+        <button class="icon-btn" id="btnCloseHardcore" aria-label="Закрыть">${ICON.close}</button>
+      </div>
+      <div class="hc-summary">
+        <span class="hc-chip"><i class="hc-dot"></i>Классика 10×10 · ${modes.classic}</span>
+        <span class="hc-chip"><i class="mode-dot"></i>Монолиты 10×10 · ${modes.blocks}</span>
+        <span class="hc-chip"><i class="tri-dot"></i>Натрое 9×9 · ${modes.tri}</span>
+      </div>
+      <div class="levels-legend" aria-label="Обозначения">
+        <span><i class="tri-dot"></i>«Натрое» — две линии, три части</span>
+        <span><i class="mode-dot"></i>монолиты — плиту нельзя разрезать</span>
+        <span><i class="lvl-diff"><i></i><i></i><i></i><i class="off"></i><i class="off"></i></i>сложность</span>
+      </div>
+      <div class="levels-chapters">
+        <section class="chapter-block" data-chapter="hardcore">
+          <div class="levels-grid hc-grid">${HARDCORE_LEVELS.map((lvl, index) => hardcoreLevelBtnMarkup(lvl, index)).join('')}</div>
+        </section>
+      </div>
+    </div>`);
+  const close = (): void => {
+    hideOverlay();
+    renderHome();
+  };
+  $('#btnCloseHardcore').onclick = close;
+  overlayRoot.querySelector('.overlay')?.addEventListener('click', (ev) => {
+    if (ev.target === ev.currentTarget) close();
+  });
+  overlayRoot.querySelectorAll<HTMLButtonElement>('.hc-level-btn').forEach((btn) => {
+    btn.onclick = () => {
+      const idx = Number(btn.dataset.hcIndex);
+      if (!hardcoreUnlocked(idx)) {
+        showToast('Сначала пройди предыдущий уровень хардкора', 'info');
+        return;
+      }
+      hideOverlay();
+      playMode = 'hardcore';
+      startLevel(idx);
+    };
+  });
 }
 
 /** Кнопка уровня в списке: номер, размер, метки монолитов/8×8, шкала сложности и звёзды. */
