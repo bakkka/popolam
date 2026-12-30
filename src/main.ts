@@ -91,6 +91,7 @@ import {
   getAdStatus,
   getPityLeft,
   hasEconomyItem,
+  isBundleUnlocked,
   isCollectionComplete,
   isChestAvailable,
   loadEconomy,
@@ -3374,18 +3375,114 @@ function chestCardMarkup(chest: ChestDef): string {
     </article>`;
 }
 
-function bundleCardMarkup(bundle: (typeof MVP_BUNDLES)[number]): string {
-  const parts: string[] = [];
-  if (bundle.contents.coins > 0) parts.push(`${bundle.contents.coins} монет`);
-  if (bundle.contents.stylePicks > 0) parts.push(`выбор стиля ×${bundle.contents.stylePicks}`);
-  if (bundle.contents.linePicks > 0) parts.push(`выбор линии ×${bundle.contents.linePicks}`);
-  if (bundle.contents.badges.length > 0) parts.push('значок в профиль');
-  return `<div class="bundle-card">
-      <div class="bundle-head"><b>${bundle.name}</b><span>$${bundle.priceUsd.toFixed(2)}</span></div>
-      <small>${bundle.tagline}</small>
-      <p class="bundle-contents">${parts.join(' · ')}</p>
-      <div class="bundle-buy" aria-disabled="true">Покупки в приложении для Android</div>
-    </div>`;
+type BundleMetal = 'bronze' | 'silver' | 'gold';
+
+const BUNDLE_METAL: Record<string, BundleMetal> = {
+  thanks_099: 'bronze',
+  friend_249: 'silver',
+  patron_499: 'gold',
+};
+
+const BUNDLE_BADGE_NAME: Record<string, string> = {
+  thanks: 'Спасибо',
+  friend: 'Друг',
+  patron: 'Меценат',
+};
+
+const BUNDLE_LINE_ICON = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 15.2c3.4-8.6 6.4 3.6 9.6-2.4 1.7-3.2 3.6-2.8 4.7-.2 1 2.3 1.9 3.4 2.7 2.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="3.5" cy="15.2" r="1.7" fill="currentColor"/><circle cx="20.5" cy="14.8" r="1.7" fill="currentColor"/></svg>`;
+
+let bundleArtSeq = 0;
+
+/** Медаль набора: лента + металл (бронза / серебро / золото) + герб (сердце / звезда / корона). */
+function bundleMedalMarkup(bundleId: string): string {
+  const uid = `bundleArt${++bundleArtSeq}`;
+  const metal = BUNDLE_METAL[bundleId] ?? 'bronze';
+  const glyph =
+    metal === 'bronze'
+      ? `<path d="M0 7.2 C-1.7 4.6 -8.9 0.9 -8.9 -4.2 C-8.9 -8.1 -4 -9.8 0 -5.5 C4 -9.8 8.9 -8.1 8.9 -4.2 C8.9 0.9 1.7 4.6 0 7.2 Z"/>`
+      : metal === 'silver'
+        ? `<path d="M0 -9.8 L2.9 -3.2 L10 -2.6 L4.6 2.1 L6.2 9.1 L0 5.5 L-6.2 9.1 L-4.6 2.1 L-10 -2.6 L-2.9 -3.2 Z"/>`
+        : `<g><path d="M-10 4.6 L-11.6 -4.7 L-5.4 -0.4 L0 -8.4 L5.4 -0.4 L11.6 -4.7 L10 4.6 Z"/><rect x="-8.8" y="6.2" width="17.6" height="2.7" rx="1.35"/><circle cx="-11.6" cy="-5.8" r="1.7"/><circle cx="0" cy="-9.7" r="1.9"/><circle cx="11.6" cy="-5.8" r="1.7"/></g>`;
+  const sparkles = [
+    [10, 25, 0.95, '0s'],
+    [75, 19, 0.75, '0.55s'],
+    [77, 66, 0.6, '0.95s'],
+    [8, 63, 0.55, '1.35s'],
+  ]
+    .map(
+      ([x, y, s, d]) =>
+        `<g transform="translate(${x} ${y}) scale(${s})"><path class="bundle-sparkle" style="--d:${d}" d="M0 -4 L1.1 -1.1 L4 0 L1.1 1.1 L0 4 L-1.1 1.1 L-4 0 L-1.1 -1.1 Z"/></g>`,
+    )
+    .join('');
+  return `<span class="bundle-art" aria-hidden="true">
+    <span class="bundle-art-glow"></span>
+    <svg class="bundle-medal-svg" viewBox="0 0 84 86" focusable="false">
+      <defs>
+        <linearGradient id="${uid}-metal" x1="0" y1="0" x2="0.3" y2="1">
+          <stop offset="0" stop-color="var(--m-hi)"/>
+          <stop offset="0.48" stop-color="var(--m-mid)"/>
+          <stop offset="1" stop-color="var(--m-lo)"/>
+        </linearGradient>
+      </defs>
+      <path class="medal-ribbon" d="M27 5 L36.5 5 L45 36 L36 36 Z"/>
+      <path class="medal-ribbon-shade" d="M33 5 L36.5 5 L45 36 L41.5 36 Z"/>
+      <path class="medal-ribbon" d="M47.5 5 L57 5 L48 36 L39 36 Z"/>
+      <path class="medal-ribbon-shade" d="M47.5 5 L51 5 L42 36 L38.5 36 Z"/>
+      <circle class="medal-edge" cx="42" cy="52" r="23.4"/>
+      <circle cx="42" cy="52" r="22.6" fill="url(#${uid}-metal)"/>
+      <circle class="medal-ring" cx="42" cy="52" r="18.6"/>
+      <circle class="medal-face" cx="42" cy="52" r="16.4"/>
+      <g class="medal-glyph" transform="translate(42 52)">${glyph}</g>
+      <path class="medal-shine" d="M27.5 41 A17 17 0 0 1 38 34.6"/>
+      ${sparkles}
+    </svg>
+  </span>`;
+}
+
+function bundleCardMarkup(bundle: (typeof MVP_BUNDLES)[number], index = 0): string {
+  const metal = BUNDLE_METAL[bundle.id] ?? 'bronze';
+  const badgeName = bundle.contents.badges.map((badge) => BUNDLE_BADGE_NAME[badge] ?? badge).join(', ');
+  const perks: string[] = [];
+  if (bundle.contents.coins > 0) {
+    perks.push(
+      `<span class="bundle-perk coins"><span class="bundle-perk-ico" aria-hidden="true">${ICON.coin}</span>${bundle.contents.coins.toLocaleString('ru-RU')} ${plural(bundle.contents.coins, ['монета', 'монеты', 'монет'])}</span>`,
+    );
+  }
+  if (bundle.contents.stylePicks > 0) {
+    perks.push(
+      `<span class="bundle-perk"><span class="bundle-perk-ico" aria-hidden="true">${ICON.palette}</span>выбор стиля ×${bundle.contents.stylePicks}</span>`,
+    );
+  }
+  if (bundle.contents.linePicks > 0) {
+    perks.push(
+      `<span class="bundle-perk"><span class="bundle-perk-ico" aria-hidden="true">${BUNDLE_LINE_ICON}</span>выбор линии ×${bundle.contents.linePicks}</span>`,
+    );
+  }
+  if (badgeName) {
+    perks.push(
+      `<span class="bundle-perk badge"><span class="bundle-perk-ico" aria-hidden="true">${ICON.star}</span>значок «${badgeName}»</span>`,
+    );
+  }
+  const locked = !isBundleUnlocked(progress, bundle);
+  return `<article class="bundle-card bundle-card-${bundle.id} metal-${metal}${locked ? ' locked' : ''}" data-bundle="${bundle.id}" style="--fd:${(index * 0.55).toFixed(2)}s">
+      <div class="bundle-main">
+        <div class="bundle-visual">${bundleMedalMarkup(bundle.id)}</div>
+        <div class="bundle-info">
+          <div class="bundle-head">
+            <b class="bundle-name">${bundle.name}</b>
+            <span class="bundle-price">$${bundle.priceUsd.toFixed(2)}</span>
+          </div>
+          <small class="bundle-tagline">${bundle.tagline}</small>
+          ${
+            locked
+              ? `<small class="bundle-req"><span class="bundle-req-ico" aria-hidden="true">${ICON.lock}</span>Доступен с ${bundle.minCompletedLevels}-го уровня</small>`
+              : ''
+          }
+        </div>
+      </div>
+      <div class="bundle-perks">${perks.join('')}</div>
+      <div class="bundle-buy" aria-disabled="true"><span class="bundle-buy-ico" aria-hidden="true">${ICON.lock}</span>Покупки в приложении для Android</div>
+    </article>`;
 }
 
 function showChestsModal(): void {
@@ -3393,7 +3490,7 @@ function showChestsModal(): void {
   const ad = getAdStatus(progress, economy);
   const collectionComplete = isCollectionComplete(progress, economy);
   const chestsMarkup = MVP_CHESTS.map(chestCardMarkup).join('');
-  const bundlesMarkup = MVP_BUNDLES.map(bundleCardMarkup).join('');
+  const bundlesMarkup = MVP_BUNDLES.map((bundle, index) => bundleCardMarkup(bundle, index)).join('');
   let adText: string;
   if (ad.testMode) adText = 'Тестовый режим: реклама и экономика отключены.';
   else if (collectionComplete) adText = 'Коллекция собрана — реклама больше не нужна и отключена.';
