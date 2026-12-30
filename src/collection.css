@@ -532,6 +532,170 @@
   box-shadow: 0 0 0 1.5px #0b3327;
 }
 
+/* ---------- Образцы новых линий 20 (всегда в DOM, чтобы превью работали без активной волны) ---------- */
+/* ============================================================================
+ *  Образцы (свотчи) для окна «Стили и линии» и результатов сундуков.
+ *  Разметка: <span class="line-swatch line-${id}"></span>.
+ * ========================================================================== */
+
+.line-swatch.line-zipper {
+  height: 7px;
+  background: linear-gradient(90deg, #2fa3ad 0 42%, #f6c453 42% 58%, #ef6a5b 58%);
+  box-shadow: 0 0 0 1.5px #2a1a16;
+}
+
+.line-swatch.line-paws {
+  height: 7px;
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 5px 50%, #ff9f4a 0 2.6px, transparent 3px),
+    radial-gradient(circle at 14px 50%, #ffb45c 0 2.6px, transparent 3px),
+    radial-gradient(circle at 23px 50%, #ff9f4a 0 2.6px, transparent 3px),
+    radial-gradient(circle at 32px 50%, #ffb45c 0 2.6px, transparent 3px);
+  background-repeat: no-repeat;
+}
+
+.line-swatch.line-road {
+  height: 9px;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(90deg, #ffd23f 0 5px, transparent 5px 9px) center / 100% 2px no-repeat,
+    linear-gradient(180deg, #566270, #343d48);
+  box-shadow: 0 0 0 1.5px #161a20;
+}
+
+.line-swatch.line-brick {
+  height: 9px;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 12px, #efe2c8 12px 14px),
+    repeating-linear-gradient(180deg, #c96a45 0 4px, #efe2c8 4px 4.5px, #d67b52 4.5px 8.5px);
+  box-shadow: 0 0 0 1.5px #3a211c;
+}
+
+.line-swatch.line-rope {
+  height: 7px;
+  background: repeating-linear-gradient(115deg, #d8ae69 0 3px, #9a6b34 3px 4.5px);
+  box-shadow: 0 0 0 1.5px #3a2817;
+}
+
+.line-swatch.line-magnet {
+  height: 6px;
+  background: linear-gradient(90deg, #e63946 0 46%, #fff6ea 46% 54%, #2f6fed 54%);
+  box-shadow: 0 0 0 1.5px #1b1b3a;
+}
+
+.line-swatch.line-equalizer {
+  height: 11px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, #37e6ff 0 3px, transparent 3px 5px, #ff5db1 5px 8px, transparent 8px 10px, #9b7bff 10px 13px, transparent 13px 15px);
+  box-shadow: 0 0 0 1.5px #141026, 0 0 6px rgba(55, 230, 255, 0.6);
+}
+
+.line-swatch.line-feather {
+  height: 7px;
+  background: linear-gradient(90deg, #0c3a3e 0 7%, #2ec4b6 7% 46%, #8fd16a 46% 64%, #f6c343 64% 82%, #0c3a3e 82% 88%, #2ec4b6 88%);
+  box-shadow: 0 0 0 1.5px #0c3a3e;
+}
+
+.line-swatch.line-phone {
+  height: 9px;
+  background:
+    repeating-radial-gradient(circle at 5px 50%, #e04843 0 1.5px, #3a1216 2.5px 3px, transparent 3.5px 5px) 0 0 / 9px 100%,
+    linear-gradient(180deg, transparent 0 30%, #e04843 30% 70%, transparent 70%);
+  box-shadow: 0 0 0 1.5px #3a1216;
+  border-radius: 5px;
+}
+
+.line-swatch.line-thermometer {
+  height: 8px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #f4fbff 0 27%, #ff4d4a 27% 73%, #f4fbff 73%);
+  box-shadow: 0 0 0 1.5px #1d2a3a;
+}
+
+.line-swatch.line-braid {
+  height: 8px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(60deg, #f2c35b 0 4px, #d9963d 4px 8px, #b56b32 8px 12px);
+  box-shadow: 0 0 0 1.5px #3a2418;
+}
+
+.line-swatch.line-beads {
+  height: 9px;
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 5px 50%, #fff6e6 0 2.4px, #c9a89a 2.8px 3.6px, transparent 4px),
+    radial-gradient(circle at 14px 50%, #f26d8d 0 2.8px, #2c2434 3.2px 4px, transparent 4.4px),
+    radial-gradient(circle at 23px 50%, #f6c453 0 2.4px, #c98a24 2.8px 3.6px, transparent 4px),
+    radial-gradient(circle at 32px 50%, #2fb8c9 0 2.8px, #2c2434 3.2px 4px, transparent 4.4px);
+  background-repeat: no-repeat;
+}
+
+.line-swatch.line-dna {
+  height: 9px;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 2px, #ffd43b 2px 3.5px, transparent 3.5px 7px),
+    linear-gradient(90deg, #2dd4bf, #4f8df7 55%, #a06bff);
+  box-shadow: 0 0 0 1.5px #161a3a;
+}
+
+.line-swatch.line-vitrage {
+  height: 9px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #1b1926 0 7%, #e0485a 7% 27%, #f6b73c 27% 47%, #2fb98a 47% 67%, #3f7fe0 67% 88%, #8b5cf6 88% 93%, #1b1926 93%);
+  box-shadow: 0 0 0 1.5px #1b1926;
+}
+
+.line-swatch.line-honey {
+  height: 9px;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(60deg, #ffc23d 0 4px, #ffe08a 4px 7px, #8a4f0c 7px 8.5px),
+    #ffc23d;
+  box-shadow: 0 0 0 1.5px #3a2308;
+}
+
+.line-swatch.line-garland {
+  height: 8px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ff5d6c 0 18%, #16242a 18% 28%, #ffd15c 28% 48%, #16242a 48% 58%, #3fe0c5 58% 78%, #16242a 78% 88%, #a78bfa 88%);
+  box-shadow: 0 0 0 1.5px #16242a, 0 0 7px rgba(255, 209, 92, 0.7);
+}
+
+.line-swatch.line-film {
+  height: 10px;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 2px, #f7ecd0 2px 4px, transparent 4px 6px) top / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 2px, #f7ecd0 2px 4px, transparent 4px 6px) bottom / 100% 2px no-repeat,
+    linear-gradient(90deg, #2b2735 0 14%, #f6b24a 14% 44%, #2b2735 44% 56%, #4bb8c9 56% 86%, #2b2735 86%);
+  box-shadow: 0 0 0 1.5px #0e0c14;
+}
+
+.line-swatch.line-puzzle {
+  height: 10px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #ff7a59 0 30%, #2a2338 30% 35%, #4cc9f0 35% 63%, #2a2338 63% 68%, #ffd166 68%);
+  box-shadow: 0 0 0 1.5px #2a2338;
+}
+
+.line-swatch.line-octopus {
+  height: 9px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #8a5ce6 0 52%, #f27ab0 52% 82%, #26124d 82%);
+  box-shadow: 0 0 0 1.5px #26124d;
+}
+
+.line-swatch.line-magma {
+  height: 8px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #3b2d30 0 28%, #ff7a1a 28% 72%, #2a1f22 72%);
+  box-shadow: 0 0 0 1.5px #160f11, 0 0 8px rgba(255, 122, 26, 0.7);
+}
+
+
 /* ================= ТЕСТОВЫЙ РЕЖИМ ================= */
 .test-mode-btn {
   width: 100%;
