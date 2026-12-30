@@ -1,11 +1,259 @@
 {
  "version": 1,
  "mode": "hardcore",
- "size": 10,
- "generatedAt": "2026-12-30T15:21:56.028Z",
+ "generatedAt": "2026-12-30T16:54:57.462Z",
+ "description": "Хардкорный набор из 50 уровней: 30 классических 10×10, 10 монолитов 10×10 и 10 «Натрое» 9×9; отсортированы по сложности.",
  "levels": [
   {
    "id": 1,
+   "mode": "tri",
+   "size": 9,
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "YTYYYTYYT",
+    "YBBYRYBRT",
+    "YRTRRYBBT",
+    "TRTRRBTBY",
+    "TRTRBBYRY",
+    "YRRTRBYRT",
+    "TBRTBYRRY",
+    "YBBRTRRBT",
+    "TTTYYYTYY"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    4,
+    9
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     4,
+     9
+    ]
+   ],
+   "cuts": [
+    {
+     "start": [
+      4,
+      0
+     ],
+     "end": [
+      4,
+      9
+     ],
+     "solution": [
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       9
+      ]
+     ]
+    },
+    {
+     "start": [
+      5,
+      0
+     ],
+     "end": [
+      5,
+      9
+     ],
+     "solution": [
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       7,
+       3
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       5,
+       8
+      ],
+      [
+       5,
+       9
+      ]
+     ]
+    }
+   ],
+   "difficulty": 6.6,
+   "meta": {
+    "solutions": 1,
+    "parts": 3,
+    "third": {
+     "R": 7,
+     "Y": 8,
+     "T": 7,
+     "B": 5
+    },
+    "pathLengths": [
+     13,
+     13
+    ],
+    "steps": 26,
+    "turns": 16,
+    "notchType": "par-vert",
+    "turnsPerLine": [
+     8,
+     8
+    ]
+   }
+  },
+  {
+   "id": 2,
    "size": 10,
    "orientation": "v",
    "mode": "classic",
@@ -118,7 +366,7 @@
    }
   },
   {
-   "id": 2,
+   "id": 3,
    "size": 10,
    "orientation": "v",
    "mode": "classic",
@@ -231,7 +479,7 @@
    }
   },
   {
-   "id": 3,
+   "id": 4,
    "size": 10,
    "orientation": "h",
    "mode": "classic",
@@ -352,7 +600,7 @@
    }
   },
   {
-   "id": 4,
+   "id": 5,
    "size": 10,
    "orientation": "v",
    "mode": "classic",
@@ -478,7 +726,7 @@
    }
   },
   {
-   "id": 5,
+   "id": 6,
    "size": 10,
    "orientation": "v",
    "mode": "classic",
@@ -587,127 +835,6 @@
      "B": 30
     },
     "solutions": 6,
-    "solutionsExact": true
-   }
-  },
-  {
-   "id": 6,
-   "size": 10,
-   "orientation": "h",
-   "mode": "classic",
-   "colors": [
-    "R",
-    "Y",
-    "T",
-    "B"
-   ],
-   "rows": [
-    "RTTTTRRRRT",
-    "TTRRTYRBTR",
-    "TTTRYYYRTR",
-    "TYTRYRYRRR",
-    "TTYBBRBBBR",
-    "TTBBRRTTTR",
-    "BTRRRRTTTY",
-    "BTTRRRRTTY",
-    "BTTTRRRRTY",
-    "BBBBBYYYYY"
-   ],
-   "start": [
-    0,
-    5
-   ],
-   "end": [
-    10,
-    5
-   ],
-   "solution": [
-    [
-     0,
-     5
-    ],
-    [
-     1,
-     5
-    ],
-    [
-     2,
-     5
-    ],
-    [
-     2,
-     6
-    ],
-    [
-     3,
-     6
-    ],
-    [
-     4,
-     6
-    ],
-    [
-     4,
-     5
-    ],
-    [
-     5,
-     5
-    ],
-    [
-     5,
-     4
-    ],
-    [
-     5,
-     3
-    ],
-    [
-     6,
-     3
-    ],
-    [
-     6,
-     4
-    ],
-    [
-     6,
-     5
-    ],
-    [
-     7,
-     5
-    ],
-    [
-     8,
-     5
-    ],
-    [
-     9,
-     5
-    ],
-    [
-     10,
-     5
-    ]
-   ],
-   "difficulty": 7.2,
-   "meta": {
-    "steps": 16,
-    "turns": 8,
-    "counts": {
-     "R": 17,
-     "Y": 8,
-     "T": 17,
-     "B": 8
-    },
-    "totals": {
-     "R": 34,
-     "Y": 16,
-     "T": 34,
-     "B": 16
-    },
-    "solutions": 4,
     "solutionsExact": true
    }
   },
@@ -968,135 +1095,257 @@
   },
   {
    "id": 9,
-   "size": 10,
-   "orientation": "h",
-   "mode": "blocks",
+   "mode": "tri",
+   "size": 9,
    "colors": [
     "R",
     "Y",
     "T",
-    "P"
+    "B"
    ],
    "rows": [
-    "TRRRRTTTTR",
-    "RTTTYRRRRT",
-    "RRTTTPRRPT",
-    "RYRTYPPPPT",
-    "RYYYYRTPPT",
-    "RTTYRRRRTT",
-    "YTRRRRRRTP",
-    "YTTRRRRTTP",
-    "YTTTTRTTTP",
-    "YYYYYPPPPP"
+    "BRBRBRBBB",
+    "RTYBTYYYR",
+    "RYTBTYTTR",
+    "BYBTRRTYB",
+    "BYRTYYRYR",
+    "RYRYYTYRR",
+    "RTYBTYTRR",
+    "BTTYBYBYB",
+    "RRRBBBBRR"
    ],
    "start": [
-    0,
-    5
+    3,
+    0
    ],
    "end": [
-    10,
-    5
+    5,
+    9
    ],
    "solution": [
     [
-     0,
-     5
+     3,
+     0
     ],
     [
-     1,
-     5
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
     ],
     [
      2,
      5
     ],
     [
-     3,
-     5
+     2,
+     6
     ],
     [
      3,
      6
     ],
     [
-     4,
-     6
+     3,
+     7
     ],
     [
      4,
-     5
+     7
+    ],
+    [
+     4,
+     8
     ],
     [
      5,
-     5
+     8
     ],
     [
      5,
-     4
-    ],
-    [
-     6,
-     4
-    ],
-    [
-     6,
-     5
-    ],
-    [
-     7,
-     5
-    ],
-    [
-     8,
-     5
-    ],
-    [
-     9,
-     5
-    ],
-    [
-     10,
-     5
+     9
     ]
    ],
-   "blocks": [
-    [
-     51,
-     61,
-     71,
-     81
-    ],
-    [
-     55,
-     56,
-     65,
-     66
-    ]
+   "cuts": [
+    {
+     "start": [
+      3,
+      0
+     ],
+     "end": [
+      5,
+      9
+     ],
+     "solution": [
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       5,
+       8
+      ],
+      [
+       5,
+       9
+      ]
+     ]
+    },
+    {
+     "start": [
+      4,
+      0
+     ],
+     "end": [
+      6,
+      9
+     ],
+     "solution": [
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       8,
+       5
+      ],
+      [
+       8,
+       6
+      ],
+      [
+       8,
+       7
+      ],
+      [
+       7,
+       7
+      ],
+      [
+       7,
+       8
+      ],
+      [
+       6,
+       8
+      ],
+      [
+       6,
+       9
+      ]
+     ]
+    }
    ],
-   "difficulty": 7.3,
+   "difficulty": 7.2,
    "meta": {
-    "steps": 14,
-    "turns": 8,
-    "counts": {
-     "R": 17,
-     "Y": 8,
-     "T": 17,
-     "P": 8
+    "solutions": 1,
+    "parts": 3,
+    "third": {
+     "R": 8,
+     "Y": 7,
+     "T": 5,
+     "B": 7
     },
-    "totals": {
-     "R": 34,
-     "Y": 16,
-     "T": 34,
-     "P": 16
-    },
-    "solutions": 3,
-    "solutionsExact": true,
-    "baseSolutions": 4,
-    "loadBearing": true,
-    "anchorBlocks": 0,
-    "blockShapes": [
-     "4x1",
-     "2x2"
+    "pathLengths": [
+     13,
+     15
+    ],
+    "steps": 28,
+    "turns": 18,
+    "notchType": "diag-vert",
+    "turnsPerLine": [
+     8,
+     10
     ]
    }
   },
@@ -1477,6 +1726,132 @@
   {
    "id": 13,
    "size": 10,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "Y",
+    "T",
+    "P"
+   ],
+   "rows": [
+    "TYYPPPPPPP",
+    "YPYYYTYYYP",
+    "YPYYTTTYYP",
+    "YTPPYTTTYP",
+    "YTTPPPTTTP",
+    "TPTTTPTTTP",
+    "TYTPPTTTTP",
+    "TYYTPPTTTP",
+    "TYPYTTPPTP",
+    "YTTTTTTTTP"
+   ],
+   "start": [
+    2,
+    0
+   ],
+   "end": [
+    8,
+    10
+   ],
+   "solution": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     8,
+     10
+    ]
+   ],
+   "difficulty": 7.4,
+   "meta": {
+    "steps": 18,
+    "turns": 10,
+    "counts": {
+     "Y": 12,
+     "T": 22,
+     "P": 16
+    },
+    "totals": {
+     "Y": 24,
+     "T": 44,
+     "P": 32
+    },
+    "solutions": 4,
+    "solutionsExact": true
+   }
+  },
+  {
+   "id": 14,
+   "size": 10,
    "orientation": "h",
    "mode": "blocks",
    "colors": [
@@ -1612,270 +1987,7 @@
    }
   },
   {
-   "id": 14,
-   "size": 10,
-   "orientation": "v",
-   "mode": "classic",
-   "colors": [
-    "Y",
-    "T",
-    "P"
-   ],
-   "rows": [
-    "TYYPPPPPPP",
-    "YPYYYTYYYP",
-    "YPYYTTTYYP",
-    "YTPPYTTTYP",
-    "YTTPPPTTTP",
-    "TPTTTPTTTP",
-    "TYTPPTTTTP",
-    "TYYTPPTTTP",
-    "TYPYTTPPTP",
-    "YTTTTTTTTP"
-   ],
-   "start": [
-    2,
-    0
-   ],
-   "end": [
-    8,
-    10
-   ],
-   "solution": [
-    [
-     2,
-     0
-    ],
-    [
-     2,
-     1
-    ],
-    [
-     2,
-     2
-    ],
-    [
-     2,
-     3
-    ],
-    [
-     3,
-     3
-    ],
-    [
-     4,
-     3
-    ],
-    [
-     5,
-     3
-    ],
-    [
-     5,
-     4
-    ],
-    [
-     6,
-     4
-    ],
-    [
-     6,
-     5
-    ],
-    [
-     6,
-     6
-    ],
-    [
-     5,
-     6
-    ],
-    [
-     5,
-     7
-    ],
-    [
-     6,
-     7
-    ],
-    [
-     6,
-     8
-    ],
-    [
-     7,
-     8
-    ],
-    [
-     8,
-     8
-    ],
-    [
-     8,
-     9
-    ],
-    [
-     8,
-     10
-    ]
-   ],
-   "difficulty": 7.4,
-   "meta": {
-    "steps": 18,
-    "turns": 10,
-    "counts": {
-     "Y": 12,
-     "T": 22,
-     "P": 16
-    },
-    "totals": {
-     "Y": 24,
-     "T": 44,
-     "P": 32
-    },
-    "solutions": 4,
-    "solutionsExact": true
-   }
-  },
-  {
    "id": 15,
-   "size": 10,
-   "orientation": "h",
-   "mode": "classic",
-   "colors": [
-    "Y",
-    "T",
-    "B",
-    "P"
-   ],
-   "rows": [
-    "PBBBBPPPPB",
-    "BTTYPBBBBP",
-    "BYTPPYBYBP",
-    "BBBTBYYBBP",
-    "YBBPTBBYPP",
-    "YBBPPPBYPP",
-    "YBPTPPPYYP",
-    "YPPPPPPBBP",
-    "YBPPPPPBBT",
-    "YYYYYTTTTT"
-   ],
-   "start": [
-    0,
-    3
-   ],
-   "end": [
-    10,
-    7
-   ],
-   "solution": [
-    [
-     0,
-     3
-    ],
-    [
-     1,
-     3
-    ],
-    [
-     2,
-     3
-    ],
-    [
-     3,
-     3
-    ],
-    [
-     3,
-     4
-    ],
-    [
-     3,
-     5
-    ],
-    [
-     3,
-     6
-    ],
-    [
-     3,
-     7
-    ],
-    [
-     4,
-     7
-    ],
-    [
-     4,
-     6
-    ],
-    [
-     4,
-     5
-    ],
-    [
-     5,
-     5
-    ],
-    [
-     5,
-     4
-    ],
-    [
-     6,
-     4
-    ],
-    [
-     7,
-     4
-    ],
-    [
-     7,
-     5
-    ],
-    [
-     7,
-     6
-    ],
-    [
-     7,
-     7
-    ],
-    [
-     8,
-     7
-    ],
-    [
-     9,
-     7
-    ],
-    [
-     10,
-     7
-    ]
-   ],
-   "difficulty": 7.5,
-   "meta": {
-    "steps": 20,
-    "turns": 8,
-    "counts": {
-     "Y": 10,
-     "T": 6,
-     "B": 16,
-     "P": 18
-    },
-    "totals": {
-     "Y": 20,
-     "T": 12,
-     "B": 32,
-     "P": 36
-    },
-    "solutions": 3,
-    "solutionsExact": true
-   }
-  },
-  {
-   "id": 16,
    "size": 10,
    "orientation": "v",
    "mode": "classic",
@@ -2009,7 +2121,7 @@
    }
   },
   {
-   "id": 17,
+   "id": 16,
    "size": 10,
    "orientation": "h",
    "mode": "classic",
@@ -2127,7 +2239,7 @@
    }
   },
   {
-   "id": 18,
+   "id": 17,
    "size": 10,
    "orientation": "v",
    "mode": "classic",
@@ -2256,7 +2368,257 @@
    }
   },
   {
+   "id": 18,
+   "size": 10,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "YTTTTRRRRR",
+    "TYBBTTTTTR",
+    "TBBTTTYYYR",
+    "TYBBYYYYYR",
+    "TRYBYYYYYR",
+    "YTYRRRYYYB",
+    "YTTYRYYYTB",
+    "YTTYYRRTTB",
+    "YTTYRRTTTB",
+    "TYYYYYYBBB"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    6,
+    10
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     6,
+     10
+    ]
+   ],
+   "difficulty": 7.6,
+   "meta": {
+    "steps": 16,
+    "turns": 10,
+    "counts": {
+     "R": 9,
+     "Y": 19,
+     "T": 15,
+     "B": 7
+    },
+    "totals": {
+     "R": 18,
+     "Y": 38,
+     "T": 30,
+     "B": 14
+    },
+    "solutions": 5,
+    "solutionsExact": true
+   }
+  },
+  {
    "id": 19,
+   "size": 10,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "YRRRRYYYYR",
+    "RYYBYYRRRY",
+    "RRRYBRRBBY",
+    "RRRBTRTYTY",
+    "RBBBRTTYYY",
+    "RYBRRTTRYB",
+    "RRRRRRRRYB",
+    "TRRRRRRRRB",
+    "TYYYYYYYYB",
+    "TTTTTBBBBB"
+   ],
+   "start": [
+    0,
+    6
+   ],
+   "end": [
+    10,
+    4
+   ],
+   "solution": [
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     10,
+     4
+    ]
+   ],
+   "difficulty": 7.6,
+   "meta": {
+    "steps": 18,
+    "turns": 10,
+    "counts": {
+     "R": 20,
+     "Y": 14,
+     "T": 7,
+     "B": 9
+    },
+    "totals": {
+     "R": 40,
+     "Y": 28,
+     "T": 14,
+     "B": 18
+    },
+    "solutions": 3,
+    "solutionsExact": true
+   }
+  },
+  {
+   "id": 20,
    "size": 10,
    "orientation": "h",
    "mode": "blocks",
@@ -2411,10 +2773,9 @@
    }
   },
   {
-   "id": 20,
-   "size": 10,
-   "orientation": "v",
-   "mode": "classic",
+   "id": 21,
+   "mode": "tri",
+   "size": 9,
    "colors": [
     "R",
     "Y",
@@ -2422,29 +2783,52 @@
     "B"
    ],
    "rows": [
-    "YTTTTRRRRR",
-    "TYBBTTTTTR",
-    "TBBTTTYYYR",
-    "TYBBYYYYYR",
-    "TRYBYYYYYR",
-    "YTYRRRYYYB",
-    "YTTYRYYYTB",
-    "YTTYYRRTTB",
-    "YTTYRRTTTB",
-    "TYYYYYYBBB"
+    "TYTYRYRRY",
+    "RBBTBBBBT",
+    "RBRBRBBBY",
+    "RTBBBRBBT",
+    "YBBBBBTRR",
+    "YRBBBYBBY",
+    "TBYYYTBBR",
+    "YBBBBBBBR",
+    "RYRRRTYTT"
    ],
    "start": [
-    4,
-    0
+    0,
+    4
    ],
    "end": [
-    6,
-    10
+    9,
+    4
    ],
    "solution": [
     [
-     4,
-     0
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
     ],
     [
      4,
@@ -2455,177 +2839,24 @@
      2
     ],
     [
-     3,
+     5,
      2
     ],
     [
-     3,
+     5,
      3
     ],
     [
-     4,
+     6,
      3
     ],
     [
-     4,
-     4
-    ],
-    [
-     4,
-     5
-    ],
-    [
-     5,
-     5
-    ],
-    [
      6,
-     5
-    ],
-    [
-     6,
-     6
-    ],
-    [
-     6,
-     7
-    ],
-    [
-     7,
-     7
-    ],
-    [
-     7,
-     8
-    ],
-    [
-     6,
-     8
-    ],
-    [
-     6,
-     9
-    ],
-    [
-     6,
-     10
-    ]
-   ],
-   "difficulty": 7.6,
-   "meta": {
-    "steps": 16,
-    "turns": 10,
-    "counts": {
-     "R": 9,
-     "Y": 19,
-     "T": 15,
-     "B": 7
-    },
-    "totals": {
-     "R": 18,
-     "Y": 38,
-     "T": 30,
-     "B": 14
-    },
-    "solutions": 5,
-    "solutionsExact": true
-   }
-  },
-  {
-   "id": 21,
-   "size": 10,
-   "orientation": "h",
-   "mode": "classic",
-   "colors": [
-    "R",
-    "Y",
-    "T",
-    "B"
-   ],
-   "rows": [
-    "YRRRRYYYYR",
-    "RYYBYYRRRY",
-    "RRRYBRRBBY",
-    "RRRBTRTYTY",
-    "RBBBRTTYYY",
-    "RYBRRTTRYB",
-    "RRRRRRRRYB",
-    "TRRRRRRRRB",
-    "TYYYYYYYYB",
-    "TTTTTBBBBB"
-   ],
-   "start": [
-    0,
-    6
-   ],
-   "end": [
-    10,
-    4
-   ],
-   "solution": [
-    [
-     0,
-     6
-    ],
-    [
-     1,
-     6
-    ],
-    [
-     2,
-     6
-    ],
-    [
-     3,
-     6
-    ],
-    [
-     3,
-     5
-    ],
-    [
-     4,
-     5
-    ],
-    [
-     4,
-     4
-    ],
-    [
-     5,
-     4
-    ],
-    [
-     5,
-     5
-    ],
-    [
-     5,
-     6
-    ],
-    [
-     6,
-     6
-    ],
-    [
-     7,
-     6
-    ],
-    [
-     7,
-     5
-    ],
-    [
-     7,
      4
     ],
     [
      7,
-     3
-    ],
-    [
-     8,
-     3
+     4
     ],
     [
      8,
@@ -2634,178 +2865,179 @@
     [
      9,
      4
-    ],
-    [
-     10,
-     4
     ]
+   ],
+   "cuts": [
+    {
+     "start": [
+      0,
+      4
+     ],
+     "end": [
+      9,
+      4
+     ],
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       8,
+       4
+      ],
+      [
+       9,
+       4
+      ]
+     ]
+    },
+    {
+     "start": [
+      0,
+      5
+     ],
+     "end": [
+      9,
+      5
+     ],
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       8,
+       5
+      ],
+      [
+       9,
+       5
+      ]
+     ]
+    }
    ],
    "difficulty": 7.6,
    "meta": {
-    "steps": 18,
-    "turns": 10,
-    "counts": {
-     "R": 20,
-     "Y": 14,
-     "T": 7,
-     "B": 9
+    "solutions": 1,
+    "parts": 3,
+    "third": {
+     "R": 6,
+     "Y": 5,
+     "T": 4,
+     "B": 12
     },
-    "totals": {
-     "R": 40,
-     "Y": 28,
-     "T": 14,
-     "B": 18
-    },
-    "solutions": 3,
-    "solutionsExact": true
+    "pathLengths": [
+     15,
+     13
+    ],
+    "steps": 28,
+    "turns": 18,
+    "notchType": "par-horiz",
+    "turnsPerLine": [
+     12,
+     6
+    ]
    }
   },
   {
    "id": 22,
-   "size": 10,
-   "orientation": "v",
-   "mode": "blocks",
-   "colors": [
-    "R",
-    "Y",
-    "T",
-    "B",
-    "P"
-   ],
-   "rows": [
-    "PYYTTTTTTT",
-    "YTPBPPPPPT",
-    "YTTBBPPPPT",
-    "YTTBBBPPPT",
-    "YTPTYYYPPT",
-    "PPPTYYYPPR",
-    "PRPTTTRPPR",
-    "PPBBPBPRPR",
-    "PPBYBBRRPR",
-    "YPPPPPPPPR"
-   ],
-   "start": [
-    2,
-    0
-   ],
-   "end": [
-    8,
-    10
-   ],
-   "solution": [
-    [
-     2,
-     0
-    ],
-    [
-     2,
-     1
-    ],
-    [
-     2,
-     2
-    ],
-    [
-     3,
-     2
-    ],
-    [
-     3,
-     3
-    ],
-    [
-     3,
-     4
-    ],
-    [
-     4,
-     4
-    ],
-    [
-     4,
-     5
-    ],
-    [
-     4,
-     6
-    ],
-    [
-     5,
-     6
-    ],
-    [
-     6,
-     6
-    ],
-    [
-     7,
-     6
-    ],
-    [
-     8,
-     6
-    ],
-    [
-     8,
-     7
-    ],
-    [
-     8,
-     8
-    ],
-    [
-     8,
-     9
-    ],
-    [
-     8,
-     10
-    ]
-   ],
-   "blocks": [
-    [
-     23,
-     24,
-     33,
-     34
-    ],
-    [
-     43,
-     53,
-     63
-    ]
-   ],
-   "difficulty": 7.7,
-   "meta": {
-    "steps": 16,
-    "turns": 6,
-    "counts": {
-     "R": 5,
-     "Y": 7,
-     "T": 11,
-     "B": 6,
-     "P": 21
-    },
-    "totals": {
-     "R": 10,
-     "Y": 14,
-     "T": 22,
-     "B": 12,
-     "P": 42
-    },
-    "solutions": 4,
-    "solutionsExact": true,
-    "baseSolutions": 4,
-    "loadBearing": false,
-    "anchorBlocks": 0,
-    "blockShapes": [
-     "2x2",
-     "3x1"
-    ]
-   }
-  },
-  {
-   "id": 23,
    "size": 10,
    "orientation": "v",
    "mode": "classic",
@@ -2934,7 +3166,7 @@
    }
   },
   {
-   "id": 24,
+   "id": 23,
    "size": 10,
    "orientation": "h",
    "mode": "blocks",
@@ -3082,147 +3314,7 @@
    }
   },
   {
-   "id": 25,
-   "size": 10,
-   "orientation": "h",
-   "mode": "classic",
-   "colors": [
-    "R",
-    "Y",
-    "T",
-    "B",
-    "P"
-   ],
-   "rows": [
-    "PYYYYPPPPY",
-    "YRYPPPRBRP",
-    "YRTPPYBRBP",
-    "YTTYPYBRBP",
-    "YPTTTYBRBP",
-    "YPPPYTBRYP",
-    "TPPPPTYYYB",
-    "TPPPPYYYYB",
-    "TPPPPYYYYB",
-    "TTTTTBBBBB"
-   ],
-   "start": [
-    0,
-    5
-   ],
-   "end": [
-    10,
-    5
-   ],
-   "solution": [
-    [
-     0,
-     5
-    ],
-    [
-     1,
-     5
-    ],
-    [
-     2,
-     5
-    ],
-    [
-     3,
-     5
-    ],
-    [
-     4,
-     5
-    ],
-    [
-     5,
-     5
-    ],
-    [
-     5,
-     6
-    ],
-    [
-     5,
-     7
-    ],
-    [
-     6,
-     7
-    ],
-    [
-     6,
-     6
-    ],
-    [
-     7,
-     6
-    ],
-    [
-     7,
-     5
-    ],
-    [
-     7,
-     4
-    ],
-    [
-     7,
-     3
-    ],
-    [
-     7,
-     2
-    ],
-    [
-     8,
-     2
-    ],
-    [
-     8,
-     3
-    ],
-    [
-     8,
-     4
-    ],
-    [
-     8,
-     5
-    ],
-    [
-     9,
-     5
-    ],
-    [
-     10,
-     5
-    ]
-   ],
-   "difficulty": 7.9,
-   "meta": {
-    "steps": 20,
-    "turns": 8,
-    "counts": {
-     "R": 4,
-     "Y": 14,
-     "T": 8,
-     "B": 8,
-     "P": 16
-    },
-    "totals": {
-     "R": 8,
-     "Y": 28,
-     "T": 16,
-     "B": 16,
-     "P": 32
-    },
-    "solutions": 4,
-    "solutionsExact": true
-   }
-  },
-  {
-   "id": 26,
+   "id": 24,
    "size": 10,
    "orientation": "h",
    "mode": "blocks",
@@ -3361,7 +3453,7 @@
    }
   },
   {
-   "id": 27,
+   "id": 25,
    "size": 10,
    "orientation": "h",
    "mode": "classic",
@@ -3498,159 +3590,7 @@
    }
   },
   {
-   "id": 28,
-   "size": 10,
-   "orientation": "v",
-   "mode": "blocks",
-   "colors": [
-    "Y",
-    "T",
-    "B",
-    "P"
-   ],
-   "rows": [
-    "BTTTTYYYYY",
-    "TBPPBBBTTY",
-    "TBBBPBTTTY",
-    "TBBBPYTTTY",
-    "TBPPBBBTTY",
-    "BBBYBBBTTP",
-    "BBYYBBBBBP",
-    "BTTYYYTBBP",
-    "BTTYPYBBBP",
-    "TBBBBBBPPP"
-   ],
-   "start": [
-    4,
-    0
-   ],
-   "end": [
-    6,
-    10
-   ],
-   "solution": [
-    [
-     4,
-     0
-    ],
-    [
-     4,
-     1
-    ],
-    [
-     4,
-     2
-    ],
-    [
-     5,
-     2
-    ],
-    [
-     5,
-     3
-    ],
-    [
-     6,
-     3
-    ],
-    [
-     6,
-     4
-    ],
-    [
-     5,
-     4
-    ],
-    [
-     4,
-     4
-    ],
-    [
-     4,
-     5
-    ],
-    [
-     4,
-     6
-    ],
-    [
-     4,
-     7
-    ],
-    [
-     5,
-     7
-    ],
-    [
-     6,
-     7
-    ],
-    [
-     7,
-     7
-    ],
-    [
-     7,
-     8
-    ],
-    [
-     6,
-     8
-    ],
-    [
-     6,
-     9
-    ],
-    [
-     6,
-     10
-    ]
-   ],
-   "blocks": [
-    [
-     44,
-     45,
-     54,
-     55,
-     64,
-     65
-    ],
-    [
-     77,
-     78,
-     87,
-     88
-    ]
-   ],
-   "difficulty": 8,
-   "meta": {
-    "steps": 18,
-    "turns": 10,
-    "counts": {
-     "Y": 9,
-     "T": 13,
-     "B": 21,
-     "P": 7
-    },
-    "totals": {
-     "Y": 18,
-     "T": 26,
-     "B": 42,
-     "P": 14
-    },
-    "solutions": 2,
-    "solutionsExact": true,
-    "baseSolutions": 2,
-    "loadBearing": false,
-    "anchorBlocks": 0,
-    "blockShapes": [
-     "3x2",
-     "2x2"
-    ]
-   }
-  },
-  {
-   "id": 29,
+   "id": 26,
    "size": 10,
    "orientation": "v",
    "mode": "classic",
@@ -3792,7 +3732,673 @@
    }
   },
   {
+   "id": 27,
+   "mode": "tri",
+   "size": 9,
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B"
+   ],
+   "rows": [
+    "RYRRRYTYY",
+    "RBBBRBBBT",
+    "TBBBTBBBR",
+    "RBBBTBBBT",
+    "YBBRBTBBY",
+    "TBRBBBYBR",
+    "YRBBBBBRR",
+    "YBYBBBYBY",
+    "YRTYBYRRR"
+   ],
+   "start": [
+    5,
+    0
+   ],
+   "end": [
+    6,
+    9
+   ],
+   "solution": [
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     6,
+     9
+    ]
+   ],
+   "cuts": [
+    {
+     "start": [
+      5,
+      0
+     ],
+     "end": [
+      6,
+      9
+     ],
+     "solution": [
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       8,
+       6
+      ],
+      [
+       8,
+       7
+      ],
+      [
+       7,
+       7
+      ],
+      [
+       7,
+       8
+      ],
+      [
+       6,
+       8
+      ],
+      [
+       6,
+       9
+      ]
+     ]
+    },
+    {
+     "start": [
+      4,
+      0
+     ],
+     "end": [
+      3,
+      9
+     ],
+     "solution": [
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       3,
+       8
+      ],
+      [
+       3,
+       9
+      ]
+     ]
+    }
+   ],
+   "difficulty": 8,
+   "meta": {
+    "solutions": 1,
+    "parts": 3,
+    "third": {
+     "R": 6,
+     "Y": 5,
+     "T": 3,
+     "B": 13
+    },
+    "pathLengths": [
+     14,
+     14
+    ],
+    "steps": 28,
+    "turns": 20,
+    "notchType": "conv-vert",
+    "turnsPerLine": [
+     10,
+     10
+    ]
+   }
+  },
+  {
+   "id": 28,
+   "size": 10,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "BPPYYYYYYY",
+    "PYBBRRRBBY",
+    "PPYBRRRBBY",
+    "PPYYYBRBBY",
+    "PRBBYBBBBY",
+    "BRBYTBPPPT",
+    "BRYTBPPPPT",
+    "BRRTTTYBPT",
+    "BRRPBYPYPT",
+    "PBBBBBBBBT"
+   ],
+   "start": [
+    2,
+    0
+   ],
+   "end": [
+    8,
+    10
+   ],
+   "solution": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     8,
+     10
+    ]
+   ],
+   "difficulty": 8.1,
+   "meta": {
+    "steps": 18,
+    "turns": 8,
+    "counts": {
+     "R": 7,
+     "Y": 11,
+     "T": 5,
+     "B": 17,
+     "P": 10
+    },
+    "totals": {
+     "R": 14,
+     "Y": 22,
+     "T": 10,
+     "B": 34,
+     "P": 20
+    },
+    "solutions": 7,
+    "solutionsExact": true
+   }
+  },
+  {
+   "id": 29,
+   "size": 10,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T"
+   ],
+   "rows": [
+    "YRRRRYYYYR",
+    "RTYYYYTRYY",
+    "RTTTYYRRRY",
+    "RYTTTTTRYY",
+    "TRTYYTYTYY",
+    "TRTYYYYTYY",
+    "TRRRYYYYTY",
+    "TRRRYYYYYY",
+    "TRRRYYYYYT",
+    "TTTTTTTTTT"
+   ],
+   "start": [
+    0,
+    3
+   ],
+   "end": [
+    10,
+    7
+   ],
+   "solution": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     10,
+     7
+    ]
+   ],
+   "difficulty": 8.1,
+   "meta": {
+    "steps": 20,
+    "turns": 10,
+    "counts": {
+     "R": 12,
+     "Y": 22,
+     "T": 16
+    },
+    "totals": {
+     "R": 24,
+     "Y": 44,
+     "T": 32
+    },
+    "solutions": 8,
+    "solutionsExact": true
+   }
+  },
+  {
    "id": 30,
+   "size": 10,
+   "orientation": "v",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "RYYYPPPPPP",
+    "YPPYYYYYYP",
+    "YYPYYYYYRP",
+    "YYYPPTPRRP",
+    "YYPPTPTRRP",
+    "RYTRPTTRRB",
+    "RTTRBTTRRB",
+    "RTBBRTTRRB",
+    "RTRRBBBRRB",
+    "YRRRRRRRBB"
+   ],
+   "start": [
+    3,
+    0
+   ],
+   "end": [
+    7,
+    10
+   ],
+   "solution": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     7,
+     10
+    ]
+   ],
+   "difficulty": 8.1,
+   "meta": {
+    "steps": 20,
+    "turns": 10,
+    "counts": {
+     "R": 15,
+     "Y": 12,
+     "T": 7,
+     "B": 6,
+     "P": 10
+    },
+    "totals": {
+     "R": 30,
+     "Y": 24,
+     "T": 14,
+     "B": 12,
+     "P": 20
+    },
+    "solutions": 2,
+    "solutionsExact": true
+   }
+  },
+  {
+   "id": 31,
    "size": 10,
    "orientation": "h",
    "mode": "blocks",
@@ -3940,413 +4546,7 @@
    }
   },
   {
-   "id": 31,
-   "size": 10,
-   "orientation": "v",
-   "mode": "classic",
-   "colors": [
-    "R",
-    "Y",
-    "T",
-    "B",
-    "P"
-   ],
-   "rows": [
-    "BPPYYYYYYY",
-    "PYBBRRRBBY",
-    "PPYBRRRBBY",
-    "PPYYYBRBBY",
-    "PRBBYBBBBY",
-    "BRBYTBPPPT",
-    "BRYTBPPPPT",
-    "BRRTTTYBPT",
-    "BRRPBYPYPT",
-    "PBBBBBBBBT"
-   ],
-   "start": [
-    2,
-    0
-   ],
-   "end": [
-    8,
-    10
-   ],
-   "solution": [
-    [
-     2,
-     0
-    ],
-    [
-     2,
-     1
-    ],
-    [
-     2,
-     2
-    ],
-    [
-     3,
-     2
-    ],
-    [
-     3,
-     3
-    ],
-    [
-     4,
-     3
-    ],
-    [
-     5,
-     3
-    ],
-    [
-     5,
-     4
-    ],
-    [
-     5,
-     5
-    ],
-    [
-     5,
-     6
-    ],
-    [
-     4,
-     6
-    ],
-    [
-     4,
-     7
-    ],
-    [
-     5,
-     7
-    ],
-    [
-     6,
-     7
-    ],
-    [
-     7,
-     7
-    ],
-    [
-     8,
-     7
-    ],
-    [
-     8,
-     8
-    ],
-    [
-     8,
-     9
-    ],
-    [
-     8,
-     10
-    ]
-   ],
-   "difficulty": 8.1,
-   "meta": {
-    "steps": 18,
-    "turns": 8,
-    "counts": {
-     "R": 7,
-     "Y": 11,
-     "T": 5,
-     "B": 17,
-     "P": 10
-    },
-    "totals": {
-     "R": 14,
-     "Y": 22,
-     "T": 10,
-     "B": 34,
-     "P": 20
-    },
-    "solutions": 7,
-    "solutionsExact": true
-   }
-  },
-  {
    "id": 32,
-   "size": 10,
-   "orientation": "h",
-   "mode": "classic",
-   "colors": [
-    "R",
-    "Y",
-    "T"
-   ],
-   "rows": [
-    "YRRRRYYYYR",
-    "RTYYYYTRYY",
-    "RTTTYYRRRY",
-    "RYTTTTTRYY",
-    "TRTYYTYTYY",
-    "TRTYYYYTYY",
-    "TRRRYYYYTY",
-    "TRRRYYYYYY",
-    "TRRRYYYYYT",
-    "TTTTTTTTTT"
-   ],
-   "start": [
-    0,
-    3
-   ],
-   "end": [
-    10,
-    7
-   ],
-   "solution": [
-    [
-     0,
-     3
-    ],
-    [
-     1,
-     3
-    ],
-    [
-     2,
-     3
-    ],
-    [
-     2,
-     4
-    ],
-    [
-     2,
-     5
-    ],
-    [
-     2,
-     6
-    ],
-    [
-     3,
-     6
-    ],
-    [
-     3,
-     5
-    ],
-    [
-     3,
-     4
-    ],
-    [
-     4,
-     4
-    ],
-    [
-     5,
-     4
-    ],
-    [
-     5,
-     5
-    ],
-    [
-     6,
-     5
-    ],
-    [
-     6,
-     4
-    ],
-    [
-     7,
-     4
-    ],
-    [
-     7,
-     5
-    ],
-    [
-     7,
-     6
-    ],
-    [
-     7,
-     7
-    ],
-    [
-     8,
-     7
-    ],
-    [
-     9,
-     7
-    ],
-    [
-     10,
-     7
-    ]
-   ],
-   "difficulty": 8.1,
-   "meta": {
-    "steps": 20,
-    "turns": 10,
-    "counts": {
-     "R": 12,
-     "Y": 22,
-     "T": 16
-    },
-    "totals": {
-     "R": 24,
-     "Y": 44,
-     "T": 32
-    },
-    "solutions": 8,
-    "solutionsExact": true
-   }
-  },
-  {
-   "id": 33,
-   "size": 10,
-   "orientation": "v",
-   "mode": "classic",
-   "colors": [
-    "R",
-    "Y",
-    "T",
-    "B",
-    "P"
-   ],
-   "rows": [
-    "RYYYPPPPPP",
-    "YPPYYYYYYP",
-    "YYPYYYYYRP",
-    "YYYPPTPRRP",
-    "YYPPTPTRRP",
-    "RYTRPTTRRB",
-    "RTTRBTTRRB",
-    "RTBBRTTRRB",
-    "RTRRBBBRRB",
-    "YRRRRRRRBB"
-   ],
-   "start": [
-    3,
-    0
-   ],
-   "end": [
-    7,
-    10
-   ],
-   "solution": [
-    [
-     3,
-     0
-    ],
-    [
-     3,
-     1
-    ],
-    [
-     3,
-     2
-    ],
-    [
-     3,
-     3
-    ],
-    [
-     4,
-     3
-    ],
-    [
-     5,
-     3
-    ],
-    [
-     6,
-     3
-    ],
-    [
-     7,
-     3
-    ],
-    [
-     7,
-     4
-    ],
-    [
-     6,
-     4
-    ],
-    [
-     6,
-     5
-    ],
-    [
-     5,
-     5
-    ],
-    [
-     5,
-     6
-    ],
-    [
-     5,
-     7
-    ],
-    [
-     4,
-     7
-    ],
-    [
-     4,
-     8
-    ],
-    [
-     5,
-     8
-    ],
-    [
-     6,
-     8
-    ],
-    [
-     7,
-     8
-    ],
-    [
-     7,
-     9
-    ],
-    [
-     7,
-     10
-    ]
-   ],
-   "difficulty": 8.1,
-   "meta": {
-    "steps": 20,
-    "turns": 10,
-    "counts": {
-     "R": 15,
-     "Y": 12,
-     "T": 7,
-     "B": 6,
-     "P": 10
-    },
-    "totals": {
-     "R": 30,
-     "Y": 24,
-     "T": 14,
-     "B": 12,
-     "P": 20
-    },
-    "solutions": 2,
-    "solutionsExact": true
-   }
-  },
-  {
-   "id": 34,
    "size": 10,
    "orientation": "v",
    "mode": "blocks",
@@ -4497,10 +4697,9 @@
    }
   },
   {
-   "id": 35,
-   "size": 10,
-   "orientation": "h",
-   "mode": "blocks",
+   "id": 33,
+   "mode": "tri",
+   "size": 9,
    "colors": [
     "R",
     "Y",
@@ -4509,142 +4708,254 @@
     "P"
    ],
    "rows": [
-    "YRRRRYYYYR",
-    "RTTTYBPPPY",
-    "RYTTTRRPYY",
-    "TYRRTRBRRY",
-    "TYRRRBRRYY",
-    "TRRRRBBTYY",
-    "TYPRRRRTTY",
-    "TPPYYYRYTY",
-    "TYPYYYYYYY",
-    "TTTTTBBBBB"
+    "TBBTPBTPB",
+    "TRRYTRBRB",
+    "TRYPYYRTP",
+    "TRYBRYPRP",
+    "BRBRYRBYP",
+    "TRPRYPYYB",
+    "PRTRTRRYT",
+    "PYYTRRYRT",
+    "PBBTBBTTT"
    ],
    "start": [
-    0,
-    2
+    5,
+    0
    ],
    "end": [
-    10,
-    8
+    3,
+    9
    ],
    "solution": [
     [
-     0,
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
      2
     ],
     [
-     1,
+     3,
      2
-    ],
-    [
-     2,
-     2
-    ],
-    [
-     2,
-     3
     ],
     [
      3,
      3
     ],
     [
-     4,
-     3
-    ],
-    [
-     4,
+     3,
      4
     ],
     [
-     5,
+     2,
      4
     ],
     [
-     5,
+     2,
      5
     ],
     [
-     5,
+     2,
      6
     ],
     [
-     6,
-     6
-    ],
-    [
-     6,
+     2,
      7
     ],
     [
-     7,
+     3,
      7
     ],
     [
-     8,
-     7
-    ],
-    [
-     8,
+     3,
      8
     ],
     [
-     9,
-     8
-    ],
-    [
-     10,
-     8
+     3,
+     9
     ]
    ],
-   "blocks": [
-    [
-     42,
-     43,
-     44,
-     52,
-     53,
-     54
-    ],
-    [
-     12,
-     13,
-     22,
-     23
-    ]
+   "cuts": [
+    {
+     "start": [
+      5,
+      0
+     ],
+     "end": [
+      3,
+      9
+     ],
+     "solution": [
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       3,
+       8
+      ],
+      [
+       3,
+       9
+      ]
+     ]
+    },
+    {
+     "start": [
+      6,
+      0
+     ],
+     "end": [
+      4,
+      9
+     ],
+     "solution": [
+      [
+       6,
+       0
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       8,
+       2
+      ],
+      [
+       8,
+       3
+      ],
+      [
+       7,
+       3
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       9
+      ]
+     ]
+    }
    ],
    "difficulty": 8.3,
    "meta": {
-    "steps": 16,
-    "turns": 10,
-    "counts": {
-     "R": 14,
-     "Y": 16,
-     "T": 11,
+    "solutions": 1,
+    "parts": 3,
+    "third": {
+     "R": 7,
+     "Y": 5,
+     "T": 6,
      "B": 5,
      "P": 4
     },
-    "totals": {
-     "R": 28,
-     "Y": 32,
-     "T": 22,
-     "B": 10,
-     "P": 8
-    },
-    "solutions": 4,
-    "solutionsExact": true,
-    "baseSolutions": 6,
-    "loadBearing": true,
-    "anchorBlocks": 0,
-    "blockShapes": [
-     "2x3",
-     "2x2"
+    "pathLengths": [
+     13,
+     15
+    ],
+    "steps": 28,
+    "turns": 20,
+    "notchType": "diag-vert",
+    "turnsPerLine": [
+     8,
+     12
     ]
    }
   },
   {
-   "id": 36,
+   "id": 34,
    "size": 10,
    "orientation": "h",
    "mode": "classic",
@@ -4789,139 +5100,7 @@
    }
   },
   {
-   "id": 37,
-   "size": 10,
-   "orientation": "v",
-   "mode": "classic",
-   "colors": [
-    "R",
-    "Y",
-    "T",
-    "B",
-    "P"
-   ],
-   "rows": [
-    "RYYYYYYTTT",
-    "YRPTRTYYYT",
-    "YRTTRYYYYT",
-    "YPRTTYYYRT",
-    "YPPYTBYYRT",
-    "RPYYBRYRRB",
-    "RPYBBBRRRB",
-    "RRBBRPPPRB",
-    "RRBBRPPPRB",
-    "YRRRRBBBBB"
-   ],
-   "start": [
-    6,
-    0
-   ],
-   "end": [
-    4,
-    10
-   ],
-   "solution": [
-    [
-     6,
-     0
-    ],
-    [
-     6,
-     1
-    ],
-    [
-     6,
-     2
-    ],
-    [
-     5,
-     2
-    ],
-    [
-     4,
-     2
-    ],
-    [
-     4,
-     3
-    ],
-    [
-     5,
-     3
-    ],
-    [
-     5,
-     4
-    ],
-    [
-     6,
-     4
-    ],
-    [
-     6,
-     5
-    ],
-    [
-     5,
-     5
-    ],
-    [
-     5,
-     6
-    ],
-    [
-     6,
-     6
-    ],
-    [
-     6,
-     7
-    ],
-    [
-     5,
-     7
-    ],
-    [
-     4,
-     7
-    ],
-    [
-     4,
-     8
-    ],
-    [
-     4,
-     9
-    ],
-    [
-     4,
-     10
-    ]
-   ],
-   "difficulty": 8.5,
-   "meta": {
-    "steps": 18,
-    "turns": 12,
-    "counts": {
-     "R": 14,
-     "Y": 14,
-     "T": 7,
-     "B": 9,
-     "P": 6
-    },
-    "totals": {
-     "R": 28,
-     "Y": 28,
-     "T": 14,
-     "B": 18,
-     "P": 12
-    },
-    "solutions": 5,
-    "solutionsExact": true
-   }
-  },
-  {
-   "id": 38,
+   "id": 35,
    "size": 10,
    "orientation": "h",
    "mode": "classic",
@@ -5063,7 +5242,273 @@
    }
   },
   {
-   "id": 39,
+   "id": 36,
+   "mode": "tri",
+   "size": 9,
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "RRTRTBRRB",
+    "RPYPTYTPR",
+    "BYYRPYRYT",
+    "RPYRYPYRR",
+    "TYRYYPBPR",
+    "RYTYPRYYT",
+    "TYRYRYYPT",
+    "BYPRPYYYT",
+    "RRRTRRRRB"
+   ],
+   "start": [
+    6,
+    0
+   ],
+   "end": [
+    4,
+    9
+   ],
+   "solution": [
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     4,
+     9
+    ]
+   ],
+   "cuts": [
+    {
+     "start": [
+      6,
+      0
+     ],
+     "end": [
+      4,
+      9
+     ],
+     "solution": [
+      [
+       6,
+       0
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       7,
+       3
+      ],
+      [
+       8,
+       3
+      ],
+      [
+       8,
+       4
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       9
+      ]
+     ]
+    },
+    {
+     "start": [
+      5,
+      0
+     ],
+     "end": [
+      3,
+      9
+     ],
+     "solution": [
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       3,
+       8
+      ],
+      [
+       3,
+       9
+      ]
+     ]
+    }
+   ],
+   "difficulty": 8.6,
+   "meta": {
+    "solutions": 1,
+    "parts": 3,
+    "third": {
+     "R": 9,
+     "Y": 8,
+     "T": 4,
+     "B": 2,
+     "P": 4
+    },
+    "pathLengths": [
+     15,
+     13
+    ],
+    "steps": 28,
+    "turns": 20,
+    "notchType": "diag-vert",
+    "turnsPerLine": [
+     12,
+     8
+    ]
+   }
+  },
+  {
+   "id": 37,
    "size": 10,
    "orientation": "v",
    "mode": "blocks",
@@ -5224,7 +5669,7 @@
    }
   },
   {
-   "id": 40,
+   "id": 38,
    "size": 10,
    "orientation": "v",
    "mode": "classic",
@@ -5369,7 +5814,269 @@
    }
   },
   {
-   "id": 41,
+   "id": 39,
+   "mode": "tri",
+   "size": 9,
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "PTPPRRRRP",
+    "PYBBYBPYT",
+    "PYBYYRYRP",
+    "PBBYPBBYP",
+    "PPPPBBYBY",
+    "PYBBRYBYT",
+    "PBYYYRYPT",
+    "PYBYBYTBP",
+    "PRRPRPTPR"
+   ],
+   "start": [
+    9,
+    3
+   ],
+   "end": [
+    0,
+    4
+   ],
+   "solution": [
+    [
+     9,
+     3
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "cuts": [
+    {
+     "start": [
+      9,
+      3
+     ],
+     "end": [
+      0,
+      4
+     ],
+     "solution": [
+      [
+       9,
+       3
+      ],
+      [
+       8,
+       3
+      ],
+      [
+       8,
+       2
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       4
+      ]
+     ]
+    },
+    {
+     "start": [
+      0,
+      5
+     ],
+     "end": [
+      9,
+      6
+     ],
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       6,
+       8
+      ],
+      [
+       7,
+       8
+      ],
+      [
+       7,
+       7
+      ],
+      [
+       8,
+       7
+      ],
+      [
+       8,
+       6
+      ],
+      [
+       9,
+       6
+      ]
+     ]
+    }
+   ],
+   "difficulty": 8.8,
+   "meta": {
+    "solutions": 1,
+    "parts": 3,
+    "third": {
+     "R": 4,
+     "Y": 7,
+     "T": 2,
+     "B": 6,
+     "P": 8
+    },
+    "pathLengths": [
+     14,
+     14
+    ],
+    "steps": 28,
+    "turns": 20,
+    "notchType": "conv-horiz",
+    "turnsPerLine": [
+     10,
+     10
+    ]
+   }
+  },
+  {
+   "id": 40,
    "size": 10,
    "orientation": "h",
    "mode": "blocks",
@@ -5553,7 +6260,7 @@
    }
   },
   {
-   "id": 42,
+   "id": 41,
    "size": 10,
    "orientation": "v",
    "mode": "classic",
@@ -5706,7 +6413,7 @@
    }
   },
   {
-   "id": 43,
+   "id": 42,
    "size": 10,
    "orientation": "h",
    "mode": "classic",
@@ -5854,7 +6561,7 @@
    }
   },
   {
-   "id": 44,
+   "id": 43,
    "size": 10,
    "orientation": "v",
    "mode": "classic",
@@ -5999,35 +6706,34 @@
    }
   },
   {
-   "id": 45,
-   "size": 10,
-   "orientation": "h",
-   "mode": "blocks",
+   "id": 44,
+   "mode": "tri",
+   "size": 9,
    "colors": [
     "R",
     "Y",
+    "T",
     "B",
     "P"
    ],
    "rows": [
-    "PYYYYPPPPY",
-    "YYYYYYPBYP",
-    "YYRRPPPPYP",
-    "YBYYRPRRRP",
-    "YYYBPRPPRP",
-    "RYYYBBPPRP",
-    "RYYBYBPPPP",
-    "RYYYYPPPPB",
-    "RYYYPPPPPB",
-    "RRRRRBBBBB"
+    "RTYYYYRRR",
+    "RPBPBRBBR",
+    "RPPBTPRBR",
+    "RBPRBBBRT",
+    "YTRBPPBBR",
+    "RBPYPPBRR",
+    "TBPBRYYPR",
+    "YBBBPBRPR",
+    "RTYRYYRRR"
    ],
    "start": [
     0,
     4
    ],
    "end": [
-    10,
-    6
+    9,
+    4
    ],
    "solution": [
     [
@@ -6043,285 +6749,512 @@
      4
     ],
     [
-     2,
-     3
-    ],
-    [
-     3,
-     3
-    ],
-    [
-     4,
-     3
-    ],
-    [
-     4,
-     4
-    ],
-    [
      3,
      4
     ],
     [
      3,
-     5
+     3
     ],
     [
      4,
-     5
+     3
     ],
     [
      4,
-     6
-    ],
-    [
-     3,
-     6
-    ],
-    [
-     3,
-     7
-    ],
-    [
-     4,
-     7
+     2
     ],
     [
      5,
-     7
+     2
+    ],
+    [
+     5,
+     1
     ],
     [
      6,
-     7
+     1
     ],
     [
      6,
-     6
-    ],
-    [
-     6,
-     5
-    ],
-    [
-     6,
-     4
+     2
     ],
     [
      7,
-     4
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     8,
+     3
     ],
     [
      8,
      4
-    ],
-    [
-     8,
-     5
-    ],
-    [
-     8,
-     6
     ],
     [
      9,
-     6
+     4
+    ]
+   ],
+   "cuts": [
+    {
+     "start": [
+      0,
+      4
+     ],
+     "end": [
+      9,
+      4
+     ],
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       7,
+       3
+      ],
+      [
+       8,
+       3
+      ],
+      [
+       8,
+       4
+      ],
+      [
+       9,
+       4
+      ]
+     ]
+    },
+    {
+     "start": [
+      0,
+      5
+     ],
+     "end": [
+      9,
+      5
+     ],
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       6,
+       8
+      ],
+      [
+       7,
+       8
+      ],
+      [
+       7,
+       7
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       8,
+       6
+      ],
+      [
+       8,
+       5
+      ],
+      [
+       9,
+       5
+      ]
+     ]
+    }
+   ],
+   "difficulty": 9.4,
+   "meta": {
+    "solutions": 1,
+    "parts": 3,
+    "third": {
+     "R": 9,
+     "Y": 4,
+     "T": 2,
+     "B": 7,
+     "P": 5
+    },
+    "pathLengths": [
+     15,
+     15
+    ],
+    "steps": 30,
+    "turns": 22,
+    "notchType": "par-horiz",
+    "turnsPerLine": [
+     12,
+     10
+    ]
+   }
+  },
+  {
+   "id": 45,
+   "mode": "tri",
+   "size": 9,
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "BRBRTTRRR",
+    "TPYYYRYYT",
+    "RPYPRYRRR",
+    "TPYRYYPYB",
+    "RPRPPYPRR",
+    "TTYPBYTPB",
+    "TPTTPRYYR",
+    "RYYYYPYPT",
+    "TRBRRTTRR"
+   ],
+   "start": [
+    9,
+    3
+   ],
+   "end": [
+    0,
+    5
+   ],
+   "solution": [
+    [
+     9,
+     3
     ],
     [
-     10,
-     6
-    ]
-   ],
-   "blocks": [
+     8,
+     3
+    ],
     [
-     56,
-     57,
-     66,
-     67,
-     76,
-     77
+     8,
+     2
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     0,
+     5
     ]
    ],
-   "difficulty": 9.2,
+   "cuts": [
+    {
+     "start": [
+      9,
+      3
+     ],
+     "end": [
+      0,
+      5
+     ],
+     "solution": [
+      [
+       9,
+       3
+      ],
+      [
+       8,
+       3
+      ],
+      [
+       8,
+       2
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       5
+      ]
+     ]
+    },
+    {
+     "start": [
+      9,
+      4
+     ],
+     "end": [
+      0,
+      6
+     ],
+     "solution": [
+      [
+       9,
+       4
+      ],
+      [
+       8,
+       4
+      ],
+      [
+       8,
+       5
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       0,
+       6
+      ]
+     ]
+    }
+   ],
+   "difficulty": 9.6,
    "meta": {
-    "steps": 24,
-    "turns": 14,
-    "counts": {
-     "R": 9,
-     "Y": 17,
-     "B": 7,
-     "P": 17
+    "solutions": 1,
+    "parts": 3,
+    "third": {
+     "R": 8,
+     "Y": 7,
+     "T": 5,
+     "B": 2,
+     "P": 5
     },
-    "totals": {
-     "R": 18,
-     "Y": 34,
-     "B": 14,
-     "P": 34
-    },
-    "solutions": 2,
-    "solutionsExact": true,
-    "baseSolutions": 2,
-    "loadBearing": false,
-    "anchorBlocks": 0,
-    "blockShapes": [
-     "3x2"
+    "pathLengths": [
+     15,
+     15
+    ],
+    "steps": 30,
+    "turns": 24,
+    "notchType": "diag-horiz",
+    "turnsPerLine": [
+     12,
+     12
     ]
    }
   },
   {
    "id": 46,
-   "size": 10,
-   "orientation": "v",
-   "mode": "classic",
-   "colors": [
-    "R",
-    "Y",
-    "T",
-    "B"
-   ],
-   "rows": [
-    "TYYRRRRRRR",
-    "YRTTTTTTTR",
-    "YRTTTTTYTR",
-    "YYRRTTYYYR",
-    "YYYTRYYYYR",
-    "TYTTRBBYYB",
-    "TTTTBYBBTB",
-    "TTRTRTTTTB",
-    "TYYTRRTRTB",
-    "YTTTTTTTTB"
-   ],
-   "start": [
-    2,
-    0
-   ],
-   "end": [
-    8,
-    10
-   ],
-   "solution": [
-    [
-     2,
-     0
-    ],
-    [
-     2,
-     1
-    ],
-    [
-     2,
-     2
-    ],
-    [
-     2,
-     3
-    ],
-    [
-     3,
-     3
-    ],
-    [
-     4,
-     3
-    ],
-    [
-     4,
-     4
-    ],
-    [
-     5,
-     4
-    ],
-    [
-     5,
-     5
-    ],
-    [
-     6,
-     5
-    ],
-    [
-     7,
-     5
-    ],
-    [
-     7,
-     6
-    ],
-    [
-     8,
-     6
-    ],
-    [
-     8,
-     7
-    ],
-    [
-     7,
-     7
-    ],
-    [
-     6,
-     7
-    ],
-    [
-     6,
-     6
-    ],
-    [
-     5,
-     6
-    ],
-    [
-     5,
-     7
-    ],
-    [
-     5,
-     8
-    ],
-    [
-     6,
-     8
-    ],
-    [
-     7,
-     8
-    ],
-    [
-     8,
-     8
-    ],
-    [
-     8,
-     9
-    ],
-    [
-     8,
-     10
-    ]
-   ],
-   "difficulty": 9.4,
-   "meta": {
-    "steps": 24,
-    "turns": 14,
-    "counts": {
-     "R": 11,
-     "Y": 12,
-     "T": 22,
-     "B": 5
-    },
-    "totals": {
-     "R": 22,
-     "Y": 24,
-     "T": 44,
-     "B": 10
-    },
-    "solutions": 7,
-    "solutionsExact": true
-   }
-  },
-  {
-   "id": 47,
    "size": 10,
    "orientation": "h",
    "mode": "classic",
@@ -6485,7 +7418,7 @@
    }
   },
   {
-   "id": 48,
+   "id": 47,
    "size": 10,
    "orientation": "h",
    "mode": "blocks",
@@ -6666,7 +7599,437 @@
    }
   },
   {
+   "id": 48,
+   "mode": "tri",
+   "size": 9,
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "RYRRYRYRR",
+    "YTTYTBTPR",
+    "RPRTPTRPR",
+    "YTPRPTPRB",
+    "BTRTPPRTB",
+    "BPBTTYPPR",
+    "RTTRRPTTY",
+    "YTPPYTTTR",
+    "RRRRRRYRY"
+   ],
+   "start": [
+    4,
+    0
+   ],
+   "end": [
+    4,
+    9
+   ],
+   "solution": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     4,
+     9
+    ]
+   ],
+   "cuts": [
+    {
+     "start": [
+      4,
+      0
+     ],
+     "end": [
+      4,
+      9
+     ],
+     "solution": [
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       9
+      ]
+     ]
+    },
+    {
+     "start": [
+      5,
+      0
+     ],
+     "end": [
+      5,
+      9
+     ],
+     "solution": [
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       7,
+       3
+      ],
+      [
+       8,
+       3
+      ],
+      [
+       8,
+       4
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       5,
+       8
+      ],
+      [
+       5,
+       9
+      ]
+     ]
+    }
+   ],
+   "difficulty": 9.8,
+   "meta": {
+    "solutions": 1,
+    "parts": 3,
+    "third": {
+     "R": 9,
+     "Y": 4,
+     "T": 7,
+     "B": 2,
+     "P": 5
+    },
+    "pathLengths": [
+     15,
+     15
+    ],
+    "steps": 30,
+    "turns": 24,
+    "notchType": "par-vert",
+    "turnsPerLine": [
+     12,
+     12
+    ]
+   }
+  },
+  {
    "id": 49,
+   "size": 10,
+   "orientation": "h",
+   "mode": "classic",
+   "colors": [
+    "R",
+    "Y",
+    "T",
+    "B",
+    "P"
+   ],
+   "rows": [
+    "YBBBBYYYYB",
+    "BTTYYPYYYY",
+    "BTTRPYPPYY",
+    "BTTRRYPBPY",
+    "BRRTTRYBPY",
+    "BTRRTTBBYY",
+    "RBTYPYYYYP",
+    "RBYYYYYYYP",
+    "RBBYYYYYYP",
+    "RRRRRPPPPP"
+   ],
+   "start": [
+    0,
+    5
+   ],
+   "end": [
+    10,
+    5
+   ],
+   "solution": [
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     10,
+     5
+    ]
+   ],
+   "difficulty": 9.9,
+   "meta": {
+    "steps": 24,
+    "turns": 16,
+    "counts": {
+     "R": 8,
+     "Y": 19,
+     "T": 6,
+     "B": 9,
+     "P": 8
+    },
+    "totals": {
+     "R": 16,
+     "Y": 38,
+     "T": 12,
+     "B": 18,
+     "P": 16
+    },
+    "solutions": 5,
+    "solutionsExact": true
+   }
+  },
+  {
+   "id": 50,
    "size": 10,
    "orientation": "v",
    "mode": "blocks",
@@ -6846,162 +8209,6 @@
      "2x1",
      "1x3"
     ]
-   }
-  },
-  {
-   "id": 50,
-   "size": 10,
-   "orientation": "h",
-   "mode": "classic",
-   "colors": [
-    "R",
-    "Y",
-    "T",
-    "B",
-    "P"
-   ],
-   "rows": [
-    "YBBBBYYYYB",
-    "BTTYYPYYYY",
-    "BTTRPYPPYY",
-    "BTTRRYPBPY",
-    "BRRTTRYBPY",
-    "BTRRTTBBYY",
-    "RBTYPYYYYP",
-    "RBYYYYYYYP",
-    "RBBYYYYYYP",
-    "RRRRRPPPPP"
-   ],
-   "start": [
-    0,
-    5
-   ],
-   "end": [
-    10,
-    5
-   ],
-   "solution": [
-    [
-     0,
-     5
-    ],
-    [
-     1,
-     5
-    ],
-    [
-     2,
-     5
-    ],
-    [
-     2,
-     6
-    ],
-    [
-     3,
-     6
-    ],
-    [
-     3,
-     7
-    ],
-    [
-     4,
-     7
-    ],
-    [
-     5,
-     7
-    ],
-    [
-     5,
-     6
-    ],
-    [
-     4,
-     6
-    ],
-    [
-     4,
-     5
-    ],
-    [
-     3,
-     5
-    ],
-    [
-     3,
-     4
-    ],
-    [
-     4,
-     4
-    ],
-    [
-     5,
-     4
-    ],
-    [
-     5,
-     5
-    ],
-    [
-     6,
-     5
-    ],
-    [
-     7,
-     5
-    ],
-    [
-     7,
-     4
-    ],
-    [
-     7,
-     3
-    ],
-    [
-     8,
-     3
-    ],
-    [
-     8,
-     4
-    ],
-    [
-     8,
-     5
-    ],
-    [
-     9,
-     5
-    ],
-    [
-     10,
-     5
-    ]
-   ],
-   "difficulty": 9.9,
-   "meta": {
-    "steps": 24,
-    "turns": 16,
-    "counts": {
-     "R": 8,
-     "Y": 19,
-     "T": 6,
-     "B": 9,
-     "P": 8
-    },
-    "totals": {
-     "R": 16,
-     "Y": 38,
-     "T": 12,
-     "B": 18,
-     "P": 16
-    },
-    "solutions": 5,
-    "solutionsExact": true
    }
   }
  ]
