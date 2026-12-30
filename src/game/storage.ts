@@ -13,7 +13,7 @@ import {
   serializeTracker,
 } from './challenges/tracker';
 import type { ChallengeStats, TasksUiState } from './challenges/types';
-import { LEGACY_LEVEL_ID_MAP, LEVEL_ORDER_VERSION, V2_LEVEL_ID_MAP } from './level-migration';
+import { LEGACY_LEVEL_ID_MAP, LEVEL_ORDER_VERSION, V2_LEVEL_ID_MAP, V3_LEVEL_ID_MAP } from './level-migration';
 
 /**
  * Ключ намеренно оставлен прежним: старые сохранения читаются и мигрируют
@@ -179,55 +179,86 @@ function pruneStaleChallengePeriods(progress: Progress, nowMs: number): void {
   }
 }
 
-/** Старый id уровня → новый id по выбранной карте; неизвестные id остаются как есть. */
-function mapLevelId(id: number, map: Record<number, number>): number {
-  return map[id] ?? id;
+/**
+ * Старый id уровня → новый id по карте. undefined означает, что уровень удалён из игры
+ * (например, сокращённые 4×4): такие записи прогресса при миграции отбрасываются.
+ */
+function mappedLevelId(id: number, map: Record<number, number>): number | undefined {
+  return map[id];
 }
 
+/** Переносит ключи-уровни; записи удалённых уровней (нет в карте) отбрасываются. */
 function remapLevelKeyed<T>(record: Record<string, T>, map: Record<number, number>): Record<string, T> {
   const out: Record<string, T> = {};
   for (const [key, value] of Object.entries(record)) {
     const oldId = Number(key);
-    const mapped = Number.isInteger(oldId) && oldId > 0 ? String(mapLevelId(oldId, map)) : key;
-    out[mapped] = value;
+    if (Number.isInteger(oldId) && oldId > 0) {
+      const mapped = mappedLevelId(oldId, map);
+      if (mapped == null) continue;
+      out[String(mapped)] = value;
+    } else {
+      out[key] = value;
+    }
   }
   return out;
 }
 
-/** Переносит ключи уровней в сохранённой статистике заданий (levels + recentEvents) на новый порядок. */
+/** Переносит ключи уровней в сохранённой статистике заданий (levels + recentEvents); удалённые отбрасываются. */
 function remapStatsLevelIds(stats: Record<string, any>, map: Record<number, number>): void {
   if (isRecord(stats.levels)) {
     const remapped: Record<string, any> = {};
     for (const [key, raw] of Object.entries(stats.levels)) {
       const oldId = Number(key);
-      const newId = Number.isInteger(oldId) && oldId > 0 ? mapLevelId(oldId, map) : oldId;
-      if (isRecord(raw)) raw.id = newId;
-      remapped[String(newId)] = raw;
+      if (Number.isInteger(oldId) && oldId > 0) {
+        const newId = mappedLevelId(oldId, map);
+        if (newId == null) continue;
+        if (isRecord(raw)) raw.id = newId;
+        remapped[String(newId)] = raw;
+      } else {
+        remapped[key] = raw;
+      }
     }
     stats.levels = remapped;
   }
   if (Array.isArray(stats.recentEvents)) {
+    const kept: any[] = [];
     for (const event of stats.recentEvents) {
-      if (!isRecord(event)) continue;
+      if (!isRecord(event)) {
+        kept.push(event);
+        continue;
+      }
       const oldId = Number(event.levelId);
-      if (Number.isInteger(oldId) && oldId > 0) event.levelId = mapLevelId(oldId, map);
+      if (Number.isInteger(oldId) && oldId > 0) {
+        const newId = mappedLevelId(oldId, map);
+        if (newId == null) continue;
+        event.levelId = newId;
+      }
       if (isRecord(event.meta)) {
         const metaOld = Number(event.meta.id);
-        if (Number.isInteger(metaOld) && metaOld > 0) event.meta.id = mapLevelId(metaOld, map);
+        if (Number.isInteger(metaOld) && metaOld > 0) {
+          const metaNew = mappedLevelId(metaOld, map);
+          if (metaNew != null) event.meta.id = metaNew;
+        }
       }
+      kept.push(event);
     }
+    stats.recentEvents = kept;
   }
 }
 
-/** Переносит ссылки на уровни в леджере монет (награды за уровень). */
+/** Переносит ссылки на уровни в леджере монет; для удалённых уровней ссылка остаётся исторической. */
 function remapLedgerLevelRefs(entries: CoinLedgerEntry[], map: Record<number, number>): CoinLedgerEntry[] {
   for (const entry of entries) {
     if ((entry.reason === 'level-first' || entry.reason === 'level-improve') && entry.ref) {
       const refId = Number(entry.ref);
-      if (Number.isInteger(refId) && refId > 0) entry.ref = String(mapLevelId(refId, map));
+      if (Number.isInteger(refId) && refId > 0) {
+        const mapped = mappedLevelId(refId, map);
+        if (mapped != null) entry.ref = String(mapped);
+      }
     }
     if (entry.meta && typeof entry.meta.levelId === 'number') {
-      entry.meta.levelId = mapLevelId(entry.meta.levelId, map);
+      const mapped = mappedLevelId(entry.meta.levelId, map);
+      if (mapped != null) entry.meta.levelId = mapped;
     }
   }
   return entries;
@@ -265,16 +296,19 @@ export function loadProgress(): Progress {
 
     const savedMeta = isRecord(parsed.meta) ? parsed.meta : null;
     // Миграция id уровней:
-    //  • levelOrder = 3 — текущая нумерация, ничего не меняем;
+    //  • levelOrder = 4 — текущая нумерация (330 уровней), ничего не меняем;
+    //  • levelOrder = 3 — порядок v0.18 (364 уровня) → V3_LEVEL_ID_MAP (удалённые 4×4 отбрасываются);
     //  • levelOrder = 2 — порядок v0.17 (272 уровня) → V2_LEVEL_ID_MAP;
     //  • нет метки (v0.16 и раньше) → LEGACY_LEVEL_ID_MAP (старые id 1..258).
     const savedOrder = savedMeta?.levelOrder;
     const levelMap =
       savedOrder === LEVEL_ORDER_VERSION
         ? null
-        : savedOrder === 2
-          ? V2_LEVEL_ID_MAP
-          : LEGACY_LEVEL_ID_MAP;
+        : savedOrder === 3
+          ? V3_LEVEL_ID_MAP
+          : savedOrder === 2
+            ? V2_LEVEL_ID_MAP
+            : LEGACY_LEVEL_ID_MAP;
     const needsLevelRemap = levelMap !== null;
     const rawCompleted = cleanCompleted(parsed.completed);
     const completed = levelMap ? remapLevelKeyed(rawCompleted, levelMap) : rawCompleted;

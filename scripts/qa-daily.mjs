@@ -34,7 +34,7 @@ async function openPage(completed = null) {
   });
   if (completed) {
     await page.addInitScript((completed) => {
-      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed, meta: { levelOrder: 3 } }));
+      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed, meta: { levelOrder: 4 } }));
     }, completed);
   }
   await page.goto(BASE, { waitUntil: 'networkidle' });
@@ -105,8 +105,16 @@ async function solveCurrentLevel(page) {
     const lvlId = await solveCurrentLevel(page);
     check(`daily board ${step + 1} solved (level ${lvlId})`, true);
     if (step < 2) {
-      await page.waitForSelector('.daily-interlude', { timeout: 4000 });
-      const inter = (await page.locator('.daily-interlude').innerText()).replace(/\s+/g, ' ');
+      // Заставка живёт ~950 мс: читаем текст атомарно в page-контексте, чтобы не зависеть от гонки detached-элемента.
+      const handle = await page.waitForFunction(
+        () => {
+          const el = document.querySelector('.daily-interlude');
+          return el ? el.innerText.replace(/\s+/g, ' ') : null;
+        },
+        null,
+        { timeout: 4000, polling: 30 },
+      );
+      const inter = await handle.jsonValue();
       check(`interlude before board ${step + 2}`, inter.includes(`Поле ${step + 2} из 3`) && inter.includes('Позади'), inter);
     }
   }

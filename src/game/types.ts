@@ -126,7 +126,7 @@ export interface ProgressMeta {
   statsStartedAt: number;
   migratedFromV1At?: number;
   v1Imported: boolean;
-  /** Версия порядка уровней (id): 3 — прогрессия 4×4 → 6×6 → 8×8 с 50 пятицветными уровнями. */
+  /** Версия порядка уровней (id): 4 — 330 уровней (4+4 первых 4×4, 3×3 «Натрое», 6×6, 8×8). */
   levelOrder?: number;
 }
 

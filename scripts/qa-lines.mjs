@@ -5,7 +5,7 @@ import { chromium } from 'playwright-core';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const levels = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data/levels.json'), 'utf8')).levels;
-const lvl = levels[10]; // 6×6
+const lvl = levels.find((l) => l.size === 6 && l.mode !== 'tri' && l.mode !== 'blocks'); // 6×6
 const completedAll = Object.fromEntries(
   levels.map((l) => [String(l.id), { timeMs: 1000, hints: 0, stars: 3 }]),
 );
@@ -55,14 +55,14 @@ for (const style of [
   await page.addInitScript(
     ({ style, completedAll }) => {
       localStorage.setItem('popolam.settings.v1', JSON.stringify({ lineStyle: style, sound: true }));
-      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: completedAll, meta: { levelOrder: 3 } }));
+      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: completedAll, meta: { levelOrder: 4 } }));
     },
     { style, completedAll },
   );
   await page.goto('http://localhost:5173/', { waitUntil: 'networkidle' });
   await page.click('#btnLevels');
   await page.waitForSelector('.levels-modal');
-  await page.click('.level-btn[data-level="10"]');
+  await page.click(`.level-btn[data-level="${levels.indexOf(lvl)}"]`);
   await page.waitForSelector('#boardWrap');
   await page.waitForTimeout(250);
 

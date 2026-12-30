@@ -37,7 +37,7 @@ async function openHome({ settings = {}, progress = { completed: {} } } = {}) {
           JSON.stringify({ designStyle: 'classic', lineStyle: 'ribbon', panelStyle: 'set', sound: true, ...settings }),
         );
       }
-      localStorage.setItem('popolam.progress.v1', JSON.stringify({ ...progress, meta: { levelOrder: 3, ...(progress.meta || {}) } }));
+      localStorage.setItem('popolam.progress.v1', JSON.stringify({ ...progress, meta: { levelOrder: 4, ...(progress.meta || {}) } }));
     },
     { settings, progress },
   );
@@ -205,7 +205,7 @@ async function dragSolution(page, lvl) {
     LEVELS.map((l) => [String(l.id), { timeMs: 1000, hints: 0, stars: 3 }]),
   );
   const { context, page, errors } = await openHome({ progress: { completed: completedAll } });
-  check('levels file has 364 levels', LEVELS.length === 364, String(LEVELS.length));
+  check('levels file has 330 levels', LEVELS.length === 330, String(LEVELS.length));
   const homeText = (await page.locator('.collection-card').innerText()).replace(/\s+/g, ' ');
   check('full progress home shows 41/41 and 41/41', homeText.includes('41 из 41 стилей') && homeText.includes('41 из 41 линий'), homeText);
   const { styles, lines } = await collectionState(page);
@@ -224,12 +224,12 @@ async function dragSolution(page, lvl) {
   check('new style/line selection persisted', saved.designStyle === 'neon' && saved.lineStyle === 'circuit', JSON.stringify(saved));
   await page.click('#btnLevels');
   await page.waitForSelector('.levels-modal');
-  const last = page.locator('.level-btn[data-level="189"]');
-  check('level 190 visible in list', (await last.count()) === 1 && (await page.locator('.level-btn').count()) === 364);
+  const last = page.locator('.level-btn[data-level="329"]');
+  check('level 330 visible in list', (await last.count()) === 1 && (await page.locator('.level-btn').count()) === 330);
   await last.click();
   await page.waitForSelector('#boardWrap');
   await page.waitForTimeout(200);
-  check('level 190 opens with neon theme', (await page.locator('.level-name').innerText()).includes('190'));
+  check('level 330 opens with neon theme', (await page.locator('.level-name').innerText()).includes('330'));
   check('new line circuit is set on cut layer', (await page.locator('#cutLayer').getAttribute('data-style')) === 'circuit');
   check('no errors in full progress scenario', errors.length === 0, errors.join('; '));
   await context.close();

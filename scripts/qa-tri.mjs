@@ -201,9 +201,9 @@ function findRoute(level, line1) {
 let NEG = null;
 {
   check('56 «Натрое» levels in campaign levels.json (2× 3×3 + 54× 6×6)', tri.length === 56 && tri3.length === 2 && tri6.length === 54, `${tri.length}`);
-  check('3×3 tri levels are ids 4–5; first 6×6 level is tri #45', tri3.map((l) => l.id).join(',') === '4,5' && levels[44].id === 45 && levels[44].mode === 'tri');
-  check('tri levels are inside the campaign ranges (ids 4–282) and no tri in monolith/8×8 blocks', tri.every((l) => l.id >= 4 && l.id <= 282) && levels.slice(282).every((l) => l.mode !== 'tri'));
-  check('tri chapters: 3×3 in chapter 1, 6×6 in chapters 4–6', tri3.every((l) => l.chapter === 1) && tri6.every((l) => l.chapter >= 4 && l.chapter <= 6));
+  check('3×3 tri levels are ids 9–10; first 6×6 level is tri #11', tri3.map((l) => l.id).join(',') === '9,10' && levels[10].id === 11 && levels[10].mode === 'tri');
+  check('tri levels are inside the campaign ranges (ids 9–248) and no tri in monolith/8×8 blocks', tri.every((l) => l.id >= 9 && l.id <= 248) && levels.slice(248).every((l) => l.mode !== 'tri'));
+  check('tri chapters: 3×3 in chapter 3, 6×6 in chapters 4–6', tri3.every((l) => l.chapter === 3) && tri6.every((l) => l.chapter >= 4 && l.chapter <= 6));
   check('tri levels are ordered by difficulty inside the tri set (non-decreasing)', tri.every((l, i) => i === 0 || l.difficulty >= tri[i - 1].difficulty - 1e-9));
 
   let structureAll = true;
@@ -314,7 +314,7 @@ async function openPage({
         'popolam.settings.v1',
         JSON.stringify({ designStyle, lineStyle, panelStyle: 'set', winStyle: 'outline', sound: false, symbols: false, stepStyle }),
       );
-      const p = progress ?? { completed: {}, demoUnlockAll: testMode, coins: 0, meta: { levelOrder: 3 } };
+      const p = progress ?? { completed: {}, demoUnlockAll: testMode, coins: 0, meta: { levelOrder: 4 } };
       localStorage.setItem('popolam.progress.v1', JSON.stringify(p));
     },
     { lineStyle, designStyle, stepStyle, testMode, progress },
@@ -383,18 +383,18 @@ async function waitLevelName(page, text) {
     ch1: [...document.querySelectorAll('.chapter-block[data-chapter="1"] .level-btn')].map((b) => `${b.dataset.id}:${b.classList.contains('is-tri') ? 't' : 'c'}:${b.classList.contains('size-3') ? 3 : 4}`),
     chSizes: [...document.querySelectorAll('.chapter-block')].map((b) => b.querySelectorAll('.level-btn.is-tri').length),
     subs: [...document.querySelectorAll('.chapter-block .chapter-sub')].map((e) => e.textContent || ''),
-    title4: document.querySelector('.level-btn[data-id="4"]')?.getAttribute('title') || '',
-    title45: document.querySelector('.level-btn[data-id="45"]')?.getAttribute('title') || '',
-    title6: document.querySelector('.level-btn[data-id="6"]')?.getAttribute('title') || '',
-    cls4: document.querySelector('.level-btn[data-id="4"]')?.className || '',
-    cls45: document.querySelector('.level-btn[data-id="45"]')?.className || '',
+    title4: document.querySelector('.level-btn[data-id="9"]')?.getAttribute('title') || '',
+    title45: document.querySelector('.level-btn[data-id="11"]')?.getAttribute('title') || '',
+    title6: document.querySelector('.level-btn[data-id="16"]')?.getAttribute('title') || '',
+    cls4: document.querySelector('.level-btn[data-id="9"]')?.className || '',
+    cls45: document.querySelector('.level-btn[data-id="11"]')?.className || '',
     size3: [...document.querySelectorAll('.level-btn.size-3')].map((b) => b.dataset.id),
   }));
-  check('levels list shows all 364 levels, 56 marked as tri with dot', list.total === 364 && list.tri === 56 && list.dots === 56, JSON.stringify({ total: list.total, tri: list.tri, dots: list.dots }));
-  check('3×3 tri buttons are ids 4 and 5 with size-3 class', JSON.stringify(list.size3) === JSON.stringify(['4', '5']) && list.cls4.includes('size-3') && list.cls4.includes('is-tri'));
-  check('6×6 tri button #45 has size-6 + is-tri classes', list.cls45.includes('size-6') && list.cls45.includes('is-tri'));
-  check('chapters contain tri: 2 in chapter 1, 54 across chapters 4–6, none in monolith/8×8', list.chSizes[0] === 2 && list.chSizes[1] === 0 && list.chSizes[2] === 0 && list.chSizes[3] + list.chSizes[4] + list.chSizes[5] === 54 && list.chSizes[6] === 0 && list.chSizes[7] === 0, JSON.stringify(list.chSizes));
-  check('chapter subtitles mention «Натрое» where tri levels live', list.subs[0].includes('Натрое') && list.subs[3].includes('Натрое') && list.subs[4].includes('Натрое') && list.subs[5].includes('Натрое') && !list.subs[7].includes('Натрое'), list.subs.join(' | '));
+  check('levels list shows all 330 levels, 56 marked as tri with dot', list.total === 330 && list.tri === 56 && list.dots === 56, JSON.stringify({ total: list.total, tri: list.tri, dots: list.dots }));
+  check('3×3 tri buttons are ids 9 and 10 with size-3 class', JSON.stringify(list.size3) === JSON.stringify(['9', '10']) && list.cls4.includes('size-3') && list.cls4.includes('is-tri'));
+  check('6×6 tri button #11 has size-6 + is-tri classes', list.cls45.includes('size-6') && list.cls45.includes('is-tri'));
+  check('chapters contain tri: 2 in chapter 3, 54 across chapters 4–6, none in monolith/8×8', list.chSizes[0] === 0 && list.chSizes[1] === 0 && list.chSizes[2] === 2 && list.chSizes[3] + list.chSizes[4] + list.chSizes[5] === 54 && list.chSizes[6] === 0 && list.chSizes[7] === 0, JSON.stringify(list.chSizes));
+  check('chapter subtitles mention «Натрое» where tri levels live', list.subs[2].includes('Натрое') && list.subs[3].includes('Натрое') && list.subs[4].includes('Натрое') && list.subs[5].includes('Натрое') && !list.subs[7].includes('Натрое'), list.subs.join(' | '));
   check('legend explains «Натрое»', list.legend.includes('«Натрое»') && list.legend.includes('две линии') && list.legend.includes('три части'), list.legend);
   check('tri button titles describe «Натрое (две линии, три части)»', list.title4.includes('3×3') && list.title4.includes('Натрое (две линии, три части)') && list.title45.includes('6×6') && list.title45.includes('Натрое (две линии, три части)') && !list.title6.includes('Натрое'), JSON.stringify({ t4: list.title4, t45: list.title45, t6: list.title6 }));
   check('no errors in levels list tri scenario', errors.length === 0, errors.join('; '));
@@ -405,14 +405,14 @@ async function waitLevelName(page, text) {
 // 3) Кампания 3×3 «Натрое»: прогресс 1–3 → #4 → #5 → #6 (классика), комбо, монеты, сохранение
 // =====================================================================================
 {
-  const progress = { completed: completedRange(3), coins: 0, meta: { levelOrder: 3 } };
+  const progress = { completed: completedRange(8), coins: 0, meta: { levelOrder: 4 } };
   const { context, page, errors } = await openPage({ testMode: false, progress });
   const home = (await page.locator('#btnPlay').innerText()).replace(/\s+/g, ' ');
-  check('normal progress 1–3 offers level 4 (tri 3×3) next', home.includes('Уровень 4 из 364'), home);
+  check('normal progress 1–8 offers level 9 (tri 3×3) next', home.includes('Уровень 9 из 330'), home);
   await page.click('#btnPlay');
   await page.waitForSelector('#boardWrap');
   await page.waitForTimeout(200);
-  const L4 = byId.get(4);
+  const L4 = byId.get(9);
   const startInfo = await page.evaluate(() => ({
     ph: document.querySelector('.phone')?.className || '',
     mode: document.querySelector('#boardWrap')?.dataset.mode || '',
@@ -429,10 +429,10 @@ async function waitLevelName(page, text) {
     tiles: [...document.querySelectorAll('.panel-set.tri-panel .set-tile b')].map((b) => Number(b.textContent)),
     status: document.querySelector('#status')?.textContent || '',
   }));
-  check('tri #4 header: «Уровень 4», «3×3 · 3 цвета · Натрое · три части»', startInfo.name.includes('Уровень 4') && startInfo.sub.includes('3×3') && startInfo.sub.includes('3 цвета') && startInfo.sub.includes('Натрое') && startInfo.sub.includes('три части'), JSON.stringify({ name: startInfo.name, sub: startInfo.sub }));
-  check('tri #4 board: 9 cells, 4 numbered notches, 2 pairs (first active), second SVG layer, no classic notches', startInfo.cells === 9 && startInfo.notches === 4 && startInfo.pairs === 2 && startInfo.activePairs === 1 && startInfo.activeCls.includes('tri-pair-0') && startInfo.other && startInfo.classicNotches === 0, JSON.stringify(startInfo));
-  check('tri #4 panel: 3 tiles with 1/3 shares, tri-game mode attrs', startInfo.panel && JSON.stringify(startInfo.tiles) === JSON.stringify([1, 1, 1]) && startInfo.ph.includes('tri-game') && startInfo.mode === 'tri');
-  check('tri #4 initial status prompt', startInfo.status.includes('Проведи две линии') && startInfo.status.includes('три равные части'), startInfo.status);
+  check('tri #9 header: «Уровень 9», «3×3 · 3 цвета · Натрое · три части»', startInfo.name.includes('Уровень 9') && startInfo.sub.includes('3×3') && startInfo.sub.includes('3 цвета') && startInfo.sub.includes('Натрое') && startInfo.sub.includes('три части'), JSON.stringify({ name: startInfo.name, sub: startInfo.sub }));
+  check('tri #9 board: 9 cells, 4 numbered notches, 2 pairs (first active), second SVG layer, no classic notches', startInfo.cells === 9 && startInfo.notches === 4 && startInfo.pairs === 2 && startInfo.activePairs === 1 && startInfo.activeCls.includes('tri-pair-0') && startInfo.other && startInfo.classicNotches === 0, JSON.stringify(startInfo));
+  check('tri #9 panel: 3 tiles with 1/3 shares, tri-game mode attrs', startInfo.panel && JSON.stringify(startInfo.tiles) === JSON.stringify([1, 1, 1]) && startInfo.ph.includes('tri-game') && startInfo.mode === 'tri');
+  check('tri #9 initial status prompt', startInfo.status.includes('Проведи две линии') && startInfo.status.includes('три равные части'), startInfo.status);
 
   // линия 1 → ещё не победа
   await dragPoints(page, L4, L4.cuts[0].solution);
@@ -443,7 +443,7 @@ async function waitLevelName(page, text) {
     otherSegs: document.querySelectorAll('#cutLayerOther .seg').length,
     otherHalo: document.querySelector('#cutLayerOther .other-halo')?.getAttribute('points') || '',
   }));
-  check('tri #4 after line 1: «Линия 1 готова! Проведи линию 2», not solved, other layer empty', after1.st.includes('Линия 1 готова') && after1.st.includes('Проведи линию 2') && !after1.solved && after1.activeCls.includes('tri-pair-0') && after1.otherSegs === 0 && after1.otherHalo === '', JSON.stringify(after1));
+  check('tri #9 after line 1: «Линия 1 готова! Проведи линию 2», not solved, other layer empty', after1.st.includes('Линия 1 готова') && after1.st.includes('Проведи линию 2') && !after1.solved && after1.activeCls.includes('tri-pair-0') && after1.otherSegs === 0 && after1.otherHalo === '', JSON.stringify(after1));
 
   // линия 2: пока ведём — линия 1 рисуется во втором слое (стиль лента)
   const c2 = L4.cuts[1].solution;
@@ -459,7 +459,7 @@ async function waitLevelName(page, text) {
     otherStyle: document.querySelector('#cutLayerOther').dataset.style,
     otherOpacity: getComputedStyle(document.querySelector('#cutLayerOther')).opacity,
   }));
-  check('tri #4 while drawing line 2: line 1 rendered in second layer (ribbon), active pair 2', mid.otherSegs === L4.cuts[0].solution.length - 1 && mid.mainSegs === 1 && mid.activePair && mid.mainStyle === 'ribbon' && mid.otherStyle === 'ribbon' && mid.otherOpacity !== '0', JSON.stringify(mid));
+  check('tri #9 while drawing line 2: line 1 rendered in second layer (ribbon), active pair 2', mid.otherSegs === L4.cuts[0].solution.length - 1 && mid.mainSegs === 1 && mid.activePair && mid.mainStyle === 'ribbon' && mid.otherStyle === 'ribbon' && mid.otherOpacity !== '0', JSON.stringify(mid));
   for (let k = 2; k < c2.length; k++) {
     await page.mouse.move(...(await boardPoint(page, L4, c2[k])), { steps: 5 });
     await page.waitForTimeout(14);
@@ -484,46 +484,46 @@ async function waitLevelName(page, text) {
     coinAward: document.querySelector('#resultCoins')?.dataset.award || '',
     saved: JSON.parse(localStorage.getItem('popolam.progress.v1') || '{}'),
   }));
-  check('tri #4 solved by real drag: 3 equal parts (side-0/1/2), 3 outlines, success statuses on both layers', solved.st.includes('Натрое!') && solved.stCls.includes('success') && JSON.stringify(solved.sides) === JSON.stringify(['side-0', 'side-1', 'side-2']) && solved.outlines === 3 && solved.otherSuccess, JSON.stringify({ st: solved.st, sides: solved.sides, outlines: solved.outlines, otherSuccess: solved.otherSuccess }));
-  check('tri #4 result modal: «Натрое!», «Уровень 4 · 3×3 · Натрое», 3★, buttons', solved.title === 'Натрое!' && solved.sub.includes('Уровень 4') && solved.sub.includes('3×3') && solved.sub.includes('Натрое') && solved.stars === 3 && solved.next.includes('Следующий уровень') && solved.replay === 'Ещё раз' && solved.levels === 'Все уровни' && solved.triModal === 0, JSON.stringify(solved));
-  check('tri #4 normal solve pays 30 coins and saves progress', solved.coinKind === 'first' && solved.coinAward === '30' && solved.saved.completed?.['4']?.stars === 3 && (solved.saved.coins ?? 0) >= 30 && solved.saved.meta?.levelOrder === 3, JSON.stringify({ kind: solved.coinKind, award: solved.coinAward, coins: solved.saved.coins, c4: solved.saved.completed?.['4'] }));
+  check('tri #9 solved by real drag: 3 equal parts (side-0/1/2), 3 outlines, success statuses on both layers', solved.st.includes('Натрое!') && solved.stCls.includes('success') && JSON.stringify(solved.sides) === JSON.stringify(['side-0', 'side-1', 'side-2']) && solved.outlines === 3 && solved.otherSuccess, JSON.stringify({ st: solved.st, sides: solved.sides, outlines: solved.outlines, otherSuccess: solved.otherSuccess }));
+  check('tri #9 result modal: «Натрое!», «Уровень 9 · 3×3 · Натрое», 3★, buttons', solved.title === 'Натрое!' && solved.sub.includes('Уровень 9') && solved.sub.includes('3×3') && solved.sub.includes('Натрое') && solved.stars === 3 && solved.next.includes('Следующий уровень') && solved.replay === 'Ещё раз' && solved.levels === 'Все уровни' && solved.triModal === 0, JSON.stringify(solved));
+  check('tri #9 normal solve pays 30 coins and saves progress', solved.coinKind === 'first' && solved.coinAward === '30' && solved.saved.completed?.['9']?.stars === 3 && (solved.saved.coins ?? 0) >= 30 && solved.saved.meta?.levelOrder === 4, JSON.stringify({ kind: solved.coinKind, award: solved.coinAward, coins: solved.saved.coins, c9: solved.saved.completed?.['9'] }));
 
-  // Следующий → #5 (tri 3×3), затем → #6 (классика 4×4)
+  // Следующий → #10 (tri 3×3), затем → #11 (tri 6×6)
   await page.click('#btnNext');
-  await waitLevelName(page, 'Уровень 5');
+  await waitLevelName(page, 'Уровень 10');
   await page.waitForTimeout(120);
-  const L5 = byId.get(5);
+  const L5 = byId.get(10);
   const totals5 = {};
   for (const row of L5.rows) for (const ch of row) totals5[ch] = (totals5[ch] ?? 0) + 1;
   const expectTiles5 = L5.colors.map((ch) => totals5[ch] / 3);
   const info5 = await page.evaluate(() => ({ sub: document.querySelector('.level-sub')?.textContent || '', notches: document.querySelectorAll('.tri-notch').length, tiles: [...document.querySelectorAll('.panel-set.tri-panel .set-tile b')].map((b) => Number(b.textContent)) }));
-  check('next after tri #4 opens tri #5 (3×3, 2 colors)', info5.sub.includes('3×3') && info5.sub.includes('2 цвета') && info5.sub.includes('Натрое') && info5.notches === 4 && JSON.stringify(info5.tiles) === JSON.stringify(expectTiles5), JSON.stringify({ info5, expectTiles5 }));
+  check('next after tri #9 opens tri #10 (3×3, 2 colors)', info5.sub.includes('3×3') && info5.sub.includes('2 цвета') && info5.sub.includes('Натрое') && info5.notches === 4 && JSON.stringify(info5.tiles) === JSON.stringify(expectTiles5), JSON.stringify({ info5, expectTiles5 }));
   await dragPoints(page, L5, L5.cuts[0].solution);
   await dragPoints(page, L5, L5.cuts[1].solution);
   await page.waitForSelector('#boardWrap.solved', { timeout: 5000 });
   await page.waitForSelector('.result-modal', { timeout: 6000 });
   const res5 = await page.evaluate(() => ({ title: document.querySelector('.result-modal .modal-title')?.textContent || '', sub: document.querySelector('.result-modal .modal-sub')?.textContent || '' }));
-  check('tri #5 solved: result modal «Натрое!», «Уровень 5 · 3×3 · Натрое»', res5.title === 'Натрое!' && res5.sub.includes('Уровень 5') && res5.sub.includes('3×3') && res5.sub.includes('Натрое'), JSON.stringify(res5));
+  check('tri #10 solved: result modal «Натрое!», «Уровень 10 · 3×3 · Натрое»', res5.title === 'Натрое!' && res5.sub.includes('Уровень 10') && res5.sub.includes('3×3') && res5.sub.includes('Натрое'), JSON.stringify(res5));
   await page.click('#btnNext');
-  await waitLevelName(page, 'Уровень 6');
+  await waitLevelName(page, 'Уровень 11');
   await page.waitForTimeout(120);
-  const info6 = await page.evaluate(() => ({ sub: document.querySelector('.level-sub')?.textContent || '', triClass: document.querySelector('.phone')?.classList.contains('tri-game'), mode: document.querySelector('#boardWrap')?.dataset.mode || '', other: document.querySelectorAll('#cutLayerOther').length, panel: document.querySelectorAll('.tri-panel').length, status: document.querySelector('#status')?.textContent || '' }));
-  check('next after tri #5 opens classic #6 without tri UI', info6.sub.includes('4×4') && !info6.sub.includes('Натрое') && !info6.triClass && info6.mode === '' && info6.other === 0 && info6.panel === 0 && info6.status.includes('Веди линию'), JSON.stringify(info6));
+  const info11 = await page.evaluate(() => ({ sub: document.querySelector('.level-sub')?.textContent || '', triClass: document.querySelector('.phone')?.classList.contains('tri-game'), mode: document.querySelector('#boardWrap')?.dataset.mode || '', other: document.querySelectorAll('#cutLayerOther').length, panel: document.querySelectorAll('.tri-panel').length, cells: document.querySelectorAll('#board .cell').length }));
+  check('next after tri #10 opens tri #11 (6×6) in the same campaign UI', info11.sub.includes('6×6') && info11.sub.includes('Натрое') && info11.sub.includes('три части') && info11.triClass && info11.mode === 'tri' && info11.other === 1 && info11.panel === 1 && info11.cells === 36, JSON.stringify(info11));
 
-  // Возврат к списку уровней: #4 и #5 отмечены пройденными, модалки «Натрое» нет
+  // Возврат к списку уровней: #9 и #10 отмечены пройденными, модалки «Натрое» нет
   await page.click('#btnBack');
   await page.waitForSelector('#btnPlay');
   await page.click('#btnLevels');
   await page.waitForSelector('.levels-modal');
   await page.waitForTimeout(100);
   const listState = await page.evaluate(() => ({
-    c4: document.querySelector('.level-btn[data-id="4"]')?.className || '',
-    c5: document.querySelector('.level-btn[data-id="5"]')?.className || '',
-    c6: document.querySelector('.level-btn[data-id="6"]')?.className || '',
+    c9: document.querySelector('.level-btn[data-id="9"]')?.className || '',
+    c10: document.querySelector('.level-btn[data-id="10"]')?.className || '',
+    c11: document.querySelector('.level-btn[data-id="11"]')?.className || '',
     doneTri: document.querySelectorAll('.level-btn.is-tri.completed').length,
     triModal: document.querySelectorAll('.tri-modal').length,
   }));
-  check('levels list after campaign: tri #4–#5 completed, #6 unlocked not completed', listState.c4.includes('completed') && listState.c5.includes('completed') && !listState.c6.includes('completed') && listState.doneTri === 2 && listState.triModal === 0, JSON.stringify(listState));
+  check('levels list after campaign: tri #9–#10 completed, #11 unlocked not completed', listState.c9.includes('completed') && listState.c10.includes('completed') && !listState.c11.includes('completed') && listState.doneTri === 2 && listState.triModal === 0, JSON.stringify(listState));
   check('no errors in 3×3 campaign scenario', errors.length === 0, errors.join('; '));
   await context.close();
 }
@@ -533,8 +533,8 @@ async function waitLevelName(page, text) {
 // =====================================================================================
 {
   const { context, page, errors } = await openPage();
-  await openLevelById(page, 4);
-  const L4 = byId.get(4);
+  await openLevelById(page, 9);
+  const L4 = byId.get(9);
   const c1 = L4.cuts[0].solution;
   const c2 = L4.cuts[1].solution;
 
@@ -618,8 +618,8 @@ async function waitLevelName(page, text) {
 // =====================================================================================
 {
   const { context, page, errors } = await openPage();
-  await openLevelById(page, 4);
-  const L4 = byId.get(4);
+  await openLevelById(page, 9);
+  const L4 = byId.get(9);
   const c1 = L4.cuts[0].solution;
   const c2 = L4.cuts[1].solution;
   await dragPoints(page, L4, c1);
@@ -754,19 +754,24 @@ if (NEG) {
 // 7) 6×6 «Натрое» в обычной прогрессии: монеты 6×6 (60), следующий уровень — классика
 // =====================================================================================
 {
-  const L49 = byId.get(49);
-  const progress = { completed: completedRange(48), coins: 0, meta: { levelOrder: 3 } };
+  // Первый 6×6 «Натрое», сразу после которого идёт классическое 6×6 (без монолитов).
+  const L6T = tri6.find((l) => {
+    const nx = byId.get(l.id + 1);
+    return nx && nx.size === 6 && nx.mode !== 'tri' && nx.mode !== 'blocks';
+  });
+  const tid = L6T.id;
+  const progress = { completed: completedRange(tid - 1), coins: 0, meta: { levelOrder: 4 } };
   const { context, page, errors } = await openPage({ testMode: false, progress });
   const home = (await page.locator('#btnPlay').innerText()).replace(/\s+/g, ' ');
-  check('normal progress 1–48 offers tri #49 (6×6) next', L49?.mode === 'tri' && home.includes('Уровень 49 из 364'), home);
+  check(`normal progress 1–${tid - 1} offers tri #${tid} (6×6) next`, L6T?.mode === 'tri' && home.includes(`Уровень ${tid} из 330`), home);
   await page.click('#btnPlay');
   await page.waitForSelector('#boardWrap');
-  await waitLevelName(page, 'Уровень 49');
+  await waitLevelName(page, `Уровень ${tid}`);
   await page.waitForTimeout(160);
   const head = await page.evaluate(() => ({ sub: document.querySelector('.level-sub')?.textContent || '', cells: document.querySelectorAll('#board .cell').length, notches: document.querySelectorAll('.tri-notch').length }));
-  check('tri #49 opens as 6×6 «Натрое»', head.sub.includes('6×6') && head.sub.includes('Натрое') && head.cells === 36 && head.notches === 4, JSON.stringify(head));
-  await dragPoints(page, L49, L49.cuts[0].solution);
-  await dragPoints(page, L49, L49.cuts[1].solution);
+  check(`tri #${tid} opens as 6×6 «Натрое»`, head.sub.includes('6×6') && head.sub.includes('Натрое') && head.cells === 36 && head.notches === 4, JSON.stringify(head));
+  await dragPoints(page, L6T, L6T.cuts[0].solution);
+  await dragPoints(page, L6T, L6T.cuts[1].solution);
   await page.waitForSelector('#boardWrap.solved', { timeout: 5000 });
   await page.waitForSelector('.result-modal', { timeout: 6000 });
   const res = await page.evaluate(() => ({
@@ -776,12 +781,12 @@ if (NEG) {
     coinAward: document.querySelector('#resultCoins')?.dataset.award || '',
     saved: JSON.parse(localStorage.getItem('popolam.progress.v1') || '{}'),
   }));
-  check('tri #49 solved: «Натрое!», pays 60 coins (6×6 3★) and saves', res.title === 'Натрое!' && res.sub.includes('Уровень 49') && res.sub.includes('6×6') && res.sub.includes('Натрое') && res.coinKind === 'first' && res.coinAward === '60' && res.saved.completed?.['49']?.stars === 3 && (res.saved.coins ?? 0) >= 60, JSON.stringify({ title: res.title, sub: res.sub, kind: res.coinKind, award: res.coinAward, coins: res.saved.coins }));
+  check(`tri #${tid} solved: «Натрое!», pays 60 coins (6×6 3★) and saves`, res.title === 'Натрое!' && res.sub.includes(`Уровень ${tid}`) && res.sub.includes('6×6') && res.sub.includes('Натрое') && res.coinKind === 'first' && res.coinAward === '60' && res.saved.completed?.[String(tid)]?.stars === 3 && (res.saved.coins ?? 0) >= 60, JSON.stringify({ title: res.title, sub: res.sub, kind: res.coinKind, award: res.coinAward, coins: res.saved.coins }));
   await page.click('#btnNext');
-  await waitLevelName(page, 'Уровень 50');
+  await waitLevelName(page, `Уровень ${tid + 1}`);
   await page.waitForTimeout(130);
   const nextInfo = await page.evaluate(() => ({ sub: document.querySelector('.level-sub')?.textContent || '', triClass: document.querySelector('.phone')?.classList.contains('tri-game'), other: document.querySelectorAll('#cutLayerOther').length, panel: document.querySelectorAll('.tri-panel').length }));
-  check('next after tri #49 opens classic 6×6 #50 (5 colors) without tri UI', nextInfo.sub.includes('6×6') && nextInfo.sub.includes('5 цветов') && !nextInfo.sub.includes('Натрое') && !nextInfo.triClass && nextInfo.other === 0 && nextInfo.panel === 0, JSON.stringify(nextInfo));
+  check(`next after tri #${tid} opens classic 6×6 #${tid + 1} without tri UI`, nextInfo.sub.includes('6×6') && !nextInfo.sub.includes('Натрое') && !nextInfo.triClass && nextInfo.other === 0 && nextInfo.panel === 0, JSON.stringify(nextInfo));
   check('no errors in 6×6 tri campaign scenario', errors.length === 0, errors.join('; '));
   await context.close();
 }
@@ -841,8 +846,8 @@ if (NEG) {
 // 9) Все 41 стиль линии: неактивная линия рисуется во втором слое, победа без ошибок
 // =====================================================================================
 {
-  const progress = { completed: ALL_COMPLETED, coins: 5000, meta: { levelOrder: 3 } };
-  const L4 = byId.get(4);
+  const progress = { completed: ALL_COMPLETED, coins: 5000, meta: { levelOrder: 4 } };
+  const L4 = byId.get(9);
   const c1 = L4.cuts[0].solution;
   const c2 = L4.cuts[1].solution;
   const builtin = ['classic', 'ribbon', 'thread', 'dashed'];
@@ -850,7 +855,7 @@ if (NEG) {
   let okCount = 0;
   for (const lineStyle of LINE_IDS) {
     const { context, page, errors } = await openPage({ lineStyle, progress });
-    await openLevelById(page, 4);
+    await openLevelById(page, 9);
     await dragPoints(page, L4, c1);
     await page.mouse.move(...(await boardPoint(page, L4, c2[0])));
     await page.mouse.down();
@@ -908,7 +913,7 @@ for (const [w, h] of [
   [844, 390],
 ]) {
   const { context, page, errors } = await openPage({ width: w, height: h });
-  await openLevelById(page, 45);
+  await openLevelById(page, tri6[0].id);
   await page.waitForTimeout(140);
   const info = await page.evaluate(() => {
     const W = innerWidth;

@@ -47,7 +47,7 @@ await page.addInitScript(
       'popolam.settings.v1',
       JSON.stringify({ designStyle: 'classic', lineStyle: 'ribbon', panelStyle: 'set', winStyle: 'outline', sound: false, symbols: false }),
     );
-    localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed, coins: 5000, meta: { levelOrder: 3 } }));
+    localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed, coins: 5000, meta: { levelOrder: 4 } }));
   },
   { completed },
 );

@@ -38,7 +38,7 @@ async function openGame(settings = {}, unlockAll = false) {
       localStorage.setItem('popolam.settings.v1', JSON.stringify(base));
       localStorage.setItem(
         'popolam.progress.v1',
-        JSON.stringify({ ...(unlockAll ? { completed: {}, demoUnlockAll: true } : { completed: {} }), meta: { levelOrder: 3 } }),
+        JSON.stringify({ ...(unlockAll ? { completed: {}, demoUnlockAll: true } : { completed: {} }), meta: { levelOrder: 4 } }),
       );
     },
     { settings, unlockAll },

@@ -1,13 +1,15 @@
-// Сборка итогового набора уровней:
+// Сборка итогового набора уровней (330):
 //   • берутся baseline (scripts/baseline/levels-1-195.json; у монолитов 191–195
 //     пересчитываются meta.turns / meta.blockShapes / loadBearing), генераторы
-//     новых монолитов, классических 8×8 и 50 пятицветных уровней (five-colors.json);
-//   • все уровни пересобираются в единую прогрессию по размеру и сложности:
-//     4×4 классика → 4×4 монолиты → 6×6 классика → 6×6 монолиты → 8×8 (классика,
-//     пятицветные и монолиты вместе, по сложности). Внутри блока — по difficulty,
+//     новых монолитов, классических 8×8 и пятицветных уровней (five-colors.json),
+//     а также 56 уровней «Натрое» (src/data/levels-tri.json);
+//   • стартовый блок 4×4 сокращён до 4 обычных (raw 3, 41, 55, 260) + 4 монолитов
+//     (raw 191, 196, 197, 198); остальные 4×4 в игру не попадают;
+//   • прогрессия: 4×4 классика → 4×4 монолиты → 3×3 «Натрое» → 6×6 классика/
+//     пятицветные/«Натрое» → 6×6 монолиты → 8×8. Внутри блока — по difficulty,
 //     затем по steps/turns/числу цветов;
-//   • id 1..N присваиваются по порядку прогрессии; карты старых id → новых пишутся в
-//     src/game/level-migration.ts (для миграции сохранений v0.16- и v0.17-порядков);
+//   • id 1..N присваиваются по порядку прогрессии; карты LEGACY/V2/V3 → новые id
+//     пишутся в src/game/level-migration.ts (LEVEL_ORDER_VERSION = 4);
 //   • каждому уровню проставляются chapter (1..8) и difficulty (1..10);
 //   • пишутся src/data/levels.json, src/data/challenges-levels-meta.json и
 //     src/game/level-migration.ts.
@@ -29,17 +31,17 @@ const OUT_META = path.join(ROOT, 'src/data/challenges-levels-meta.json');
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
 // ---------- Главы ----------
-// Главы идут по прогрессии: 4×4 + 3×3 «Натрое» → 4×4 монолиты → 6×6 (классика, 5 цветов,
-// «Натрое») → 6×6 монолиты → 8×8. «Натрое» встроено по размеру и сложности.
+// Главы идут по прогрессии: 4×4 классика (4) → 4×4 монолиты (4) → 3×3 «Натрое» (2) →
+// 6×6 (классика, 5 цветов, «Натрое») → 6×6 монолиты → 8×8.
 export const CHAPTER_RANGES = [
-  { id: 1, from: 1, to: 17 }, // Первые шаги (4×4 классика и 3×3 «Натрое», часть 1)
-  { id: 2, from: 18, to: 34 }, // Разминка 4×4 (часть 2)
-  { id: 3, from: 35, to: 44 }, // Монолиты 4×4
-  { id: 4, from: 45, to: 124 }, // Шесть на шесть: основы (классика, пять цветов, «Натрое», часть 1)
-  { id: 5, from: 125, to: 203 }, // Шесть на шесть: тонкости (часть 2)
-  { id: 6, from: 204, to: 282 }, // Шесть на шесть: мастерство (часть 3)
-  { id: 7, from: 283, to: 303 }, // Монолиты 6×6
-  { id: 8, from: 304, to: 364 }, // Большое поле 8×8 (классика, пять цветов и монолиты)
+  { id: 1, from: 1, to: 4 }, // Первые шаги (4 обычных поля 4×4)
+  { id: 2, from: 5, to: 8 }, // Монолиты 4×4 (4 поля)
+  { id: 3, from: 9, to: 10 }, // Натрое 3×3 (2 поля)
+  { id: 4, from: 11, to: 90 }, // Шесть на шесть: основы (часть 1, 80 полей)
+  { id: 5, from: 91, to: 169 }, // Шесть на шесть: тонкости (часть 2, 79 полей)
+  { id: 6, from: 170, to: 248 }, // Шесть на шесть: мастерство (часть 3, 79 полей)
+  { id: 7, from: 249, to: 269 }, // Монолиты 6×6 (21 поле)
+  { id: 8, from: 270, to: 330 }, // Большое поле 8×8 (61 поле: классика, пять цветов и монолиты)
 ];
 
 export function chapterOfId(id) {
@@ -48,14 +50,14 @@ export function chapterOfId(id) {
 }
 
 /**
- * Блок прогрессии: 4×4 классика вместе с 3×3 «Натрое» (это самые маленькие поля),
- * 4×4 монолиты; 6×6 классика/пятицветные вместе с 6×6 «Натрое»; 6×6 монолиты; 8×8.
+ * Блок прогрессии: 4 обычных 4×4 → 4 монолита 4×4 → 2 поля 3×3 «Натрое» →
+ * 6×6 классика/пятицветные вместе с 6×6 «Натрое» → 6×6 монолиты → 8×8.
  */
 function progressionRank(level) {
-  if (level.mode === 'tri') return level.size === 3 ? 1 : 3;
   if (level.size === 4) return level.mode === 'blocks' ? 2 : 1;
-  if (level.size === 6) return level.mode === 'blocks' ? 4 : 3;
-  return 5;
+  if (level.mode === 'tri') return level.size === 3 ? 3 : 4;
+  if (level.size === 6) return level.mode === 'blocks' ? 5 : 4;
+  return 6;
 }
 
 // ---------- Сложность 1..10 ----------
@@ -176,7 +178,7 @@ function main() {
   // пятицветные 259+), затем пересобираем в единую прогрессию: размер поля →
   // классика/монолиты → сложность. Старый id 67 — особый уровень без фона поля;
   // флаг переносится вместе с пазлом.
-  const raw = [
+  const rawAll = [
     ...levels,
     ...[...b4, ...b6, ...b8, ...c8].map((l, i) => ({ ...l, id: 196 + i })),
     ...genFive.map((l, i) => ({ ...l, id: 259 + i })),
@@ -194,6 +196,16 @@ function main() {
       };
     }),
   ];
+  // Сокращаем стартовый блок 4×4: остаются 4 обычных поля (raw 3, 41, 55 — 3/4 цвета,
+  // и пятицветный raw 260) и 4 монолита (raw 191, 196, 197, 198). Остальные 4×4
+  // удаляются из игры; сырые id остальных уровней не меняются, поэтому карты миграции
+  // legacy/v2/v3 продолжают работать и просто не содержат удалённые поля.
+  const KEEP_4X4_CLASSIC = new Set([3, 41, 55, 260]);
+  const KEEP_4X4_BLOCKS = new Set([191, 196, 197, 198]);
+  const raw = rawAll.filter((l) => {
+    if (l.size !== 4) return true;
+    return l.mode === 'blocks' ? KEEP_4X4_BLOCKS.has(l.id) : KEEP_4X4_CLASSIC.has(l.id);
+  });
   for (const l of raw) if (l.id === 67) l.noBg = true;
 
   const enriched = raw.map((l) => ({
@@ -246,9 +258,11 @@ function main() {
     };
   });
 
-  // Карта миграции сохранений порядка v0.17 (272 уровня, id 1..272) → новая нумерация.
+  // Карты миграции сохранений: v0.17 (272 уровня, meta.levelOrder=2) и предыдущий
+  // порядок v0.18 (364 уровня, meta.levelOrder=3) → новая нумерация (330 уровней).
+  // В карты попадают только сохранившиеся поля; удалённые 4×4 при миграции отбрасываются.
   const V2_FILE = path.join(__dirname, 'baseline/levels-v2-272.json');
-  const prevV2 = fs.existsSync(V2_FILE) ? readJson(V2_FILE).levels : [];
+  const V3_FILE = path.join(__dirname, 'baseline/levels-v3-364.json');
   const puzzleSig = (l) =>
     JSON.stringify([
       l.size,
@@ -260,13 +274,20 @@ function main() {
       l.end,
       l.solution,
       l.blocks ?? null,
+      l.cuts ?? null,
     ]);
-  const v2IdBySig = new Map(prevV2.map((l) => [puzzleSig(l), l.id]));
-  const v2Map = {};
-  for (const l of all) {
-    const prevId = v2IdBySig.get(puzzleSig(l));
-    if (prevId != null) v2Map[prevId] = l.id;
-  }
+  const buildIdMap = (file) => {
+    const prev = fs.existsSync(file) ? readJson(file).levels : [];
+    const idBySig = new Map(prev.map((l) => [puzzleSig(l), l.id]));
+    const map = {};
+    for (const l of all) {
+      const prevId = idBySig.get(puzzleSig(l));
+      if (prevId != null) map[prevId] = l.id;
+    }
+    return map;
+  };
+  const v2Map = buildIdMap(V2_FILE);
+  const v3Map = buildIdMap(V3_FILE);
 
   // 3) проверка каждого уровня (8×8 — только DP; 4×4/6×6 — DP + DFS); «Натрое» проверен генератором.
   let failures = 0;
@@ -306,7 +327,8 @@ function main() {
 
   // 5) карты старых id → новых id для миграции сохранений:
   //    • legacy (v0.16 и раньше, без метки порядка): сырые id 1..258 → новые id;
-  //    • v2 (v0.17, 272 уровня, meta.levelOrder = 2): id 1..272 → новые id.
+  //    • v2 (v0.17, 272 уровня, meta.levelOrder = 2): id 1..272 → новые id;
+  //    • v3 (v0.18, 364 уровня, meta.levelOrder = 3): id 1..364 → новые id.
   const MIGRATION_FILE = path.join(ROOT, 'src/game/level-migration.ts');
   const legacyMap = {};
   for (let oldId = 1; oldId <= 258; oldId++) {
@@ -321,15 +343,17 @@ function main() {
   const migrationTs =
     `// Сгенерировано scripts/assemble-levels.mjs — не редактировать вручную.\n` +
     `// Карты перенумерации уровней для миграции сохранений.\n` +
-    `export const LEVEL_ORDER_VERSION = 3;\n` +
-    `/** Старые id v0.16 и раньше (без meta.levelOrder) → id текущей прогрессии. */\n` +
+    `export const LEVEL_ORDER_VERSION = 4;\n` +
+    `/** Старые id v0.16 и раньше (без meta.levelOrder) → id текущей прогрессии; удалённые 4×4 отсутствуют. */\n` +
     `export const LEGACY_LEVEL_ID_MAP: Record<number, number> = {\n${rowsFor(legacyMap)}\n};\n` +
-    `/** Id порядка v0.17 (272 уровня, meta.levelOrder = 2) → id текущей прогрессии. */\n` +
-    `export const V2_LEVEL_ID_MAP: Record<number, number> = {\n${rowsFor(v2Map)}\n};\n`;
+    `/** Id порядка v0.17 (272 уровня, meta.levelOrder = 2) → id текущей прогрессии; удалённые 4×4 отсутствуют. */\n` +
+    `export const V2_LEVEL_ID_MAP: Record<number, number> = {\n${rowsFor(v2Map)}\n};\n` +
+    `/** Id порядка v0.18 (364 уровня, meta.levelOrder = 3) → id текущей прогрессии; удалённые 4×4 отсутствуют. */\n` +
+    `export const V3_LEVEL_ID_MAP: Record<number, number> = {\n${rowsFor(v3Map)}\n};\n`;
   fs.writeFileSync(MIGRATION_FILE, migrationTs, 'utf8');
 
   // 6) сводка
-  console.log(`Итого уровней: ${all.length} (baseline 195 + сгенерированных ${all.length - 195}; пятицветных ${genFive.length}, «Натрое» ${genTri.length})`);
+  console.log(`Итого уровней: ${all.length} (baseline 195 + сгенерированных ${all.length - 195}; пятицветных ${all.filter((l) => l.colors.includes('P')).length}, «Натрое» ${all.filter((l) => l.mode === 'tri').length})`);
   console.log(`Блоки: 4×4 классика=${all.filter((l) => l.size === 4 && l.mode !== 'blocks').length}, 4×4 монолиты=${all.filter((l) => l.size === 4 && l.mode === 'blocks').length}, 6×6 классика=${all.filter((l) => l.size === 6 && l.mode !== 'blocks').length}, 6×6 монолиты=${all.filter((l) => l.size === 6 && l.mode === 'blocks').length}, 8×8 классика=${all.filter((l) => l.size === 8 && l.mode !== 'blocks').length}, 8×8 монолиты=${all.filter((l) => l.size === 8 && l.mode === 'blocks').length}`);
   console.log(`Главы: ${CHAPTER_RANGES.map((c) => `${c.from}–${c.to}`).join(' / ')}`);
   console.log(`→ ${path.relative(ROOT, OUT_LEVELS)}, ${path.relative(ROOT, OUT_META)}, ${path.relative(ROOT, MIGRATION_FILE)}`);

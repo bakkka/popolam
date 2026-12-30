@@ -73,15 +73,20 @@ const challengeChecks = [];
 function countWhere(test) {
   return levels.filter(test).length;
 }
+const challenges = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/challenges.json'), 'utf8'));
 const c4c3 = levels.filter((l) => l.size === 4 && new Set(l.rows.join('')).size === 3);
 const c4c3classic = c4c3.filter((l) => (l.mode ?? 'classic') === 'classic');
+const threeColorChallenge = challenges.find((c) => c.id === 'path_three_color');
 challengeChecks.push({
   id: 'path_three_color',
-  need: 'условие: ≥17 полей 4×4 с 3 цветами; классических 4×4 3ц — ровно 17 и все R,Y,T',
-  value: `${c4c3.length} всего / ${c4c3classic.length} классических`,
-  ok: c4c3.length >= 17 && c4c3classic.length === 17 && c4c3classic.every((l) => !l.colors.includes('B') && l.colors.length === 3),
+  need: 'условие: все 5 полей 4×4 с 3 цветами; классических 4×4 3ц — ровно 2 и все R,Y,T',
+  value: `${c4c3.length} всего / ${c4c3classic.length} классических; min=${threeColorChallenge?.condition?.min}`,
+  ok:
+    c4c3.length === 5 &&
+    c4c3classic.length === 2 &&
+    c4c3classic.every((l) => !l.colors.includes('B') && l.colors.length === 3) &&
+    threeColorChallenge?.condition?.min === 5,
 });
-const challenges = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/challenges.json'), 'utf8'));
 const firstBig = challenges.find((c) => c.id === 'path_first_big');
 const firstBigIds = firstBig?.condition?.filter?.ids ?? [];
 const firstSixId = levels.find((l) => l.size === 6)?.id;
@@ -99,16 +104,18 @@ const ge8turns = countWhere((l) => (rowById.get(l.id).turns ?? 0) >= 8);
 challengeChecks.push({ id: 'path_turns_eight', need: '≥ 10 полей с поворотами ≥ 8 (min_turns: 8)', value: ge8turns, ok: ge8turns >= 10 });
 const ge14steps = countWhere((l) => (rowById.get(l.id).steps ?? 0) >= 14);
 challengeChecks.push({ id: 'path_long_route', need: '≥ 20 полей с отрезками ≥ 14 (min_steps: 14)', value: ge14steps, ok: ge14steps >= 20 });
-const boss280 = rowById.get(280);
+const lastClassic6 = levels.filter((l) => l.size === 6 && l.mode !== 'tri' && l.mode !== 'blocks').at(-1);
+const bossId = lastClassic6?.id ?? -1;
+const boss = rowById.get(bossId);
 const bossChallenges = ['speed_boss_75', 'speed_boss_50', 'mech_one_gesture_190', 'legend_exam_190'].map((id) => challenges.find((c) => c.id === id));
-const bossFiltersOk = bossChallenges.every((c) => JSON.stringify(c?.condition?.filter?.ids) === '[280]');
+const bossFiltersOk = bossChallenges.every((c) => JSON.stringify(c?.condition?.filter?.ids) === `[${bossId}]`);
 challengeChecks.push({
-  id: 'boss_280',
-  need: 'уровень 280 (последнее классическое 6×6) существует, решение единственно; босс-задания ссылаются на 280',
-  value: `${boss280 ? boss280.size + '×' + boss280.size + ', solutions=' + boss280.solutions : 'нет'}; filtersOk=${bossFiltersOk}`,
-  ok: Boolean(boss280 && boss280.ok) && boss280.mode !== 'tri' && bossFiltersOk,
+  id: `boss_${bossId}`,
+  need: `уровень ${bossId} (последнее классическое 6×6) существует, решение единственно; босс-задания ссылаются на ${bossId}`,
+  value: `${boss ? boss.size + '×' + boss.size + ', solutions=' + boss.solutions : 'нет'}; filtersOk=${bossFiltersOk}`,
+  ok: Boolean(boss && boss.ok) && boss.mode !== 'tri' && bossFiltersOk,
 });
-const rank = (l) => (l.mode === 'tri' ? (l.size === 3 ? 1 : 3) : l.size === 4 ? (l.mode === 'blocks' ? 2 : 1) : l.size === 6 ? (l.mode === 'blocks' ? 4 : 3) : 5);
+const rank = (l) => (l.size === 4 ? (l.mode === 'blocks' ? 2 : 1) : l.mode === 'tri' ? (l.size === 3 ? 3 : 4) : l.size === 6 ? (l.mode === 'blocks' ? 5 : 4) : 6);
 let orderOk = true;
 let orderBad = '';
 for (let i = 1; i < levels.length; i++) {
@@ -119,7 +126,7 @@ for (let i = 1; i < levels.length; i++) {
 }
 challengeChecks.push({
   id: 'order_progression',
-  need: '4×4 классика → 4×4 монолиты → 6×6 классика → 6×6 монолиты → 8×8; сложность внутри блока не убывает',
+  need: '4×4 классика → 4×4 монолиты → 3×3 «Натрое» → 6×6 классика/«Натрое» → 6×6 монолиты → 8×8; сложность внутри блока не убывает',
   value: orderOk ? 'ok' : orderBad,
   ok: orderOk,
 });
@@ -132,7 +139,14 @@ let metaDiff = [];
 if (!USE_BASELINE) {
   const sig = (l) => JSON.stringify([l.size, l.orientation ?? 'v', l.mode ?? 'classic', l.rows, l.start, l.end, l.solution, l.blocks ?? null]);
   const finalBySig = new Map(levels.map((l) => [sig(l), l]));
+  // Сокращённые 4×4 из baseline (оставлены только raw 3, 41, 55 — обычные 4×4, и raw 191 — монолит 4×4).
+  const KEPT_BASELINE_4X4 = new Set([3, 41, 55, 191]);
+  let removedBaseline4x4 = 0;
   for (const b of baseline) {
+    if (b.size === 4 && !KEPT_BASELINE_4X4.has(b.id)) {
+      removedBaseline4x4++;
+      continue;
+    }
     const a = finalBySig.get(sig(b));
     if (!a) {
       baselineDiff.push(`старый #${b.id} отсутствует или структурно изменён`);
@@ -155,6 +169,7 @@ if (!USE_BASELINE) {
     else if (m.size !== expect.size || m.colors !== expect.colors || m.turns !== expect.turns || m.steps !== expect.steps) metaDiff.push(`challenges-levels-meta #${l.id}: ${JSON.stringify(m)} ≠ ${JSON.stringify(expect)}`);
   }
   if (cm.length !== levels.length) metaDiff.push(`challenges-levels-meta: ${cm.length} записей при ${levels.length} уровнях`);
+  if (removedBaseline4x4) metaDiff.push(`намеренно сокращено 4×4 из baseline: ${removedBaseline4x4} (оставлены raw 3/41/55 — обычные 4×4 и raw 191 — монолит)`);
 }
 
 // ---------- экономика ----------

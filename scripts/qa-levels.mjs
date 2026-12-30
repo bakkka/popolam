@@ -78,7 +78,7 @@ async function openPage({ width = 390, height = 844, winStyle = 'channel', progr
         'popolam.settings.v1',
         JSON.stringify({ designStyle: 'classic', lineStyle: 'ribbon', panelStyle: 'set', winStyle, sound: false, symbols }),
       );
-      if (progress) localStorage.setItem('popolam.progress.v1', JSON.stringify({ ...progress, meta: { levelOrder: 3, ...(progress.meta || {}) } }));
+      if (progress) localStorage.setItem('popolam.progress.v1', JSON.stringify({ ...progress, meta: { levelOrder: 4, ...(progress.meta || {}) } }));
     },
     { winStyle, progress, symbols },
   );
@@ -221,7 +221,7 @@ function bfsPath(lvl, target) {
   check(`levels modal: глав ${chapters.length}`, (await page.locator('.levels-modal .chapter-block').count()) === chapters.length);
   check('levels modal: глава «Монолиты 6×6» содержит все монолиты 6×6', (await page.locator('.chapter-block[data-chapter="7"] .level-btn').count()) === blocks6.length, `монолитов 6×6 ${blocks6.length}`);
   check('levels modal: глава «Большое поле 8×8» содержит все поля 8×8 (классика и монолиты)', (await page.locator('.chapter-block[data-chapter="8"] .level-btn').count()) === size8.length, `полей 8×8 ${size8.length}`);
-  check('levels modal: глава «Монолиты 4×4» содержит все монолиты 4×4', (await page.locator('.chapter-block[data-chapter="3"] .level-btn').count()) === blocks4.length, `монолитов 4×4 ${blocks4.length}`);
+  check('levels modal: глава «Монолиты 4×4» содержит все монолиты 4×4', (await page.locator('.chapter-block[data-chapter="2"] .level-btn').count()) === blocks4.length, `монолитов 4×4 ${blocks4.length}`);
   check('levels modal: до тест-режима закрыт ровно 1 уровень? (все, кроме первого)', (await page.locator('.level-btn.locked').count()) === levels.length - 1, String(await page.locator('.level-btn.locked').count()));
   const legend = await page.locator('.levels-legend').innerText();
   check('levels modal: легенда объясняет монолиты и 8×8', legend.includes('монолиты') && legend.includes('8×8'), legend.replace(/\s+/g, ' '));

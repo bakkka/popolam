@@ -5,9 +5,8 @@ import { chromium } from 'playwright-core';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const allLevels = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data/levels.json'), 'utf8')).levels;
-// Классический 4×4 с исходным длинным путём первого уровня (в текущей нумерации id 12).
-const origSol = JSON.stringify(JSON.parse(fs.readFileSync(path.resolve(__dirname, 'baseline/levels-1-195.json'), 'utf8')).levels[0].solution);
-const lvl = allLevels.find((l) => l.size === 4 && l.mode !== 'blocks' && l.mode !== 'tri' && JSON.stringify(l.solution) === origSol) ?? allLevels[0];
+// Классический 4×4 с длинным ломаным путём (≥ 6 точек), чтобы протащить 5 отрезков и откатить назад.
+const lvl = allLevels.find((l) => l.size === 4 && l.mode !== 'blocks' && l.mode !== 'tri' && l.solution.length >= 7) ?? allLevels[0];
 const browser = await chromium.launch({
   executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
   headless: true,
@@ -27,7 +26,7 @@ page.on('console', (m) => {
 });
 await page.addInitScript(() => {
   localStorage.setItem('popolam.settings.v1', JSON.stringify({ designStyle: 'classic', lineStyle: 'ribbon', panelStyle: 'set', winStyle: 'outline', sound: false, symbols: false }));
-  localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true, coins: 0, meta: { levelOrder: 3 } }));
+  localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true, coins: 0, meta: { levelOrder: 4 } }));
 });
 await page.goto('http://localhost:5173/', { waitUntil: 'networkidle' });
 await page.waitForSelector('#btnPlay');

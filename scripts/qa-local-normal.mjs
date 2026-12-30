@@ -5,14 +5,9 @@ import { chromium } from 'playwright-core';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const allLevels = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data/levels.json'), 'utf8')).levels;
-// Классический уровень 4×4 с тем же путём, что и самый первый уровень (now id 12): вниз, затем вправо.
-const baseSol = JSON.stringify(
-  JSON.parse(fs.readFileSync(path.resolve(__dirname, 'baseline/levels-1-195.json'), 'utf8')).levels[0].solution,
-);
-const lvl = allLevels.find(
-  (l) => l.size === 4 && l.mode !== 'blocks' && l.mode !== 'tri' && JSON.stringify(l.solution) === baseSol,
-);
-if (!lvl) throw new Error('classic 4×4 level with original path not found');
+// Уровень 2 (4×4, 5 цветов): первый отрезок вправо по нижней границе, затем вверх — есть поворот.
+const lvl = allLevels.find((l) => l.id === 2);
+if (!lvl) throw new Error('classic 4×4 level #2 not found');
 const browser = await chromium.launch({
   executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
   headless: true,
@@ -37,7 +32,7 @@ await page.addInitScript(() => {
   );
   localStorage.setItem(
     'popolam.progress.v1',
-    JSON.stringify({ completed: {}, demoUnlockAll: true, coins: 0, meta: { levelOrder: 3 } }),
+    JSON.stringify({ completed: {}, demoUnlockAll: true, coins: 0, meta: { levelOrder: 4 } }),
   );
 });
 await page.goto('http://localhost:5173/', { waitUntil: 'networkidle' });
@@ -72,14 +67,15 @@ console.log('path prefix:', JSON.stringify(sol.slice(0, 4)));
 console.log('row0 cells (tx,ty):', cells.slice(0, 4).map((c) => `(${c.tx}, ${c.ty})`).join(' '));
 console.log('row1 cells (tx,ty):', cells.slice(4, 8).map((c) => `(${c.tx}, ${c.ty})`).join(' '));
 const [c0, c1, c2, c3] = cells;
+const [r1c0, r1c1, r1c2, r1c3] = cells.slice(4, 8);
 const moved = cells.filter((c) => Math.hypot(c.tx, c.ty) > 0.5).length;
 const near = (a, b) => Math.abs(a - b) < 0.12;
 const failed = [
   ['all 16 cells move', moved === 16],
-  ['left of vertical moves left', near(c0.tx, -25.36) && near(c0.ty, 0)],
-  ['right/corner of turn moves out diagonally', near(c1.tx, 31.84) && near(c1.ty, -8.53)],
-  ['above horizontal moves up', near(c2.tx, 0) && near(c2.ty, -25.36)],
-  ['corner moves diagonally', near(c3.tx, 17.93) && near(c3.ty, -17.93)],
+  ['cells left of vertical cut move left', near(r1c0.tx, -25.36) && near(r1c0.ty, 0)],
+  ['cells right of vertical cut move right', near(r1c1.tx, 25.36) && near(r1c1.ty, 0) && near(r1c2.tx, 25.36) && near(r1c2.ty, 0) && near(r1c3.tx, 25.36) && near(r1c3.ty, 0)],
+  ['top-left corner moves diagonally up-left', near(c0.tx, -17.93) && near(c0.ty, -17.93)],
+  ['top row right of cut moves up-right and diagonally', near(c1.tx, 17.93) && near(c1.ty, -17.93) && near(c2.tx, 24.06) && near(c2.ty, -8.02) && near(c3.tx, 24.87) && near(c3.ty, -4.97)],
 ].filter(([, ok]) => !ok);
 console.log('moved cells:', moved, '/', cells.length);
 console.log('local-normal checks:', failed.length ? failed.map(([name]) => name).join('; ') : 'ok');

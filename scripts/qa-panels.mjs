@@ -5,7 +5,7 @@ import { chromium } from 'playwright-core';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const levels = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data/levels.json'), 'utf8')).levels;
-const lvl = levels[10]; // 6×6, 4 цвета
+const lvl = levels.find((l) => l.size === 6 && l.mode !== 'tri' && l.mode !== 'blocks' && l.colors.length === 4); // 6×6, 4 цвета
 
 const browser = await chromium.launch({
   executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -29,14 +29,14 @@ for (const panel of ['set']) {
   await page.addInitScript(
     ({ panel }) => {
       localStorage.setItem('popolam.settings.v1', JSON.stringify({ lineStyle: 'ribbon', panelStyle: panel, sound: true }));
-      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true, meta: { levelOrder: 3 } }));
+      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true, meta: { levelOrder: 4 } }));
     },
     { panel },
   );
   await page.goto('http://localhost:5173/', { waitUntil: 'networkidle' });
   await page.click('#btnLevels');
   await page.waitForSelector('.levels-modal');
-  await page.click('.level-btn[data-level="10"]');
+  await page.click(`.level-btn[data-level="${levels.indexOf(lvl)}"]`);
   await page.waitForSelector('#boardWrap');
   await page.waitForTimeout(200);
 

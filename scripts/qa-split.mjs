@@ -38,7 +38,7 @@ async function openContext({ design = 'classic', line = 'ribbon', winStyle, prog
       localStorage.setItem('popolam.settings.v1', JSON.stringify(st));
       localStorage.setItem(
         'popolam.progress.v1',
-        JSON.stringify({ ...(progress ?? { completed: {}, demoUnlockAll: true }), meta: { levelOrder: 3, ...((progress && progress.meta) || {}) } }),
+        JSON.stringify({ ...(progress ?? { completed: {}, demoUnlockAll: true }), meta: { levelOrder: 4, ...((progress && progress.meta) || {}) } }),
       );
     },
     { design, line, winStyle, progress },
@@ -317,7 +317,7 @@ const samples = [
   { idx: idxOfLevel(nonTri6), tag: '6×6' },
   { idx: idxOfLevel((l) => nonTri6(l) && l.id > 60), tag: '6×6 #2' },
   { idx: idxOfLevel((l) => nonTri6(l) && l.id > 150), tag: '6×6 #3' },
-  { idx: idxOfLevel((l) => nonTri6(l) && l.colors.length === 4 && l.id > 250), tag: '6×6 финал' },
+  { idx: idxOfLevel((l) => nonTri6(l) && l.colors.length === 4 && l.id > 200), tag: '6×6 финал' },
 ];
 for (const s of samples) {
   const lvl = LEVELS[s.idx];
@@ -351,7 +351,7 @@ for (const s of samples) {
 for (const s of [
   { idx: 0, tag: 'L1 4×4 [контур]' },
   { idx: idxOfLevel(nonTri6), tag: '6×6 [контур]' },
-  { idx: idxOfLevel((l) => nonTri6(l) && l.colors.length === 4 && l.id > 250), design: 'neon', tag: '6×6 neon [контур]' },
+  { idx: idxOfLevel((l) => nonTri6(l) && l.colors.length === 4 && l.id > 200), design: 'neon', tag: '6×6 neon [контур]' },
 ]) {
   const lvl = LEVELS[s.idx];
   const { context, page, errors } = await openContext({ design: s.design ?? 'classic', winStyle: 'outline' });

@@ -42,7 +42,7 @@ async function newPage(levelIndex, settings = {}) {
           ...settings,
         }),
       );
-      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true, meta: { levelOrder: 3 } }));
+      localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true, meta: { levelOrder: 4 } }));
     },
     { settings },
   );
@@ -213,7 +213,7 @@ async function dragPath(page, pt, points) {
   });
   const page = await context.newPage();
   await page.addInitScript(() => {
-    localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true, meta: { levelOrder: 3 } }));
+    localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true, meta: { levelOrder: 4 } }));
   });
   await page.goto('http://localhost:5173/', { waitUntil: 'networkidle' });
   await page.click('#btnLevels');

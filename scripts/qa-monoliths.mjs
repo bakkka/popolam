@@ -137,15 +137,15 @@ function bfsPath(lvl, target) {
 
 // 1) Все 5 уровней с монолитами: данные, наличие плит, решение драгом
 // 5 первых монолитных уровней (бывшие id 191–195) после пересортировки прогрессии
-const ORIGINAL_MONOLITH_IDS = [35, 43, 288, 294, 296];
+const ORIGINAL_MONOLITH_IDS = [5, 254, 260, 262];
 const originalBlocks = ORIGINAL_MONOLITH_IDS.map((id) => blockLevels.find((l) => l.id === id)).filter(Boolean);
-check('includes 5 original monolith levels (new ids ' + ORIGINAL_MONOLITH_IDS.join(', ') + ')', originalBlocks.length === 5, originalBlocks.map((l) => l.id).join(','));
+check('includes original monolith levels (new ids ' + ORIGINAL_MONOLITH_IDS.join(', ') + ')', originalBlocks.length === 4, originalBlocks.map((l) => l.id).join(','));
 check('monolith level set expanded (many blocks levels)', blockLevels.length >= 30, `count=${blockLevels.length}`);
 {
   const { context, page, errors } = await openPage();
   await page.click('#btnLevels');
   await page.waitForSelector('.levels-modal');
-  check('levels modal has 364 levels', (await page.locator('.level-btn').count()) === 364);
+  check('levels modal has 330 levels', (await page.locator('.level-btn').count()) === 330);
   await page.click('#btnTestMode');
   await page.waitForTimeout(100);
   check('monolith mode dots shown in test mode', (await page.locator('.level-btn .mode-dot').count()) === blockLevels.length, `dots=${await page.locator('.level-btn .mode-dot').count()} blocks=${blockLevels.length}`);
@@ -188,7 +188,7 @@ check('monolith level set expanded (many blocks levels)', blockLevels.length >= 
   const candidates = blockLevels
     .map((lvl) => ({ lvl, seams: seamInfo(lvl) }))
     .filter((x) => x.seams.length > 0);
-  const pick = candidates.find((x) => x.lvl.id === 294) || candidates[0];
+  const pick = candidates.find((x) => x.lvl.id === 260) || candidates[0];
   check('found monolith level with interior seam', Boolean(pick), pick ? `level ${pick.lvl.id}` : '');
   if (pick) {
     const { lvl, seams } = pick;
@@ -241,7 +241,7 @@ check('monolith level set expanded (many blocks levels)', blockLevels.length >= 
 // 3) Подсказка на уровне с монолитом работает (следование по решению, без входа в швы)
 {
   const { context, page, errors } = await openPage();
-  await enableTestModeAndOpen(page, 194);
+  await enableTestModeAndOpen(page, (blockLevels.find((l) => l.size === 4) ?? blockLevels[0]).id);
   await page.click('#btnHint');
   await page.waitForTimeout(150);
   const status = await page.locator('#status').innerText();
@@ -261,7 +261,7 @@ check('monolith level set expanded (many blocks levels)', blockLevels.length >= 
 // 4) Оформление победы «Контур» на монолите: без ошибок, монолит не даёт внутренних швов в маске
 {
   const { context, page, errors } = await openPage({ winStyle: 'outline' });
-  const lvl = blockLevels.find((l) => l.id === 288) || blockLevels[0];
+  const lvl = blockLevels.find((l) => l.id === 254) || blockLevels[0];
   await enableTestModeAndOpen(page, lvl.id);
   const release = await dragPath(page, lvl, lvl.solution);
   await release();
