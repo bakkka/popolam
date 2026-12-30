@@ -3733,11 +3733,34 @@ document.addEventListener(
   true,
 );
 
+/**
+ * Только для локальной разработки: `?coins=10000` начисляет указанную сумму
+ * монет в текущем браузере и убирает параметр из адресной строки.
+ * В продакшн-сборке не работает.
+ */
+function applyDevCoinGrant(): void {
+  if (!import.meta.env.DEV) return;
+  try {
+    const url = new URL(window.location.href);
+    const raw = url.searchParams.get('coins');
+    if (raw === null) return;
+    const amount = Number(raw);
+    if (Number.isFinite(amount) && amount >= 0 && amount <= 1_000_000) {
+      progress.coins = Math.floor(amount);
+    }
+    url.searchParams.delete('coins');
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+  } catch {
+    // ignore
+  }
+}
+
 async function boot(): Promise<void> {
   await Promise.all([applyDesignStyle(), applyLineStyleCss()]);
   applyMotionStyle();
   applySymbols();
   runChallengeCompletion();
+  applyDevCoinGrant();
   saveAll();
   renderHome();
 }
