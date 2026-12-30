@@ -433,32 +433,73 @@ class SoundEngine {
     this.tone(1568, 0.32, 0.3, 0.012, 'sine');
   }
 
-  /** Короткий звук перед открытием: щелчок замка и лёгкий подъём. */
-  chestOpening(): void {
-    this.tone(540, 0, 0.055, 0.035, 'triangle', 300);
-    this.tone(190, 0.02, 0.24, 0.02, 'sine', 330);
-    this.tone(720, 0.06, 0.16, 0.011, 'sine', 1080);
+  /** Праздничный колокольчик: чистый тон + два быстро гаснущих обертона (как у глокеншпиля). */
+  private chime(freq: number, delay: number, dur: number, vol: number): void {
+    const ctx = this.ensure();
+    if (!ctx || !this.master) return;
+    const t0 = ctx.currentTime + Math.max(0, delay);
+    const partials: Array<[number, number, number]> = [
+      [1, 1, dur],
+      [2.004, 0.36, dur * 0.6],
+      [3.01, 0.16, dur * 0.38],
+    ];
+    for (const [mult, amp, len] of partials) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq * mult, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0003, vol * amp), t0 + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + len);
+      osc.connect(g);
+      g.connect(this.master);
+      osc.start(t0);
+      osc.stop(t0 + len + 0.04);
+    }
   }
 
-  /** Открытие сундука: скрип крышки, деревянный «тук» и сияние награды по редкости. */
+  /** Короткий звук перед открытием: щелчок замка, подъём и искорка предвкушения. */
+  chestOpening(): void {
+    this.tone(560, 0, 0.055, 0.035, 'triangle', 300);
+    this.tone(190, 0.02, 0.26, 0.02, 'sine', 340);
+    this.chime(783.99, 0.04, 0.16, 0.02);
+    this.chime(1046.5, 0.09, 0.18, 0.018);
+  }
+
+  /**
+   * Праздничное открытие сундука: скрип крышки, деревянный «тук», восходящее
+   * колокольчиковое арпеджио, аккорд «та-да!» и искры конфетти. Чем выше
+   * редкость — тем длиннее фанфары; дубликат звучит скромнее.
+   */
   chestOpen(rarityOrder = 1, isNew = true): void {
-    this.tone(330, 0.08, 0.3, 0.013, 'triangle', 540);
-    this.tone(240, 0.34, 0.12, 0.024, 'triangle', 150);
-    this.tone(150, 0.38, 0.22, 0.05, 'sine', 82);
-    const notes =
-      rarityOrder >= 4
-        ? [659.25, 783.99, 880.0, 1046.5, 1318.5, 1568.0]
-        : rarityOrder === 3
-          ? [659.25, 783.99, 1046.5, 1318.5]
-          : rarityOrder === 2
-            ? [659.25, 783.99, 1046.5]
-            : [659.25, 880.0];
-    const start = isNew ? 0.62 : 0.58;
-    notes.forEach((f, i) => {
-      this.pluck(f, start + i * 0.07, i === notes.length - 1 ? 0.42 : 0.2, isNew ? 0.036 : 0.02);
-    });
-    if (isNew) this.tone(1568, start + 0.15, 0.32, 0.01, 'sine');
-    else this.tone(520, 0.72, 0.2, 0.015, 'sine', 330);
+    this.tone(360, 0.06, 0.24, 0.012, 'triangle', 560);
+    this.tone(250, 0.28, 0.1, 0.02, 'triangle', 160);
+    this.tone(165, 0.3, 0.2, 0.045, 'sine', 84);
+    if (!isNew) {
+      this.chime(659.25, 0.42, 0.3, 0.028);
+      this.chime(783.99, 0.52, 0.34, 0.022);
+      this.tone(520, 0.7, 0.22, 0.014, 'sine', 320);
+      return;
+    }
+    const tier = Math.max(1, Math.min(4, Math.round(rarityOrder)));
+    const gliss = [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98, 2093.0];
+    const glissCount = tier >= 4 ? 7 : tier === 3 ? 6 : tier === 2 ? 5 : 4;
+    const start = 0.42;
+    for (let i = 0; i < glissCount; i++) {
+      const t = start + i * 0.045;
+      this.chime(gliss[i], t, i === glissCount - 1 ? 0.6 : 0.34, 0.034 + i * 0.002);
+      this.pluck(gliss[i] / 2, t, 0.16, 0.016);
+    }
+    const chordAt = start + glissCount * 0.045 + 0.04;
+    const chord = tier >= 3 ? [1046.5, 1318.51, 1567.98, 2093.0] : [1046.5, 1318.51, 1567.98];
+    chord.forEach((f, i) => this.chime(f, chordAt + i * 0.012, 0.85, 0.034));
+    this.tone(130.81, chordAt, 0.5, 0.03, 'sine', 84);
+    const twinkles = tier >= 4 ? 9 : tier === 3 ? 7 : tier === 2 ? 5 : 3;
+    const tw = [2093.0, 2637.02, 2349.32, 3135.96, 2637.02, 3520.0, 2093.0, 3135.96, 2349.32];
+    for (let i = 0; i < twinkles; i++) {
+      this.chime(tw[i % tw.length], chordAt + 0.12 + i * 0.07, 0.22, 0.012);
+    }
+    if (tier >= 3) this.tone(1567.98, chordAt + 0.1, 0.6, 0.008, 'sine');
   }
 }
 
