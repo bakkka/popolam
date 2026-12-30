@@ -1,12 +1,95 @@
 // Негромкие синтезированные звуки на Web Audio API — без внешних файлов.
 // Все звуки короткие и тихие; громкость регулируется общим master-гейном.
+// Фоновая музыка тоже синтезируется на лету (пэды, бас и «музыкальная шкатулка»
+// в пентатонике до мажора) — это полностью оригинальный процедурный эмбиент
+// без аудиофайлов и лицензионных ограничений.
 
 const PENTA = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+
+// Ноты для фоновой музыки
+const M_NOTE = {
+  C2: 65.41, E2: 82.41, F2: 87.31, G2: 98.0, A2: 110.0,
+  C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.0, A3: 220.0, B3: 246.94,
+  C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.0, A4: 440.0, B4: 493.88,
+  C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, A5: 880.0, C6: 1046.5,
+};
+
+const MUSIC_BPM = 66;
+const MUSIC_BEAT = 60 / MUSIC_BPM;
+const MUSIC_EIGHTH = MUSIC_BEAT / 2;
+const MUSIC_BAR = MUSIC_BEAT * 4;
+
+type ArpStep = number | null;
+
+interface MusicChord {
+  bass: number;
+  pad: number[];
+  arpA: ArpStep[];
+  arpB: ArpStep[];
+}
+
+// 8-тактовая петля: C — Am — F — G — C — Em — F — G6.
+// Аккорды и арпеджио подобраны так, чтобы музыка была светлой, спокойной
+// и не отвлекала от раздумий над полем.
+const MUSIC_LOOP: MusicChord[] = [
+  {
+    bass: M_NOTE.C2,
+    pad: [M_NOTE.C3, M_NOTE.G3, M_NOTE.D4, M_NOTE.E4],
+    arpA: [M_NOTE.E5, null, M_NOTE.G5, M_NOTE.D5, null, M_NOTE.E5, M_NOTE.C5, null],
+    arpB: [M_NOTE.C5, null, M_NOTE.E5, M_NOTE.G5, null, M_NOTE.A5, M_NOTE.G5, null],
+  },
+  {
+    bass: M_NOTE.A2,
+    pad: [M_NOTE.A3, M_NOTE.E4, M_NOTE.C4, M_NOTE.G4],
+    arpA: [M_NOTE.A4, null, M_NOTE.C5, M_NOTE.E5, null, M_NOTE.D5, M_NOTE.C5, null],
+    arpB: [M_NOTE.E5, null, M_NOTE.C5, M_NOTE.A4, null, M_NOTE.C5, M_NOTE.D5, null],
+  },
+  {
+    bass: M_NOTE.F2,
+    pad: [M_NOTE.F3, M_NOTE.C4, M_NOTE.A3, M_NOTE.E4],
+    arpA: [M_NOTE.A4, null, M_NOTE.C5, M_NOTE.E5, null, M_NOTE.C5, M_NOTE.A4, null],
+    arpB: [M_NOTE.C5, null, M_NOTE.E5, M_NOTE.G5, null, M_NOTE.E5, M_NOTE.D5, null],
+  },
+  {
+    bass: M_NOTE.G2,
+    pad: [M_NOTE.G3, M_NOTE.D4, M_NOTE.B3, M_NOTE.E4],
+    arpA: [M_NOTE.D5, null, M_NOTE.G5, M_NOTE.E5, null, M_NOTE.D5, M_NOTE.A4, null],
+    arpB: [M_NOTE.E5, null, M_NOTE.D5, M_NOTE.A4, null, M_NOTE.C5, M_NOTE.D5, null],
+  },
+  {
+    bass: M_NOTE.C2,
+    pad: [M_NOTE.C3, M_NOTE.G3, M_NOTE.E4, M_NOTE.D4],
+    arpA: [M_NOTE.G4, null, M_NOTE.C5, M_NOTE.E5, null, M_NOTE.D5, M_NOTE.E5, null],
+    arpB: [M_NOTE.C5, null, M_NOTE.E5, M_NOTE.G5, null, M_NOTE.C6, M_NOTE.A5, null],
+  },
+  {
+    bass: M_NOTE.E2,
+    pad: [M_NOTE.E3, M_NOTE.G3, M_NOTE.B3, M_NOTE.D4],
+    arpA: [M_NOTE.E5, null, M_NOTE.G5, M_NOTE.D5, null, M_NOTE.E5, M_NOTE.B4, null],
+    arpB: [M_NOTE.G4, null, M_NOTE.D5, M_NOTE.E5, null, M_NOTE.G5, M_NOTE.D5, null],
+  },
+  {
+    bass: M_NOTE.F2,
+    pad: [M_NOTE.F3, M_NOTE.C4, M_NOTE.A3, M_NOTE.E4],
+    arpA: [M_NOTE.A4, null, M_NOTE.C5, M_NOTE.E5, null, M_NOTE.G5, M_NOTE.E5, null],
+    arpB: [M_NOTE.C5, null, M_NOTE.E5, M_NOTE.A5, null, M_NOTE.G5, M_NOTE.E5, null],
+  },
+  {
+    bass: M_NOTE.G2,
+    pad: [M_NOTE.G3, M_NOTE.D4, M_NOTE.B3, M_NOTE.E4],
+    arpA: [M_NOTE.D5, null, M_NOTE.G5, M_NOTE.E5, null, M_NOTE.D5, M_NOTE.C5, null],
+    arpB: [M_NOTE.B4, null, M_NOTE.D5, M_NOTE.G5, null, M_NOTE.E5, M_NOTE.D5, null],
+  },
+];
 
 class SoundEngine {
   enabled = true;
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
+  private musicBus: GainNode | null = null;
+  private musicNextBar = 0;
+  private musicBar = 0;
+  private musicStarted = false;
 
   private ensure(): AudioContext | null {
     if (!this.enabled) return null;
@@ -25,12 +108,167 @@ class SoundEngine {
         filter.Q.value = 0.35;
         this.master.connect(filter);
         filter.connect(this.ctx.destination);
+        this.initMusicBus();
       }
       if (this.ctx.state === 'suspended') void this.ctx.resume();
+      this.startMusicScheduler();
       return this.ctx;
     } catch {
       return null;
     }
+  }
+
+  /** Отдельная шина фоновой музыки: тихо, с мягким эхом, чтобы не мешать звукам игры. */
+  private initMusicBus(): void {
+    const ctx = this.ctx;
+    const master = this.master;
+    if (!ctx || !master) return;
+    try {
+      const bus = ctx.createGain();
+      bus.gain.value = 0.82;
+      bus.connect(master);
+      // Короткое «воздушное» эхо для объёма (без тяжёлой свёртки).
+      const delay = ctx.createDelay(0.6);
+      delay.delayTime.value = 0.29;
+      const fb = ctx.createGain();
+      fb.gain.value = 0.24;
+      const wet = ctx.createGain();
+      wet.gain.value = 0.2;
+      const damp = ctx.createBiquadFilter();
+      damp.type = 'lowpass';
+      damp.frequency.value = 2200;
+      bus.connect(delay);
+      delay.connect(damp);
+      damp.connect(fb);
+      fb.connect(delay);
+      damp.connect(wet);
+      wet.connect(master);
+      this.musicBus = bus;
+    } catch {
+      this.musicBus = null;
+    }
+  }
+
+  private startMusicScheduler(): void {
+    if (this.musicStarted || !this.ctx || !this.musicBus) return;
+    this.musicStarted = true;
+    this.musicNextBar = this.ctx.currentTime + 0.15;
+    const tick = (): void => {
+      const ctx = this.ctx;
+      if (!ctx || !this.enabled || ctx.state !== 'running') return;
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+      const now = ctx.currentTime;
+      if (this.musicNextBar < now - 0.25) this.musicNextBar = now + 0.1;
+      while (this.musicNextBar < now + 1.2) {
+        this.scheduleMusicBar(this.musicNextBar, this.musicBar);
+        this.musicNextBar += MUSIC_BAR;
+        this.musicBar += 1;
+      }
+    };
+    window.setInterval(tick, 180);
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState !== 'visible' || !this.enabled || !this.ctx) return;
+        if (this.ctx.state === 'suspended') void this.ctx.resume().catch(() => {});
+        this.musicNextBar = this.ctx.currentTime + 0.12;
+        tick();
+      });
+    }
+    tick();
+  }
+
+  private scheduleMusicBar(t0: number, barIndex: number): void {
+    const chord = MUSIC_LOOP[barIndex % MUSIC_LOOP.length];
+    this.musicBass(chord.bass, t0, MUSIC_BAR);
+    for (const f of chord.pad) this.musicPad(f, t0, MUSIC_BAR);
+    const arp = barIndex % 2 === 0 ? chord.arpA : chord.arpB;
+    for (let i = 0; i < arp.length; i++) {
+      const f = arp[i];
+      if (f) this.musicPluck(f, t0 + i * MUSIC_EIGHTH, i % 4 === 0 ? 1 : 0.78, i);
+    }
+  }
+
+  private musicBass(freq: number, t0: number, dur: number): void {
+    const ctx = this.ctx;
+    const bus = this.musicBus;
+    if (!ctx || !bus) return;
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, t0);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.028, t0 + 0.55);
+    g.gain.exponentialRampToValueAtTime(0.016, t0 + dur * 0.65);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur + 0.65);
+    osc.connect(g);
+    g.connect(bus);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.75);
+  }
+
+  private musicPad(freq: number, t0: number, dur: number): void {
+    const ctx = this.ctx;
+    const bus = this.musicBus;
+    if (!ctx || !bus) return;
+    const end = t0 + dur + 1.35;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.012, t0 + 1.15);
+    g.gain.setValueAtTime(0.012, t0 + dur - 0.15);
+    g.gain.exponentialRampToValueAtTime(0.0001, end);
+    g.connect(bus);
+    const oscA = ctx.createOscillator();
+    oscA.type = 'sine';
+    oscA.frequency.setValueAtTime(freq, t0);
+    oscA.connect(g);
+    const oscB = ctx.createOscillator();
+    oscB.type = 'triangle';
+    oscB.frequency.setValueAtTime(freq * 1.003, t0);
+    const gB = ctx.createGain();
+    gB.gain.value = 0.3;
+    oscB.connect(gB);
+    gB.connect(g);
+    oscA.start(t0);
+    oscA.stop(end + 0.05);
+    oscB.start(t0);
+    oscB.stop(end + 0.05);
+  }
+
+  /** Колокольчик «музыкальной шкатулки»: мягкая атака и долгий стеклянный хвост. */
+  private musicPluck(freq: number, t0: number, accent: number, slot: number): void {
+    const ctx = this.ctx;
+    const bus = this.musicBus;
+    if (!ctx || !bus) return;
+    const vol = 0.026 * accent;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(vol, t0 + 0.008);
+    g.gain.exponentialRampToValueAtTime(vol * 0.34, t0 + 0.14);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.15);
+    let out: AudioNode = g;
+    if (typeof ctx.createStereoPanner === 'function') {
+      const pan = ctx.createStereoPanner();
+      pan.pan.setValueAtTime(slot % 2 === 0 ? -0.22 : 0.22, t0);
+      g.connect(pan);
+      out = pan;
+    }
+    out.connect(bus);
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, t0);
+    osc.connect(g);
+    const osc2 = ctx.createOscillator();
+    osc2.type = 'triangle';
+    osc2.frequency.setValueAtTime(freq * 2.002, t0);
+    const g2 = ctx.createGain();
+    g2.gain.setValueAtTime(0.16, t0);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.35);
+    osc2.connect(g2);
+    g2.connect(g);
+    osc.start(t0);
+    osc.stop(t0 + 1.25);
+    osc2.start(t0);
+    osc2.stop(t0 + 0.5);
   }
 
   setEnabled(value: boolean): void {

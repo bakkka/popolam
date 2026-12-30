@@ -609,6 +609,7 @@
   border: 2px solid #9c6a30;
   border-radius: 28px;
   box-shadow: 0 26px 60px rgba(0, 0, 0, 0.68), inset 0 0 0 2px rgba(255, 255, 255, 0.5), inset 0 0 0 5px rgba(156, 106, 48, 0.22);
+  color: #432613;
 }
 
 :root[data-design="steam"] .modal-title {

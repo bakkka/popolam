@@ -627,7 +627,7 @@ function renderHome(): void {
             </span>
             <span class="collection-arrow" aria-hidden="true">→</span>
           </button>
-          <button class="sound-toggle collection-sound ${settings.sound ? 'on' : ''}" id="btnSound" aria-pressed="${settings.sound}" aria-label="${settings.sound ? 'Выключить звук' : 'Включить звук'}" title="${settings.sound ? 'Звук включён' : 'Звук выключен'}">
+          <button class="sound-toggle collection-sound ${settings.sound ? 'on' : ''}" id="btnSound" aria-pressed="${settings.sound}" aria-label="${settings.sound ? 'Выключить звук и музыку' : 'Включить звук и музыку'}" title="${settings.sound ? 'Звук и музыка включены' : 'Звук и музыка выключены'}">
             ${settings.sound ? ICON.soundOn : ICON.soundOff}
           </button>
         </div>
