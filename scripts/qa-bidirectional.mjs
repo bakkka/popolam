@@ -225,7 +225,7 @@ async function markerInfo(page) {
   await dragGrid(page, [rev[0], rev[1], rev[2]]);
   await page.waitForTimeout(150);
   const moved = await page.evaluate(
-    () => [...document.querySelectorAll('.cell')].filter((c) => Math.abs(parseFloat(c.style.getPropertyValue('--tx') || '0')) + Math.abs(parseFloat(c.style.getPropertyValue('--ty') || '0')) > 0.01).length,
+    () => [...document.querySelectorAll('.cell')].filter((c) => { const m = /translate\(([-\d.]+)%,\s*([-\d.]+)%\)/.exec(c.style.transform || ''); return m ? Math.abs(parseFloat(m[1])) + Math.abs(parseFloat(m[2])) > 0.01 : false; }).length,
   );
   check('live split works while drawing from the end', moved > 0, `moved=${moved}`);
 

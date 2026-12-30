@@ -61,8 +61,10 @@ for (const panel of ['set']) {
   );
   const transformSample = await page.evaluate(() => {
     const cells = [...document.querySelectorAll('.cell')];
-    const c = cells.find((el) => (el).style.getPropertyValue('--tx')) ?? cells[0];
-    return (c).style.getPropertyValue('--tx') + ' / ' + (c).style.getPropertyValue('--rot');
+    const c = cells.find((el) => (el.style.transform || '').includes('translate(')) ?? cells[0];
+    const tf = c?.style.transform || '';
+    const m = /translate\(([-\d.]+)%,\s*([-\d.]+)%\)\s*rotate\(([-\d.]+)deg\)/.exec(tf);
+    return m ? m[1] + '% / ' + m[3] + 'deg' : '0% / 0deg';
   });
   const panelInfo = await page.evaluate(() => {
     const panel = document.querySelector('.color-panel');
@@ -79,8 +81,8 @@ for (const panel of ['set']) {
   await page.waitForTimeout(500);
   const afterReset = await page.evaluate(() =>
     [...document.querySelectorAll('.cell')]
-      .map((c) => c.style.getPropertyValue('--tx'))
-      .filter((v) => v && v !== '0.00%').length,
+      .map((c) => (/translate\(([-\d.]+)%/.exec(c.style.transform || '') || [])[1] || '0.00')
+      .filter((v) => v !== '0.00' && v !== '-0.00').length,
   );
   console.log(panel, '| non-zero shifts after reset:', afterReset);
   await context.close();

@@ -1319,6 +1319,7 @@ export function renderNewLine(
  */
 export function clearNewLine(svgEl: SVGSVGElement): void {
   if (!svgEl) return;
+  if (!cache.has(svgEl) && svgEl.dataset.newLine === undefined) return;
   const c = cache.get(svgEl);
   if (c && c.layer.parentNode === svgEl) c.layer.remove();
   cache.delete(svgEl);

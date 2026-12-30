@@ -110,7 +110,7 @@ async function splitInfo(page, lvl) {
         cy: g.y + g.h / 2,
         ox: (idx % n) + 0.5,
         oy: Math.floor(idx / n) + 0.5,
-        scale: parseFloat(cell.style.getPropertyValue('--cell-scale') || '1'),
+        scale: parseFloat((/scale\(([-\d.]+)\)/.exec(cell.style.transform || '') || [])[1] || '1'),
       };
     });
     const channel = document.querySelector('.split-layer .channel-group');

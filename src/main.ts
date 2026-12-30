@@ -1,53 +1,12 @@
 import './style.css';
-import './themes/clay.css';
-import './themes/sumi.css';
-import './themes/herbarium.css';
-import './themes/bauhaus.css';
-import './themes/crystals.css';
-import './themes/knit.css';
-import './themes/aquarium.css';
-import './themes/blueprint.css';
-import './themes/toy.css';
-import './themes/graffiti.css';
-import './themes/cosmos.css';
-import './themes/steam.css';
-import './themes/origami.css';
-import './themes/winter.css';
-import './themes/artdeco.css';
-import './themes/arcade.css';
-import './themes/neon.css';
-import './themes/seabreeze.css';
-import './themes/collage.css';
-import './themes/confection.css';
 import './collection.css';
-import './new-lines.css';
-import './new-lines-20.css';
 import './tasks.css';
 import './coins.css';
 import './economy.css';
 import './ui-themes.css';
-import './themes/new20-shared.css';
-import './themes/noir.css';
-import './themes/fiesta.css';
-import './themes/picnic.css';
-import './themes/jungle.css';
-import './themes/opart.css';
-import './themes/gzhel.css';
-import './themes/mail.css';
-import './themes/stadium.css';
-import './themes/chalkboard.css';
-import './themes/rosemaling.css';
-import './themes/provence.css';
-import './themes/zellige.css';
-import './themes/chess.css';
-import './themes/terminal.css';
-import './themes/pirates.css';
-import './themes/shadow.css';
-import './themes/fireflies.css';
-import './themes/tiki.css';
-import './themes/cinema.css';
-import './themes/vitrage.css';
 import './modes.css';
+import { loadThemeCss, preloadAllThemeCss } from './themes/registry';
+import { loadLineCss, preloadAllLineCss } from './game/line-css';
 import levelsJson from './data/levels.json';
 import type { ColorKey, CutValidation, Level, LevelResult, LevelsFile, Point, Progress } from './game/types';
 import { colorInfo } from './game/colors';
@@ -375,8 +334,59 @@ function applyMotionStyle(): void {
   document.documentElement.dataset.motion = 'soft';
 }
 
-function applyDesignStyle(): void {
-  document.documentElement.dataset.design = settings.designStyle;
+/** В DOM живёт CSS только активной темы: неактивные темы не раздувают CSSOM и пересчёт стилей. */
+let themeStyleEl: HTMLStyleElement | null = null;
+let themeApplySerial = 0;
+
+function setThemeCss(id: DesignStyleId, css: string): void {
+  if (!themeStyleEl || !themeStyleEl.isConnected) {
+    themeStyleEl = document.createElement('style');
+    themeStyleEl.id = 'popolam-theme-css';
+    document.head.appendChild(themeStyleEl);
+  }
+  // Порядок каскада как раньше: CSS темы идёт перед CSS линий (theme раньше, line позже).
+  if (lineStyleEl && lineStyleEl.isConnected && lineStyleEl.previousElementSibling !== themeStyleEl) {
+    lineStyleEl.before(themeStyleEl);
+  }
+  if (themeStyleEl.textContent !== css) themeStyleEl.textContent = css;
+  document.documentElement.dataset.design = id;
+}
+
+/** Асинхронно подгружает CSS выбранной темы и применяет её (для «Классики» — пустой CSS). */
+async function applyDesignStyle(): Promise<void> {
+  const want = settings.designStyle;
+  const serial = ++themeApplySerial;
+  let css = '';
+  try {
+    css = await loadThemeCss(want);
+  } catch {
+    css = '';
+  }
+  if (serial !== themeApplySerial) return;
+  setThemeCss(want, css);
+}
+
+/** CSS активной волны линий: в DOM только один из трёх файлов (extra / new10 / new20). */
+let lineStyleEl: HTMLStyleElement | null = null;
+let lineApplySerial = 0;
+
+async function applyLineStyleCss(): Promise<void> {
+  const want = settings.lineStyle;
+  const serial = ++lineApplySerial;
+  let css = '';
+  try {
+    css = await loadLineCss(want);
+  } catch {
+    css = '';
+  }
+  if (serial !== lineApplySerial) return;
+  if (!lineStyleEl || !lineStyleEl.isConnected) {
+    lineStyleEl = document.createElement('style');
+    lineStyleEl.id = 'popolam-line-css';
+    if (themeStyleEl && themeStyleEl.isConnected) themeStyleEl.after(lineStyleEl);
+    else document.head.appendChild(lineStyleEl);
+  }
+  if (lineStyleEl.textContent !== css) lineStyleEl.textContent = css;
 }
 
 function applySymbols(): void {
@@ -405,7 +415,7 @@ function setTestMode(on: boolean): void {
   saveAll();
   if (!on) {
     normalizeSettingsToUnlocked();
-    applyDesignStyle();
+    void applyDesignStyle();
   }
 }
 
@@ -526,6 +536,7 @@ function saveDailyResult(totalMs: number): void {
 function renderHome(): void {
   currentView = 'home';
   dailyRun = null;
+  pausedLineAnims.clear();
   stopClock();
   currentLevel = null;
   document.title = 'Пополам';
@@ -668,6 +679,60 @@ let triPaths: [Point[], Point[]] = [[], []];
 let triActive = 0;
 let triInvalid = false;
 let svgOtherEl: SVGSVGElement | null = null;
+/** Кэш отрисовки неактивной линии «Натрое»: перерисовываем только при изменениях. */
+let triOtherKey = '';
+let triOtherSvg: SVGSVGElement | null = null;
+let triMarkersActive = -1;
+
+/**
+ * Бесконечные SVG-анимации (бегущий пунктир, пульсация засечек/ручки, декор стилей
+ * линий) дороги: каждая заставляет браузер пересчитывать стили и layout SVG каждый
+ * кадр. Пока палец ведёт линию (или идёт победное затухание), ставим их на паузу
+ * через Web Animations API; конечные анимации появления отрезков не трогаем.
+ * После отпускания пальца анимации продолжаются с того же места.
+ */
+const pausedLineAnims = new Set<Animation>();
+
+function pauseAmbientLineAnimations(): void {
+  for (const svg of [svgEl, svgOtherEl]) {
+    if (!svg || !svg.isConnected) continue;
+    let anims: Animation[] = [];
+    try {
+      anims = svg.getAnimations({ subtree: true });
+    } catch {
+      anims = [];
+    }
+    for (const a of anims) {
+      const timing = a.effect?.getTiming?.();
+      if (!timing || timing.iterations !== Infinity) continue;
+      if (a.playState !== 'running') continue;
+      try {
+        a.pause();
+        pausedLineAnims.add(a);
+      } catch {
+        // ignore
+      }
+    }
+  }
+}
+
+function resumeAmbientLineAnimations(): void {
+  if (pausedLineAnims.size === 0) return;
+  for (const a of pausedLineAnims) {
+    try {
+      const target = (a.effect as KeyframeEffect | null)?.target;
+      if (target && target.isConnected) void a.play();
+    } catch {
+      // ignore
+    }
+  }
+  pausedLineAnims.clear();
+}
+
+function syncLineAnimationState(): void {
+  if (drawing || solved) pauseAmbientLineAnimations();
+  else resumeAmbientLineAnimations();
+}
 let drawing = false;
 let solved = false;
 let hintsUsed = 0;
@@ -690,6 +755,10 @@ let segmentsLayer: SVGGElement;
 let renderedEdges: Array<[Point, Point]> = [];
 let tipHandle: SVGGElement;
 let cellEls: HTMLElement[] = [];
+/** Кэш геометрии поля на время жеста: pointermove не читает layout на каждом событии. */
+let wrapRectCache: DOMRect | null = null;
+/** Длина эталонного пути уровня (для прогресса живого разъединения), считается один раз. */
+let solutionPathLen = 1;
 let lastCellVars: string[] = [];
 let cellUnitW = 1;
 let cellUnitH = 1;
@@ -946,11 +1015,16 @@ function startLevel(index: number, mode: 'normal' | 'daily-start' | 'daily-conti
   currentIndex = clampedIndex;
   currentLevel = LEVELS[currentIndex];
   level = currentLevel;
+  solutionPathLen = Math.max(0.0001, pathLength(level.solution));
   const triMode = isTriLevel(level);
   currentPath = [];
   triPaths = [[], []];
   triActive = 0;
   triInvalid = false;
+  triOtherKey = '';
+  triOtherSvg = null;
+  triMarkersActive = -1;
+  pausedLineAnims.clear();
   drawing = false;
   solved = false;
   hintsUsed = 0;
@@ -1015,6 +1089,7 @@ function startLevel(index: number, mode: 'normal' | 'daily-start' | 'daily-conti
     </div>`;
 
   wrapEl = $('#boardWrap');
+  wrapRectCache = null;
   boardEl = $('#board');
   svgEl = $('#cutLayer') as unknown as SVGSVGElement;
   svgEl.style.zIndex = '3';
@@ -1301,6 +1376,14 @@ function placeCell(
     return true;
   };
 
+  // Быстрый путь (большинство клеток): по нормали на полную величину свободно —
+  // не считаем 12 тригонометрических направлений и не перебираем шаги.
+  const exFull = hw * cos + hh * sin;
+  const eyFull = hw * sin + hh * cos;
+  if (isClear(cx + nx * maxT, cy + ny * maxT, exFull, eyFull)) {
+    return { nx, ny, frac: 1, scale: 1 };
+  }
+
   const baseAngle = Math.atan2(ny, nx);
   const dirs: Array<{ dx: number; dy: number; dot: number }> = [{ dx: nx, dy: ny, dot: 1 }];
   for (let i = 1; i <= 6; i++) {
@@ -1373,12 +1456,21 @@ function setCellSplit(
   const key = `${tx.toFixed(2)}|${ty.toFixed(2)}|${rot.toFixed(2)}|${cellScale.toFixed(3)}`;
   if (lastCellVars[index] !== key) {
     lastCellVars[index] = key;
-    cell.style.setProperty('--tx', `${tx.toFixed(2)}%`);
-    cell.style.setProperty('--ty', `${ty.toFixed(2)}%`);
-    cell.style.setProperty('--rot', `${rot.toFixed(2)}deg`);
-    cell.style.setProperty('--cell-scale', `${cellScale.toFixed(3)}`);
-    cell.style.setProperty('--split-delay', '0ms');
+    applyCellTransform(cell, tx, ty, rot, cellScale);
   }
+}
+
+/**
+ * Задаёт трансформацию клетки. CSS-переменные остаются для совместимости и тестов,
+ * но сама transform пишется напрямую: тогда браузер анимирует её на композиторе,
+ * не пересчитывая стили всех клеток на каждом кадре (переменная в transform мешала этому).
+ */
+function applyCellTransform(cell: HTMLElement, txPct: number, tyPct: number, rotDeg: number, scale: number): void {
+  const tx = txPct.toFixed(2);
+  const ty = tyPct.toFixed(2);
+  const rot = rotDeg.toFixed(2);
+  const sc = scale.toFixed(3);
+  cell.style.transform = `translate(${tx}%, ${ty}%) rotate(${rot}deg) scale(${sc})`;
 }
 
 function setCellFinal(index: number, txPct: number, tyPct: number, rotDeg: number, scale: number): void {
@@ -1387,11 +1479,7 @@ function setCellFinal(index: number, txPct: number, tyPct: number, rotDeg: numbe
   const key = `${txPct.toFixed(2)}|${tyPct.toFixed(2)}|${rotDeg.toFixed(2)}|${scale.toFixed(3)}`;
   if (lastCellVars[index] !== key) {
     lastCellVars[index] = key;
-    cell.style.setProperty('--tx', `${txPct.toFixed(2)}%`);
-    cell.style.setProperty('--ty', `${tyPct.toFixed(2)}%`);
-    cell.style.setProperty('--rot', `${rotDeg.toFixed(2)}deg`);
-    cell.style.setProperty('--cell-scale', `${scale.toFixed(3)}`);
-    cell.style.setProperty('--split-delay', '0ms');
+    applyCellTransform(cell, txPct, tyPct, rotDeg, scale);
   }
 }
 
@@ -1663,8 +1751,7 @@ function updateLiveSplit(): void {
   }
 
   const n = level.size;
-  const total = Math.max(0.0001, pathLength(level.solution));
-  const progress = Math.max(0, Math.min(1, pathLength(currentPath) / total));
+  const progress = Math.max(0, Math.min(1, pathLength(currentPath) / solutionPathLen));
   const factor = LIVE_SPLIT_MAX * (0.78 + 0.22 * progress);
   const spread = SPLIT_DIST_PCT;
   const segs = cutSegmentBoxes(currentPath);
@@ -1701,7 +1788,7 @@ function renderStaticLine(
   opts: { solved: boolean; invalid: boolean; drawing: boolean },
 ): void {
   const hasLine = path.length >= 2;
-  svg.dataset.style = style;
+  if (svg.dataset.style !== style) svg.dataset.style = style;
   const lineGroup = svg.querySelector('.line-group') as SVGGElement | null;
   const segs = svg.querySelector('.segments') as SVGGElement | null;
   if (isExtraLineStyle(style)) {
@@ -1737,7 +1824,7 @@ function renderStaticLine(
   if (lineGroup) lineGroup.style.display = classic && hasLine ? 'inline' : 'none';
   if (segs) {
     segs.style.display = classic ? 'none' : 'inline';
-    segs.innerHTML = '';
+    if (segs.innerHTML !== '') segs.innerHTML = '';
   }
   if (classic) {
     const pts = path.map((p) => `${p[0]},${p[1]}`).join(' ');
@@ -1758,21 +1845,29 @@ function renderStaticLine(
 
 /** Подсветка пары засечек активной линии «Натрое». */
 function updateTriMarkers(): void {
-  if (!svgEl) return;
+  if (!svgEl || triMarkersActive === triActive) return;
+  triMarkersActive = triActive;
   svgEl.querySelectorAll<SVGGElement>('.tri-pair').forEach((g, k) => {
     g.classList.toggle('is-active', k === triActive);
   });
 }
 
-/** Рисует неактивную линию «Натрое» в отдельном слое. */
+/** Рисует неактивную линию «Натрое» в отдельном слое (с кэшем по пути/стилю/состоянию). */
 function renderTriOther(): void {
   if (!isTriLevel(level) || !svgOtherEl) return;
   const other = triPaths[1 - triActive];
-  renderStaticLine(svgOtherEl, settings.lineStyle, other, {
-    solved,
-    invalid: triInvalid && !solved,
-    drawing: false,
-  });
+  let pointsKey = '';
+  for (let i = 0; i < other.length; i++) pointsKey += `${other[i][0]},${other[i][1]};`;
+  const key = `${settings.lineStyle}|${solved ? 1 : 0}|${triInvalid ? 1 : 0}|${pointsKey}`;
+  if (key !== triOtherKey || triOtherSvg !== svgOtherEl) {
+    triOtherKey = key;
+    triOtherSvg = svgOtherEl;
+    renderStaticLine(svgOtherEl, settings.lineStyle, other, {
+      solved,
+      invalid: triInvalid && !solved,
+      drawing: false,
+    });
+  }
   updateTriMarkers();
 }
 
@@ -1790,7 +1885,8 @@ function renderLine(): void {
   const style = settings.lineStyle;
   const hasLine = currentPath.length >= 2;
   const isClassic = style === 'classic';
-  svgEl.dataset.style = style;
+  if (svgEl.dataset.style !== style) svgEl.dataset.style = style;
+  svgEl.classList.toggle('is-drawing', drawing);
 
   const lineGroup = svgEl.querySelector('.line-group') as SVGGElement | null;
 
@@ -1809,6 +1905,7 @@ function renderLine(): void {
     });
     updateLiveSplit();
     updateControls();
+    syncLineAnimationState();
     return;
   }
   if (isNewLineStyle(style)) {
@@ -1826,6 +1923,7 @@ function renderLine(): void {
     });
     updateLiveSplit();
     updateControls();
+    syncLineAnimationState();
     return;
   }
   if (isNewLine20Style(style)) {
@@ -1843,6 +1941,7 @@ function renderLine(): void {
     });
     updateLiveSplit();
     updateControls();
+    syncLineAnimationState();
     return;
   }
   clearExtraLine(svgEl);
@@ -1873,11 +1972,17 @@ function renderLine(): void {
   svgEl.classList.toggle('success', solved);
   updateLiveSplit();
   updateControls();
+  syncLineAnimationState();
 }
 
 // ---------- Pointer handling ----------
+function boardRect(): DOMRect {
+  if (!wrapRectCache) wrapRectCache = wrapEl.getBoundingClientRect();
+  return wrapRectCache;
+}
+
 function eventToGrid(ev: PointerEvent): { gx: number; gy: number } {
-  const rect = wrapEl.getBoundingClientRect();
+  const rect = boardRect();
   const n = level.size;
   return {
     gx: ((ev.clientX - rect.left) / rect.width) * n,
@@ -1989,6 +2094,8 @@ function onTriPointerDown(ev: PointerEvent, gx: number, gy: number): void {
 function onPointerDown(ev: PointerEvent): void {
   if (solved || !level) return;
   if (ev.button !== undefined && ev.button !== 0 && ev.pointerType === 'mouse') return;
+  // Жест начинается с новой геометрии поля (например, после поворота экрана или смены масштаба).
+  wrapRectCache = null;
   const { gx, gy } = eventToGrid(ev);
   if (isTriLevel(level)) {
     onTriPointerDown(ev, gx, gy);
@@ -2922,6 +3029,10 @@ function collectItemMarkup(
 function showCollectionModal(initialTab: 'styles' | 'lines' = 'styles'): void {
   const stats = getUnlockStats(progress);
   let tab = initialTab;
+  // Заранее подтягиваем CSS остальных тем и линий в память (в DOM остаётся только активное):
+  // переключение стилей в коллекции становится мгновенным.
+  preloadAllThemeCss();
+  preloadAllLineCss();
 
   // Модалка создаётся один раз; переключение вкладок «Стили»/«Линии» и обновления
   // после Мастерской/набора меняют только содержимое внутри — без пересоздания окна.
@@ -3041,9 +3152,10 @@ function showCollectionModal(initialTab: 'styles' | 'lines' = 'styles'): void {
         if (btn.disabled) return;
         if (kind === 'style') {
           settings.designStyle = id as DesignStyleId;
-          applyDesignStyle();
+          void applyDesignStyle();
         } else {
           settings.lineStyle = id as LineStyleId;
+          void applyLineStyleCss();
         }
         saveSettings(settings);
         overlayRoot.querySelectorAll<HTMLButtonElement>(`.collect-item[data-kind="${kind}"]`).forEach((el) => {
@@ -3494,6 +3606,13 @@ function switchTasksTab(tab: string): void {
   if (scroller) scroller.scrollTop = 0;
 }
 
+window.addEventListener('resize', () => {
+  wrapRectCache = null;
+});
+window.addEventListener('orientationchange', () => {
+  wrapRectCache = null;
+});
+
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
   if (currentView !== 'tasks') return;
@@ -3517,9 +3636,12 @@ document.addEventListener(
   true,
 );
 
-applyDesignStyle();
-applyMotionStyle();
-applySymbols();
-runChallengeCompletion();
-saveAll();
-renderHome();
+async function boot(): Promise<void> {
+  await Promise.all([applyDesignStyle(), applyLineStyleCss()]);
+  applyMotionStyle();
+  applySymbols();
+  runChallengeCompletion();
+  saveAll();
+  renderHome();
+}
+void boot();

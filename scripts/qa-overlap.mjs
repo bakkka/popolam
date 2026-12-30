@@ -188,9 +188,9 @@ async function findOverlaps(page, n, pathPts, halfUnits, ignoreLine = false) {
               seg: 'card',
               r: Math.floor(cell.ci / n),
               c: cell.ci % n,
-              tx: el.style.getPropertyValue('--tx'),
-              ty: el.style.getPropertyValue('--ty'),
-              sc: el.style.getPropertyValue('--cell-scale') || '1',
+              tx: (/translate\(([-\d.]+)%/.exec(el.style.transform || '') || [])[1] || '0',
+              ty: (/translate\([-\d.]+%,\s*([-\d.]+)%\)/.exec(el.style.transform || '') || [])[1] || '0',
+              sc: (/scale\(([-\d.]+)\)/.exec(el.style.transform || '') || [])[1] || '1',
             });
           }
         }
@@ -202,9 +202,9 @@ async function findOverlaps(page, n, pathPts, halfUnits, ignoreLine = false) {
               seg: seg.idx,
               r: Math.floor(cell.ci / n),
               c: cell.ci % n,
-              tx: el.style.getPropertyValue('--tx'),
-              ty: el.style.getPropertyValue('--ty'),
-              sc: el.style.getPropertyValue('--cell-scale') || '1',
+              tx: (/translate\(([-\d.]+)%/.exec(el.style.transform || '') || [])[1] || '0',
+              ty: (/translate\([-\d.]+%,\s*([-\d.]+)%\)/.exec(el.style.transform || '') || [])[1] || '0',
+              sc: (/scale\(([-\d.]+)\)/.exec(el.style.transform || '') || [])[1] || '1',
             });
             break;
           }
@@ -220,9 +220,9 @@ async function findOverlaps(page, n, pathPts, halfUnits, ignoreLine = false) {
               seg: 'cell',
               r: Math.floor(quads[i].ci / n),
               c: quads[i].ci % n,
-              tx: ca.style.getPropertyValue('--tx'),
-              ty: ca.style.getPropertyValue('--ty'),
-              sc: ca.style.getPropertyValue('--cell-scale') || '1',
+              tx: (/translate\(([-\d.]+)%/.exec(ca.style.transform || '') || [])[1] || '0',
+              ty: (/translate\([-\d.]+%,\s*([-\d.]+)%\)/.exec(ca.style.transform || '') || [])[1] || '0',
+              sc: (/scale\(([-\d.]+)\)/.exec(ca.style.transform || '') || [])[1] || '1',
             });
           }
         }

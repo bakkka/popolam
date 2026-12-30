@@ -63,10 +63,10 @@ for (let i = 1; i <= 3; i++) {
 await page.mouse.up();
 await page.waitForTimeout(450);
 const cells = await page.evaluate(() =>
-  [...document.querySelectorAll('.cell')].map((c) => ({
-    tx: parseFloat(c.style.getPropertyValue('--tx') || '0'),
-    ty: parseFloat(c.style.getPropertyValue('--ty') || '0'),
-  })),
+  [...document.querySelectorAll('.cell')].map((c) => {
+    const m = /translate\(([-\d.]+)%,\s*([-\d.]+)%\)/.exec(c.style.transform || '');
+    return m ? { tx: parseFloat(m[1]), ty: parseFloat(m[2]) } : { tx: 0, ty: 0 };
+  }),
 );
 console.log('path prefix:', JSON.stringify(sol.slice(0, 4)));
 console.log('row0 cells (tx,ty):', cells.slice(0, 4).map((c) => `(${c.tx}, ${c.ty})`).join(' '));

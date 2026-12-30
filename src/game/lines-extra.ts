@@ -12,7 +12,6 @@
 //    слое `.xln-fx` и при шаге только переставляется атрибутами — бесконечные
 //    CSS-анимации не перезапускаются;
 //  * CSS анимирует только transform / opacity / stroke-dashoffset.
-import '../lines-extra.css';
 
 export type ExtraLineStyleId = 'bolt' | 'chain' | 'chalk' | 'snake' | 'train' | 'water' | 'glow';
 
@@ -1770,6 +1769,8 @@ export function renderExtraLine(
  */
 export function clearExtraLine(svgEl: SVGSVGElement): void {
   if (!svgEl) return;
+  // Если слой этой волны не активен, не трогаем встроенные элементы и не ищем их в DOM.
+  if (!cache.has(svgEl) && svgEl.dataset.extra === undefined) return;
   const c = cache.get(svgEl);
   if (c && c.layer.parentNode === svgEl) c.layer.remove();
   cache.delete(svgEl);

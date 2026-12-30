@@ -20,7 +20,7 @@
   /* Единый плавный режим анимации */
   --seg-dur: 0.17s;
   --seg-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
-  --cell-dur: 0.36s;
+  --cell-dur: 0.24s;
   --cell-ease: cubic-bezier(0.2, 0.75, 0.2, 1);
   --solve-dur: 0.62s;
   --flow-dur: 1.05s;
@@ -735,9 +735,9 @@ button {
     inset 0 -12px 16px rgba(0, 0, 0, 0.1),
     0 4px 0 rgba(42, 66, 70, 0.2),
     0 8px 14px rgba(42, 76, 80, 0.16);
-  transform: translate(var(--tx, 0%), var(--ty, 0%)) rotate(var(--rot, 0deg)) scale(var(--cell-scale, 1));
+  transform: translate(0, 0);
   transition:
-    transform var(--cell-dur, 0.36s) var(--cell-ease, cubic-bezier(0.2, 0.75, 0.2, 1)) var(--split-delay, 0ms),
+    transform var(--cell-dur, 0.24s) var(--cell-ease, cubic-bezier(0.2, 0.75, 0.2, 1)) var(--split-delay, 0ms),
     box-shadow 0.3s ease;
   will-change: transform;
 }
@@ -1070,6 +1070,11 @@ button {
   opacity: 0;
   transition: opacity 0.25s;
 }
+
+/* Бесконечные SVG-анимации (бегущий пунктир, пульсация засечек/ручки, декор линий)
+   ставятся на паузу из JS через Web Animations API, пока палец ведёт линию или идёт
+   победное затухание. Конечные анимации появления отрезков при этом продолжают работать,
+   а после отпускания пальца бесконечные анимации возобновляются с того же места. */
 
 .status {
   min-height: 20px;

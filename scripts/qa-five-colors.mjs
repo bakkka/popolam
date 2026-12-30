@@ -227,14 +227,23 @@ async function dragPath(page, lvl, points, steps = 5) {
 // ---------- 4. Все 41 стиль: цвет P у клеток и плиток отличим от 4 остальных ----------
 {
   const { context, page, errors } = await openPage();
-  await openLevelById(page, five6.id);
   const badDesigns = [];
   const checked = [];
   for (const design of designIds) {
+    // Темы грузятся лениво (в DOM только активная): задаём стиль в настройках и перезагружаем
+    // страницу — boot дождётся CSS выбранной темы, как у обычного пользователя.
     await page.evaluate((d) => {
-      document.documentElement.dataset.design = d;
+      const key = 'popolam.settings.v1';
+      const cur = JSON.parse(localStorage.getItem(key) || '{}');
+      localStorage.setItem(
+        key,
+        JSON.stringify({ ...cur, designStyle: d, lineStyle: 'ribbon', panelStyle: 'set', winStyle: 'outline', sound: false, symbols: false }),
+      );
     }, design);
-    await page.waitForTimeout(35);
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForSelector('#btnPlay');
+    await openLevelById(page, five6.id);
+    await page.waitForTimeout(60);
     const res = await page.evaluate(() => {
       const probe = (host, expr) => {
         const sp = document.createElement('span');

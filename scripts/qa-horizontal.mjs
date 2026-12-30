@@ -52,12 +52,12 @@ for (const v of variants) {
 
   async function values() {
     return page.evaluate(() =>
-      [...document.querySelectorAll('.cell')].map((c) => ({
-        tx: parseFloat(c.style.getPropertyValue('--tx') || '0'),
-        ty: parseFloat(c.style.getPropertyValue('--ty') || '0'),
-        rot: parseFloat(c.style.getPropertyValue('--rot') || '0'),
-        sc: parseFloat(c.style.getPropertyValue('--cell-scale') || '1'),
-      })),
+      [...document.querySelectorAll('.cell')].map((c) => {
+        const m = /translate\(([-\d.]+)%,\s*([-\d.]+)%\)\s*rotate\(([-\d.]+)deg\)\s*scale\(([-\d.]+)\)/.exec(c.style.transform || '');
+        return m
+          ? { tx: parseFloat(m[1]), ty: parseFloat(m[2]), rot: parseFloat(m[3]), sc: parseFloat(m[4]) }
+          : { tx: 0, ty: 0, rot: 0, sc: 1 };
+      }),
     );
   }
 

@@ -178,6 +178,25 @@
   Генераторы и аудит — в `scripts/` (`generate-blocks.mjs`, `generate-8x8.mjs`,
   `generate-8x8-blocks.mjs`, `generate-5color.mjs`, `generate-tri.mjs`, `assemble-levels.mjs`,
   `audit-levels.mjs`, `qa-levels.mjs`, `qa-level-order.mjs`, `qa-five-colors.mjs`, `qa-tri.mjs`).
+- **Производительность и загрузка:**
+  - **ленивый CSS**: в DOM одновременно живёт только активная тема (`<style id="popolam-theme-css">`) и
+    только активная волна линий (`<style id="popolam-line-css">`). 40 тем и 3 волны линий собираются
+    отдельными чанками и подключаются при выборе; при открытии коллекции темы и линии предзагружаются
+    в память, чтобы переключение было мгновенным. Стартовый CSS — **~116 КБ** (gzip ~24 КБ) вместо
+    ~1 МБ, стартовый JS — ~749 КБ (gzip ~163 КБ);
+  - **runtime-каталог заданий**: `src/data/challenges-runtime.json` (~153 КБ вместо 570 КБ) собирается
+    `scripts/build-challenges-runtime.mjs` из полного `challenges.json` и не тащит в бандл поля-
+    документацию (`tracking`, `edge_cases`, `progress`, `reward`, `tags`, `notes`);
+  - **живое разъединение**: геометрия поля кэшируется на время жеста (без `getBoundingClientRect`
+    на каждом `pointermove`), клеткам пишется напрямую `transform` (без CSS-переменных), длительность
+    live-перехода 0.24 с, в `placeCell` — быстрый путь для клеток со свободной нормалью, длина
+    эталонного пути и разбиение монолитов кэшируются;
+  - **анимации**: бесконечные SVG-анимации (бегущий пунктир, пульсация засечек/ручки, декор стилей
+    линий) ставятся на паузу через Web Animations API, пока палец ведёт линию или идёт победное
+    затухание; конечные анимации появления отрезков продолжают работать, а после отпускания пальца
+    бесконечные анимации возобновляются с того же места;
+  - неактивная линия «Натрое» перерисовывается только при изменении пути/стиля/состояния; `clear*Line`
+    для неактивных волн линий выходят сразу, не трогая DOM.
 - Экран домашнего меню, экран игры, экран результата (звёзды, время, подсказки), список уровней.
 - Прогресс и лучшие результаты хранятся в `localStorage` (позже — Capacitor Preferences, если нужно).
 - Capacitor-проект для Android уже добавлен в `android/`.
@@ -199,6 +218,7 @@
 npm install              # зависимости
 npm run dev              # локальный сервер: http://localhost:5173 (и Network-адрес для телефона)
 npm run generate:levels  # перегенерировать уровни в src/data/levels.json
+npm run challenges:runtime  # пересобрать компактный src/data/challenges-runtime.json из challenges.json
 npm run build            # проверка типов + сборка в dist/
 npx cap sync android     # или npm run cap:sync
 npm run cap:sync         # build + копирование web-сборки в android/
@@ -221,7 +241,8 @@ npx cap run android --target <device-id>   # список устройств: np
 src/
   main.ts               экраны, ввод, игровой цикл
   style.css             базовое оформление «Классики» и общие компоненты
-  themes/              20 прежних CSS-тем + 20 новых (new20-shared.css, noir.css … vitrage.css), скоупленных через :root[data-design="…"] (+ «Классика» в style.css)
+  themes/              20 прежних CSS-тем + 20 новых (new20-shared.css, noir.css … vitrage.css), скоупленных через :root[data-design="…"] (+ «Классика» в style.css); registry.ts — ленивая загрузка CSS тем (в DOM только активная)
+  vite-env.d.ts        типы Vite и импортов `*.css?inline`
   lines-extra.css      анимации и оформление линий «Молния» … «Свет»
   new-lines.css        анимации и оформление 10 линий второй волны («Лазер» … «Микросхема»)
   new-lines-20.css     анимации и оформление 20 новых линий третьей волны («Застёжка» … «Магма»)
@@ -241,6 +262,7 @@ src/
     storage.ts          сохранение прогресса v2 (completed + задания + монеты + daily), миграция v1 и старых id уровней
     level-migration.ts  карта старых id уровней → новых (генерируется assemble-levels.mjs), версия порядка levelOrder
     settings.ts         настройки (дизайн, линия, панель, победа, звук, символы) и слои простых линий
+    line-css.ts         ленивая загрузка CSS линий (waves: lines-extra / new-lines / new-lines-20)
     unlocks.ts          правила открытия стилей и линий по уровням и челленджам
     coins.ts            монеты: баланс, леджер, награды за уровни и задания, spend API
     challenge-coins.ts  реестр наград заданий из coin-rules.json
@@ -250,7 +272,8 @@ src/
   data/
     levels.json         364 уровня в прогрессии 3×3/4×4 → 6×6 → 8×8 (8 глав; классика, 50 пятицветных, 56 «Натрое», монолиты)
     levels-tri.json     исходный набор 56 уровней «Натрое» (генератор и QA отдельно от общей сборки)
-    challenges.json     213 заданий (из PopolamTasks)
+    challenges.json     213 заданий (из PopolamTasks) — полный каталог с документацией и аудитом
+    challenges-runtime.json  компактный рантайм-каталог заданий (генерируется build-challenges-runtime.mjs)
     challenge-rewards.json  монетные награды заданий (для UI)
     challenges-levels-meta.json  мета уровней для движка заданий
     economy.json        правила экономики (сундуки, редкости, предметы, наборы, реклама)
@@ -265,6 +288,7 @@ scripts/
                         генераторы монолитов/8×8/пятицветных/«Натрое»
   assemble-levels.mjs   сборка набора из 364 уровней, глав и карт миграции
   audit-levels.mjs      аудит всех уровней (единственность, дубли, главы, сложность)
+  build-challenges-runtime.mjs  сборка компактного src/data/challenges-runtime.json из challenges.json
   e2e.mjs               e2e-проверка ядра в браузере
   qa-lines.mjs          скриншоты всех стилей линии
   qa-panels.mjs         скриншоты всех вариантов панели цветов

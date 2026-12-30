@@ -417,7 +417,7 @@ for (const [lvl, label] of [
     splitLayer: document.querySelectorAll('.split-layer').length,
     cells: document.querySelectorAll('#board .cell').length,
     monoliths: document.querySelectorAll('#board .cell.monolith').length,
-    moves: [...document.querySelectorAll('#board .cell')].filter((el) => (el.style.getPropertyValue('--tx') || '').trim() !== '').length,
+    moves: [...document.querySelectorAll('#board .cell')].filter((el) => /translate\(([-\d.]+)%,\s*([-\d.]+)%\)/.test(el.style.transform || '')).length,
   }));
   check(
     `8×8 ${label}: после победы поле сжато (split-layer, клетки/плиты на месте)`,

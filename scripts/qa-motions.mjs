@@ -63,7 +63,7 @@ for (const motion of ['soft']) {
       cellDur: cs?.transitionDuration,
       cellDelay: cs?.transitionDelay,
       cellEase: cs?.transitionTimingFunction,
-      delays: [...document.querySelectorAll('.cell')].map((c) => c.style.getPropertyValue('--split-delay')),
+      delays: [...new Set([...document.querySelectorAll('.cell')].map((c) => getComputedStyle(c).transitionDelay))],
       lineDash: (() => {
         const line = document.querySelector('.seg-line.growable');
         return line ? getComputedStyle(line).strokeDashoffset : null;

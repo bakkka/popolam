@@ -1,4 +1,6 @@
-import rawCatalog from '../../data/challenges.json';
+// Рантайм-каталог (без документации tracking/edge_cases/progress) собирается
+// scripts/build-challenges-runtime.mjs из полного src/data/challenges.json.
+import rawCatalog from '../../data/challenges-runtime.json';
 import rawLevelsMeta from '../../data/challenges-levels-meta.json';
 import rawRewards from '../../data/challenge-rewards.json';
 import { CATEGORIES } from './dsl';

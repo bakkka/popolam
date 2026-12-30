@@ -9,6 +9,7 @@
     "preview": "vite preview --host",
     "generate:levels": "node scripts/generate-levels.mjs",
     "coins:sync-challenges": "node scripts/sync-challenge-coins.mjs",
+    "challenges:runtime": "node scripts/build-challenges-runtime.mjs",
     "cap:sync": "npm run build && cap sync android",
     "android": "cap open android"
   },

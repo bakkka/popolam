@@ -2245,6 +2245,7 @@ export function renderNewLine20(
  */
 export function clearNewLine20(svgEl: SVGSVGElement): void {
   if (!svgEl) return;
+  if (!cache.has(svgEl) && svgEl.dataset.newLine20 === undefined) return;
   const c = cache.get(svgEl);
   if (c && c.layer.parentNode === svgEl) c.layer.remove();
   cache.delete(svgEl);

@@ -4,7 +4,10 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const lvl = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data/levels.json'), 'utf8')).levels[0];
+const allLevels = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data/levels.json'), 'utf8')).levels;
+// Классический 4×4 с исходным длинным путём первого уровня (в текущей нумерации id 12).
+const origSol = JSON.stringify(JSON.parse(fs.readFileSync(path.resolve(__dirname, 'baseline/levels-1-195.json'), 'utf8')).levels[0].solution);
+const lvl = allLevels.find((l) => l.size === 4 && l.mode !== 'blocks' && l.mode !== 'tri' && JSON.stringify(l.solution) === origSol) ?? allLevels[0];
 const browser = await chromium.launch({
   executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
   headless: true,
@@ -22,9 +25,17 @@ page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => {
   if (m.type() === 'error') errors.push(m.text());
 });
+await page.addInitScript(() => {
+  localStorage.setItem('popolam.settings.v1', JSON.stringify({ designStyle: 'classic', lineStyle: 'ribbon', panelStyle: 'set', winStyle: 'outline', sound: false, symbols: false }));
+  localStorage.setItem('popolam.progress.v1', JSON.stringify({ completed: {}, demoUnlockAll: true, coins: 0, meta: { levelOrder: 3 } }));
+});
 await page.goto('http://localhost:5173/', { waitUntil: 'networkidle' });
-await page.click('#btnPlay');
+await page.waitForSelector('#btnPlay');
+await page.click('#btnLevels');
+await page.waitForSelector('.levels-modal');
+await page.click(`.level-btn[data-id="${lvl.id}"]`);
 await page.waitForSelector('#boardWrap');
+await page.waitForTimeout(200);
 const box = await page.locator('#boardWrap').boundingBox();
 const n = lvl.size;
 const pt = ([x, y]) => [box.x + (x / n) * box.width, box.y + (y / n) * box.height];
@@ -32,11 +43,10 @@ const pt = ([x, y]) => [box.x + (x / n) * box.width, box.y + (y / n) * box.heigh
 async function state(label) {
   await page.waitForTimeout(450);
   const vals = await page.evaluate(() =>
-    [...document.querySelectorAll('.cell')].map((c) => ({
-      tx: parseFloat(c.style.getPropertyValue('--tx') || '0'),
-      ty: parseFloat(c.style.getPropertyValue('--ty') || '0'),
-      rot: parseFloat(c.style.getPropertyValue('--rot') || '0'),
-    })),
+    [...document.querySelectorAll('.cell')].map((c) => {
+      const m = /translate\(([-\d.]+)%,\s*([-\d.]+)%\)\s*rotate\(([-\d.]+)deg\)/.exec(c.style.transform || '');
+      return m ? { tx: parseFloat(m[1]), ty: parseFloat(m[2]), rot: parseFloat(m[3]) } : { tx: 0, ty: 0, rot: 0 };
+    }),
   );
   const left = vals.filter((v) => v.tx < -0.01).length;
   const right = vals.filter((v) => v.tx > 0.01).length;
