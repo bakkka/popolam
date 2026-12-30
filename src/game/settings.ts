@@ -160,6 +160,8 @@ export interface Settings {
   panelStyle: PanelStyleId;
   winStyle: WinStyleId;
   sound: boolean;
+  /** Фоновая музыка (отдельно от звуковых эффектов). */
+  music: boolean;
   /** Символы-подсказки на клетках: форма дублирует цвет (для дальтонизма). */
   symbols: boolean;
 }
@@ -170,6 +172,7 @@ export const DEFAULT_SETTINGS: Settings = {
   panelStyle: 'set',
   winStyle: 'outline',
   sound: true,
+  music: true,
   symbols: false,
 };
 
@@ -200,6 +203,7 @@ export function loadSettings(): Settings {
       // «Тёмный канал» убран: старые сохранения с channel мягко переходят на «Контур».
       winStyle: 'outline',
       sound: typeof parsed.sound === 'boolean' ? parsed.sound : DEFAULT_SETTINGS.sound,
+      music: typeof parsed.music === 'boolean' ? parsed.music : DEFAULT_SETTINGS.music,
       symbols: typeof parsed.symbols === 'boolean' ? parsed.symbols : DEFAULT_SETTINGS.symbols,
     };
   } catch {

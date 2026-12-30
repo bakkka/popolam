@@ -159,6 +159,7 @@ let tracker: TrackerState = hydrateTracker(progress.stats);
 let economy: EconomyState = loadEconomy();
 let settings = loadSettings();
 sound.enabled = settings.sound;
+sound.setMusicEnabled(settings.music);
 normalizeSettingsToUnlocked();
 let currentLevel: Level | null = null;
 let currentIndex = 0;
@@ -212,6 +213,8 @@ const ICON = {
   backspace: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5.5h10a2 2 0 012 2v9a2 2 0 01-2 2H9l-6-6.5L9 5.5z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M11.5 9.5l5 5M16.5 9.5l-5 5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>`,
   soundOn: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L11 6v12l-3.8-3.5H4z" fill="currentColor"/><path d="M14.5 9.2a4 4 0 010 5.6M17 6.8a7.2 7.2 0 010 10.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
   soundOff: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L11 6v12l-3.8-3.5H4z" fill="currentColor"/><path d="M15 9.5l5 5M20 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  musicOn: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 17.2V6.4l8.6-2v10.4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.8" cy="17.4" r="2.9" fill="currentColor"/><circle cx="15.4" cy="15" r="2.9" fill="currentColor"/></svg>`,
+  musicOff: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 17.2V6.4l8.6-2v10.4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/><circle cx="6.8" cy="17.4" r="2.9" fill="currentColor" opacity=".65"/><circle cx="15.4" cy="15" r="2.9" fill="currentColor" opacity=".65"/><path d="M4.2 4.2l15.6 15.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
   palette: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.4 0 2.2-.8 2.2-1.9 0-.5-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 004-4C21 6.5 17 3 12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10" cy="7.5" r="1.3" fill="currentColor"/><circle cx="14.5" cy="7.5" r="1.3" fill="currentColor"/></svg>`,
   test: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 3h6M10 3v6.2L4.8 18a2 2 0 001.7 3h11a2 2 0 001.7-3L14 9.2V3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
   tasks: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3.6" stroke="currentColor" stroke-width="2"/><path d="M7.8 8.8l1.8 1.8 3.6-3.6M7.8 15l1.8 1.8 3.6-3.6M14.6 9h2.2M14.6 15.1h2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
@@ -627,7 +630,10 @@ function renderHome(): void {
             </span>
             <span class="collection-arrow" aria-hidden="true">→</span>
           </button>
-          <button class="sound-toggle collection-sound ${settings.sound ? 'on' : ''}" id="btnSound" aria-pressed="${settings.sound}" aria-label="${settings.sound ? 'Выключить звук и музыку' : 'Включить звук и музыку'}" title="${settings.sound ? 'Звук и музыка включены' : 'Звук и музыка выключены'}">
+          <button class="sound-toggle collection-sound music-toggle ${settings.music ? 'on' : ''}" id="btnMusic" aria-pressed="${settings.music}" aria-label="${settings.music ? 'Выключить музыку' : 'Включить музыку'}" title="${settings.music ? 'Музыка включена' : 'Музыка выключена'}">
+            ${settings.music ? ICON.musicOn : ICON.musicOff}
+          </button>
+          <button class="sound-toggle collection-sound ${settings.sound ? 'on' : ''}" id="btnSound" aria-pressed="${settings.sound}" aria-label="${settings.sound ? 'Выключить звук' : 'Включить звук'}" title="${settings.sound ? 'Звук включён' : 'Звук выключен'}">
             ${settings.sound ? ICON.soundOn : ICON.soundOff}
           </button>
         </div>
@@ -662,6 +668,14 @@ function renderHome(): void {
       showToast('Тестовый режим выключен', 'info');
     };
   }
+
+  const musicBtn = $('#btnMusic');
+  musicBtn.onclick = () => {
+    settings.music = !settings.music;
+    sound.setMusicEnabled(settings.music);
+    saveSettings(settings);
+    renderHome();
+  };
 
   const soundBtn = $('#btnSound');
   soundBtn.onclick = () => {
@@ -3552,11 +3566,18 @@ function showChestsModal(): void {
     });
   }
   overlayRoot.querySelectorAll<HTMLButtonElement>('.chest-open-btn').forEach((btn) => {
-    btn.onclick = () => handleOpenChest(btn.dataset.chest ?? '');
+    btn.onclick = () =>
+      handleOpenChest(btn.dataset.chest ?? '', {
+        animateCard: btn.closest('.chest-card') as HTMLElement | null,
+      });
   });
 }
 
-function handleOpenChest(chestId: string): void {
+const CHEST_OPEN_ANIM_MS = 420;
+let chestOpeningBusy = false;
+
+function handleOpenChest(chestId: string, opts: { animateCard?: HTMLElement | null } = {}): void {
+  if (chestOpeningBusy) return;
   const result = openChest(progress, economy, chestId);
   if (!result.ok) {
     if (result.error === 'insufficient-funds') {
@@ -3570,6 +3591,23 @@ function handleOpenChest(chestId: string): void {
     } else {
       showToast('Сундук сейчас недоступен', 'error');
     }
+    return;
+  }
+  const card = opts.animateCard;
+  const reduceMotion =
+    typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (card && !reduceMotion) {
+    chestOpeningBusy = true;
+    const cardEl = card;
+    cardEl.classList.remove('opening');
+    // Перезапуск CSS-анимации, если карточку открывают повторно.
+    void cardEl.offsetWidth;
+    cardEl.classList.add('opening');
+    sound.chestOpening();
+    window.setTimeout(() => {
+      chestOpeningBusy = false;
+      showChestResultModal(result);
+    }, CHEST_OPEN_ANIM_MS);
     return;
   }
   showChestResultModal(result);
@@ -3653,6 +3691,7 @@ function showChestResultModal(result: OpenChestSuccess): void {
         </div>
       </div>
     </div>`);
+  sound.chestOpen(rarity.order ?? 1, result.isNew);
 
   const again = document.getElementById('btnChestAgain');
   if (again) again.onclick = () => handleOpenChest(result.chest.id);
@@ -3763,5 +3802,6 @@ async function boot(): Promise<void> {
   applyDevCoinGrant();
   saveAll();
   renderHome();
+  sound.autoStart();
 }
 void boot();

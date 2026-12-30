@@ -82,21 +82,31 @@
 }
 
 .sound-toggle.collection-sound {
-  width: 50px;
-  min-width: 50px;
+  width: 46px;
+  min-width: 46px;
   height: auto;
   min-height: 50px;
   flex: none;
   padding: 0;
-  border-radius: 18px;
+  border-radius: 17px;
   display: grid;
   place-items: center;
   align-self: stretch;
 }
 
 .sound-toggle.collection-sound svg {
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
+}
+
+@media (max-width: 370px) {
+  .home-collection-row {
+    gap: 6px;
+  }
+  .sound-toggle.collection-sound {
+    width: 42px;
+    min-width: 42px;
+  }
 }
 
 /* тёмные карточки коллекции в темах */

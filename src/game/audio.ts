@@ -82,14 +82,19 @@ const MUSIC_LOOP: MusicChord[] = [
   },
 ];
 
+const MUSIC_BUS_VOLUME = 0.82;
+
 class SoundEngine {
   enabled = true;
+  private musicEnabled = true;
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
   private musicBus: GainNode | null = null;
+  private musicChain: AudioNode[] = [];
   private musicNextBar = 0;
   private musicBar = 0;
   private musicStarted = false;
+  private gestureHooked = false;
 
   private ensure(): AudioContext | null {
     if (!this.enabled) return null;
@@ -108,9 +113,9 @@ class SoundEngine {
         filter.Q.value = 0.35;
         this.master.connect(filter);
         filter.connect(this.ctx.destination);
-        this.initMusicBus();
+        if (this.musicEnabled) this.initMusicBus();
       }
-      if (this.ctx.state === 'suspended') void this.ctx.resume();
+      if (this.ctx.state === 'suspended') void this.ctx.resume().catch(() => {});
       this.startMusicScheduler();
       return this.ctx;
     } catch {
@@ -118,14 +123,80 @@ class SoundEngine {
     }
   }
 
+  /** Включает/выключает только фоновую музыку; звуковые эффекты продолжают работать. */
+  setMusicEnabled(value: boolean): void {
+    if (this.musicEnabled === value) return;
+    this.musicEnabled = value;
+    const ctx = this.ctx;
+    if (!value) {
+      const chain = this.musicChain;
+      const bus = this.musicBus as GainNode | null;
+      this.musicChain = [];
+      this.musicBus = null;
+      if (bus && ctx) {
+        try {
+          bus.gain.cancelScheduledValues(ctx.currentTime);
+          bus.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.045);
+        } catch {
+          // ignore
+        }
+      }
+      if (chain.length) {
+        // После короткого затухания отключаем старую шину целиком, чтобы
+        // запланированные ноты и эхо не «ожили» при быстром повторном включении.
+        window.setTimeout(() => {
+          for (const node of chain) {
+            try {
+              node.disconnect();
+            } catch {
+              // ignore
+            }
+          }
+        }, 280);
+      }
+      return;
+    }
+    if (ctx) {
+      if (!this.musicBus) this.initMusicBus(true);
+      if (this.enabled && ctx.state === 'suspended') void ctx.resume().catch(() => {});
+      this.musicNextBar = ctx.currentTime + 0.12;
+    }
+  }
+
+  /**
+   * Запускает музыку сразу при входе на страницу, не дожидаясь нажатия кнопки:
+   * пробуем создать/возобновить AudioContext немедленно (в приложении и там, где
+   * браузер разрешает автозапуск), а если браузер требует жест — ловим первый
+   * pointerdown/touchstart/keydown в любом месте страницы и стартуем музыку тогда.
+   */
+  autoStart(): void {
+    if (!this.gestureHooked && typeof window !== 'undefined') {
+      this.gestureHooked = true;
+      const kick = (): void => {
+        if (this.enabled) this.unlock();
+      };
+      for (const ev of ['pointerdown', 'touchstart', 'mousedown', 'keydown'] as const) {
+        window.addEventListener(ev, kick, { capture: true, passive: true });
+      }
+    }
+    if (this.enabled) this.unlock();
+  }
+
   /** Отдельная шина фоновой музыки: тихо, с мягким эхом, чтобы не мешать звукам игры. */
-  private initMusicBus(): void {
+  private initMusicBus(fadeIn = false): void {
     const ctx = this.ctx;
     const master = this.master;
     if (!ctx || !master) return;
     try {
       const bus = ctx.createGain();
-      bus.gain.value = 0.82;
+      bus.gain.value = fadeIn ? 0.0001 : MUSIC_BUS_VOLUME;
+      if (fadeIn) {
+        try {
+          bus.gain.setTargetAtTime(MUSIC_BUS_VOLUME, ctx.currentTime + 0.02, 0.12);
+        } catch {
+          bus.gain.value = MUSIC_BUS_VOLUME;
+        }
+      }
       bus.connect(master);
       // Короткое «воздушное» эхо для объёма (без тяжёлой свёртки).
       const delay = ctx.createDelay(0.6);
@@ -144,18 +215,20 @@ class SoundEngine {
       damp.connect(wet);
       wet.connect(master);
       this.musicBus = bus;
+      this.musicChain = [bus, delay, damp, fb, wet];
     } catch {
       this.musicBus = null;
+      this.musicChain = [];
     }
   }
 
   private startMusicScheduler(): void {
-    if (this.musicStarted || !this.ctx || !this.musicBus) return;
+    if (this.musicStarted || !this.ctx) return;
     this.musicStarted = true;
     this.musicNextBar = this.ctx.currentTime + 0.15;
     const tick = (): void => {
       const ctx = this.ctx;
-      if (!ctx || !this.enabled || ctx.state !== 'running') return;
+      if (!ctx || !this.enabled || !this.musicEnabled || !this.musicBus || ctx.state !== 'running') return;
       if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
       const now = ctx.currentTime;
       if (this.musicNextBar < now - 0.25) this.musicNextBar = now + 0.1;
@@ -358,6 +431,34 @@ class SoundEngine {
     notes.forEach((f, i) => this.pluck(f, i * 0.085, i === 3 ? 0.5 : 0.24, 0.05));
     this.pluck(261.63, 0.02, 0.42, 0.025);
     this.tone(1568, 0.32, 0.3, 0.012, 'sine');
+  }
+
+  /** Короткий звук перед открытием: щелчок замка и лёгкий подъём. */
+  chestOpening(): void {
+    this.tone(540, 0, 0.055, 0.035, 'triangle', 300);
+    this.tone(190, 0.02, 0.24, 0.02, 'sine', 330);
+    this.tone(720, 0.06, 0.16, 0.011, 'sine', 1080);
+  }
+
+  /** Открытие сундука: скрип крышки, деревянный «тук» и сияние награды по редкости. */
+  chestOpen(rarityOrder = 1, isNew = true): void {
+    this.tone(330, 0.08, 0.3, 0.013, 'triangle', 540);
+    this.tone(240, 0.34, 0.12, 0.024, 'triangle', 150);
+    this.tone(150, 0.38, 0.22, 0.05, 'sine', 82);
+    const notes =
+      rarityOrder >= 4
+        ? [659.25, 783.99, 880.0, 1046.5, 1318.5, 1568.0]
+        : rarityOrder === 3
+          ? [659.25, 783.99, 1046.5, 1318.5]
+          : rarityOrder === 2
+            ? [659.25, 783.99, 1046.5]
+            : [659.25, 880.0];
+    const start = isNew ? 0.62 : 0.58;
+    notes.forEach((f, i) => {
+      this.pluck(f, start + i * 0.07, i === notes.length - 1 ? 0.42 : 0.2, isNew ? 0.036 : 0.02);
+    });
+    if (isNew) this.tone(1568, start + 0.15, 0.32, 0.01, 'sine');
+    else this.tone(520, 0.72, 0.2, 0.015, 'sine', 330);
   }
 }
 

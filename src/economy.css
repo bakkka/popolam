@@ -1417,6 +1417,38 @@
   filter: saturate(0.7);
 }
 
+/* Небольшая «заводка» карточки перед открытием: сундук подпрыгивает и приоткрывает крышку */
+.chest-card.opening {
+  border-color: color-mix(in srgb, var(--chest-accent) 62%, #fff 22%);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--ui-shadow) 34%, transparent), 0 0 0 2px color-mix(in srgb, var(--chest-accent) 34%, transparent), 0 0 28px color-mix(in srgb, var(--chest-accent) 36%, transparent), inset 0 1px 0 color-mix(in srgb, #fff 30%, transparent);
+}
+
+.chest-card.opening .chest-art {
+  animation: chestWindUp 0.42s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+.chest-card.opening .chest-art-glow {
+  animation: chestGlowPulse 0.42s ease-out both;
+}
+
+.chest-card.opening .chest-lid {
+  animation: chestLidPeek 0.42s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+@keyframes chestWindUp {
+  0% { transform: translateY(0) scale(1) rotate(0deg); }
+  22% { transform: translateY(2px) scale(1.05, 0.94) rotate(-2.5deg); }
+  48% { transform: translateY(-3px) scale(0.97, 1.05) rotate(2.5deg); }
+  74% { transform: translateY(-5px) scale(1.03, 1.01) rotate(-1.5deg); }
+  100% { transform: translateY(-7px) scale(1.06) rotate(0deg); }
+}
+
+@keyframes chestLidPeek {
+  0%, 38% { transform: translateY(0) rotate(0deg); }
+  72% { transform: translateY(-4px) rotate(-4deg); }
+  100% { transform: translateY(-9px) rotate(-11deg); }
+}
+
 /* ---------- Модалка открытия: сундук открывается, предмет вылетает ---------- */
 .chest-result-modal {
   position: relative;
@@ -1729,6 +1761,9 @@
   .chest-visual .chest-art,
   .chest-visual .chest-art-glow,
   .chest-sparkle,
+  .chest-card.opening .chest-art,
+  .chest-card.opening .chest-art-glow,
+  .chest-card.opening .chest-lid,
   .bundle-visual .bundle-art,
   .bundle-art-glow,
   .bundle-sparkle,
