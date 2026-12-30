@@ -595,6 +595,12 @@ function syncAnchored(
 
 /** Синхронизация элементов на вершинах-изломах (ставим сразу все вершины текущего пути). */
 function syncCorners(map: Map<number, Element>, ctx: DrawCtx, host: Element, make: (ci: number) => string): void {
+  // Путь сменился целиком (новая линия с другой засечки / сброс): старые угловые
+  // украшения могли совпасть по индексу вершины, но стоят на прежнем месте — убираем все.
+  if (ctx.stableArc <= 0 && map.size > 0) {
+    for (const el of map.values()) el.remove();
+    map.clear();
+  }
   const ok = ctx.pts.length - 1;
   const want = new Set<number>();
   for (const ci of ctx.corners) if (ci <= ok) want.add(ci);
@@ -2217,7 +2223,10 @@ export function renderNewLine20(
 
   const pts = cleanPath(path);
   if (pts.length < 2) {
-    c.pts = [];
+    // Храним последнюю точку, а не пустой массив: тогда при старте новой линии
+    // с другой засечки commonPrefix = 0/1 → stableArc = 0 и весь старый декор
+    // (панели, плитки, молнии и т. п.) сбрасывается, не оставаясь на прежнем месте.
+    c.pts = pts;
     c.sig = '';
     if (layer.style.display !== 'none') layer.style.display = 'none';
     return;

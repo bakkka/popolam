@@ -68,16 +68,123 @@
 
 /* ================= ЗАДАНИЯ: блок в окне результата ================= */
 
-.result-tasks-box {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+.result-tasks-wrap {
   margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.result-tasks-box {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0;
   padding: 9px 11px;
   border-radius: 16px;
   background: linear-gradient(135deg, #eaf4f1, #dceceb);
   border: 1.5px solid rgba(63, 123, 132, 0.35);
   text-align: left;
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.result-tasks-box:active {
+  transform: translateY(1px);
+}
+
+.result-tasks-copy {
+  flex: 1;
+}
+
+.result-tasks-toggle {
+  margin-top: 2px;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  color: color-mix(in srgb, currentColor 62%, transparent);
+}
+
+.result-tasks-chevron {
+  flex: none;
+  align-self: center;
+  font-size: 14px;
+  line-height: 1;
+  opacity: 0.62;
+  transition: transform 0.18s ease;
+}
+
+.result-tasks-box.open .result-tasks-chevron {
+  transform: rotate(180deg);
+}
+
+.result-tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ui-panel-2, #dceceb) 74%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--ui-border, rgba(63, 123, 132, 0.35)) 85%, transparent);
+  color: var(--ink, inherit);
+}
+
+.result-tasks-list[hidden] {
+  display: none;
+}
+
+.result-task-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.result-task-check {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, #3f8b96 82%, transparent);
+  color: #fffaf2;
+}
+
+.result-task-check svg {
+  width: 9px;
+  height: 9px;
+  display: block;
+}
+
+.result-task-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.result-task-reward {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ui-accent-2, #e39a34) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ui-accent-2, #e39a34) 34%, transparent);
+  color: color-mix(in srgb, var(--ui-accent-2, #e39a34) 42%, var(--ink, currentColor));
+  font-size: 10px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.result-task-reward .coin-dot {
+  flex: none;
 }
 
 .result-tasks-ico {

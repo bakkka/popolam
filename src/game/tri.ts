@@ -177,13 +177,3 @@ export function triMismatchText(validation: TriValidation): string {
  * Подсказка для одной линии «Натрое»: обрезает её до общего префикса с эталоном
  * (в том направлении, в котором линия начата) и добавляет следующий отрезок.
  */
-export function withHintForLine(path: Point[], line: TriLineState): Point[] {
-  const fromEnd = path.length > 0 && samePoint(path[0], line.end);
-  const sol = fromEnd ? [...line.solution].reverse() : line.solution;
-  let common = 0;
-  while (common < path.length && common < sol.length && samePoint(path[common], sol[common])) {
-    common++;
-  }
-  common = Math.min(common, sol.length - 1);
-  return sol.slice(0, Math.max(2, common + 1));
-}

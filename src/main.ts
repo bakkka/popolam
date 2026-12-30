@@ -12,15 +12,8 @@ import type { ColorKey, CutValidation, Level, LevelResult, LevelsFile, Point, Pr
 import { colorInfo } from './game/colors';
 import { blockAtStep, blockLookup, blockPlates, isBlockedStep, isBlocksLevel } from './game/blocks';
 import { difficultyLabel, getChapter, groupByChapters } from './game/chapters';
-import {
-  formatTime,
-  mismatchText,
-  plural,
-  samePoint,
-  starsForResult,
-  validateCut,
-  withHint,
-} from './game/board';
+import { formatTime, mismatchText, plural, samePoint, validateCut } from './game/board';
+import { starTimesForLevel, starsForTime, type StarTimes } from './game/star-times';
 import { loadProgress, saveProgress } from './game/storage';
 import { awardChallengeCoins, awardLevelCoins, getCoins, levelCoinValue, type LevelCoinAward } from './game/coins';
 import {
@@ -43,7 +36,6 @@ import {
   triLines,
   triMismatchText,
   validateTriCut,
-  withHintForLine,
   type TriLineState,
   type TriValidation,
 } from './game/tri';
@@ -75,6 +67,8 @@ import {
   tasksListMarkup,
   tasksScreenMarkup,
 } from './game/challenges/ui';
+import { challengeReward } from './game/challenges/catalog';
+import { baseChallengeId } from './game/challenge-coins';
 import type { SolveEventData } from './game/challenges/types';
 import {
   ADS_RULES,
@@ -165,15 +159,6 @@ let currentLevel: Level | null = null;
 let currentIndex = 0;
 let currentView: 'home' | 'game' | 'tasks' = 'home';
 let tasksTab = TASKS_TAB_NOW;
-interface DailyRun {
-  levels: number[];
-  index: number;
-  splits: number[];
-  totalMs: number;
-}
-let dailyRun: DailyRun | null = null;
-/** «Испытание дня» открывается после первых 12 уровней. */
-const DAILY_UNLOCK = 12;
 interface AttemptState {
   undoCount: number;
   resetCount: number;
@@ -432,7 +417,7 @@ interface RewardCandidate {
 
 function rewardWeight(rule: UnlockRule): number {
   if (rule.type === 'level') return rule.level;
-  if (rule.type === 'noHintLevels') return 100;
+  if (rule.type === 'levelsDone') return rule.count;
   return 101;
 }
 
@@ -461,85 +446,8 @@ function nextUnlockData(stats: UnlockStats): RewardCandidate | null {
   return unmet[0] ?? null;
 }
 
-function todayKey(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-
-function dailyDoneToday(): boolean {
-  return progress.daily?.date === todayKey();
-}
-
-function mulberry32(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a |= 0;
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-/**
- * Детерминированная тройка обычных уровней на дату: 4×4 с 3 цветами, 4×4 с 4 цветами
- * (или 6×6 с 3 цветами, если такие есть), 6×6 с 4 цветами.
- * Монолиты и большое поле 8×8 в «Испытание дня» не попадают: только короткие классические поля.
- */
-function dailyLevels(dateKey: string = todayKey()): number[] {
-  let h = 2166136261;
-  for (let i = 0; i < dateKey.length; i++) {
-    h ^= dateKey.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  const rng = mulberry32(h >>> 0);
-  const pool = LEVELS.map((lvl, index) => ({ lvl, index })).filter(
-    ({ lvl }) => !isBlocksLevel(lvl) && !isTriLevel(lvl) && lvl.size <= 6,
-  );
-  const group = (test: (lvl: Level) => boolean): number[] =>
-    pool.filter(({ lvl }) => test(lvl)).map(({ index }) => index);
-  const small3 = group((lvl) => lvl.size === 4 && lvl.colors.length === 3);
-  const small4 = group((lvl) => lvl.size === 4 && lvl.colors.length >= 4);
-  const mid3 = group((lvl) => lvl.size === 6 && lvl.colors.length === 3);
-  const big = group((lvl) => lvl.size === 6 && lvl.colors.length >= 4);
-  const pick = (list: number[], fallback: number): number =>
-    list.length ? list[Math.floor(rng() * list.length)] : fallback;
-  const first = pick(small3.length ? small3 : small4, 0);
-  const midPool = mid3.length ? mid3 : small4.length ? small4 : small3;
-  const midFallback = small4[0] ?? small3[0] ?? 0;
-  const second = pick(midPool.length > 1 ? midPool.filter((i) => i !== first) : midPool, midFallback);
-  const third = pick(big, small4[0] ?? small3[0] ?? pool[pool.length - 1]?.index ?? 0);
-  return [first, second, third];
-}
-
-function dailyCardHtml(): string {
-  const doneToday = dailyDoneToday();
-  const best = doneToday && progress.daily ? formatTime(progress.daily.bestMs) : '';
-  return `<div class="daily-card ${doneToday ? 'done' : ''}">
-    <span class="daily-ico" aria-hidden="true">${ICON.stopwatch}</span>
-    <span class="daily-copy">
-      <b>Испытание дня</b>
-      <small>${doneToday ? `Сегодня: ${best} · 3 поля на время` : '3 поля на время · новое каждый день'}</small>
-    </span>
-    <button type="button" class="daily-btn" id="btnDaily">${doneToday ? 'Улучшить' : 'Играть'}</button>
-  </div>`;
-}
-
-function startDaily(): void {
-  hideOverlay();
-  startLevel(dailyLevels()[0], 'daily-start');
-}
-
-function saveDailyResult(totalMs: number): void {
-  const date = todayKey();
-  const prev = progress.daily && progress.daily.date === date ? progress.daily.bestMs : Infinity;
-  progress.daily = { date, bestMs: Math.min(prev, totalMs) };
-  saveProgress(progress);
-}
-
 function renderHome(): void {
   currentView = 'home';
-  dailyRun = null;
   pausedLineAnims.clear();
   stopClock();
   currentLevel = null;
@@ -601,10 +509,8 @@ function renderHome(): void {
           <div class="bar"><i style="width:${pct}%"></i></div>
         </div>
 
-        ${done >= DAILY_UNLOCK ? dailyCardHtml() : ''}
-
         <div class="home-collection-row home-tasks-row">
-          <button class="lab-card tasks-card" id="btnTasks" aria-label="Задания и испытания">
+          <button class="lab-card tasks-card" id="btnTasks" aria-label="Задания">
             <span class="collection-icon" aria-hidden="true">${ICON.tasks}</span>
             <span class="collection-copy">
               <b>Задания<span class="tasks-count-pill">${tasksHome.doneOnce}/${tasksHome.onceTotal}</span></b>
@@ -657,8 +563,6 @@ function renderHome(): void {
   $('#btnTasks').onclick = () => renderTasksScreen(TASKS_TAB_NOW);
   $('#btnCollection').onclick = () => showCollectionModal('styles');
   $('#homeCoins').onclick = () => showChestsModal();
-  const dailyBtn = document.getElementById('btnDaily');
-  if (dailyBtn) dailyBtn.onclick = () => startDaily();
 
   const testOff = document.getElementById('btnTestOff');
   if (testOff) {
@@ -750,7 +654,6 @@ function syncLineAnimationState(): void {
 }
 let drawing = false;
 let solved = false;
-let hintsUsed = 0;
 let invalidPath = false;
 let activePointerId: number | null = null;
 let resultTimeout = 0;
@@ -1010,21 +913,14 @@ function triOtherLayerMarkup(levelData: Level): string {
     </svg>`;
 }
 
-function startLevel(index: number, mode: 'normal' | 'daily-start' | 'daily-continue' = 'normal'): void {
+function startLevel(index: number): void {
   window.clearTimeout(resultTimeout);
   window.clearTimeout(monolithFlashTimer);
   hideOverlay();
   resetClock();
   stopClock();
 
-  if (mode === 'normal') {
-    dailyRun = null;
-  } else if (mode === 'daily-start') {
-    dailyRun = { levels: dailyLevels(), index: 0, splits: [], totalMs: 0 };
-  }
   const clampedIndex = Math.max(0, Math.min(LEVELS.length - 1, index));
-  const inDaily = Boolean(dailyRun) && dailyRun!.levels[dailyRun!.index] === clampedIndex;
-  if (dailyRun && !inDaily) dailyRun = null;
 
   currentView = 'game';
   currentIndex = clampedIndex;
@@ -1042,11 +938,9 @@ function startLevel(index: number, mode: 'normal' | 'daily-start' | 'daily-conti
   pausedLineAnims.clear();
   drawing = false;
   solved = false;
-  hintsUsed = 0;
   invalidPath = false;
   activePointerId = null;
   renderedEdges = [];
-  lastHintExhausted = false;
   defaultStatus = triMode ? TRI_DEFAULT_STATUS : DEFAULT_STATUS;
   attempt = {
     undoCount: 0,
@@ -1055,23 +949,20 @@ function startLevel(index: number, mode: 'normal' | 'daily-start' | 'daily-conti
     strokes: 0,
     startedAtNotch: null,
   };
-  if (!inDaily && applyLevelStart(tracker, level.id, Boolean(progress.demoUnlockAll))) {
+  if (applyLevelStart(tracker, level.id, Boolean(progress.demoUnlockAll))) {
     saveAll();
   }
 
   const n = level.size;
-  document.title =
-    inDaily && dailyRun
-      ? `Пополам · Испытание дня ${dailyRun.index + 1}/${dailyRun.levels.length}`
-      : `Пополам · Уровень ${level.id}`;
+  document.title = `Пополам · Уровень ${level.id}`;
 
   app.innerHTML = `
-    <div class="phone game${inDaily ? ' daily-game' : ''}${triMode ? ' tri-game' : ''}">
+    <div class="phone game${triMode ? ' tri-game' : ''}">
       <header class="game-top">
         <button class="icon-btn" id="btnBack" aria-label="Назад">${ICON.back}</button>
         <div class="level-info">
-          <div class="level-name">${inDaily && dailyRun ? `Испытание · ${dailyRun.index + 1} из ${dailyRun.levels.length}` : `Уровень ${level.id}`}</div>
-          <div class="level-sub">${n}×${n} · ${level.colors.length} ${plural(level.colors.length, ['цвет', 'цвета', 'цветов'])}${triMode ? ' · Натрое · три части' : ''}${isBlocksLevel(level) ? ' · монолиты' : ''}${inDaily ? ' · на время' : ''}</div>
+          <div class="level-name">Уровень ${level.id}</div>
+          <div class="level-sub">${n}×${n} · ${level.colors.length} ${plural(level.colors.length, ['цвет', 'цвета', 'цветов'])}${triMode ? ' · Натрое · три части' : ''}${isBlocksLevel(level) ? ' · монолиты' : ''}</div>
         </div>
         <div class="top-right">
           <button class="icon-btn sym-btn" id="btnSymbols" aria-label="Символы на клетках: форма дублирует цвет" aria-pressed="${settings.symbols}" title="Символы на клетках">${ICON.shapes}</button>
@@ -1096,10 +987,6 @@ function startLevel(index: number, mode: 'normal' | 'daily-start' | 'daily-conti
       <footer class="game-controls">
         <button class="ctrl-btn" id="btnUndo">${ICON.undo}<span>Отменить</span></button>
         <button class="ctrl-btn" id="btnReset">${ICON.reset}<span>Заново</span></button>
-        <button class="btn-hint-small" id="btnHint">
-          <span class="hint-ico">${ICON.bulb}</span>
-          <span class="hint-copy"><b>Подсказка</b><small>+1 отрезок</small></span>
-        </button>
       </footer>
     </div>`;
 
@@ -1169,7 +1056,6 @@ function startLevel(index: number, mode: 'normal' | 'daily-start' | 'daily-conti
   $('#btnBack').onclick = () => renderHome();
   $('#btnUndo').onclick = onUndo;
   $('#btnReset').onclick = onReset;
-  $('#btnHint').onclick = onHint;
   const symBtn = $('#btnSymbols');
   symBtn.onclick = () => {
     settings.symbols = !settings.symbols;
@@ -1188,32 +1074,13 @@ function startLevel(index: number, mode: 'normal' | 'daily-start' | 'daily-conti
   updateTimerText();
 }
 
-let lastHintExhausted = false;
-/** Максимум подсказок на один уровень (третьей «подсказки» больше нет). */
-const MAX_HINTS_PER_LEVEL = 2;
-
 function updateControls(): void {
   const undoBtn = document.getElementById('btnUndo') as HTMLButtonElement | null;
   const resetBtn = document.getElementById('btnReset') as HTMLButtonElement | null;
-  const hintBtn = document.getElementById('btnHint') as HTMLButtonElement | null;
   const tri = Boolean(level && isTriLevel(level));
   const otherLen = tri ? triPaths[1 - triActive].length : 0;
   if (undoBtn) undoBtn.disabled = solved || (currentPath.length <= 1 && otherLen <= 1);
   if (resetBtn) resetBtn.disabled = solved || (currentPath.length === 0 && otherLen === 0);
-  if (hintBtn) {
-    const exhausted = hintsUsed >= MAX_HINTS_PER_LEVEL;
-    hintBtn.disabled = solved || exhausted;
-    if (lastHintExhausted !== exhausted) {
-      lastHintExhausted = exhausted;
-      hintBtn.classList.toggle('hints-exhausted', exhausted);
-      const copy = hintBtn.querySelector('.hint-copy');
-      if (copy) {
-        copy.innerHTML = exhausted
-          ? `<b>Лимит</b><small>подсказок ${MAX_HINTS_PER_LEVEL}/${MAX_HINTS_PER_LEVEL}</small>`
-          : '<b>Подсказка</b><small>+1 отрезок</small>';
-      }
-    }
-  }
 }
 
 // ---------- Line rendering ----------
@@ -2374,83 +2241,6 @@ function onReset(): void {
   afterPathChanged();
 }
 
-/** Подсказка «Натрое»: продлевает на один отрезок ту линию, которая ещё не совпадает с решением. */
-function onTriHint(): void {
-  const lines = triLines(level);
-  let target = -1;
-  let next: Point[] = [];
-  for (const k of [triActive, 1 - triActive]) {
-    const path = triPaths[k];
-    const candidate = withHintForLine(path, lines[k]);
-    const same = candidate.length === path.length && candidate.every((p, i) => samePoint(p, path[i]));
-    if (!same) {
-      target = k;
-      next = candidate;
-      break;
-    }
-  }
-  if (target === -1) return;
-  const prev = triPaths[target];
-  const hadWrongTail = !prev.every((p, i) => i < next.length && samePoint(p, next[i]));
-  if (target !== triActive) setTriActive(target);
-  triPaths[target] = next;
-  currentPath = next;
-  hintsUsed++;
-  invalidPath = false;
-  triInvalid = false;
-  svgEl.classList.remove('invalid');
-  const activeDone = triPathComplete(currentPath, lines[triActive]);
-  const other = 1 - triActive;
-  const otherDone = triPathComplete(triPaths[other], lines[other]);
-  if (activeDone && otherDone) {
-    const validation = validateTriCut(level, [triPaths[0], triPaths[1]]);
-    if (validation.valid) {
-      onSolved(validation);
-      return;
-    }
-  }
-  sound.hint();
-  setStatus(
-    hadWrongTail ? 'Подсказка: путь исправлен, добавлен отрезок' : 'Подсказка: добавлен один отрезок',
-    'hint',
-  );
-  renderLine();
-}
-
-function onHint(): void {
-  if (solved) return;
-  // Максимум две подсказки на уровень: третьего нажатия и автопоказа решения нет.
-  if (hintsUsed >= MAX_HINTS_PER_LEVEL) return;
-  ensureClockStarted();
-  if (isTriLevel(level)) {
-    onTriHint();
-    return;
-  }
-  const next = withHint(level, currentPath);
-  const samePath =
-    next.length === currentPath.length && next.every((p, i) => samePoint(p, currentPath[i]));
-  if (samePath) return;
-  const hadWrongTail = !currentPath.every((p, i) => i < next.length && samePoint(p, next[i]));
-  currentPath = next;
-  hintsUsed++;
-  invalidPath = false;
-  svgEl.classList.remove('invalid');
-  const tip = currentPath[currentPath.length - 1];
-  if (tip && isFinishOfPath(tip)) {
-    const validation = validateCut(level, currentPath);
-    if (validation.valid) {
-      onSolved(validation);
-      return;
-    }
-  }
-  sound.hint();
-  setStatus(
-    hadWrongTail ? 'Подсказка: путь исправлен, добавлен отрезок' : 'Подсказка: добавлен один отрезок',
-    'hint',
-  );
-  renderLine();
-}
-
 function saveResult(levelData: Level, result: LevelResult): LevelCoinAward {
   // Тестовый режим — песочница: не меняет completed, награды, монеты и статистику заданий.
   if (progress.demoUnlockAll) {
@@ -2468,33 +2258,12 @@ function saveResult(levelData: Level, result: LevelResult): LevelCoinAward {
   const better =
     !prev ||
     result.stars > prev.stars ||
-    (result.stars === prev.stars && result.timeMs < prev.timeMs) ||
-    (result.stars === prev.stars && result.timeMs === prev.timeMs && result.hints < prev.hints);
+    (result.stars === prev.stars && result.timeMs < prev.timeMs);
   if (better) {
-    progress.completed[key] = result;
-  }
-  // Если на уровне использованы подсказки — монеты за уровень не начисляются.
-  if (result.hints > 0) {
-    const existing = progress.levelRewards[key];
-    if (!existing || existing.hinted) {
-      progress.levelRewards[key] = {
-        stars: Math.max(existing?.stars ?? 0, result.stars),
-        coins: existing?.coins ?? 0,
-        hinted: true,
-      };
-    }
-    return {
-      kind: 'hint',
-      awarded: 0,
-      balance: getCoins(progress),
-      stars: result.stars,
-      size: levelData.size,
-      maxForStars: levelCoinValue(levelData.size, result.stars),
-    };
+    progress.completed[key] = { timeMs: result.timeMs, stars: result.stars };
   }
   // Монеты: первое прохождение или улучшение звёзд; повтор без улучшения — 0.
-  const coinAward = awardLevelCoins(progress, levelData, prev, result);
-  return coinAward;
+  return awardLevelCoins(progress, levelData, prev, result);
 }
 
 function onSolved(validation: CutValidation | TriValidation): void {
@@ -2521,53 +2290,22 @@ function onSolved(validation: CutValidation | TriValidation): void {
   wrapEl.appendChild(buildSplitLayer(level.size, solvedCells));
   (wrapEl.closest('.board-card') as HTMLElement | null)?.classList.add('solved');
   wrapEl.classList.add('solved');
-  const successText = triMode
-    ? hintsUsed === 0
-      ? 'Натрое! Три равные части готовы'
-      : 'Натрое! Уровень пройден'
-    : hintsUsed === 0
-      ? 'Поровну! Отличный разрез'
-      : hintsUsed <= 2
-        ? 'Поровну! Уровень пройден'
-        : 'Поровну! Решено с подсказками';
+  const successText = triMode ? 'Натрое! Три равные части готовы' : 'Поровну! Отличный разрез';
   setStatus(successText, 'success');
   renderLine();
   launchCelebration();
 
   const timeMs = elapsedMs;
-  const hints = hintsUsed;
-  const stars = starsForResult(hints);
+  const starTimes = starTimesForLevel(level);
+  const stars = starsForTime(timeMs, starTimes);
   const levelId = level.id;
-  if (dailyRun) {
-    // «Испытание дня»: прогресс кампании, задания и монеты не затрагиваются.
-    const run = dailyRun;
-    resultTimeout = window.setTimeout(() => {
-      if (!(currentLevel && currentLevel.id === levelId && solved) || !dailyRun) return;
-      run.splits.push(timeMs);
-      run.totalMs += timeMs;
-      if (run.index >= run.levels.length - 1) {
-        saveDailyResult(run.totalMs);
-        showDailyResultModal(run.splits, run.totalMs);
-        return;
-      }
-      run.index += 1;
-      showDailyInterlude(run.index + 1, run.levels.length, timeMs);
-      const nextIndex = run.levels[run.index];
-      window.setTimeout(() => {
-        if (!dailyRun || dailyRun !== run || !solved) return;
-        hideOverlay();
-        startLevel(nextIndex, 'daily-continue');
-      }, 950);
-    }, 1050);
-    return;
-  }
   const beforeStats = getUnlockStats(progress);
   const beforeOpen = new Set(
     allRewardCandidates()
       .filter((c) => isRuleMet(c.rule, beforeStats))
       .map((c) => `${c.kind}:${c.id}`),
   );
-  const coinAward = saveResult(level, { timeMs, hints, stars });
+  const coinAward = saveResult(level, { timeMs, stars });
   let newChallengeOnce: string[] = [];
   let newChallengeRecurring: string[] = [];
   let challengeCoinsAwarded = 0;
@@ -2575,7 +2313,8 @@ function onSolved(validation: CutValidation | TriValidation): void {
     const solveEvent: SolveEventData = {
       levelId: level.id,
       timeMs,
-      hints,
+      hints: 0,
+      stars,
       undoCount: attempt.undoCount,
       resetCount: attempt.resetCount,
       invalidCount: attempt.invalidCount,
@@ -2617,7 +2356,7 @@ function onSolved(validation: CutValidation | TriValidation): void {
       showResultModal(
         level,
         timeMs,
-        hints,
+        starTimes,
         stars,
         newRewards,
         newChallengeOnce,
@@ -2627,51 +2366,6 @@ function onSolved(validation: CutValidation | TriValidation): void {
       );
     }
   }, 1300);
-}
-
-/** Короткая плашка между полями «Испытания дня». */
-function showDailyInterlude(step: number, total: number, lastMs: number): void {
-  showOverlay(`
-    <div class="daily-interlude">
-      <b>Поле ${step} из ${total}</b>
-      <span>Позади ${formatTime(lastMs)} · следующее поле уже готово</span>
-    </div>`);
-}
-
-function showDailyResultModal(splits: number[], totalMs: number): void {
-  const best = progress.daily?.bestMs ?? totalMs;
-  const record = totalMs <= best + 1;
-  const date = todayKey();
-  const dateLabel = `${date.slice(8, 10)}.${date.slice(5, 7)}`;
-  showOverlay(`
-    <div class="modal result-modal daily-modal themed-modal">
-      <div class="result-badge daily">${ICON.stopwatch}</div>
-      <h2 class="modal-title">Испытание дня!</h2>
-      <div class="modal-sub">${splits.length} поля на время · ${dateLabel}</div>
-      <div class="daily-total"><span class="daily-total-ico">${ICON.stopwatch}</span><b>${formatTime(totalMs)}</b></div>
-      <div class="result-stats daily-splits">
-        ${splits.map((s, i) => `<div class="rstat"><b>${formatTime(s)}</b><span>поле ${i + 1}</span></div>`).join('')}
-      </div>
-      <p class="daily-note">${
-        record ? 'Лучшее время за сегодня!' : `Лучшее время за сегодня — ${formatTime(best)}.`
-      } Завтра будет новое испытание.</p>
-      <button class="btn btn-primary btn-with-ico" id="btnDailyHome">На главную${ICON.play}</button>
-      <div class="modal-links">
-        <button class="link-btn" id="btnDailyAgain">Ещё раз</button>
-        <span class="dot-sep">·</span>
-        <button class="link-btn" id="btnDailyLevels">Все уровни</button>
-      </div>
-    </div>`);
-  $('#btnDailyHome').onclick = () => {
-    hideOverlay();
-    renderHome();
-  };
-  $('#btnDailyAgain').onclick = () => startDaily();
-  $('#btnDailyLevels').onclick = () => {
-    hideOverlay();
-    renderHome();
-    showLevelsModal();
-  };
 }
 
 // ---------- Modals ----------
@@ -2749,9 +2443,9 @@ function coinRewardMarkup(award: LevelCoinAward): string {
   } else if (award.kind === 'test-mode') {
     value = '0 монет';
     note = 'Тестовый режим: монеты не начисляются';
-  } else if (award.kind === 'hint') {
+  } else if (award.kind === 'first' && award.stars === 0) {
     value = '0 монет';
-    note = 'Использована подсказка — монеты за уровень не начисляются';
+    note = 'Медленнее нормы на 1★ — монеты не начислены';
   }
   return `<div class="coin-reward ${award.awarded > 0 ? 'earned' : 'zero'} kind-${award.kind}" id="resultCoins" data-kind="${award.kind}" data-award="${award.awarded}">
       <span class="coin-reward-ico" aria-hidden="true">${ICON.coin}</span>
@@ -2764,10 +2458,18 @@ function coinRewardMarkup(award: LevelCoinAward): string {
     </div>`;
 }
 
+function unlockPreviewMarkup(reward: { kind: 'style' | 'line'; id: string }): string {
+  if (reward.kind === 'style') {
+    const design = DESIGN_STYLES.find((entry) => entry.id === reward.id);
+    return `<span class="unlock-preview unlock-preview-style"><span class="style-swatch" style="background:${design?.sw ?? '#9db4c8'}"></span></span>`;
+  }
+  return `<span class="unlock-preview unlock-preview-line"><span class="line-swatch line-${reward.id}"></span></span>`;
+}
+
 function showResultModal(
   levelData: Level,
   timeMs: number,
-  hints: number,
+  starTimes: StarTimes,
   stars: number,
   newRewards: Array<{ kind: 'style' | 'line'; id: string; name: string }> = [],
   newChallengeOnce: string[] = [],
@@ -2787,33 +2489,45 @@ function showResultModal(
   const coinMarkup = coinRewardMarkup(levelAward);
   const rewardMarkup = newRewards.length
     ? `<div class="unlock-reward">
-        <span class="unlock-reward-ico">${ICON.star}</span>
+        <span class="unlock-reward-previews">${newRewards.map(unlockPreviewMarkup).join('')}</span>
         <span class="unlock-reward-copy">
           <small>${newRewards.length > 1 ? 'Новые открытия' : 'Новое открытие'}</small>
           <b>${newRewards.map((r) => `${r.kind === 'style' ? 'Стиль' : 'Линия'} «${r.name}»`).join(' · ')}</b>
         </span>
       </div>`
     : '';
-  const completedChallengeTitles = [
-    ...newChallengeOnce.map((id) => challengeTitle(id)),
+  const completedTasks = [
+    ...newChallengeOnce.map((id) => ({ key: id, title: challengeTitle(id), reward: challengeReward(baseChallengeId(id)) })),
     ...newChallengeRecurring.map((key) => {
-      const at = key.indexOf('@');
-      return challengeTitle(at > 0 ? key.slice(0, at) : key);
+      const base = baseChallengeId(key);
+      return { key, title: challengeTitle(base), reward: challengeReward(base) };
     }),
   ];
-  const shownTitles = completedChallengeTitles.slice(0, 3);
-  const moreCount = completedChallengeTitles.length - shownTitles.length;
+  const shownTitles = completedTasks.slice(0, 3).map((t) => t.title);
+  const moreCount = completedTasks.length - shownTitles.length;
   const challengeCoinsText =
     challengeCoinsAwarded > 0
       ? ` · +${challengeCoinsAwarded} ${plural(challengeCoinsAwarded, ['монета', 'монеты', 'монет'])}`
       : '';
-  const tasksMarkup = completedChallengeTitles.length
-    ? `<div class="result-tasks-box">
-        <span class="result-tasks-ico" aria-hidden="true">${ICON.tasks}</span>
-        <span class="result-tasks-copy">
-          <small>${completedChallengeTitles.length > 1 ? `Выполнено заданий: ${completedChallengeTitles.length}` : 'Задание выполнено'}${challengeCoinsText}</small>
-          <b>${shownTitles.join(' · ')}${moreCount > 0 ? ` · ещё ${moreCount}` : ''}</b>
-        </span>
+  const tasksMarkup = completedTasks.length
+    ? `<div class="result-tasks-wrap">
+        <button type="button" class="result-tasks-box" id="btnResultTasks" aria-expanded="false" aria-controls="resultTasksList">
+          <span class="result-tasks-ico" aria-hidden="true">${ICON.tasks}</span>
+          <span class="result-tasks-copy">
+            <small>${completedTasks.length > 1 ? `Выполнено заданий: ${completedTasks.length}` : 'Задание выполнено'}${challengeCoinsText}</small>
+            <b>${shownTitles.join(' · ')}${moreCount > 0 ? ` · ещё ${moreCount}` : ''}</b>
+            <em class="result-tasks-toggle">Показать задания и награды</em>
+          </span>
+          <span class="result-tasks-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="result-tasks-list" id="resultTasksList" hidden>
+          ${completedTasks
+            .map(
+              (t) =>
+                `<div class="result-task-row"><span class="result-task-check" aria-hidden="true">${ICON.check}</span><span class="result-task-title">${t.title}</span><span class="result-task-reward" title="Награда: ${t.reward} монет"><i class="coin-dot" aria-hidden="true"></i>+${t.reward} ${plural(t.reward, ['монета', 'монеты', 'монет'])}</span></div>`,
+            )
+            .join('')}
+        </div>
       </div>`
     : '';
   showOverlay(`
@@ -2824,10 +2538,10 @@ function showResultModal(
       <div class="result-stars">${starsMarkup(stars)}</div>
       <div class="result-stats">
         <div class="rstat"><b>${formatTime(timeMs)}</b><span>время</span></div>
-        <div class="rstat"><b>${hints}</b><span>${plural(hints, ['подсказка', 'подсказки', 'подсказок'])}</span></div>
+        <div class="rstat"><b>${formatTime(starTimes.three)}</b><span>на 3★</span></div>
         <div class="rstat"><b>${stars}</b><span>${plural(stars, ['звезда', 'звезды', 'звёзд'])}</span></div>
       </div>
-      <div class="result-rule">Звёзды: 0 подсказок — 3★ · 1–2 подсказки — 2★ · максимум 2 подсказки на уровень</div>
+      <div class="result-rule">Звёзды по времени: 3★ — до ${formatTime(starTimes.three)} · 2★ — до ${formatTime(starTimes.two)} · 1★ — до ${formatTime(starTimes.one)}${stars === 0 ? ' · медленнее — без звёзд' : ''}</div>
       ${coinMarkup}
       ${rewardMarkup}
       ${tasksMarkup}
@@ -2842,6 +2556,17 @@ function showResultModal(
         <button class="link-btn" id="btnModalTasks">Задания</button>
       </div>
     </div>`);
+
+  const tasksToggle = document.getElementById('btnResultTasks') as HTMLButtonElement | null;
+  const tasksListEl = document.getElementById('resultTasksList');
+  if (tasksToggle && tasksListEl) {
+    tasksToggle.onclick = () => {
+      const open = tasksListEl.hidden;
+      tasksListEl.hidden = !open;
+      tasksToggle.setAttribute('aria-expanded', String(open));
+      tasksToggle.classList.toggle('open', open);
+    };
+  }
 
   $('#btnNext').onclick = () => {
     hideOverlay();
@@ -3085,28 +2810,39 @@ function showCollectionModal(initialTab: 'styles' | 'lines' = 'styles'): void {
     const counts = collectionOpenCounts(progress, economy);
     const stylesOpen = counts.styles;
     const linesOpen = counts.lines;
+    // Открытые стили и линии всегда идут вверху, закрытые — ниже (порядок внутри групп сохраняется).
+    const styleIsOpen = (id: DesignStyleId): boolean =>
+      isDesignUnlocked(id, stats) || hasEconomyItem(economy, 'style', id);
+    const lineIsOpen = (id: LineStyleId): boolean =>
+      isLineUnlocked(id, stats) || hasEconomyItem(economy, 'line', id);
+    const orderedStyles = [...DESIGN_STYLES].sort((a, b) => Number(styleIsOpen(b.id)) - Number(styleIsOpen(a.id)));
+    const orderedLines = [...LINE_STYLES].sort((a, b) => Number(lineIsOpen(b.id)) - Number(lineIsOpen(a.id)));
     const grid =
       tab === 'styles'
-        ? DESIGN_STYLES.map((d) =>
-            collectItemMarkup(
-              'style',
-              d.id,
-              d.name,
-              settings.designStyle === d.id,
-              stats,
-              `<span class="style-swatch" style="background:${d.sw}"></span>`,
-            ),
-          ).join('')
-        : LINE_STYLES.map((s) =>
-            collectItemMarkup(
-              'line',
-              s.id,
-              s.name,
-              settings.lineStyle === s.id,
-              stats,
-              `<span class="line-swatch line-${s.id}"></span>`,
-            ),
-          ).join('');
+        ? orderedStyles
+            .map((d) =>
+              collectItemMarkup(
+                'style',
+                d.id,
+                d.name,
+                settings.designStyle === d.id,
+                stats,
+                `<span class="style-swatch" style="background:${d.sw}"></span>`,
+              ),
+            )
+            .join('')
+        : orderedLines
+            .map((s) =>
+              collectItemMarkup(
+                'line',
+                s.id,
+                s.name,
+                settings.lineStyle === s.id,
+                stats,
+                `<span class="line-swatch line-${s.id}"></span>`,
+              ),
+            )
+            .join('');
 
     const subEl = document.getElementById('collectionSub');
     if (subEl) subEl.textContent = `Открыто ${stylesOpen} из ${DESIGN_STYLES.length} стилей · ${linesOpen} из ${LINE_STYLES.length} линий`;

@@ -414,12 +414,6 @@ class SoundEngine {
     this.tone(349, 0.05, 0.08, 0.02, 'sine', 294);
   }
 
-  hint(): void {
-    this.pluck(659.25, 0, 0.22, 0.045);
-    this.pluck(880, 0.085, 0.28, 0.045);
-    this.tone(1318.5, 0.11, 0.22, 0.012, 'sine');
-  }
-
   invalid(): void {
     this.tone(196, 0, 0.14, 0.05, 'sine', 147);
     this.tone(155, 0.085, 0.18, 0.04, 'sine', 128);

@@ -405,7 +405,7 @@ export function buildHomeTasksModel(
   if (unseen > 0) homeNote = `Новых выполнений: ${unseen}`;
   else if (onceTotal > 0 && doneOnce === onceTotal) homeNote = 'Все разовые задания выполнены';
   else if (closestRatio > 0 && closestTitle) homeNote = `Ближе всего: «${closestTitle}»`;
-  else homeNote = 'Открой список испытаний';
+  else homeNote = 'Открой список заданий';
 
   return {
     onceTotal,

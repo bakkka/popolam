@@ -5,7 +5,7 @@ import { plural } from './board';
 export type UnlockRule =
   | { type: 'default' }
   | { type: 'level'; level: number }
-  | { type: 'noHintLevels'; count: number }
+  | { type: 'levelsDone'; count: number }
   | { type: 'stars'; count: number };
 
 export const STYLE_UNLOCKS: Record<DesignStyleId, UnlockRule> = {
@@ -18,35 +18,35 @@ export const STYLE_UNLOCKS: Record<DesignStyleId, UnlockRule> = {
   knit: { type: 'level', level: 25 },
   blueprint: { type: 'level', level: 30 },
   toy: { type: 'level', level: 35 },
-  sumi: { type: 'noHintLevels', count: 5 },
+  sumi: { type: 'levelsDone', count: 5 },
   graffiti: { type: 'stars', count: 24 },
   cosmos: { type: 'level', level: 45 },
   steam: { type: 'level', level: 55 },
-  origami: { type: 'noHintLevels', count: 12 },
+  origami: { type: 'levelsDone', count: 12 },
   winter: { type: 'level', level: 70 },
   artdeco: { type: 'stars', count: 90 },
   arcade: { type: 'level', level: 85 },
   neon: { type: 'level', level: 100 },
-  seabreeze: { type: 'noHintLevels', count: 15 },
+  seabreeze: { type: 'levelsDone', count: 15 },
   collage: { type: 'level', level: 125 },
   confection: { type: 'level', level: 150 },
   // ---- 20 новых стилей (new20) ----
   noir: { type: 'level', level: 40 },
   fiesta: { type: 'stars', count: 45 },
-  picnic: { type: 'noHintLevels', count: 8 },
+  picnic: { type: 'levelsDone', count: 8 },
   jungle: { type: 'level', level: 50 },
   opart: { type: 'stars', count: 60 },
   gzhel: { type: 'level', level: 60 },
-  mail: { type: 'noHintLevels', count: 16 },
+  mail: { type: 'levelsDone', count: 16 },
   stadium: { type: 'level', level: 65 },
   chalkboard: { type: 'stars', count: 80 },
-  rosemaling: { type: 'noHintLevels', count: 22 },
+  rosemaling: { type: 'levelsDone', count: 22 },
   provence: { type: 'level', level: 75 },
   zellige: { type: 'stars', count: 120 },
   chess: { type: 'level', level: 80 },
-  terminal: { type: 'noHintLevels', count: 34 },
+  terminal: { type: 'levelsDone', count: 34 },
   pirates: { type: 'level', level: 90 },
-  shadow: { type: 'noHintLevels', count: 50 },
+  shadow: { type: 'levelsDone', count: 50 },
   fireflies: { type: 'stars', count: 260 },
   tiki: { type: 'level', level: 120 },
   cinema: { type: 'level', level: 135 },
@@ -89,19 +89,18 @@ export const LINE_UNLOCKS: Record<LineStyleId, UnlockRule> = {
   braid: { type: 'stars', count: 40 },
   beads: { type: 'level', level: 88 },
   dna: { type: 'level', level: 96 },
-  vitrage: { type: 'noHintLevels', count: 18 },
+  vitrage: { type: 'levelsDone', count: 18 },
   honey: { type: 'level', level: 108 },
   garland: { type: 'stars', count: 75 },
   film: { type: 'level', level: 136 },
   puzzle: { type: 'level', level: 152 },
-  octopus: { type: 'noHintLevels', count: 30 },
+  octopus: { type: 'levelsDone', count: 30 },
   magma: { type: 'stars', count: 240 },
 };
 
 export interface UnlockStats {
   completedCount: number;
   completedIds: Set<string>;
-  noHintCount: number;
   totalStars: number;
   /** Тестовый режим: открыты все стили и линии независимо от прогресса. */
   testMode: boolean;
@@ -109,16 +108,13 @@ export interface UnlockStats {
 
 export function getUnlockStats(progress: Progress): UnlockStats {
   const completedIds = new Set(Object.keys(progress.completed));
-  let noHintCount = 0;
   let totalStars = 0;
   for (const result of Object.values(progress.completed)) {
-    if (result.hints === 0) noHintCount++;
     totalStars += result.stars;
   }
   return {
     completedCount: completedIds.size,
     completedIds,
-    noHintCount,
     totalStars,
     testMode: Boolean(progress.demoUnlockAll),
   };
@@ -131,8 +127,8 @@ export function isRuleMet(rule: UnlockRule, stats: UnlockStats): boolean {
       return true;
     case 'level':
       return stats.completedIds.has(String(rule.level));
-    case 'noHintLevels':
-      return stats.noHintCount >= rule.count;
+    case 'levelsDone':
+      return stats.completedCount >= rule.count;
     case 'stars':
       return stats.totalStars >= rule.count;
   }
@@ -152,8 +148,8 @@ export function describeUnlock(rule: UnlockRule, stats: UnlockStats): string {
       return '';
     case 'level':
       return `Откроется на ${rule.level}-м уровне`;
-    case 'noHintLevels':
-      return `Пройди ${rule.count} уровней без подсказок · ${Math.min(stats.noHintCount, rule.count)}/${rule.count}`;
+    case 'levelsDone':
+      return `Пройди ${rule.count} уровней · ${Math.min(stats.completedCount, rule.count)}/${rule.count}`;
     case 'stars':
       return `Собери ${rule.count} ${plural(rule.count, ['звезда', 'звезды', 'звёзд'])} · ${Math.min(stats.totalStars, rule.count)}/${rule.count}`;
   }

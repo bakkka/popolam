@@ -123,22 +123,6 @@ function edgeKeyOf(a: Point, b: Point): string {
   return ka < kb ? `${ka}|${kb}` : `${kb}|${ka}`;
 }
 
-/**
- * Возвращает путь с подсказкой: обрезает текущую линию до общего префикса
- * с решением и добавляет следующий правильный отрезок.
- */
-export function withHint(level: Level, path: Point[]): Point[] {
-  // Линию можно вести с любого конца: если путь начат с финиша, подсказка идёт по решению назад.
-  const fromEnd = path.length > 0 && samePoint(path[0], level.end);
-  const sol = fromEnd ? [...level.solution].reverse() : level.solution;
-  let common = 0;
-  while (common < path.length && common < sol.length && samePoint(path[common], sol[common])) {
-    common++;
-  }
-  common = Math.min(common, sol.length - 1);
-  return sol.slice(0, Math.max(2, common + 1));
-}
-
 export function mismatchText(level: Level, validation: CutValidation): string {
   if (validation.reason === 'block') return BLOCK_ERROR_TEXT;
   const horizontal =
@@ -178,10 +162,4 @@ export function formatTime(ms: number): string {
   const m = Math.floor(total / 60);
   const s = total % 60;
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-}
-
-export function starsForResult(hints: number): number {
-  if (hints === 0) return 3;
-  if (hints <= 2) return 2;
-  return 1;
 }

@@ -57,7 +57,10 @@ export interface TasksUiState {
 export interface SolveEventData {
   levelId: number;
   timeMs: number;
-  hints: number;
+  /** Наследие: подсказок в игре больше нет, всегда 0. */
+  hints?: number;
+  /** Звёзды за время прохождения уровня (0..3). */
+  stars?: number;
   undoCount: number;
   resetCount: number;
   invalidCount: number;

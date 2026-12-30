@@ -1427,6 +1427,11 @@ button {
   padding-top: 2px;
 }
 
+.game-controls .ctrl-btn {
+  flex: 1;
+  width: auto;
+}
+
 .ctrl-btn {
   flex: none;
   width: 74px;

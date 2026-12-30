@@ -50,7 +50,7 @@ function nonNegInt(value: unknown, fallback = 0): number {
 
 function clampStars(value: unknown, fallback: number): number {
   if (typeof value !== 'number' || !Number.isFinite(value)) return fallback;
-  return Math.max(1, Math.min(3, Math.round(value)));
+  return Math.max(0, Math.min(3, Math.round(value)));
 }
 
 function cleanCompleted(value: unknown): Record<string, LevelResult> {
@@ -59,16 +59,17 @@ function cleanCompleted(value: unknown): Record<string, LevelResult> {
   for (const [key, raw] of Object.entries(value)) {
     if (!isRecord(raw)) continue;
     const timeMs = typeof raw.timeMs === 'number' && Number.isFinite(raw.timeMs) ? Math.max(0, raw.timeMs) : 0;
+    // Старые сохранения хранили hints — используем только как запасной источник звёзд.
     const hints = typeof raw.hints === 'number' && Number.isFinite(raw.hints) ? Math.max(0, Math.floor(raw.hints)) : 0;
     const stars =
       typeof raw.stars === 'number' && Number.isFinite(raw.stars)
-        ? Math.max(1, Math.min(3, Math.floor(raw.stars)))
+        ? Math.max(0, Math.min(3, Math.floor(raw.stars)))
         : hints === 0
           ? 3
           : hints <= 2
             ? 2
             : 1;
-    out[key] = { timeMs, hints, stars };
+    out[key] = { timeMs, stars };
   }
   return out;
 }
@@ -90,7 +91,7 @@ function sanitizeLevelRewards(raw: unknown): Record<string, LevelRewardRecord> {
   for (const [key, value] of Object.entries(raw)) {
     if (!isRecord(value)) continue;
     out[key] = {
-      stars: clampStars(value.stars, 1),
+      stars: clampStars(value.stars, 0),
       coins: nonNegInt(value.coins, 0),
       ...(value.hinted === true ? { hinted: true } : {}),
     };

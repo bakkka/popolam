@@ -66,7 +66,8 @@ export interface ChapterDef {
 
 export interface LevelResult {
   timeMs: number;
-  hints: number;
+  /** Устаревшее поле старых сохранений (подсказки удалены из игры). */
+  hints?: number;
   stars: number;
 }
 
@@ -105,7 +106,7 @@ export interface CoinLedgerEntry {
 export interface LevelRewardRecord {
   stars: number;
   coins: number;
-  /** Уровень пройден с подсказкой: монеты не начислены, чистый повтор оплачивается полностью. */
+  /** Наследие старых сохранений: уровень был пройден с подсказкой (монеты не начислены). */
   hinted?: boolean;
 }
 

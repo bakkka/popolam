@@ -53,7 +53,7 @@ function normalizeAmount(amount: number): number | null {
 
 function clampStars(stars: number, fallback: number): number {
   if (typeof stars !== 'number' || !Number.isFinite(stars)) return fallback;
-  return Math.max(1, Math.min(3, Math.round(stars)));
+  return Math.max(0, Math.min(3, Math.round(stars)));
 }
 
 /** Базовая награда за звёзды без множителя поля (0 звёзд → 0). */
@@ -242,7 +242,7 @@ export function completeChallenge(progress: Progress, challengeId: string): Chal
 
 // ---------- Уровни ----------
 
-export type LevelCoinKind = 'first' | 'improve' | 'repeat' | 'test-mode' | 'hint';
+export type LevelCoinKind = 'first' | 'improve' | 'repeat' | 'test-mode';
 
 export interface LevelCoinAward {
   kind: LevelCoinKind;
@@ -270,14 +270,14 @@ export function awardLevelCoins(
 ): LevelCoinAward {
   const key = String(levelData.id);
   const size = levelData.size;
-  const stars = clampStars(newResult.stars, 1);
+  const stars = clampStars(newResult.stars, 0);
   const maxForStars = levelCoinValue(size, stars);
   const rec = own(progress.levelRewards, key);
   const testMode = Boolean(progress.demoUnlockAll) && !LEVEL_COIN_RULES.testModePays;
-  const legacyStars = prevResult ? clampStars(prevResult.stars, 1) : 0;
-  // «hinted»-запись означает, что уровень был пройден с подсказкой и ещё не оплачен:
-  // чистый повтор после неё получает полную награду, а не только разницу.
-  const recBaseline = rec && !rec.hinted ? clampStars(rec.stars, 1) : 0;
+  const legacyStars = prevResult ? clampStars(prevResult.stars, 0) : 0;
+  // «hinted»-запись осталась от старых сохранений (уровень был пройден с подсказкой и не оплачен):
+  // повтор после неё получает полную награду, а не только разницу.
+  const recBaseline = rec && !rec.hinted ? clampStars(rec.stars, 0) : 0;
   const baseline = Math.max(recBaseline, rec ? 0 : legacyStars);
 
   if (testMode) {
@@ -298,7 +298,8 @@ export function awardLevelCoins(
       progress.levelRewards[key] = { stars: baseline, coins: 0 };
       saveProgress(progress);
     }
-    return { kind: 'repeat', awarded: 0, balance: getCoins(progress), stars, size, maxForStars };
+    const kind: LevelCoinKind = !rec && !prevResult ? 'first' : 'repeat';
+    return { kind, awarded: 0, balance: getCoins(progress), stars, size, maxForStars };
   }
 
   const target = maxForStars;

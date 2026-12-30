@@ -12,35 +12,35 @@ export const STYLE_UNLOCKS = {
   knit: { type: 'level', level: 25 },
   blueprint: { type: 'level', level: 30 },
   toy: { type: 'level', level: 35 },
-  sumi: { type: 'noHintLevels', count: 5 },
+  sumi: { type: 'levelsDone', count: 5 },
   graffiti: { type: 'stars', count: 24 },
   cosmos: { type: 'level', level: 45 },
   steam: { type: 'level', level: 55 },
-  origami: { type: 'noHintLevels', count: 12 },
+  origami: { type: 'levelsDone', count: 12 },
   winter: { type: 'level', level: 70 },
   artdeco: { type: 'stars', count: 90 },
   arcade: { type: 'level', level: 85 },
   neon: { type: 'level', level: 100 },
-  seabreeze: { type: 'noHintLevels', count: 15 },
+  seabreeze: { type: 'levelsDone', count: 15 },
   collage: { type: 'level', level: 125 },
   confection: { type: 'level', level: 150 },
   // new20
   noir: { type: 'level', level: 40 },
   fiesta: { type: 'stars', count: 45 },
-  picnic: { type: 'noHintLevels', count: 8 },
+  picnic: { type: 'levelsDone', count: 8 },
   jungle: { type: 'level', level: 50 },
   opart: { type: 'stars', count: 60 },
   gzhel: { type: 'level', level: 60 },
-  mail: { type: 'noHintLevels', count: 16 },
+  mail: { type: 'levelsDone', count: 16 },
   stadium: { type: 'level', level: 65 },
   chalkboard: { type: 'stars', count: 80 },
-  rosemaling: { type: 'noHintLevels', count: 22 },
+  rosemaling: { type: 'levelsDone', count: 22 },
   provence: { type: 'level', level: 75 },
   zellige: { type: 'stars', count: 120 },
   chess: { type: 'level', level: 80 },
-  terminal: { type: 'noHintLevels', count: 34 },
+  terminal: { type: 'levelsDone', count: 34 },
   pirates: { type: 'level', level: 90 },
-  shadow: { type: 'noHintLevels', count: 50 },
+  shadow: { type: 'levelsDone', count: 50 },
   fireflies: { type: 'stars', count: 260 },
   tiki: { type: 'level', level: 120 },
   cinema: { type: 'level', level: 135 },
@@ -82,12 +82,12 @@ export const LINE_UNLOCKS = {
   braid: { type: 'stars', count: 40 },
   beads: { type: 'level', level: 88 },
   dna: { type: 'level', level: 96 },
-  vitrage: { type: 'noHintLevels', count: 18 },
+  vitrage: { type: 'levelsDone', count: 18 },
   honey: { type: 'level', level: 108 },
   garland: { type: 'stars', count: 75 },
   film: { type: 'level', level: 136 },
   puzzle: { type: 'level', level: 152 },
-  octopus: { type: 'noHintLevels', count: 30 },
+  octopus: { type: 'levelsDone', count: 30 },
   magma: { type: 'stars', count: 240 },
 };
 
@@ -96,7 +96,6 @@ export function unlockStats(levelsState) {
   return {
     completedIds: new Set(recs.filter((r) => r.solved).map((r) => String(r.id))),
     completedCount: recs.filter((r) => r.solved).length,
-    noHintCount: recs.filter((r) => r.bestStars >= 3).length,
     totalStars: recs.reduce((s, r) => s + (r.bestStars || 0), 0),
     testMode: false,
   };
@@ -106,7 +105,7 @@ export function isRuleMet(rule, stats) {
   switch (rule.type) {
     case 'default': return true;
     case 'level': return stats.completedIds.has(String(rule.level));
-    case 'noHintLevels': return stats.noHintCount >= rule.count;
+    case 'levelsDone': return stats.completedCount >= rule.count;
     case 'stars': return stats.totalStars >= rule.count;
     default: return false;
   }

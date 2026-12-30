@@ -1740,7 +1740,9 @@ export function renderExtraLine(
 
   const pts = cleanPath(path);
   if (pts.length < 2) {
-    if (c.pts.length) c.pts = [];
+    // Храним последнюю точку, чтобы при новой линии с другой засечки
+    // stableArc стал 0 и старый декор был полностью сброшен.
+    c.pts = pts;
     c.sig = '';
     if (layer.style.display !== 'none') layer.style.display = 'none';
     return;

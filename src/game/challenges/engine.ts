@@ -145,7 +145,7 @@ export function badgesFor(ts) {
 }
 
 // ---------- Флаги и фильтры ----------
-const FLAG_ORDER = ['no_hint', 'no_undo', 'no_reset', 'no_mistake', 'clean', 'from_end', 'one_gesture', 'first_try', 'upgraded_3star'];
+const FLAG_ORDER = ['no_hint', 'no_undo', 'no_reset', 'no_mistake', 'clean', 'from_end', 'one_gesture', 'first_try', 'upgraded_3star', 'three_star'];
 export function maskOfFlags(flags) {
   let m = 0;
   for (const f of flags) m |= FLAG_BITS[f];
@@ -179,6 +179,7 @@ export function matchSolveFilter(f, info) {
   if (!f) return true;
   if (!matchLevelProps(f, info.meta)) return false;
   if (f.flags_all && !f.flags_all.every((fl) => (info.flagsMask & FLAG_BITS[fl]) !== 0)) return false;
+  if (f.min_stars != null && !(info.stars >= f.min_stars)) return false;
   if (f.max_time_ms != null && !(info.timeMs <= f.max_time_ms)) return false;
   if (f.design_style && info.designStyle !== f.design_style) return false;
   if (f.line_style && info.lineStyle !== f.line_style) return false;
@@ -342,10 +343,18 @@ function buildSolveInfo(state, event) {
   const from_end = startedAtNotch === 'end';
   const one_gesture = strokes === 1 && no_hint && no_undo && no_reset;
   const first_try = rec.attempts === 1 && !rec.firstTryDone;
-  const stars = hints === 0 ? 3 : hints <= 2 ? 2 : 1;
-  const upgraded_3star = no_hint && rec.bestStars > 0 && rec.bestStars < 3;
+  const stars =
+    typeof event.stars === 'number' && Number.isFinite(event.stars)
+      ? Math.max(0, Math.min(3, Math.round(event.stars)))
+      : hints === 0
+        ? 3
+        : hints <= 2
+          ? 2
+          : 1;
+  const three_star = stars >= 3;
+  const upgraded_3star = three_star && rec.bestStars > 0 && rec.bestStars < 3;
 
-  const flags = { no_hint, no_undo, no_reset, no_mistake, clean, from_end, one_gesture, first_try, upgraded_3star };
+  const flags = { no_hint, no_undo, no_reset, no_mistake, clean, from_end, one_gesture, first_try, upgraded_3star, three_star };
   const flagsMask = maskOfFlags(FLAGS.filter((f) => flags[f]));
   const info = {
     meta, levelId: meta.id, timeMs: event.timeMs, hints, undoCount, resetCount, invalidCount, strokes,
@@ -455,7 +464,7 @@ export function migrateV1(state, completed = {}) {
     if (!rec || !r) continue;
     const hints = r.hints ?? 0;
     const stars = r.stars ?? (hints === 0 ? 3 : hints <= 2 ? 2 : 1);
-    const mask = hints === 0 ? FLAG_BITS.no_hint : 0;
+    const mask = (hints === 0 ? FLAG_BITS.no_hint : 0) | (stars >= 3 ? FLAG_BITS.three_star : 0);
     const t = Number(r.timeMs ?? 0);
     rec.solved = true;
     rec.bestStars = Math.max(rec.bestStars, stars);
